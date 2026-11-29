@@ -106,7 +106,7 @@
   </template>
   <template v-else-if="props.position === 'end'">
     <div class="d-flex align-items-start">
-      <div class="tab-content">
+      <div class="tab-content flex-grow-1">
         <div
           v-for="(pane, index) in panes"
           class="tab-pane fade"
