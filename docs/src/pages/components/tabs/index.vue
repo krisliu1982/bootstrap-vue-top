@@ -52,6 +52,7 @@
     <p>通过在标签项上设置 <code>lazy</code> 属性为 <code>true</code>，使初始化时未激活的标签项不进行渲染，激活后才渲染。</p>
     <div class="docs-example"><LazyRender /></div>
     <CodeWrapper :code="LazyRenderCode" />
+    <DocsPager />
   </article>
 
   <nav class="docs-toc" aria-label="本页目录">

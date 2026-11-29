@@ -33,16 +33,17 @@ npm init -y"
       </li>
     </ol>
 
-
     <h2 id="config">配置<a class="anchor-link" aria-label="配置" href="#config"></a></h2>
     <p>依赖已安装完毕，项目文件夹也已准备好开始编码，现在我们可以配置 Vite 并在本地运行项目了。</p>
     <ol class="ps-3">
       <li>
-        <p><strong>在编辑器中打开 <code>vite.config.js</code>。</strong>由于它是空白的，我们需要添加一些样板配置才能启动服务器。这部分配置告诉 Vite 在何处查找项目的
-        JavaScript，以及开发服务器应如何运行（从 src 文件夹读取并支持热重载）。</p>
+        <p>
+          <strong>在编辑器中打开 <code>vite.config.js</code>。</strong>由于它是空白的，我们需要添加一些样板配置才能启动服务器。这部分配置告诉 Vite 在何处查找项目的
+          JavaScript，以及开发服务器应如何运行（从 src 文件夹读取并支持热重载）。
+        </p>
         <CodeWrapper :code="ViteConfigJSCode" lang="javascript" />
-      <p><strong>注意：</strong>使用最新版本的 Dart Sass 编译源 Sass 文件时会显示 Sass 弃用警告。这不会妨碍编译或使用 Bootstrap。我们正在着手长期修复 ，但在此期间，可以忽略这些弃用提示。</p>
-      <p>当然没有使用 Sass 编译功能，可去掉以上 <code>vite.config.js</code> 中的 css 片段。</p>
+        <p><strong>注意：</strong>使用最新版本的 Dart Sass 编译源 Sass 文件时会显示 Sass 弃用警告。这不会妨碍编译或使用 Bootstrap。我们正在着手长期修复 ，但在此期间，可以忽略这些弃用提示。</p>
+        <p>当然没有使用 Sass 编译功能，可去掉以上 <code>vite.config.js</code> 中的 css 片段。</p>
       </li>
       <li>
         <p>
@@ -50,7 +51,6 @@ npm init -y"
         </p>
         <codeWrapper :code="indexHTMLCode" />
       </li>
-      
     </ol>
 
     <h2 id="import">引入<a class="anchor-link" aria-label="完整引入" href="#import"></a></h2>
@@ -70,6 +70,7 @@ npm init -y"
         <codeWrapper :code="AppCode" />
       </li>
     </ol>
+    <DocsPager />
   </article>
 
   <nav class="docs-toc" aria-label="本页目录">

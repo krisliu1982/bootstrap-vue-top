@@ -150,6 +150,7 @@
       <DynamicContent />
     </div>
     <CodeWrapper :code="DynamicContentCode" />
+    <DocsPager />
   </article>
 
   <nav class="docs-toc" aria-label="本页目录">

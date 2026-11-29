@@ -6,7 +6,7 @@
     <h2 id="introduction-features">主要特点<a class="anchor-link" aria-label="主要特点" href="#introduction-features"> </a></h2>
     <ul class="ps-3">
       <li>
-        <p><strong>只扩展、不改变</strong>：对 Bootstrap 做 Vue 扩展，不改动 Bootstrap 本身。既能继续用 Bootstrap 快速设计和定制响应式网站，又能用扩展提高开发效率。</p>
+        <p><strong>只扩展、不改变</strong>：对 Bootstrap 做 Vue 扩展，不改动 Bootstrap 本身。既能继续用 Bootstrap 快速设计和定制响应式移动优先网站，又能用扩展提高开发效率。</p>
       </li>
       <li>
         <p><strong>样式自定义系统保持不变</strong>：可通过 Sass 和 CSS 变量设计自己喜欢的主题。</p>
@@ -41,6 +41,7 @@
 
     <h2 id="introduction-license">开源协议<a class="anchor-link" aria-label="开源协议" href="#introduction-license"></a></h2>
     <p>本项目基于 <strong>MIT</strong> 协议，请自由地享受和参与开源。</p>
+    <DocsPager />
   </article>
 
   <nav class="docs-toc" aria-label="本页目录">

@@ -9,9 +9,11 @@ import './assets/docs.css';
 import BootstrapVueTop from 'bootstrap-vue-top';
 
 import CodeWrapper from '@/components/CodeWrapper.vue';
+import DocsPager from '@/components/DocsPager.vue';
 
 const app = createApp(app_);
 app.use(router);
 app.use(BootstrapVueTop);
 app.component('CodeWrapper', CodeWrapper);
+app.component('DocsPager', DocsPager);
 app.mount('#app');

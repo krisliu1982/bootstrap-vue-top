@@ -30,6 +30,7 @@
     <p>轮播图支持在触摸屏设备上左右滑动以切换幻灯片。可通过将 <code>touch</code> 属性设置为 <code>false</code> 来禁用此功能。</p>
     <div class="docs-example"><TouchStop /></div>
     <CodeWrapper :code="TouchStopCode" />
+    <DocsPager />
   </article>
 
   <nav class="docs-toc" aria-label="本页目录">

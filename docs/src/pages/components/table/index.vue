@@ -121,6 +121,7 @@
     </p>
     <div class="docs-example"><VerticalAlign /></div>
     <CodeWrapper :code="VerticalAlignCode" />
+    <DocsPager />
   </article>
 
   <nav class="docs-toc" aria-label="本页目录">

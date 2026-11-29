@@ -12,6 +12,7 @@
     <p>使用 <code>bv-loading</code> 组件实现区域加载。通过 <code>loading</code> 属性控制是否显示加载动效。</p>
     <div class="docs-example"><AreaLoad /></div>
     <CodeWrapper :code="AreaLoadCode" />
+    <DocsPager />
   </article>
 
   <nav class="docs-toc" aria-label="本页目录">

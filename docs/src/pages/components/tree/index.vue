@@ -26,6 +26,7 @@
     <p>通过 <code>expand-level</code> 属性控制展开多少层级节点。默认为 <code>0</code>, 即根节点展开。</p>
     <div class="docs-example"><ExpandLevel /></div>
     <CodeWrapper :code="ExpandLevelCode" />
+    <DocsPager />
   </article>
 
   <nav class="docs-toc" aria-label="本页目录">

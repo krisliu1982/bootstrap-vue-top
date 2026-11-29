@@ -10,6 +10,7 @@
     <p>我们仅提供 <code>v-tooltip</code> 启用指令，其官方 API 可直接使用。</p>
     <div class="docs-example"><Example /></div>
     <CodeWrapper :code="ExampleCode" />
+    <DocsPager />
   </article>
 
   <nav class="docs-toc" aria-label="本页目录">

@@ -34,6 +34,7 @@
     <p>通过 <code>pager-count</code> 属性设置页码数，取值范围为 <code>5-21</code>，必须是奇数，默认是 <code>7</code>。</p>
     <div class="docs-example"><OptionalPagerCount /></div>
     <CodeWrapper :code="OptionalPagerCountCode" />
+    <DocsPager />
   </article>
 
   <nav class="docs-toc" aria-label="本页目录">

@@ -19,6 +19,7 @@
     <p>通过 <code>duration</code> 属性设置显示时间。默认为 <code>3000</code> 毫秒。</p>
     <div class="docs-example"><ShowTime /></div>
     <CodeWrapper :code="ShowTimeCode" />
+    <DocsPager />
   </article>
 
   <nav class="docs-toc" aria-label="本页目录">

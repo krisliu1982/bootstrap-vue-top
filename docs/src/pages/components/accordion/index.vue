@@ -17,6 +17,7 @@
     <p>通过设置 <code>always</code> 属性，以便在打开另一个项目时，折叠面板其他项目保持打开状态。</p>
     <div class="docs-example"><AlwaysOpen /></div>
     <CodeWrapper :code="AlwaysOpenCode" />
+    <DocsPager />
   </article>
 
   <nav class="docs-toc" aria-label="本页目录">

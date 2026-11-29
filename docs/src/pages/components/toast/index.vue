@@ -29,6 +29,7 @@
     <p class="text-bg-danger">在网站上动态渲染任意 HTML 是非常危险的，因为这非常容易造成 XSS 漏洞。永远不要使用用户提供的 HTML 内容。</p>
     <div class="docs-example"><HtmlContent /></div>
     <CodeWrapper :code="HtmlContentCode" />
+    <DocsPager />
   </article>
 
   <nav class="docs-toc" aria-label="本页目录">

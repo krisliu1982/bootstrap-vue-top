@@ -21,7 +21,8 @@ const sidebar = [
       { title: 'InputGroup', slug: 'input-group', 'zh-CN': '输入框组' },
       { title: 'Radio', slug: 'radio', 'zh-CN': '单选框' },
       { title: 'Range', slug: 'range', 'zh-CN': '范围滑块' },
-      { title: 'Select', slug: 'select', 'zh-CN': '选择框' }
+      { title: 'Select', slug: 'select', 'zh-CN': '选择框' },
+      { title: 'Uploader', slug: 'uploader', 'zh-CN': '上传器' }
     ]
   },
   {
@@ -62,8 +63,7 @@ const sidebar = [
       { title: 'Toast', slug: 'toast', 'zh-CN': '消息提示' },
       { title: 'Tooltip', slug: 'tooltip', 'zh-CN': '文字提示' },
       { title: 'Tree', slug: 'tree', 'zh-CN': '树' },
-      { title: 'TreeTable', slug: 'tree-table', 'zh-CN': '树形表格' },
-      { title: 'Uploader', slug: 'uploader', 'zh-CN': '上传器' }
+      { title: 'TreeTable', slug: 'tree-table', 'zh-CN': '树形表格' }
     ]
   }
 ];

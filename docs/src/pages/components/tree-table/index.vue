@@ -11,6 +11,7 @@
     <p>由于树形表格是基于 Table 组件开发，需变换样式请参考 Table 组件。</p>
     <div class="docs-example"><BasicUsage /></div>
     <CodeWrapper :code="BasicUsageCode" />
+    <DocsPager />
   </article>
 
   <nav class="docs-toc" aria-label="本页目录">

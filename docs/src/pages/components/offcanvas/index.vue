@@ -40,6 +40,7 @@
       <EventListener />
     </div>
     <CodeWrapper :code="EventListenerCode" />
+    <DocsPager />
   </article>
 
   <nav class="docs-toc" aria-label="本页目录">
