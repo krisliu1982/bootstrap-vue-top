@@ -2,7 +2,7 @@
   <div class="position-relative">
     <div class="position-absolute" style="top: 1rem; right: 1rem">
       <BiCheckLg v-if="isCopy" class="text-success" />
-      <a v-else role="button" class="text-body" title="Copy" aria-label="Copy" @click="handleCopy">
+      <a v-else role="button" class="text-light" title="Copy" aria-label="Copy" @click="handleCopy">
         <BiCopy />
       </a>
     </div>
