@@ -2,7 +2,7 @@
   <nav class="sticky-lg-top bg-primary-subtle bg-gradient">
     <div class="container-xxl">
       <div class="d-flex align-items-center" style="height: 3rem">
-        <a href="/"><img src="/favicon.svg" alt="bootstrap-vue-top" width="24" height="24" /></a>
+        <a href="/"><img src="/favicon.svg" alt="BootstrapVueTop" width="24" height="24" /></a>
         <small class="ms-2">v5.3</small>
         <div class="d-none d-lg-block ms-auto">
           <div class="d-flex align-items-center gap-3">
@@ -10,7 +10,7 @@
             <a class="link-body-emphasis text-decoration-none" href="https://cn.vuejs.org/" target="_blank">Vue</a>
             <div class="vr"></div>
             <a class="link-body-emphasis text-decoration-none" href="https://gitee.com/asdfghjkl012345/bootstrap-vue" target="_blank">Gitee</a>
-            <a class="link-body-emphasis text-decoration-none" href="https://github.com/krisliu1982/bootstrap-vue-top" target="_blank">Github</a>
+            <a class="link-body-emphasis text-decoration-none" href="https://github.com/krisliu1982/BootstrapVueTop" target="_blank">Github</a>
             <div class="vr"></div>
             <div class="dropdown">
               <a
@@ -92,7 +92,7 @@
     </div>
   </div>
 
-  <bv-offcanvas ref="offcanvasNavRef" title="bootstrap-vue-top v5.3" offcanvas-class="offcanvas offcanvas-end" offcanvas-style="--bs-offcanvas-width:75vw;">
+  <bv-offcanvas ref="offcanvasNavRef" title="BootstrapVueTop v5.3" offcanvas-class="offcanvas offcanvas-end" offcanvas-style="--bs-offcanvas-width:75vw;">
     <div class="list-group list-group-flush" @click="offcanvasNavRef.toggle()">
       <a class="list-group-item list-group-item-action" href="https://getbootstrap.com/" target="_blank">Bootstrap</a>
       <a class="list-group-item list-group-item-action" href="https://cn.vuejs.org/" target="_blank">Vue</a>
