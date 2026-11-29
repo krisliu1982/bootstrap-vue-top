@@ -1,9 +1,7 @@
 <template>
   <article class="docs-content">
     <h1>Pagination 分页</h1>
-    <p class="lead">
-      用于展示分页、表示一系列相关内容分布在多个页面上的文档和示例。了解更多请阅读 <a href="https://bs53.bootstrap-vue.top/components/pagination">Bootstrap Pagination</a>。
-    </p>
+    <p class="lead">用于展示分页、表示一系列相关内容分布在多个页面上的文档和示例。了解更多请阅读 <a href="https://bs53.bootstrap-vue.top/components/pagination">Bootstrap Pagination</a>。</p>
 
     <h2 id="base-mode">基础模式<a class="anchor-link" href="#base-mode" aria-label="基础模式"></a></h2>
     <p>设置 <code>mode="base"</code>。</p>
@@ -37,7 +35,7 @@
     <DocsPager />
   </article>
 
-  <nav class="docs-toc" aria-label="本页目录">
+  <nav v-scrollspy class="docs-toc" aria-label="本页目录">
     <ul>
       <li><a href="#base-mode">基础模式</a></li>
       <li><a href="#full-mode">全量模式</a></li>

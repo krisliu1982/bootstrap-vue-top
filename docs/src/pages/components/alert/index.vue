@@ -12,7 +12,7 @@
     <DocsPager />
   </article>
 
-  <nav class="docs-toc" aria-label="本页目录">
+  <nav v-scrollspy class="docs-toc" aria-label="本页目录">
     <ul>
       <li><a href="#example">示例</a></li>
     </ul>

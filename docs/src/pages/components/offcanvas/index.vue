@@ -43,7 +43,7 @@
     <DocsPager />
   </article>
 
-  <nav class="docs-toc" aria-label="本页目录">
+  <nav v-scrollspy class="docs-toc" aria-label="本页目录">
     <ul>
       <li><a href="#basic-usage">基础用法</a></li>
       <li><a href="#static-background">静态背景</a></li>

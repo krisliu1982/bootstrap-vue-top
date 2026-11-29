@@ -31,7 +31,7 @@
     <DocsPager />
   </article>
 
-  <nav class="docs-toc" aria-label="本页目录">
+  <nav v-scrollspy class="docs-toc" aria-label="本页目录">
     <ul>
       <li><a href="#file-upolad">文件上传</a></li>
       <li><a href="#image-one-upload">单图片上传</a></li>

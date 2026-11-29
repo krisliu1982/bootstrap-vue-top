@@ -73,7 +73,7 @@
     <DocsPager />
   </article>
 
-  <nav class="docs-toc" aria-label="本页目录">
+  <nav v-scrollspy class="docs-toc" aria-label="本页目录">
     <ul>
       <li><a href="#setup">安装</a></li>
       <li><a href="#config">配置</a></li>

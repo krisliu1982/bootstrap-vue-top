@@ -44,7 +44,7 @@
     <DocsPager />
   </article>
 
-  <nav class="docs-toc" aria-label="本页目录">
+  <nav v-scrollspy class="docs-toc" aria-label="本页目录">
     <ul>
       <li><a href="#features">主要特点</a></li>
       <li><a href="#browser">浏览器支持</a></li>
