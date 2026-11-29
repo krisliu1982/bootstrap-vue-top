@@ -3,7 +3,7 @@
     <h1>Input 输入框</h1>
     <p class="lead">
       通过自定义样式、尺寸、聚焦状态等，升级 `&lt;input&gt;` 和 `&lt;textarea&gt;` 等文本表单控件。了解更多请阅读
-      <a href="https://bs53.bootstrap-vue.top/forms/form-control" target="_blank">Bootstrap Input</a>。
+      <a href="https://bs53.bootstrap-vue.top/forms/form-control">Bootstrap Input</a>。
     </p>
 
     <h2 id="example">示例<a class="anchor-link" href="#example" aria-label="示例"></a></h2>

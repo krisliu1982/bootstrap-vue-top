@@ -3,7 +3,7 @@
     <h1>Radio 单选框</h1>
     <p class="lead">
       使用我们完全重写的复选框组件，创建跨浏览器、跨设备且外观一致的单选框。了解更多请阅读 了解更多请阅读
-      <a href="https://bs53.bootstrap-vue.top/forms/checks-radios" target="_blank">Bootstrap Checks & Radios</a>。
+      <a href="https://bs53.bootstrap-vue.top/forms/checks-radios">Bootstrap Checks & Radios</a>。
     </p>
 
     <h2 id="example">示例<a class="anchor-link" href="#example" aria-label="示例"></a></h2>

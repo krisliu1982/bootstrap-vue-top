@@ -3,7 +3,7 @@
     <h1>Popover 弹出框</h1>
     <p class="lead">
       如何向站点中的任意元素添加 Bootstrap 弹出框（类似 iOS 中的弹出框）的文档和示例。了解更多请阅读
-      <a href="https://bs53.bootstrap-vue.top/components/popovers" target="_blank">Bootstrap Popovers</a>。
+      <a href="https://bs53.bootstrap-vue.top/components/popovers">Bootstrap Popovers</a>。
     </p>
 
     <h2 id="example">示例<a class="anchor-link" href="#example" aria-label="示例"></a></h2>
