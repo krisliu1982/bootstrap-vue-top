@@ -26,8 +26,8 @@ import BvFileUploader from './components/uploader/file-uploader.vue';
 
 export default {
   install: (app, options) => {
-        app.directive('popover', vPopover);
-        app.directive('scrollspy', vScrollspy);
+    app.directive('popover', vPopover);
+    app.directive('scrollspy', vScrollspy);
     app.directive('tooltip', vTooltip);
 
     app.component('BvAccordion', BvAccordion).component('BvAccordionItem', BvAccordionItem);

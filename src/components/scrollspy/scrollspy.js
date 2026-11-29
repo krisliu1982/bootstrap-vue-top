@@ -24,7 +24,6 @@ export default {
       ScrollSpy.getInstance(document.getElementById(binding.value)).dispose();
     } else {
       ScrollSpy.getInstance(document.body).dispose();
-
     }
   }
 };
