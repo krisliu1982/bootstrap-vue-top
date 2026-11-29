@@ -139,5 +139,15 @@ onMounted(() => {
       offcanvasSidebarRef.value.toggle();
     }
   });
+
+  const dropdown = document.getElementById('dropdown-toc');
+  dropdown.addEventListener('show.bs.dropdown', (event) => {
+    if (document.querySelector('nav.docs-toc>ul')) {
+      document.getElementById('dropdown-menu-toc').appendChild(document.querySelector('nav.docs-toc>ul'));
+    }
+  });
+  dropdown.addEventListener('hide.bs.dropdown', (event) => {
+    document.querySelector('nav.docs-toc').appendChild(document.querySelector('#dropdown-menu-toc>ul'));
+  });
 });
 </script>
