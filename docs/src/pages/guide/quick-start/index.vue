@@ -33,44 +33,50 @@ npm init -y"
       </li>
     </ol>
 
-    <h2 id="config-vite">项目配置<a class="anchor-link" aria-label="项目配置" href="#config-vite"></a></h2>
+
+    <h2 id="config">配置<a class="anchor-link" aria-label="配置" href="#config"></a></h2>
     <p>依赖已安装完毕，项目文件夹也已准备好开始编码，现在我们可以配置 Vite 并在本地运行项目了。</p>
     <ol class="ps-3">
       <li>
-        <strong>在编辑器中打开 <code>vite.config.js</code>。</strong>由于它是空白的，我们需要添加一些样板配置才能启动服务器。这部分配置告诉 Vite 在何处查找项目的
-        JavaScript，以及开发服务器应如何运行（从 src 文件夹读取并支持热重载）。
-      </li>
-      <CodeWrapper :code="ViteConfigJSCode" lang="javascript" />
-
+        <p><strong>在编辑器中打开 <code>vite.config.js</code>。</strong>由于它是空白的，我们需要添加一些样板配置才能启动服务器。这部分配置告诉 Vite 在何处查找项目的
+        JavaScript，以及开发服务器应如何运行（从 src 文件夹读取并支持热重载）。</p>
+        <CodeWrapper :code="ViteConfigJSCode" lang="javascript" />
       <p><strong>注意：</strong>使用最新版本的 Dart Sass 编译源 Sass 文件时会显示 Sass 弃用警告。这不会妨碍编译或使用 Bootstrap。我们正在着手长期修复 ，但在此期间，可以忽略这些弃用提示。</p>
       <p>当然没有使用 Sass 编译功能，可去掉以上 <code>vite.config.js</code> 中的 css 片段。</p>
+      </li>
       <li>
         <p>
           <strong>接下来填写 <code>src/index.html</code>。</strong>这是 Vite 在浏览器中加载的 HTML 页面，用于使用我们在后续步骤中添加的打包后的 CSS 和 JS。
         </p>
         <codeWrapper :code="indexHTMLCode" />
       </li>
+      
+    </ol>
+
+    <h2 id="import">引入<a class="anchor-link" aria-label="完整引入" href="#import"></a></h2>
+    <p>我们提供的 CSS 和 JS 压缩后共不到 30KB，使用完整导入会更方便。</p>
+    <ol class="ps-1">
       <li>
         <p>
-          <strong>接下来在 <code>main.js</code> 导入 Bootstrap CSS 和 BootstrapVueTop。</strong>
+          <strong>在 <code>main.js</code> 导入 Bootstrap CSS 和 BootstrapVueTop。</strong>
         </p>
         <codeWrapper :code="MainJSCode" lang="javascript" />
       </li>
 
       <li>
         <p>
-          <strong>接下来在 <code>App.vue</code> 中可以 Bootstrap 和 BootstrapVueTop。</strong>
+          <strong>在 <code>App.vue</code> 中可以使用 Bootstrap 和 BootstrapVueTop。</strong>
         </p>
         <codeWrapper :code="AppCode" />
       </li>
     </ol>
-    
   </article>
 
   <nav class="docs-toc" aria-label="本页目录">
     <ul>
       <li><a href="#setup">安装</a></li>
-      <li><a href="#config-vite">项目配置</a></li>
+      <li><a href="#config">配置</a></li>
+      <li><a href="#import">引入</a></li>
     </ul>
   </nav>
 </template>

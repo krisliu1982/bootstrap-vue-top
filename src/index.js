@@ -1,9 +1,11 @@
 import './styles/index.scss';
 
+// 指令
 import vPopover from './components/popover/popover.js';
 import vScrollspy from './components/scrollspy/scrollspy.js';
 import vTooltip from './components/tooltip/tooltip.js';
 
+// 组件
 import BvAccordion from './components/accordion/accordion.vue';
 import BvAccordionItem from './components/accordion/accordion-item.vue';
 import BvBacktop from './components/backtop/backtop.vue';
@@ -23,6 +25,43 @@ import BvTreetableCol from './components/treetable/treetable-col.vue';
 import BvImageOneUploader from './components/uploader/image-one-uploader.vue';
 import BvImageManyUploader from './components/uploader/image-many-uploader.vue';
 import BvFileUploader from './components/uploader/file-uploader.vue';
+
+// 函数式 API
+import alertBox from './components/alert-box/index.js';
+import alertConfirm from './components/alert-confirm/index.js';
+import alertMessage from './components/alert-message/index.js';
+import imagePreview from './components/image-preview/index.js';
+import LoadingFullscreen from './components/loading/index.js';
+import toast from './components/toast/index.js';
+
+// —— 按需导出：函数式 API ——
+export { alertBox, alertConfirm, alertMessage, imagePreview, LoadingFullscreen, toast };
+
+// —— 按需导出：组件 ——
+export {
+  BvAccordion,
+  BvAccordionItem,
+  BvBacktop,
+  BvCarousel,
+  BvLoading,
+  BvModal,
+  BvModal2,
+  BvOffcanvas,
+  BvPagination,
+  BvTable,
+  BvTableCol,
+  BvTabs,
+  BvTabPane,
+  BvTree,
+  BvTreetable,
+  BvTreetableCol,
+  BvImageOneUploader,
+  BvImageManyUploader,
+  BvFileUploader,
+};
+
+// —— 按需导出：指令 ——
+export { vPopover, vScrollspy, vTooltip };
 
 export default {
   install: (app, options) => {
@@ -47,12 +86,3 @@ export default {
     app.component('BvFileUploader', BvFileUploader);
   }
 };
-
-import alertBox from './components/alert-box/index.js';
-import alertConfirm from './components/alert-confirm/index.js';
-import alertMessage from './components/alert-message/index.js';
-import imagePreview from './components/image-preview/index.js';
-import LoadingFullscreen from './components/loading/index.js';
-import toast from './components/toast/index.js';
-
-export { alertBox, alertConfirm, alertMessage, imagePreview, LoadingFullscreen, toast };

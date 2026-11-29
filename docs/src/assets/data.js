@@ -9,6 +9,22 @@ const sidebar = [
     ]
   },
   {
+    title: 'Forms',
+    slug: 'forms',
+    'zh-CN': '表单',
+    pages: [
+      { title: 'Checkbox', slug: 'checkbox', 'zh-CN': '复选框' },
+      { title: 'FloatingLabel', slug: 'floating-label', 'zh-CN': '浮动标签' },
+      { title: 'FormLayout', slug: 'form-layout', 'zh-CN': '表单布局' },
+      { title: 'FormValidation', slug: 'form-validation', 'zh-CN': '表单校验' },
+      { title: 'Input', slug: 'input', 'zh-CN': '输入框' },
+      { title: 'InputGroup', slug: 'input-group', 'zh-CN': '输入框组' },
+      { title: 'Radio', slug: 'radio', 'zh-CN': '单选框' },
+      { title: 'Range', slug: 'range', 'zh-CN': '范围滑块' },
+      { title: 'Select', slug: 'select', 'zh-CN': '选择框' }
+    ]
+  },
+  {
     title: 'Components',
     slug: 'components',
     'zh-CN': '组件',
