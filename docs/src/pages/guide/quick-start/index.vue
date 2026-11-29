@@ -7,28 +7,28 @@
     <p>我们将从零开始构建一个使用 BootstrapVueTop 的 Vite 项目，因此在真正开始之前还有一些前置条件和准备步骤。本指南要求你已安装 Node.js，并熟悉终端操作。</p>
     <ol class="ps-3">
       <li>
-        <p><strong>创建项目文件夹并初始化 npm。</strong>我们将创建 <code>my-project</code> 文件夹，并使用 -y 参数初始化 npm，以避免它询问各种交互式问题。</p>
-        <CodeWrapper
-          code="mkdir my-project && cd my-project
-npm init -y"
-          lang="powershell"
-        />
+        <p>进入 <code>my-project</code> 项目文件夹并初始化 npm。</p>
+        <CodeWrapper code="npm init -y" lang="powershell" />
       </li>
       <li>
-        <p><strong>安装 Vite。</strong>与我们的 Webpack 指南不同，这里只有一个构建工具依赖。我们使用 --save-dev 来表示该依赖仅用于开发阶段，不用于生产环境。</p>
-        <CodeWrapper code="npm i --save-dev vite" lang="powershell" />
+        <p>安装 Vite。</p>
+        <CodeWrapper code="npm i vite -D" lang="powershell" />
       </li>
       <li>
-        <p><strong>安装 Bootstrap。</strong>现在我们可以安装 Bootstrap 了。我们还会安装 Popper，因为下拉菜单、弹出框和文字提示都依赖它来定位。如果你不打算使用这些组件，可以在这里省略 Popper。</p>
-        <CodeWrapper code="npm i --save bootstrap @popperjs/core" lang="powershell" />
+        <p>安装 Vue <span class="badge text-bg-info">3.5.x</span>。支持3.5系列版本。</p>
+        <CodeWrapper code="npm i vue" lang="powershell" />
       </li>
       <li>
-        <p><strong>安装额外的依赖。</strong>除了 Vite 和 Bootstrap，我们还需要另一个依赖（Sass），以便正确导入和打包 Bootstrap 的 CSS。</p>
-        <CodeWrapper code="npm i --save-dev sass" lang="powershell" />
+        <p>安装 Bootstrap <span class="badge text-bg-info">5.3.x</span>。支持5.3系列版本。</p>
+        <CodeWrapper code="npm i bootstrap @popperjs/core" lang="powershell" />
+      </li>
+      <li>
+        <p>安装额外的依赖。除了 Vite 和 Bootstrap，我们还需要另一个依赖（Sass），以便正确导入和打包 Bootstrap 的 CSS。</p>
+        <CodeWrapper code="npm i sass -D" lang="powershell" />
         <p><strong>注意。</strong>当然没有高度定制主题的需求，这个步骤可以跳过。</p>
       </li>
       <li>
-        <p><strong>安装 BootstrapVueTop。</strong></p>
+        <p>安装 BootstrapVueTop。</p>
         <CodeWrapper code="npm i BootstrapVueTop" lang="powershell" />
       </li>
     </ol>

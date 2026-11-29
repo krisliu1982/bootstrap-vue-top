@@ -4,7 +4,7 @@
   "homepage": "https://bootstrap-vue.top",
   "private": false,
   "type": "module",
-  "description": "A frontend framework based on Bootstrap & Vue.",
+  "description": "BootstrapVueTop is a Vue extension for Bootstrap.",
   "files": [
     "dist",
     "src",
