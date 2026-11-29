@@ -39,7 +39,7 @@ const props = defineProps({
     type: String,
     default: null
   },
-  destory: {
+  destroy: {
     type: Boolean,
     default: false
   },
@@ -109,7 +109,7 @@ function close() {
     document.body.style.paddingRight = savedPaddingRight;
   }
 
-  if (props.destory) {
+  if (props.destroy) {
     rendered.value = false;
   }
 
@@ -147,7 +147,7 @@ const onDraggable = () => {
   window.addEventListener('resize', resetPosition);
 };
 const offDraggable = () => {
-  if (props.destory) {
+  if (props.destroy) {
     resetPosition();
   } else {
     headerRef.value.removeEventListener('mousedown', handleMousedown);
