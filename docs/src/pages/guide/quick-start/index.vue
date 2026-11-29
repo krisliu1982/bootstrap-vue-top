@@ -25,7 +25,7 @@ npm init -y"
       <li>
         <p><strong>安装额外的依赖。</strong>除了 Vite 和 Bootstrap，我们还需要另一个依赖（Sass），以便正确导入和打包 Bootstrap 的 CSS。</p>
         <CodeWrapper code="npm i --save-dev sass" lang="powershell" />
-        <p class="fw-bold">当然没有高度定制主题的需求，这个步骤可以跳过。</p>
+        <p><strong>注意。</strong>当然没有高度定制主题的需求，这个步骤可以跳过。</p>
       </li>
       <li>
         <p><strong>安装 BootstrapVueTop。</strong></p>
