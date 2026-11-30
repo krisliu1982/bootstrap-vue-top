@@ -18,7 +18,7 @@ function handleFileChange(fileEl) {
   console.log(file.size, file.name, file.type);
   //这里处理验证，上传等逻辑
   fileList.push({
-    url: 'http://baidu.com', //文件地址
+    url: 'http://xxx.com/xxx', //文件地址
     name: file.name,
     size: file.size
   });

@@ -6,7 +6,7 @@
     <h2 id="features">主要特点<a class="anchor-link" aria-label="主要特点" href="#features"> </a></h2>
     <ul class="ps-3">
       <li>
-        <p><strong>只扩展、不改变</strong>：对 Bootstrap 做 Vue 扩展，不改动 Bootstrap 本身。既能继续用 Bootstrap 快速设计和定制以移动优先的响应式网站，又能用扩展提高开发效率。</p>
+        <p><strong>只扩展、不改变</strong>：对 Bootstrap 做 Vue 扩展，不改动 Bootstrap 本身。你既能继续用 Bootstrap 快速设计、定制移动优先的响应式网站，又能借助扩展提升开发效率。</p>
       </li>
       <li>
         <p><strong>样式自定义系统保持不变</strong>：可通过 Sass 和 CSS 变量设计自己喜欢的主题。</p>
