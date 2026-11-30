@@ -45,6 +45,7 @@ const sidebar = [
       { title: 'CloseButton', slug: 'close-button', 'zh-CN': '关闭按钮' },
       { title: 'Collapse', slug: 'collapse', 'zh-CN': '折叠' },
       { title: 'Dropdown', slug: 'dropdown', 'zh-CN': '下拉菜单' },
+      { title: 'Icon', slug: 'icon', 'zh-CN': '图标' },
       { title: 'ImagePreview', slug: 'image-preview', 'zh-CN': '图片预览' },
       { title: 'ListGroup', slug: 'list-group', 'zh-CN': '列表组' },
       { title: 'Loading', slug: 'loading', 'zh-CN': '加载' },
