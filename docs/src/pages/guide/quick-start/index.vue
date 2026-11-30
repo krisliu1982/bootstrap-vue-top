@@ -29,7 +29,7 @@
       </li>
       <li>
         <p>安装 BootstrapVueTop。</p>
-        <CodeWrapper code="npm i BootstrapVueTop" lang="powershell" />
+        <CodeWrapper code="npm i bootstrap-vue-top" lang="powershell" />
       </li>
     </ol>
 
@@ -55,7 +55,7 @@
 
     <h2 id="import">引入<a class="anchor-link" aria-label="完整引入" href="#import"></a></h2>
     <p>我们提供的 CSS 和 JS 压缩后共不到 30KB，使用完整导入会更方便。</p>
-    <ol class="ps-1">
+    <ol class="ps-3">
       <li>
         <p>
           <strong>在 <code>main.js</code> 导入 Bootstrap CSS 和 BootstrapVueTop。</strong>
