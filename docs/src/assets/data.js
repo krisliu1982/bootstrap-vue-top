@@ -13,16 +13,16 @@ const sidebar = [
     slug: 'forms',
     'zh-CN': '表单',
     pages: [
-      { title: 'Checkbox', slug: 'checkbox', 'zh-CN': '复选框' },
-      { title: 'FloatingLabel', slug: 'floating-label', 'zh-CN': '浮动标签' },
-      { title: 'FormLayout', slug: 'form-layout', 'zh-CN': '表单布局' },
-      { title: 'FormValidation', slug: 'form-validation', 'zh-CN': '表单校验' },
       { title: 'Input', slug: 'input', 'zh-CN': '输入框' },
       { title: 'InputGroup', slug: 'input-group', 'zh-CN': '输入框组' },
+      { title: 'FloatingLabel', slug: 'floating-label', 'zh-CN': '浮动标签' },
+      { title: 'Select', slug: 'select', 'zh-CN': '选择框' },
+      { title: 'Checkbox', slug: 'checkbox', 'zh-CN': '复选框' },
       { title: 'Radio', slug: 'radio', 'zh-CN': '单选框' },
       { title: 'Range', slug: 'range', 'zh-CN': '范围滑块' },
-      { title: 'Select', slug: 'select', 'zh-CN': '选择框' },
-      { title: 'Uploader', slug: 'uploader', 'zh-CN': '上传器' }
+      { title: 'Uploader', slug: 'uploader', 'zh-CN': '上传器' },
+      { title: 'Layout', slug: 'layout', 'zh-CN': '布局' },
+      { title: 'Validation', slug: 'validation', 'zh-CN': '校验' }
     ]
   },
   {

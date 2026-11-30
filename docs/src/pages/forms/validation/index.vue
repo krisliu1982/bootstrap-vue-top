@@ -1,0 +1,47 @@
+<template>
+  <article class="docs-content">
+    <h1>Validation 校验</h1>
+    <p class="lead">
+      通过浏览器默认行为，或自定义样式与 JavaScript，利用 HTML5 表单校验为你的用户提供有价值且可操作的反馈。了解更多请阅读
+      <a href="https://bs53.bootstrap-vue.top/forms/validation">Bootstrap Validation</a>。
+    </p>
+
+    <p>
+      尽管 Bootstrap 提供浏览器原生的校验方式。但对于更为灵活的校验场景很难满足其要求， 可以使用 <a href="https://github.com/jquense/yup" target="_blank">Yup</a> 或
+      <a href="https://zod.dev/" target="_blank">Zod</a> 校验工具来处理复杂校验的场景。
+    </p>
+    <p>这里我们选用 <code>yup</code> 校验工具和 <code>es-toolkit</code> 工具库来演示表单验证。先需安装它们。</p>
+    <CodeWrapper code="npm i yup es-toolkit" lang="powershell" />
+
+    <h2 id="validation-form">表单校验<a class="anchor-link" aria-label="Link to this section: 表单校验" href="#validation-form"> </a></h2>
+    <p>使用 <code>.is-invalid</code> 样式类指示无效表单字段。请注意，<code>.invalid-feedback</code> 样式类用于校验信息反馈。</p>
+    <div class="docs-example">
+      <ValidationForm />
+    </div>
+    <CodeWrapper :code="ValidationFormCode" />
+
+    <h2 id="validation-field">表单项校验<a class="anchor-link" aria-label="表单项校验" href="#validation-field"> </a></h2>
+    <p>为了解决边框圆角的问题，输入组需要添加一个额外的 <code>.has-validation</code> 类。</p>
+    <div class="docs-example">
+      <ValidationField />
+    </div>
+    <CodeWrapper :code="ValidationFieldCode" />
+
+    <DocsPager />
+  </article>
+
+  <nav v-scrollspy class="docs-toc" aria-label="本页目录">
+    <ul>
+      <li><a href="#validation-form">表单校验</a></li>
+      <li><a href="#validation-field">表单项校验</a></li>
+    </ul>
+  </nav>
+</template>
+
+<script setup>
+import ValidationField from './validation-field.vue';
+import ValidationForm from './validation-form.vue';
+
+import ValidationFieldCode from './validation-field.vue?raw';
+import ValidationFormCode from './validation-form.vue?raw';
+</script>

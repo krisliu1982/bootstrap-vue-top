@@ -7,7 +7,7 @@
     </p>
 
     <h2 id="example">示例<a class="anchor-link" href="#example" aria-label="示例"></a></h2>
-    <p>我们对警示框没有提供扩展，其官方 API 可直接使用。</p>
+    <p>我们对输入框组没有提供扩展，其官方 API 可直接使用。</p>
     <div class="docs-example">
       <Example />
     </div>
