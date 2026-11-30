@@ -73,7 +73,7 @@
     </div>
   </div>
 
-  <bv-offcanvas ref="offcanvasNavRef" title="bootstrap-vue-top v5.3" offcanvas-class="offcanvas offcanvas-end" offcanvas-style="--bs-offcanvas-width:75vw;">
+  <bv-offcanvas ref="offcanvasNavRef" title="BootstrapVueTop v1.2" offcanvas-class="offcanvas offcanvas-end" offcanvas-style="--bs-offcanvas-width:75vw;">
     <div class="list-group list-group-flush" @click="offcanvasNavRef.toggle()">
       <a class="list-group-item list-group-item-action" href="https://getbootstrap.com/" target="_blank">Bootstrap</a>
       <a class="list-group-item list-group-item-action" href="https://cn.vuejs.org/" target="_blank">Vue</a>
