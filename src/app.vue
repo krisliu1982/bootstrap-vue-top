@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <div class="mt-5">
-      <h1 class="text-body-emphasis fw-bold">BootstrapVueTop : Vue 3 的 Bootstrap 组件库</h1>
+      <h1 class="text-body-emphasis fw-bold">BootstrapVueTop</h1>
       <p class="lead mb-4">对 Bootstrap 做 Vue 扩展，不改动 Bootstrap 本身。既能继续用 Bootstrap 快速设计和定制以移动优先的响应式网站，又能用扩展提高开发效率。</p>
 
       <div>
