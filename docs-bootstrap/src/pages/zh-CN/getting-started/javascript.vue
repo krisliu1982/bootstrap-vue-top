@@ -61,34 +61,34 @@
     />
     <p>要解决这个问题，你可以使用 <code>importmap</code> 将任意模块名解析为完整路径。如果你的 <a href="https://caniuse.com/?search=importmap">目标浏览器</a> 不支持 <code>importmap</code>，则需要使用 <a href="https://github.com/guybedford/es-module-shims">es-module-shims</a> 项目。下面是它对 Bootstrap 和 Popper 生效的方式：</p>
     <CodeWrapper
-      code='&lt;!doctype html&gt;
-&lt;html lang="en"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"&gt;
-    &lt;title&gt;Hello, modularity!&lt;/title&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;h1&gt;Hello, modularity!&lt;/h1&gt;
-    &lt;button id="popoverButton" type="button" class="btn btn-primary btn-lg" data-bs-toggle="popover" title="ESM in Browser" data-bs-content="Bang!"&gt;Custom popover&lt;/button&gt;
+      code='<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <title>Hello, modularity!</title>
+  </head>
+  <body>
+    <h1>Hello, modularity!</h1>
+    <button id="popoverButton" type="button" class="btn btn-primary btn-lg" data-bs-toggle="popover" title="ESM in Browser" data-bs-content="Bang!">Custom popover</button>
 
-    &lt;script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1/dist/es-module-shims.min.js" crossorigin="anonymous"&gt;&lt;/script&gt;
-    &lt;script type="importmap"&gt;
+    <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1/dist/es-module-shims.min.js" crossorigin="anonymous"></script>
+    <script type="importmap">
     {
       "imports": {
         "@popperjs/core": "https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/esm/popper.min.js",
         "bootstrap": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.esm.min.js"
       }
     }
-    &lt;/script&gt;
-    &lt;script type="module"&gt;
+    </script>
+    <script type="module">
       import * as bootstrap from &#39;bootstrap&#39;
 
       new bootstrap.Popover(document.getElementById(&#39;popoverButton&#39;))
-    &lt;/script&gt;
-  &lt;/body&gt;
-&lt;/html&gt;'
+    </script>
+  </body>
+</html>'
       lang="html"
     />
     <h2 id="dependencies">依赖<a class="anchor-link" href="#dependencies" aria-label="依赖链接"></a></h2>

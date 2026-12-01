@@ -79,7 +79,7 @@ const sidebar = [
       { title: 'Form control', slug: 'form-control', 'zh-CN': '表单控件' },
       { title: 'Select', slug: 'select', 'zh-CN': '选择框' },
       { title: 'Checks & radios', slug: 'checks-radios', 'zh-CN': '复选框与单选框' },
-      { title: 'Range', slug: 'range', 'zh-CN': '范围' },
+      { title: 'Range', slug: 'range', 'zh-CN': '范围滑块' },
       { title: 'Input group', slug: 'input-group', 'zh-CN': '输入框组' },
       { title: 'Floating labels', slug: 'floating-labels', 'zh-CN': '浮动标签' },
       { title: 'Layout', slug: 'layout', 'zh-CN': '布局' },
