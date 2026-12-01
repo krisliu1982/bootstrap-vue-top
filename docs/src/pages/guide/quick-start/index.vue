@@ -74,15 +74,15 @@
 </head>'
       lang="html"
     />
-    <p class="border-start border-5 border-danger-subtle p-2 bg-info-subtle">
-      由于原生的 HTML 解析行为的限制，单个闭合标签可能会导致一些例外情况，所以请使用双封闭标签。
+    <div class="border-start border-5 border-danger-subtle p-2 bg-info-subtle">
+      <p>由于原生的 HTML 解析行为的限制，单个闭合标签可能会导致一些例外情况，所以请使用双封闭标签。</p>
       <CodeWrapper
         code="<bv-table>
   <bv-table-col></bv-table-col>
   <bv-table-col></bv-table-col>
 </bv-table>"
       />
-    </p>
+    </div>
 
     <p>通过 CDN 的方式我们可以很容易地使用 BootstrapVueTop 写出一个页面。如下示例：</p>
     <div class="row gx-3">
