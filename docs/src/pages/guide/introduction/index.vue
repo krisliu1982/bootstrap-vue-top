@@ -3,11 +3,10 @@
     <h1>Introduction 简介</h1>
     <p class="fs-4 fw-light">BootstrapVueTop 是一个针对 Bootstrap 的 Vue 扩展。</p>
 
-    <h2 id="features">主要特点<a class="anchor-link" aria-label="主要特点" href="#features"> </a></h2>
+    <h2 id="features">主要特点<a class="anchor-link" href="#features" aria-label="主要特点"></a></h2>
     <ul class="ps-3">
       <li>
-        <p><strong>只扩展、不改变</strong>：对 Bootstrap 做 Vue 扩展，不改动 Bootstrap 本身。你既能继续用 Bootstrap
-          快速设计、定制移动优先的响应式网站，又能借助扩展提升开发效率。</p>
+        <p><strong>只扩展、不改变</strong>：对 Bootstrap 做 Vue 扩展，不改动 Bootstrap 本身。你既能继续用 Bootstrap 快速设计、定制移动优先的响应式网站，又能借助扩展提升开发效率。</p>
       </li>
       <li>
         <p><strong>样式自定义系统保持不变</strong>：可通过 Sass 和 CSS 变量设计自己喜欢的主题。</p>
@@ -17,22 +16,18 @@
       </li>
     </ul>
 
-    <h2 id="supported-browsers">支持的浏览器<a class="anchor-link" aria-label="支持的浏览器" href="#supported-browsers"></a></h2>
+    <h2 id="supported-browsers">支持的浏览器<a class="anchor-link" href="#supported-browsers" aria-label="支持的浏览器"></a></h2>
     <p>支持所有主流浏览器和平台的最新稳定版本。具体涵盖：</p>
     <div class="table-responsive">
       <table class="table">
         <thead>
           <tr>
             <th scope="col">版本</th>
-            <th scope="col">Chrome <img src="https://cdn.jsdelivr.net/npm/@browser-logos/chrome/chrome_24x24.png" />
-            </th>
+            <th scope="col">Chrome <img src="https://cdn.jsdelivr.net/npm/@browser-logos/chrome/chrome_24x24.png" /></th>
             <th scope="col">Edge <img src="https://cdn.jsdelivr.net/npm/@browser-logos/edge/edge_24x24.png" /></th>
-            <th scope="col">Firefox <img src="https://cdn.jsdelivr.net/npm/@browser-logos/firefox/firefox_24x24.png" />
-            </th>
-            <th scope="col">iOS Safari <img src="https://cdn.jsdelivr.net/npm/@browser-logos/safari/safari_24x24.png" />
-            </th>
-            <th scope="col">macOS Safari <img
-                src="https://cdn.jsdelivr.net/npm/@browser-logos/safari/safari_24x24.png" /></th>
+            <th scope="col">Firefox <img src="https://cdn.jsdelivr.net/npm/@browser-logos/firefox/firefox_24x24.png" /></th>
+            <th scope="col">iOS Safari <img src="https://cdn.jsdelivr.net/npm/@browser-logos/safari/safari_24x24.png" /></th>
+            <th scope="col">macOS Safari <img src="https://cdn.jsdelivr.net/npm/@browser-logos/safari/safari_24x24.png" /></th>
           </tr>
         </thead>
         <tbody>
@@ -48,7 +43,7 @@
       </table>
     </div>
     <p>不再支持 Internet Explorer。</p>
-    <h3 id="mobile-devices">移动设备<a class="anchor-link" aria-label="移动设备" href="#mobile-devices"></a></h3>
+    <h3 id="mobile-devices">移动设备<a class="anchor-link" href="#mobile-devices" aria-label="移动设备"></a></h3>
     <p>一般来说，支持各主要平台默认浏览器的最新版本。请注意，不支持代理浏览器（如 Opera Mini、Opera Mobile 的 Turbo 模式、UC Browser Mini、Amazon Silk）。</p>
     <div class="table-responsive">
       <table class="table">
@@ -77,17 +72,16 @@
             <td><span class="text-body-secondary">—</span></td>
           </tr>
           <tr>
-  <td><strong>国产手机系统</strong></td>
-  <td colspan="4">
-      非官方支持。实际兼容性取决于系统浏览器或 WebView 的 Chromium 内核版本。
-      HarmonyOS、澎湃OS 等近年主流版本的内核通常满足 Bootstrap 5 最低要求（Chrome ≥ 60），
-      但厂商定制可能导致渲染差异，老机型或长期未更新的内置浏览器需自行验证。
-  </td>
-</tr>
+            <td><strong>国产手机系统</strong></td>
+            <td colspan="4">
+              非官方支持。实际兼容性取决于系统浏览器或 WebView 的 Chromium 内核版本。 HarmonyOS、澎湃OS 等近年主流版本的内核通常满足 Bootstrap 5 最低要求（Chrome ≥ 60），
+              但厂商定制可能导致渲染差异，老机型或长期未更新的内置浏览器需自行验证。
+            </td>
+          </tr>
         </tbody>
       </table>
     </div>
-    <h3 id="desktop-browsers">桌面浏览器<a class="anchor-link" aria-label="桌面浏览器" href="#desktop-browsers"></a></h3>
+    <h3 id="desktop-browsers">桌面浏览器<a class="anchor-link" href="#desktop-browsers" aria-label="桌面浏览器"></a></h3>
     <p>同样，大多数桌面浏览器的最新版本都受到支持。</p>
     <div class="table-responsive">
       <table class="table">
@@ -119,23 +113,20 @@
             <td><span class="text-body-secondary">—</span></td>
           </tr>
           <tr>
-        <td><strong>国产桌面系统</strong></td>
-        <td colspan="5">
-          非官方支持。在基于 Chromium 内核的浏览器（如 360、奇安信、龙芯浏览器）及 Firefox 上，预期可正常运行。
-        </td>
-      </tr>
+            <td><strong>国产桌面系统</strong></td>
+            <td colspan="5">非官方支持。在基于 Chromium 内核的浏览器（如 360、奇安信、龙芯浏览器）及 Firefox 上，预期可正常运行。</td>
+          </tr>
         </tbody>
       </table>
     </div>
 
-    <h2 id="issues">意见反馈<a class="anchor-link" aria-label="意见反馈" href="#issues"></a></h2>
+    <h2 id="issues">意见反馈<a class="anchor-link" href="#issues" aria-label="意见反馈"></a></h2>
     <p>
-      请优先通过 <a href="https://gitee.com/asdfghjkl012345/bootstrap-vue/issues/new" target="_blank"
-        rel="noopener noreferrer">Gitee Issue</a> 反馈意见；也可发送邮件至
+      请优先通过 <a href="https://gitee.com/asdfghjkl012345/bootstrap-vue/issues/new" target="_blank" rel="noopener noreferrer">Gitee Issue</a> 反馈意见；也可发送邮件至
       <a href="mailto:394178500@qq.com">394178500@qq.com</a>。
     </p>
 
-    <h2 id="license">开源协议<a class="anchor-link" aria-label="开源协议" href="#license"></a></h2>
+    <h2 id="license">开源协议<a class="anchor-link" href="#license" aria-label="开源协议"></a></h2>
     <p>本项目基于 <strong>MIT</strong> 协议，请自由地享受和参与开源。</p>
     <DocsPager />
   </article>

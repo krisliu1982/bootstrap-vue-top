@@ -1,6 +1,6 @@
 {
   "name": "bootstrap-vue-top",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "homepage": "https://bootstrap-vue.top",
   "private": false,
   "type": "module",
@@ -12,14 +12,14 @@
     "LICENSE",
     "package.json"
   ],
-  "main": "./dist/bootstrap-vue-top.umd.cjs",
+  "main": "./dist/bootstrap-vue-top.umd.js",
   "module": "./dist/bootstrap-vue-top.js",
-  "unpkg": "./dist/bootstrap-vue-top.umd.cjs",
-  "jsdelivr": "./dist/bootstrap-vue-top.umd.cjs",
+  "unpkg": "./dist/bootstrap-vue-top.umd.js",
+  "jsdelivr": "./dist/bootstrap-vue-top.umd.js",
   "exports": {
     ".": {
       "import": "./dist/bootstrap-vue-top.js",
-      "require": "./dist/bootstrap-vue-top.umd.cjs"
+      "require": "./dist/bootstrap-vue-top.umd.js"
     },
     "./style.css": "./dist/bootstrap-vue-top.css"
   },
