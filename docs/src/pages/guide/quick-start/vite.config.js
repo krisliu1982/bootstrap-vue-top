@@ -1,14 +1,7 @@
-import { resolve } from 'path';
+import { defineConfig } from 'vite'
 
-export default {
-  root: resolve(__dirname, 'src'),
-  build: {
-    outDir: '../dist'
-  },
-  server: {
-    port: 8080
-  },
-  // 可选：屏蔽 Sass 弃用警告。详见下方说明。
+export default defineConfig({
+  // ...
   css: {
     preprocessorOptions: {
       scss: {
@@ -16,4 +9,5 @@ export default {
       }
     }
   }
-};
+  // ...
+});
