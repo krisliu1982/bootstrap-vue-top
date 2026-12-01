@@ -1,20 +1,23 @@
 <template>
   <div class="container">
-    <div class="mt-5 mb-5">
+    <header class="mt-5 mb-5">
       <h1 class="text-body-emphasis fw-bold">BootstrapVueTop</h1>
-      <p class="lead">对 Bootstrap 做 Vue 扩展，不改动 Bootstrap 本身。你既能继续用 Bootstrap 快速设计、定制移动优先的响应式网站，又能借助扩展提升开发效率。</p>
-      <p class="lead">为用户提供稳健、高效、灵活的 UI 解决方案。</p>
+      <div class="lead">
+        <p>对 Bootstrap 做 Vue 扩展，不改动 Bootstrap 本身。你既能继续用 Bootstrap 快速设计、定制移动优先的响应式网站，又能借助扩展提升开发效率。</p>
+        <p>为用户提供稳健、无障碍化、高效、灵活的 UI 解决方案。</p>
+      </div>
       <p>
-        <a href="https://v1.bootstrap-vue.top" class="btn btn-primary btn-lg" rel="noopener noreferrer">阅读文档 <span
-            class="badge text-bg-secondary">v1.2.2</span></a>
+        <a href="https://v1.bootstrap-vue.top" class="btn btn-primary btn-lg" rel="noopener noreferrer">阅读文档<span
+            class="badge text-bg-secondary ms-2" aria-label="当前版本 v1.2.4" rel="noopener noreferrer"
+            target="_blank">v1.2.4</span></a>
       </p>
-    </div>
+    </header>
 
-    <nav>
+    <nav aria-label="Bootstrap 文档链接">
       <h2 class="h5">以下是 Bootstrap 文档</h2>
       <ul class="ps-3">
         <li class="py-1">
-          <a href="https://bs53.bootstrap-vue.top" rel="noopener noreferrer">Bootstrap v5.3 中文文档</a>
+          <a href="https://bs53.bootstrap-vue.top" target="_blank" rel="noopener noreferrer">Bootstrap v5.3 中文文档</a>
         </li>
         <li class="py-1">
           <a href="https://getbootstrap.com/docs/5.3" target="_blank" rel="noopener noreferrer">Bootstrap v5.3
