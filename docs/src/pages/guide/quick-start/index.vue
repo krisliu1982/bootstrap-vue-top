@@ -69,8 +69,8 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- 导入 BootstrapVueTop -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap-vue-top@1.2.4/dist/bootstrap-vue-top.umd.js"></script>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-vue-top@1.2.4/dist/bootstrap-vue-top.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap-vue-top@1.2.5/dist/bootstrap-vue-top.umd.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-vue-top@1.2.5/dist/bootstrap-vue-top.css" rel="stylesheet">
 </head>'
       lang="html"
     />
