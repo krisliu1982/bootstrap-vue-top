@@ -74,7 +74,7 @@
 </head>'
       lang="html"
     />
-    <div class="border-start border-5 border-danger-subtle p-2 bg-info-subtle">
+    <div class="border-start border-5 border-danger-subtle p-2 bg-info-subtle mb-3">
       <p>由于原生的 HTML 解析行为的限制，单个闭合标签可能会导致一些例外情况，所以请使用双封闭标签。</p>
       <CodeWrapper
         code="<bv-table>
