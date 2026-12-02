@@ -87,10 +87,10 @@
     <p>通过 CDN 的方式我们可以很容易地使用 BootstrapVueTop 写出一个页面。如下示例：</p>
     <div class="row gx-3">
       <div class="col-12 col-md-7">
-        <CodeWrapper :code="CdnHTMLCode" lang="html" class="cdn-code-wrapper" />
+        <CodeWrapper :code="CdnHTMLCode" lang="html" />
       </div>
       <div class="col-12 col-md-5">
-        <iframe :srcdoc="CdnHTMLCode" width="100%" height="600" frameborder="0" sandbox="allow-scripts" class="border p-3"></iframe>
+        <iframe :srcdoc="CdnHTMLCode" width="100%" height="500" frameborder="0" sandbox="allow-scripts" class="border p-3"></iframe>
       </div>
     </div>
 
@@ -112,16 +112,3 @@ import MainJSCode from './main.js?raw';
 import AppCode from './App.vue?raw';
 import CdnHTMLCode from './cdn-example.html?raw';
 </script>
-
-<style lang="css">
-.cdn-code-wrapper {
-  height: 600px;
-  overflow-y: auto;
-}
-
-.cdn-code-wrapper pre {
-  overflow-x: hidden;
-  white-space: pre-wrap;
-  word-break: break-all;
-}
-</style>

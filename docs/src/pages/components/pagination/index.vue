@@ -20,17 +20,17 @@
 
     <h2 id="alignment">横向对齐<a class="anchor-link" href="#alignment" aria-label="横向对齐"></a></h2>
     <p>通过 <code>position</code> 属性改变横向对齐方向，<code>center</code> 为居中，<code>end</code> 为居右。</p>
-    <div class="docs-example"><Alignment /></div>
+    <div class="docs-example overflow-x-auto"><Alignment /></div>
     <CodeWrapper :code="AlignmentCode" />
 
     <h2 id="optional-size">可选尺寸<a class="anchor-link" href="#optional-size" aria-label="可选尺寸"></a></h2>
     <p>通过 <code>size</code> 属性改变尺寸大小，<code>lg</code> 为大尺寸，<code>sm</code> 为小尺寸。</p>
-    <div class="docs-example"><OptionalSize /></div>
+    <div class="docs-example overflow-x-auto"><OptionalSize /></div>
     <CodeWrapper :code="OptionalSizeCode" />
 
     <h2 id="optional-pager-count">可选页码数<a class="anchor-link" href="#optional-pager-count" aria-label="可选页码数"></a></h2>
     <p>通过 <code>pager-count</code> 属性设置页码数，取值范围为 <code>5-21</code>，必须是奇数，默认是 <code>7</code>。</p>
-    <div class="docs-example"><OptionalPagerCount /></div>
+    <div class="docs-example overflow-x-auto"><OptionalPagerCount /></div>
     <CodeWrapper :code="OptionalPagerCountCode" />
     <DocsPager />
   </article>

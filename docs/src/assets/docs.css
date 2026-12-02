@@ -175,3 +175,7 @@ main [tabindex="0"] {
   border-radius: var(--bs-border-radius);
   padding:1rem;
 }
+
+.table th {
+  white-space: nowrap;
+}
