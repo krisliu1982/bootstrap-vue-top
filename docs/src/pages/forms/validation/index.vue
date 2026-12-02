@@ -11,7 +11,7 @@
       <a href="https://zod.dev/" target="_blank">Zod</a> 校验工具来处理复杂校验的场景。
     </p>
     <p>这里我们选用 <code>yup</code> 校验工具和 <code>es-toolkit</code> 工具库来演示表单验证。先需安装它们。</p>
-    <CodeWrapper code="npm i yup es-toolkit" lang="powershell" />
+    <CodeWrapper code="npm i yup es-toolkit" lang="shell" />
 
     <h2 id="validation-form">表单校验<a class="anchor-link" aria-label="Link to this section: 表单校验" href="#validation-form"> </a></h2>
     <p>使用 <code>.is-invalid</code> 样式类指示无效表单字段。请注意，<code>.invalid-feedback</code> 样式类用于校验信息反馈。</p>

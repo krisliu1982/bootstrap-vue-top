@@ -4,51 +4,52 @@
     <p class="lead">本节将介绍如何在项目中使用 BootstrapVueTop。</p>
 
     <h2 id="vite">使用 Vite 开发<a class="anchor-link" href="#vite" aria-label="使用 Vite 开发"></a></h2>
-    <p>我们将构建一个使用 BootstrapVueTop 的 Vite 项目。本指南要求你已初始化项目、已安装 Vite、熟悉 node.js 简单操作。你的完整项目结构应如下所示：</p>
-    <CodeWrapper
-      code="my-project/
+    <p>我们将构建一个使用 BootstrapVueTop 的 Vite 项目。注意，演示开发过程使用 <code>.js</code> 文件。</p>
+
+    <ol class="ps-3">
+      <li>
+        <p><strong>创建 Vite 项目</strong>，非常简单：</p>
+        <CodeWrapper code="npm create vue@latest" lang="shell" />
+        <p>在终端中运行上面的命令，Vite 会提示你输入项目名称、选择框架和语言等信息。根据你的需求选择即可。你的完整项目结构应如下所示：</p>
+        <CodeWrapper
+          code="my-project/
 ├── src/
-|   ├── App.vue
-|   └── main.js
+│   ├── App.vue
+│   └── main.js
 ├── index.html
-├── package-lock.json
 ├── package.json
 └── vite.config.js"
-      lang="text"
-    />
-    <ol class="ps-3">
+          lang="text"
+        />
+      </li>
       <li>
         <p><strong>安装前置依赖</strong></p>
         <p>
-          <strong><code>vue: ^3.5.0</code></strong> Vue 3.5 及以上 3.x 版本。
+          <strong><code>vue: ^3.5.0</code></strong> Vue 3.5.0 及以上版本。上一步已经将 Vue 安装好了，所以这里不需要再安装 Vue。
         </p>
         <p>
-          <strong><code>bootstrap: ^5.3.0</code></strong> Bootstrap 5.3 及以上 5.x 版本（不含 Bootstrap 6）。
+          <strong><code>bootstrap: ^5.3.0</code></strong> Bootstrap 5.3.0 及以上版本（不含 Bootstrap 6）。
         </p>
-        <CodeWrapper code="npm i vue bootstrap" lang="powershell" />
+        <CodeWrapper code="npm i bootstrap" lang="shell" />
       </li>
       <li>
         <p><strong>安装 BootstrapVueTop</strong></p>
-        <CodeWrapper code="npm i bootstrap-vue-top" lang="powershell" />
+        <CodeWrapper code="npm i bootstrap-vue-top" lang="shell" />
       </li>
       <li>
-        <p><strong>安装 Sass</strong>，以便正确导入和打包 Bootstrap 的 CSS。<strong>注意。</strong>如果不需要定制主题，这个步骤可以忽略。</p>
-        <CodeWrapper code="npm i sass -D" lang="powershell" />
+        <p><strong>安装 Sass</strong>。以便正确导入和打包 Bootstrap 的 CSS。<strong>注意。</strong>如果不需要定制主题，这个步骤可以忽略。</p>
+        <CodeWrapper code="npm i sass -D" lang="shell" />
         <p><strong>注意：</strong>使用最新版本的 Dart Sass 编译源 Sass 文件时会显示弃用警告。这不会妨碍编译或使用 BootstrapVueTop。可以忽略这些提示。</p>
         <p>您也可以在 <code>vite.config.js</code> 中配置 Sass 选项：</p>
         <CodeWrapper :code="ViteConfigJSCode" lang="javascript" />
       </li>
       <li>
-        <p><strong>编辑 index.html</strong>。这是 Vite 在浏览器中加载的 HTML 页面，用于使用我们在后续步骤中添加的打包后的 CSS 和 JS。</p>
-        <codeWrapper :code="indexHTMLCode" />
-      </li>
-      <li>
         <p><strong>编辑 main.js</strong>。导入 Bootstrap CSS 和 BootstrapVueTop。我们提供的 CSS 和 JS 压缩后共不到 30KB，使用完整导入开发体验更好。</p>
-        <codeWrapper :code="MainJSCode" lang="javascript" />
+        <CodeWrapper :code="MainJSCode" lang="javascript" />
       </li>
       <li>
         <p><strong>编辑 App.vue</strong>。在 <code>App.vue</code> 中可以使用 Bootstrap 和 BootstrapVueTop。</p>
-        <codeWrapper :code="AppCode" />
+        <CodeWrapper :code="AppCode" />
       </li>
       <li>
         <p>
@@ -74,7 +75,7 @@
 </head>'
       lang="html"
     />
-    <div class="border-start border-5 border-danger-subtle p-2 bg-info-subtle mb-3">
+    <div class="border-start border-5 border-info-subtle p-2 bg-info-subtle mb-3">
       <p>由于原生的 HTML 解析行为的限制，单个闭合标签可能会导致一些例外情况，所以请使用双封闭标签。</p>
       <CodeWrapper
         code="<bv-table>
@@ -107,7 +108,6 @@
 
 <script setup>
 import ViteConfigJSCode from './vite.config.js?raw';
-import indexHTMLCode from './index.html?raw';
 import MainJSCode from './main.js?raw';
 import AppCode from './App.vue?raw';
 import CdnHTMLCode from './cdn-example.html?raw';
