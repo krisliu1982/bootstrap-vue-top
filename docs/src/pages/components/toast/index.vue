@@ -5,7 +5,7 @@
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
     <p>
-      通过提供 <code>toast</code> 方法，它接受一个 <code>Object</code> 作为其参数。 通过 <code>title</code> 和 <code>message</code> 属性来设置通知的标题和正文。 默认情况下，通知在 5000
+      使用 <code>toast</code> 方法，它接受一个 <code>Object</code> 作为其参数。 通过 <code>title</code> 和 <code>message</code> 属性来设置通知的标题和正文。 默认情况下，通知在 5000
       毫秒后自动关闭，但你可以通过 <code>duration</code> 属性来自定义通知的展示时间。 如果你将它设置为 <code>0</code>，那么通知将不会自动关闭。 需要注意的是 <code>duration</code> 属性接收一个
       <code>Number</code>，单位为毫秒。
     </p>
