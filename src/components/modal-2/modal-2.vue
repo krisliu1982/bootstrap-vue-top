@@ -58,15 +58,17 @@ const rendered = ref(false);
 let index = 0;
 let focusTrapInstance = null;
 
+let savedOverflow = null;
+let savedPaddingRight = null;
+
 watch(visible, (val) => {
   val ? open() : close();
 });
 
-let savedOverflow = null;
-let savedPaddingRight = null;
-
 function open() {
-  if (counter.get() === 0) {
+  index = counter.increment();
+
+  if (counter.get() === 1) {
     savedOverflow = document.body.style.overflow;
     savedPaddingRight = document.body.style.paddingRight;
     if (document.body.scrollHeight > window.innerHeight) {
@@ -96,8 +98,6 @@ function open() {
     }
   });
 
-  index = counter.increment();
-
   //添加监听keydown
   document.addEventListener('keydown', handleKeyDown);
 }
@@ -125,6 +125,13 @@ function close() {
 
   //移除监听keydown
   document.removeEventListener('keydown', handleKeyDown);
+  document.removeEventListener('mousemove', handleMousemove);
+  document.removeEventListener('mouseup', handleMouseup);
+  if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+  if (removeWillChangeTimeout !== null) {
+    clearTimeout(removeWillChangeTimeout);
+    removeWillChangeTimeout = null;
+  }
 }
 
 function handleKeyDown(event) {
@@ -185,7 +192,9 @@ function handleMousemove(e) {
 function handleMouseup() {
   // 延迟移除 will-change
   removeWillChangeTimeout = setTimeout(() => {
-    contentRef.value.style.willChange = 'auto';
+    if (contentRef.value) {
+      contentRef.value.style.willChange = 'auto';
+    }
   }, 300);
 
   if (rafId !== null) {
@@ -197,7 +206,9 @@ function handleMouseup() {
   document.removeEventListener('mouseup', handleMouseup);
 }
 function updatePosition() {
-  contentRef.value.style.transform = `translate(${currentX}px, ${currentY}px)`;
+  if (contentRef.value) {
+    contentRef.value.style.transform = `translate(${currentX}px, ${currentY}px)`;
+  }
   rafId = null;
 }
 function resetPosition() {
@@ -209,6 +220,10 @@ function resetPosition() {
 }
 
 onMounted(() => {
+  if (visible.value) {
+    open();
+  }
+
   if (props.backdrop === true) {
     elementRef.value.addEventListener('click', function (event) {
       if (event.target === elementRef.value) {
@@ -216,27 +231,16 @@ onMounted(() => {
       }
     });
   } else if (props.backdrop === 'static') {
-    let count = 0;
-    elementRef.value.addEventListener('click', function (event) {
+    elementRef.value.addEventListener('click', (event) => {
       if (event.target === elementRef.value) {
-        if (count === 0) {
-          count++;
-          contentRef.value.style.transition = 'transform 0.3s ease-out';
-          contentRef.value.style.transform = 'scale(1.02)';
-          contentRef.value.addEventListener(
-            'transitionend',
-            function () {
-              contentRef.value.style.transform = 'none';
-              contentRef.value.addEventListener(
-                'transitionend',
-                function () {
-                  contentRef.value.style.transition = 'none';
-                  count--;
-                },
-                { once: true }
-              );
-            },
-            { once: true }
+        if (contentRef.value) {
+          contentRef.value.animate(
+            [
+              { transform: 'scale(1)' },
+              { transform: 'scale(1.02)' },
+              { transform: 'scale(1)' }
+            ],
+            { duration: 500, easing: 'ease-out' }
           );
         }
       }
@@ -245,20 +249,9 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
-  counter.reset();
-
-  document.body.style.overflow = savedOverflow;
-  document.body.style.paddingRight = savedPaddingRight;
-
-  //停止焦点陷阱
-  if (focusTrapInstance !== null) {
-    focusTrapInstance.deactivate();
-  }
+  close();
 
   //移除监听
-  document.removeEventListener('keydown', handleKeyDown);
-  document.removeEventListener('mousemove', handleMousemove);
-  document.removeEventListener('mouseup', handleMouseup);
   window.removeEventListener('resize', resetPosition);
 });
 </script>
