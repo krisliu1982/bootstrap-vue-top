@@ -7,7 +7,7 @@
         <p>为用户提供稳健、无障碍化、高效、灵活的 UI 解决方案。</p>
       </div>
       <p>
-        <a href="https://v1.bootstrap-vue.top" class="btn btn-primary btn-lg" rel="noopener noreferrer">阅读文档<span
+        <a href="https://v12.bootstrap-vue.top" class="btn btn-primary btn-lg" rel="noopener noreferrer">阅读文档<span
             class="badge text-bg-secondary ms-2" aria-label="当前版本 v1.2" rel="noopener noreferrer"
             target="_blank">v1.2</span></a>
       </p>
