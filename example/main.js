@@ -1,12 +1,10 @@
-import { createApp } from 'vue'
-import App from './App.vue'
+import { createApp } from 'vue';
+import App from './App.vue';
 
-// 导入 Bootstrap CSS 或者 SCSS
 import 'bootstrap/dist/css/bootstrap.css';
 
-import '@lib/styles/index.scss'
-import BootstrapVueTop from '@lib'
+import BootstrapVueTop from '@lib/index.js';
 
-const app = createApp(App)
-app.use(BootstrapVueTop)
-app.mount('#app')
+const app = createApp(App);
+app.use(BootstrapVueTop);
+app.mount('#app');

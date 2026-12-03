@@ -1,50 +1,143 @@
 <template>
   <div class="container p-3">
-    <h1 class="text-primary text-center">Hello</h1>
-
-    <h4 class="mt-4">Example 1 (vue 组件)</h4>
-    <bv-table :data="tableData" table-class="table-bordered">
-      <bv-table-col header="Code" field="code" />
-      <bv-table-col header="Name" field="name" />
-      <bv-table-col header="Address" field="address" />
-    </bv-table>
-
-    <h4 class="mt-4">Example 2 (Bootstrap 组件)</h4>
-    <div>
-      <button
-        ref="popoverRef"
-        type="button"
-        class="btn btn-primary"
-        data-bs-toggle="popover"
-        data-bs-title="Popover title"
-        data-bs-content="And here’s some amazing content. It’s very engaging. Right?"
-      >
-        Click to toggle popover
-      </button>
+    <ul class="nav nav-tabs">
+      <li class="nav-item" v-for="(item, index) in tabs">
+        <a class="nav-link" :class="{ active: currentTab === index }" :aria-current="currentTab === index ? 'page' : null" href="#" @click.prevent="currentTab = index">
+          {{ item.name }}
+        </a>
+      </li>
+    </ul>
+    <div class="content">
+      <component :is="tabs[currentTab].component"></component>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { ref } from 'vue';
 
-const tableData = ref([
-  { code: 1001, name: 'Kris1', address: 'Honghu City, Hubei Province, China' },
-  { code: 1002, name: 'Kris2', address: 'Honghu City, Hubei Province, China' },
-  { code: 1003, name: 'Kris3', address: 'Honghu City, Hubei Province, China' }
-]);
+import Accordion from './accordion/index.vue';
+import Alert from './alert/index.vue';
+import AlertBox from './alert-box/index.vue';
+import AlertConfirm from './alert-confirm/index.vue';
+import AlertMessage from './alert-message/index.vue';
+import Backtop from './backtop/index.vue';
+import Carousel from './carousel/index.vue';
+import Dropdown from './dropdown/index.vue';
+import ImagePreview from './image-preview/index.vue';
+import Loading from './loading/index.vue';
+import Modal from './modal/index.vue';
+import Modal2 from './modal2/index.vue';
+import Offcanvas from './offcanvas/index.vue';
+import Pagination from './pagination/index.vue';
+import Popover from './popover/index.vue';
+import Table from './table/index.vue';
+import Tabs from './tabs/index.vue';
+import Toast from './toast/index.vue';
+import Tooltip from './tooltip/index.vue';
+import Tree from './tree/index.vue';
+import TreeTable from './tree-table/index.vue';
+import Uploader from './uploader/index.vue';
 
-// Bootstrap 组件
-import { Popover } from 'bootstrap';
-const popoverRef = ref(null);
-onMounted(() => {
-  // 实例化 Bootstrap 组件
-  new Popover(popoverRef.value, {
-    container: 'body'
-  });
-});
-onBeforeUnmount(() => {
-  // 销毁 Bootstrap 组件
-  Popover.getInstance(popoverRef.value).dispose();
-});
+const currentTab = ref(0);
+const tabs = [
+  {
+    name: 'Accordion',
+    component: Accordion
+  },
+  {
+    name: 'Alert',
+    component: Alert
+  },
+  {
+    name: 'AlertBox',
+    component: AlertBox
+  },
+  {
+    name: 'AlertConfirm',
+    component: AlertConfirm
+  },
+  {
+    name: 'AlertMessage',
+    component: AlertMessage
+  },
+  {
+    name: 'Backtop',
+    component: Backtop
+  },
+  {
+    name: 'Carousel',
+    component: Carousel
+  },
+  {
+    name: 'Dropdown',
+    component: Dropdown
+  },
+  {
+    name: 'ImagePreview',
+    component: ImagePreview
+  },
+  {
+    name: 'Loading',
+    component: Loading
+  },
+  {
+    name: 'Modal',
+    component: Modal
+  },
+  {
+    name: 'Modal2',
+    component: Modal2
+  },
+  {
+    name: 'Offcanvas',
+    component: Offcanvas
+  },
+  {
+    name: 'Pagination',
+    component: Pagination
+  },
+  {
+    name: 'Popover',
+    component: Popover
+  },
+  {
+    name: 'Table',
+    component: Table
+  },
+  {
+    name: 'Tabs',
+    component: Tabs
+  },
+  {
+    name: 'Toast',
+    component: Toast
+  },
+  {
+    name: 'Tooltip',
+    component: Tooltip
+  },
+  {
+    name: 'Tree',
+    component: Tree
+  },
+  {
+    name: 'TreeTable',
+    component: TreeTable
+  },
+  {
+    name: 'Uploader',
+    component: Uploader
+  }
+];
 </script>
+
+<style>
+.content > h1 {
+  margin-top: 1.5rem;
+}
+
+.content > h2 {
+  margin-top: 2.5rem;
+}
+</style>
