@@ -35,7 +35,7 @@
             <td>1.2.x</td>
             <td>Chrome ≥ 84</td>
             <td>Edge ≥ 84</td>
-            <td>Firefox ≥ 63</td>
+            <td>Firefox ≥ 67</td>
             <td>iOS Safari ≥ 14.5</td>
             <td>macOS Safari ≥ 14.1</td>
           </tr>
