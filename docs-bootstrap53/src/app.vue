@@ -11,7 +11,7 @@
             fill="currentColor"
           ></path>
         </svg></a>
-        <small class="ms-2">v5.3</small>
+        <div class="ms-2">v5.3</div>
         <div id="pagefind" style="font-size: 0" class="ms-auto me-3">
           <pagefind-modal-trigger></pagefind-modal-trigger>
           <pagefind-modal></pagefind-modal>
