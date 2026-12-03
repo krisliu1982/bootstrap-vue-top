@@ -5,7 +5,6 @@ import vue from '@vitejs/plugin-vue'
 import Icons from 'unplugin-icons/vite'
 import IconsResolver from 'unplugin-icons/resolver'
 import Components from 'unplugin-vue-components/vite'
-import vueDevTools from 'vite-plugin-vue-devtools'
 
 export default defineConfig({
   plugins: [
@@ -17,8 +16,7 @@ export default defineConfig({
     }),
     Components({
       resolvers: [IconsResolver({ prefix: false, enabledCollections: ['bi'] })]
-    }),
-    vueDevTools()
+    })
   ],
   resolve: {
     alias: {
@@ -43,11 +41,14 @@ export default defineConfig({
     lib: {
       entry: resolve(import.meta.dirname, 'src/index.js'),
       name: 'BootstrapVueTop',
-      fileName: 'bootstrap-vue-top',
+      fileName: (format) => format === 'umd' ? 'bootstrap-vue-top.umd.js' : 'bootstrap-vue-top.js',
+      formats: ['es', 'umd'],
+
     },
     rolldownOptions: {
       external: ['vue', 'bootstrap'],
       output: {
+        name: 'BootstrapVueTop',
         globals: {
           vue: 'Vue',
           bootstrap: 'bootstrap'

@@ -6,7 +6,9 @@
       <li v-for="(file, index) in props.fileList" class="d-flex align-items-center border-bottom py-2">
         <span class="me-3">{{ index + 1 }}. {{ file.name }}</span>
         <small class="text-body-secondary me-3 d-none d-sm-block">[{{ formatFileSize(file.size) }}]</small>
-        <button type="button" class="btn btn-link p-0 border-0 ms-auto me-3" @click="handlePreview(index)"><bi-eye /></button>
+        <button type="button" class="btn btn-link p-0 border-0 ms-auto me-3" @click="handlePreview(index)">
+          <bi-eye />
+        </button>
         <button type="button" class="btn btn-link p-0 border-0" @click="handleRemove(index)"><bi-x-lg /></button>
       </li>
     </ul>

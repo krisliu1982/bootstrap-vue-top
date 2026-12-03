@@ -1,7 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "bs53",
-  "compatibility_date": "2026-11-04",
+  "name": "bs54",
   "assets": {
     "directory": "./dist",
   }

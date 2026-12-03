@@ -2,7 +2,7 @@
 <script setup>
 import { inject, onBeforeUnmount, useId, useSlots } from 'vue';
 import { items_injection_key } from './accordion-keys.js';
-import { Collapse } from 'bootstrap'
+import { Collapse } from 'bootstrap';
 
 const props = defineProps({
   header: {

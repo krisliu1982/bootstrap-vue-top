@@ -6,16 +6,12 @@ export default {
       const containerEl = document.getElementById(binding.value);
       if (containerEl) {
         new ScrollSpy(containerEl, {
-          target: el,
-          smoothScroll: true,
-          threshold: [0.1, 0.5, 1]
+          target: el
         });
       }
     } else {
       new ScrollSpy(document.body, {
-        target: el,
-        smoothScroll: true,
-        threshold: [0.1, 0.5, 1]
+        target: el
       });
     }
   },
@@ -24,7 +20,6 @@ export default {
       ScrollSpy.getInstance(document.getElementById(binding.value)).dispose();
     } else {
       ScrollSpy.getInstance(document.body).dispose();
-
     }
   }
 };
