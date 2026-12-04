@@ -32,13 +32,13 @@
       --bs-nav-gap: 2px;
       --bs-nav-link-justify: flex-start;
       --bs-nav-link-font-size: var(--font-size-sm);
-      --bs-nav-link-padding-x: .75rem;
+      --bs-nav-link-padding-x: .5rem;
       --bs-nav-link-padding-y: .25rem;
       margin-top: .25rem;
     }
 
     .nav-link {
-      margin-inline-start: .75rem;
+      margin-inline-start: 0;
       // Let long titles wrap, or the sidebar scrolls sideways when its column gets narrow
       white-space: normal;
     }
@@ -67,7 +67,7 @@
   }
 
   .bd-links-subgroup {
-    margin-inline-start: 1.5rem;
+    margin-inline-start: 0;
     color: var(--bs-fg-body);
   }
 
