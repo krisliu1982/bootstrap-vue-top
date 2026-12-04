@@ -104,7 +104,6 @@
 </template>
 
 <script setup>
-import ViteConfigJSCode from './vite.config.js?raw';
 import MainJSCode from './main.js?raw';
 import AppCode from './App.vue?raw';
 import CdnHTMLCode from './cdn-example.html?raw';
