@@ -1,0 +1,132 @@
+---
+title: 主题
+description: 将三种主题工具类之一与我们的主题颜色类结合使用，即可像组件变体那样，为任何元素设置 `color` 和 `background-color` 搭配。
+toc: true
+utility:
+  - theme-contrast
+  - theme-subtle
+  - theme-muted
+  - theme-border
+---
+
+import { getData } from '@libs/data'
+
+## 概述
+
+取用我们的任意主题颜色类，并添加 `.theme-contrast`、`.theme-subtle` 或 `.theme-muted`，即可设置预定义的 `color` 和 `background-color` 搭配。然后可选地添加 `.theme-border` 以设置预定义的边框颜色。有关主题颜色工作原理的更多信息，请参阅“自定义”部分中的[主题文档]([[docsref:/customize/theme]])。
+
+### 对比
+
+对比样式将 `bg` 主题令牌与 `contrast` 文本颜色搭配，通过 `.theme-contrast` 实现最高可读性。这非常适合具有纯色背景的高强调元素。
+
+<Example class="d-grid gap-2" code={getData('theme-colors').map((themeColor) => `<div class="p-2 theme-${themeColor.name} theme-contrast">.theme-${themeColor.name} .theme-contrast</div>`)} />
+
+嵌套链接会继承对比前景色，因此它们在纯色背景上依然清晰可读：
+
+<Example class="d-grid gap-2" code={getData('theme-colors').map((themeColor) => `<div class="p-3 theme-${themeColor.name} theme-contrast">Theme ${themeColor.title} with a <a class="underline-opacity-50 hover:underline-opacity-100" href="#">nested link</a> inside.</div>`)} />
+
+### 柔和
+
+柔和样式将 `bg-subtle` 主题令牌与 `text` 文本颜色搭配，以获得对比度更低、更柔和的外观。此组合会自动适应当前的颜色模式。
+
+<Example class="d-grid gap-2" code={getData('theme-colors').map((themeColor) => `<div class="p-2 theme-${themeColor.name} theme-subtle">.theme-${themeColor.name} .theme-subtle</div>`)} />
+
+带边框的效果：
+
+<Example class="d-grid gap-2" code={getData('theme-colors').map((themeColor) => `<div class="p-2 theme-${themeColor.name} theme-subtle theme-border">.theme-${themeColor.name} .theme-subtle .theme-border</div>`)} />
+
+嵌套链接会继承柔和前景色，因此它们在柔和背景上依然清晰可读：
+
+<Example class="d-grid gap-2" code={getData('theme-colors').map((themeColor) => `<div class="p-3 theme-${themeColor.name} theme-subtle">Theme ${themeColor.title} with a <a class="underline-opacity-50 hover:underline-opacity-100" href="#">nested link</a> inside.</div>`)} />
+
+### 弱化
+
+弱化样式将 `bg-muted` 主题令牌与 `text-emphasis` 文本颜色搭配，以获得对比度更低、更弱化的外观。与柔和样式一样，此组合会自动适应当前的颜色模式。
+
+<Example class="d-grid gap-2" code={getData('theme-colors').map((themeColor) => `<div class="p-2 theme-${themeColor.name} theme-muted">.theme-${themeColor.name} .theme-muted</div>`)} />
+
+带边框的效果：
+
+<Example class="d-grid gap-2" code={getData('theme-colors').map((themeColor) => `<div class="p-2 theme-${themeColor.name} theme-muted theme-border">.theme-${themeColor.name} .theme-muted .theme-border</div>`)} />
+
+嵌套链接会继承弱化前景色，因此它们在弱化背景上依然清晰可读：
+
+<Example class="d-grid gap-2" code={getData('theme-colors').map((themeColor) => `<div class="p-3 theme-${themeColor.name} theme-muted">Theme ${themeColor.title} with a <a class="underline-opacity-50 hover:underline-opacity-100" href="#">nested link</a> inside.</div>`)} />
+
+## 对比
+
+以下是每种主题颜色下三种样式的并排对比，包括嵌套链接：
+
+<Example code={getData('theme-colors').map((themeColor) => `<div class="d-flex gap-2 mb-2">
+    <div class="theme-${themeColor.name} theme-contrast p-3 flex-fill text-center rounded">${themeColor.title} with a <a class="underline-opacity-50 hover:underline-opacity-100" href="#">link</a></div>
+    <div class="theme-${themeColor.name} theme-subtle p-3 flex-fill text-center rounded">${themeColor.title} with a <a class="underline-opacity-50 hover:underline-opacity-100" href="#">link</a></div>
+    <div class="theme-${themeColor.name} theme-muted p-3 flex-fill text-center rounded">${themeColor.title} with a <a class="underline-opacity-50 hover:underline-opacity-100" href="#">link</a></div>
+  </div>`)} />
+
+## 配合组件
+
+主题工具类与支持主题化的组件配合得非常好。将主题颜色应用于容器，并在各个元素上使用主题样式类。
+
+<Example code={`<div class="theme-primary">
+    <div class="d-flex gap-2 mb-3">
+      <span class="badge theme-contrast">Contrast badge</span>
+      <span class="badge theme-subtle">Subtle badge</span>
+      <span class="badge theme-muted">Muted badge</span>
+    </div>
+  </div>
+  <div class="theme-danger">
+    <div class="d-flex gap-2 mb-3">
+      <span class="badge theme-contrast">Contrast badge</span>
+      <span class="badge theme-subtle">Subtle badge</span>
+      <span class="badge theme-muted">Muted badge</span>
+    </div>
+  </div>`} />
+
+你也可以通过为子元素应用不同的 `.theme-{color}` 类，在同一容器内混合使用主题颜色：
+
+<Example code={`<div class="d-flex gap-2">
+    <div class="theme-success theme-contrast p-3 rounded">Success</div>
+    <div class="theme-warning theme-contrast p-3 rounded">Warning</div>
+    <div class="theme-danger theme-contrast p-3 rounded">Danger</div>
+  </div>`} />
+
+## 重置
+
+当嵌套子树应放弃继承的主题并恢复组件默认值时，请使用 `.theme-reset`。详情参见[主题工具类]([[docsref:/customize/theme#reset]])。
+
+<Example code={`<div class="theme-primary p-3 rounded">
+    <span class="badge theme-contrast">Primary badge</span>
+    <span class="badge theme-reset">Default badge</span>
+  </div>`} />
+
+## CSS
+
+### 生成的 CSS
+
+主题样式类会生成以下 CSS：
+
+```css
+.theme-contrast {
+  --theme-fg: var(--theme-contrast);
+  --theme-fg-emphasis: var(--theme-contrast);
+  background-color: var(--theme-bg);
+  color: var(--theme-contrast);
+}
+
+.theme-subtle {
+  background-color: var(--theme-bg-subtle);
+  color: var(--theme-fg);
+}
+
+.theme-muted {
+  --theme-fg: var(--theme-fg-emphasis);
+  background-color: var(--theme-bg-muted);
+  color: var(--theme-fg-emphasis);
+}
+```
+
+### Sass 工具类 API
+
+主题工具类在我们的工具类 API 中于 `scss/_utilities.scss` 内声明。[了解如何使用工具类 API。]([[docsref:/utilities/api#using-the-api]])
+
+<ScssDocs name="utils-theme" file="scss/_utilities.scss" />

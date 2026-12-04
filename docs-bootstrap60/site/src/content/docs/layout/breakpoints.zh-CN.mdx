@@ -1,0 +1,324 @@
+---
+title: 断点
+description: 断点是可自定义的宽度，用于决定 Bootstrap 中响应式布局在各种设备或视口尺寸下的行为。
+aliases:
+ - "/docs/[[config:docs_version]]/layout/"
+ - "/docs/layout/"
+ - "/layout/"
+toc: true
+---
+
+## 核心概念
+
+- **断点是响应式设计的基本构建块。** 使用它们来控制你的布局在特定视口或设备尺寸下何时能够自适应。
+
+- **使用媒体查询按断点构建你的 CSS 架构。** 媒体查询是 CSS 的一项特性，允许你根据一组浏览器和操作系统参数有条件地应用样式。我们在媒体查询中最常使用 `min-width`。
+
+- **移动优先、响应式设计是目标。** Bootstrap 的 CSS 旨在应用最少的样式，使布局在最小的断点下也能正常工作，然后再叠加样式，针对更大设备调整该设计。这样可以优化你的 CSS、改善渲染时间，并为访问者提供出色的体验。
+
+## 可用断点
+
+Bootstrap 包含六个默认断点，有时被称为*网格层级*，用于构建响应式布局。如果你使用的是我们的 Sass 源文件，可以自定义这些断点。
+
+<BsTable>
+| 断点 | 类中缀 | 尺寸 |
+| --- | --- | --- |
+| 超小 | <em>无</em> |&lt;576px |
+| 小 | `sm` | &ge;576px |
+| 中 | `md` | &ge;768px |
+| 大 | `lg` | &ge;1024px |
+| 超大 | `xl` | &ge;1280px |
+| 极大 | `2xl` | &ge;1536px |
+</BsTable>
+
+每个断点的选择都是为了舒适地容纳宽度为 12 的倍数的容器。断点也代表了常见设备尺寸和视口尺寸的一个子集——它们并不专门针对所有用例或设备。相反，这些范围提供了一个强大且一致的基础，几乎可用于任何设备。
+
+这些断点可通过 Sass 自定义——你可以在我们的 `_config.scss` 样式表的 Sass map 中找到它们。
+
+<ScssDocs name="breakpoints" file="scss/_config.scss" />
+
+有关如何修改我们的 Sass map 和变量的更多信息与示例，请参阅[网格文档的 CSS 部分]([[docsref:/layout/grid#css]])。
+
+## 媒体查询
+
+由于 Bootstrap 是面向移动优先开发的，我们使用少量[媒体查询](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Using_media_queries)为布局和界面创建合理的断点。这些断点主要基于最小视口宽度，并允许我们在视口变化时放大元素。
+
+### Min-width
+
+Bootstrap 主要在其布局、网格系统和组件的 Sass 源文件中使用以下媒体查询范围——或称断点。
+
+```scss
+// Source mixins
+
+// No media query necessary for xs breakpoint as it’s effectively `@media (min-width: 0) { ... }`
+@include media-breakpoint-up(sm) { ... }
+@include media-breakpoint-up(md) { ... }
+@include media-breakpoint-up(lg) { ... }
+@include media-breakpoint-up(xl) { ... }
+@include media-breakpoint-up(2xl) { ... }
+
+// Usage
+
+// Example: Hide starting at `min-width: 0`, and then show at the `sm` breakpoint
+.custom-class {
+  display: none;
+}
+@include media-breakpoint-up(sm) {
+  .custom-class {
+    display: block;
+  }
+}
+```
+
+这些 Sass mixin 会在我们编译后的 CSS 中，使用 Sass 变量中声明的值进行转换。例如：
+
+```scss
+// X-Small devices (portrait phones, less than 576px)
+// No media query for `xs` since this is the default in Bootstrap
+
+// Small devices (landscape phones, 576px and up)
+@media (width >= 576px) { ... }
+
+// Medium devices (tablets, 768px and up)
+@media (width >= 768px) { ... }
+
+// Large devices (desktops, 1024px and up)
+@media (width >= 1024px) { ... }
+
+// X-Large devices (large desktops, 1280px and up)
+@media (width >= 1280px) { ... }
+
+// XX-Large devices (larger desktops, 1536px and up)
+@media (width >= 1536px) { ... }
+```
+
+### Max-width
+
+我们偶尔会使用相反方向的媒体查询（给定屏幕尺寸*或更小*）：
+
+```scss
+// No media query necessary for xs breakpoint as it’s effectively `@media (max-width: 0) { ... }`
+@include media-breakpoint-down(sm) { ... }
+@include media-breakpoint-down(md) { ... }
+@include media-breakpoint-down(lg) { ... }
+@include media-breakpoint-down(xl) { ... }
+@include media-breakpoint-down(2xl) { ... }
+
+// Example: Style from medium breakpoint and down
+@include media-breakpoint-down(md) {
+  .custom-class {
+    display: block;
+  }
+}
+```
+
+这些 mixin 使用断点值，通过现代范围语法创建 `max-width` 媒体查询。例如：
+
+```scss
+// `xs` returns only a ruleset and no media query
+// ... { ... }
+
+// `sm` applies to x-small devices (portrait phones, less than 576px)
+@media (width < 576px) { ... }
+
+// `md` applies to small devices (landscape phones, less than 768px)
+@media (width < 768px) { ... }
+
+// `lg` applies to medium devices (tablets, less than 1024px)
+@media (width < 1024px) { ... }
+
+// `xl` applies to large devices (desktops, less than 1280px)
+@media (width < 1280px) { ... }
+
+// `2xl` applies to x-large devices (large desktops, less than 1536px)
+@media (width < 1536px) { ... }
+```
+
+### 单一断点
+
+还有用于定位单个屏幕尺寸范围的媒体查询和 mixin，它们使用最小和最大断点宽度。
+
+```scss
+@include media-breakpoint-only(xs) { ... }
+@include media-breakpoint-only(sm) { ... }
+@include media-breakpoint-only(md) { ... }
+@include media-breakpoint-only(lg) { ... }
+@include media-breakpoint-only(xl) { ... }
+@include media-breakpoint-only(2xl) { ... }
+```
+
+例如，`@include media-breakpoint-only(md) { ... }` 会生成：
+
+```scss
+@media (width >= 768px) and (width < 1024px) { ... }
+```
+
+### 断点之间
+
+类似地，媒体查询也可以跨越多个断点宽度：
+
+```scss
+@include media-breakpoint-between(md, xl) { ... }
+```
+
+其结果为：
+
+```scss
+// Example
+// Apply styles starting from medium devices and up to extra large devices
+@media (width >= 768px) and (width < 1280px) { ... }
+```
+
+## 容器查询
+
+除了基于视口的媒体查询之外，Bootstrap 对某些组件还使用了[容器查询](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries)。容器查询允许元素响应父元素的尺寸而非视口尺寸，从而实现更灵活、更模块化的响应式行为。
+
+容器查询使用与视口媒体查询相同的断点值。
+
+### 在 Bootstrap 中的使用
+
+以下组件使用了容器查询：
+
+- **[导航栏]([[docsref:/components/navbar]])** —— 使用容器查询实现其响应式展开行为。`.navbar` 元素被设为查询容器，`.*:navbar-expand` 类使用 `@container` 查询而非 `@media` 查询。这意味着导航栏响应自身的宽度而非视口宽度，使其在置于不同布局环境（例如侧边栏或受限容器内）时更具适应性。
+
+- **[步骤条]([[docsref:/components/stepper]])** —— `.stepper-overflow` 包装器使用 `container-type: inline-size` 为水平滚动的步骤条模式建立包含上下文。
+
+- **[列表组]([[docsref:/components/list-group]])** —— `.*:list-group-horizontal` 类使用 `@container` 查询，因此列表组会根据其查询容器的宽度而非视口宽度在垂直和水平布局之间切换。
+
+- **[卡片]([[docsref:/components/card]])** —— `.card-group` 布局使用 `@container` 查询，根据其查询容器的宽度将卡片排布为等宽列，而非依据视口。
+
+以下是导航栏实现容器查询的方式：
+
+```scss
+// The navbar is defined as a query container
+.navbar {
+  container-type: inline-size;
+}
+
+// Responsive classes use container queries
+.lg\:navbar-expand {
+  @container (min-width: 1024px) {
+    // Expanded navbar styles...
+  }
+}
+```
+
+### 设置容器
+
+使用 `set-container()` mixin 将元素建立为查询容器：
+
+```scss
+// Default: inline-size containment
+.my-component {
+  @include set-container();
+  // Output: container-type: inline-size;
+}
+
+// With explicit type
+.my-component {
+  @include set-container(size);
+  // Output: container-type: size;
+}
+
+// With a name (uses shorthand property)
+.my-component {
+  @include set-container(inline-size, sidebar);
+  // Output: container: sidebar / inline-size;
+}
+```
+
+### 容器查询 mixin
+
+与用于基于视口的媒体查询的 `media-breakpoint-*` mixin 类似，Bootstrap 提供了容器查询 mixin，它们使用相同的断点值和范围语法。
+
+#### Min-width
+
+使用 `container-breakpoint-up()` 在容器至少达到给定断点宽度时应用样式：
+
+```scss
+.my-component {
+  @include set-container();
+}
+
+.my-component-child {
+  // …
+
+  @include container-breakpoint-up(md) {
+    // Styles for when container is at least 768px wide
+  }
+
+  @include container-breakpoint-up(lg) {
+    // Styles for when container is at least 1024px wide
+  }
+}
+```
+
+这些 mixin 使用与媒体查询相同的现代范围语法。例如：
+
+```scss
+@container (width >= 768px) { ... }
+@container (width >= 1024px) { ... }
+```
+
+#### Max-width
+
+使用 `container-breakpoint-down()` 在容器比给定断点更窄时应用样式：
+
+```scss
+// Sass usage
+@include container-breakpoint-down(lg) { ... }
+
+// Compiled CSS
+@container (width < 1024px) { ... }
+```
+
+#### 单一断点
+
+使用 `container-breakpoint-only()` 定位单个断点范围：
+
+```scss
+// Sass usage
+@include container-breakpoint-only(md) { ... }
+
+// Compiled CSS
+@container (width >= 768px) and (width < 1024px) { ... }
+```
+
+#### 断点之间
+
+使用 `container-breakpoint-between()` 跨越多个断点宽度：
+
+```scss
+// Sass usage
+@include container-breakpoint-between(md, xl) { ... }
+
+// Compiled CSS
+@container (width >= 768px) and (width < 1280px) { ... }
+```
+
+### 命名容器
+
+所有容器查询 mixin 都接受一个可选的容器名称参数，用于查询特定的祖先容器。当你有嵌套容器时，这非常有用：
+
+```scss
+.sidebar {
+  @include set-container(inline-size, sidebar);
+}
+
+.main-content {
+  @include set-container(inline-size, main);
+}
+
+// Query the sidebar container specifically, even if nested inside main
+.widget {
+  @include container-breakpoint-up(md, sidebar) {
+    // …
+  }
+}
+```
+
+编译后的输出包含容器名称：
+
+```scss
+@container sidebar (width >= 768px) { ... }
+```

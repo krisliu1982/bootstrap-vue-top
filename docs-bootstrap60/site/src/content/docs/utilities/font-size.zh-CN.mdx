@@ -1,0 +1,85 @@
+---
+title: 字体大小
+description: 用于控制文本大小的工具类，或同时控制 `font-size` 和 `line-height`，并使用 `clamp()` 实现响应式字体大小。
+toc: true
+utility:
+  - font-size
+  - text-size
+---
+
+import { getData } from '@libs/data'
+
+<Callout type="info">
+在寻找标题类？请前往我们的[标题文档]([[docsref:/content/typography#headings]])。
+</Callout>
+
+## 字体大小
+
+或者，你可以使用 `.fs-<size>` 工具类更改文本的 `font-size`。这些类仅设置 `font-size`，并提供了比标题类更大的尺寸范围。
+
+<Example code={`<div class="fs-xs">.fs-xs text</div>
+<div class="fs-sm">.fs-sm text</div>
+<div class="fs-md">.fs-md text</div>
+<div class="fs-lg">.fs-lg text</div>
+<div class="fs-xl">.fs-xl text</div>
+<div class="fs-2xl">.fs-2xl text</div>
+<div class="fs-3xl">.fs-3xl text</div>
+<div class="fs-4xl">.fs-4xl text</div>
+<div class="fs-5xl">.fs-5xl text</div>
+<div class="fs-6xl">.fs-6xl text</div>`} />
+
+## 配合 `line-height`
+
+将 `.fs-*` 工具类替换为 `.text-*` 工具类，可同时应用 `font-size` 和 `line-height`。这些由一个 Sass map `$font-sizes` 配置。
+
+<Example code={`<div class="text-xs">.text-xs text</div>
+<div class="text-sm">.text-sm text</div>
+<div class="text-md">.text-md text</div>
+<div class="text-lg">.text-lg text</div>
+<div class="text-xl">.text-xl text</div>
+<div class="text-2xl">.text-2xl text</div>
+<div class="text-3xl">.text-3xl text</div>
+<div class="text-4xl">.text-4xl text</div>
+<div class="text-5xl">.text-5xl text</div>
+<div class="text-6xl">.text-6xl text</div>`} />
+
+## 响应式 `font-size`
+
+字体大小使用 CSS 的 `clamp()` 来提供流式、响应式的尺寸设定，根据视口宽度在最小值和最大值之间缩放。**`clamp()` 函数接受三个参数：**
+
+- 一个最小值
+- 一个首选值（使用视口单位计算）
+- 以及一个最大值
+
+随着视口变化，字体大小会在最小值和最大值之间平滑过渡。以下是每个尺寸在不同视口宽度下的缩放方式。
+
+<BsTable>
+| 尺寸 | 定义 | 最小值 | 最大值 | @ 500px | @ 1400px |
+| ---- | ---------- | --- | --- | ------- | -------- |
+| `xs` | `clamp(.75rem, .7rem + .25vw, .875rem)` | 12px | 14px | 12.45px | 14px |
+| `sm` | `clamp(.875rem, .8rem + .375vw, 1rem)` | 14px | 16px | 14.675px | 16px |
+| `md` | `clamp(1rem, .9rem + .5vw, 1.125rem)` | 16px | 18px | 16.9px | 18px |
+| `lg` | `clamp(1.25rem, 1rem + .625vw, 1.5rem)` | 20px | 24px | 20px | 24px |
+| `xl` | `clamp(1.5rem, 1.1rem + .75vw, 1.75rem)` | 24px | 28px | 24px | 28px |
+| `2xl` | `clamp(1.75rem, 1.3rem + 1vw, 2.25rem)` | 28px | 36px | 28px | 34.8px |
+| `3xl` | `clamp(2rem, 1.5rem + 1.875vw, 2.5rem)` | 32px | 40px | 33.375px | 40px |
+| `4xl` | `clamp(2.25rem, 1.75rem + 2.5vw, 3rem)` | 36px | 48px | 40.5px | 48px |
+| `5xl` | `clamp(3rem, 2rem + 5vw, 4rem)` | 48px | 64px | 57px | 64px |
+| `6xl` | `clamp(3.75rem, 2.5rem + 6.25vw, 5rem)` | 60px | 80px | 71.25px | 80px |
+</BsTable>
+
+通过修改 `$font-sizes` Sass map 自定义你**可用的** `font-size`。
+
+## CSS
+
+### Sass map
+
+字体大小及其关联的行高在 `scss/_config.scss` 的 `$font-sizes` map 中定义。CSS 自定义属性和工具类由该 map 生成。
+
+<ScssDocs name="font-sizes" file="scss/_config.scss" />
+
+### Sass 工具类 API
+
+字体大小工具类在我们的工具类 API 中声明，位于 `scss/_utilities.scss`。[了解如何使用工具类 API。]([[docsref:/utilities/api#using-the-api]])
+
+<ScssDocs name="utils-font-size" file="scss/_utilities.scss" />

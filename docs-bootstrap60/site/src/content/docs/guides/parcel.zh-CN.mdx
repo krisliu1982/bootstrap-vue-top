@@ -1,0 +1,161 @@
+---
+title: Bootstrap 与 Parcel
+description: 关于如何使用 Parcel 在项目中引入并打包 Bootstrap 的 CSS 和 JavaScript 的官方指南。
+toc: true
+thumbnail: guides/bootstrap-parcel@2x.png
+---
+
+<img class="d-block mx-auto mb-4 img-fluid rounded-3" srcset="/docs/[[config:docs_version]]/assets/img/guides/bootstrap-parcel.png, /docs/[[config:docs_version]]/assets/img/guides/bootstrap-parcel@2x.png 2x" src="/docs/[[config:docs_version]]/assets/img/guides/bootstrap-parcel.png" width="1000" height="500" alt=""/>
+
+<Callout>
+**想直接跳到结尾？** 从 [twbs/examples 仓库](https://github.com/twbs/examples/tree/main/parcel)下载本指南的源代码和可运行的演示。你也可以[在 StackBlitz 中打开示例](https://stackblitz.com/github/twbs/examples/tree/main/parcel?file=index.html)，但无法运行它，因为目前 StackBlitz 不支持 Parcel。
+</Callout>
+
+<Callout type="info">
+**正在使用 AI 编程代理？** 让它指向我们的 [`bootstrap-parcel` skill](https://github.com/twbs/bootstrap/tree/main/skills/bootstrap-parcel)来自动完成此配置。查看 [AI]([[docsref:/getting-started/ai]]) 了解所有可用的 skill。
+</Callout>
+
+## 什么是 Parcel？
+
+[Parcel](https://parceljs.org/) 是一个 Web 应用打包工具，旨在通过开箱即用的零配置设置来简化开发流程。它提供了更高级打包工具中的特性，同时专注于易用性，非常适合希望快速开始的开发者。
+
+## 配置
+
+我们正从零开始构建一个使用 Bootstrap 的 Parcel 项目，因此在真正开始之前，有一些前置条件和初始步骤。本指南要求你已安装 Node.js，并对终端有一定了解。
+
+1. **创建项目文件夹并设置 npm。** 我们将创建 `my-project` 文件夹，并使用 `-y` 参数初始化 npm，以避免它询问我们所有交互式问题。
+
+   ```sh
+   mkdir my-project && cd my-project
+   npm init -y
+   ```
+
+2. **安装 Parcel。** 与我们的 Webpack 指南不同，这里只有一个构建工具依赖项。Parcel 会在检测到语言转换器（如 Sass）时自动安装它们。我们使用 `--save-dev` 来表示该依赖项仅用于开发，而非生产环境。
+
+   ```sh
+   npm i --save-dev parcel
+   ```
+
+3. **安装 Bootstrap。** 现在我们可以安装 Bootstrap 了。我们还会安装 Floating UI 和 Vanilla Calendar Pro，因为我们的一些组件依赖它们。如果你不打算使用菜单、弹出框或工具提示，可以省略 Floating UI。如果你不打算使用日期选择器，可以省略 Vanilla Calendar Pro。
+
+   ```sh
+   npm i --save bootstrap @floating-ui/dom vanilla-calendar-pro
+   ```
+
+现在我们已经安装了所有必要的依赖项，接下来可以着手创建项目文件并导入 Bootstrap。
+
+## 项目结构
+
+我们已经创建了 `my-project` 文件夹并初始化了 npm。现在我们将再创建 `src` 文件夹、样式表和 JavaScript 文件，以完善项目结构。在 `my-project` 中运行以下命令，或手动创建如下所示的文件夹和文件结构。
+
+```sh
+mkdir {src,src/js,src/scss}
+touch src/index.html src/js/main.js src/scss/styles.scss
+```
+
+完成后，你的完整项目应如下所示：
+
+```text
+my-project/
+├── src/
+│   ├── js/
+│   │   └── main.js
+│   ├── scss/
+│   │   └── styles.scss
+│   └── index.html
+├── package-lock.json
+└── package.json
+```
+
+此时，一切都在正确的位置，但 Parcel 需要一个 HTML 页面和 npm 脚本来启动我们的服务器。
+
+## 配置 Parcel
+
+依赖项已安装，项目文件夹也已准备好让我们开始编码，现在我们可以配置 Parcel 并在本地运行项目。Parcel 本身在设计上不需要配置文件，但我们确实需要一个 npm 脚本和一个 HTML 文件来启动服务器。
+
+1. **填写 `src/index.html` 文件。** Parcel 需要一个页面来渲染，因此我们使用 `index.html` 页面来设置一些基本 HTML，其中包括我们的 CSS 和 JavaScript 文件。
+
+   ```html
+   <!doctype html>
+   <html lang="en">
+     <head>
+       <meta charset="utf-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1">
+       <title>Bootstrap w/ Parcel</title>
+       <link rel="stylesheet" href="scss/styles.scss">
+       <script type="module" src="js/main.js"></script>
+     </head>
+     <body>
+       <div class="container py-4 px-3 mx-auto">
+         <h1>Hello, Bootstrap and Parcel!</h1>
+         <button class="btn-solid theme-primary">Primary button</button>
+       </div>
+     </body>
+   </html>
+   ```
+
+   我们在这里通过 `div class="container"` 和 `<button>` 加入了一点 Bootstrap 样式，以便我们能看到 Parcel 何时加载了 Bootstrap 的 CSS。
+
+   Parcel 会自动检测到我们正在使用 Sass，并安装 [Sass Parcel 插件](https://parceljs.org/languages/sass/)来支持它。不过，如果你愿意，也可以手动运行 `npm i --save-dev @parcel/transformer-sass`。
+
+2. **添加 Parcel npm 脚本。** 打开 `package.json`，将以下 `start` 脚本添加到 `scripts` 对象中。我们将使用此脚本来启动 Parcel 开发服务器，并渲染我们创建的 HTML 文件，在它编译到 `dist` 目录之后。
+
+   ```json
+   {
+      // ...
+      "scripts": {
+        "start": "parcel serve src/index.html --public-url / --dist-dir dist",
+        "test": "echo \"Error: no test specified\" && exit 1"
+      },
+      // ...
+   }
+   ```
+
+3. **最后，我们可以启动 Parcel 了。** 在终端中从 `my-project` 文件夹运行刚刚添加的 npm 脚本：
+
+   ```sh
+   npm start
+   ```
+
+   <img class="img-fluid" src="/docs/[[config:docs_version]]/assets/img/guides/parcel-dev-server.png" alt="Parcel dev server running" />
+
+在本指南的下一节也是最后一节中，我们将导入 Bootstrap 的所有 CSS 和 JavaScript。
+
+## 导入 Bootstrap
+
+将 Bootstrap 导入 Parcel 需要两次导入，一次导入到我们的 `styles.scss`，另一次导入到我们的 `main.js`。
+
+1. **导入 Bootstrap 的 CSS。** 将以下内容添加到 `src/scss/styles.scss`，以导入 Bootstrap 的所有 Sass 源码。
+
+   ```scss
+   // Import all of Bootstrap’s CSS
+   @use "bootstrap/scss/bootstrap";
+   ```
+
+   *如果你愿意，也可以单独导入我们的样式表。[阅读我们的 Sass 导入文档]([[docsref:/customize/sass#importing]])了解详情。*
+
+2. **导入 Bootstrap 的 JS。** 将以下内容添加到 `src/js/main.js`，以导入 Bootstrap 的所有 JS。Floating UI 和 Vanilla Calendar Pro 将通过 Bootstrap 自动导入。
+
+   ```js
+   // Import all of Bootstrap’s JS
+   import * as bootstrap from 'bootstrap'
+   ```
+
+   你也可以按需单独导入 JavaScript 插件，以减小打包体积：
+
+   ```js
+   import Alert from 'bootstrap/js/dist/alert'
+
+   // or, specify which plugins you need:
+   import { Tooltip, Toast, Popover } from 'bootstrap'
+   ```
+
+   *[阅读我们的 JavaScript 文档]([[docsref:/getting-started/javascript/]])了解更多关于如何使用 Bootstrap 插件的信息。*
+
+3. **大功告成！🎉** Bootstrap 的 Sass 源码和 JS 已完全加载，你的本地开发服务器现在应如下所示：
+
+   <img class="img-fluid" src="/docs/[[config:docs_version]]/assets/img/guides/parcel-dev-server-bootstrap.png" alt="Parcel dev server running with Bootstrap" />
+
+   现在你可以开始添加任何想要使用的 Bootstrap 组件了。请务必[查看完整的 Parcel 示例项目](https://github.com/twbs/examples/tree/main/parcel)，了解如何包含额外的自定义 Sass，并通过仅导入你需要的 Bootstrap CSS 和 JS 部分来优化构建。
+
+<GuideFooter />

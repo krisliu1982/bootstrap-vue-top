@@ -1,0 +1,79 @@
+---
+title: 拉伸链接
+description: 通过 CSS“拉伸”嵌套链接，让任何 HTML 元素或 Bootstrap 组件都变得可点击。
+toc: true
+---
+
+为链接添加 `.stretched-link`，即可通过 `::after` 伪元素使其[包含块](https://developer.mozilla.org/en-US/docs/Web/CSS/Containing_block)变得可点击。在大多数情况下，这意味着包含带有 `.stretched-link` 类链接的 `position: relative;` 元素是可点击的。请注意，鉴于 [CSS `position` 的工作方式](https://www.w3.org/TR/CSS21/visuren.html#propdef-position)，`.stretched-link` 不能与大多数表格元素混用。
+
+在 Bootstrap 中，卡片默认具有 `position: relative`，因此在这种情况下，你可以安全地为卡片中的链接添加 `.stretched-link` 类，而无需其他 HTML 更改。
+
+不建议在拉伸链接中使用多个链接和点击目标。不过，如果确实需要，一些 `position` 和 `z-index` 样式可以提供帮助。
+
+<Example code={`<div class="card" style="width: 18rem;">
+    <Placeholder width="100%" height="180" class="card-img-top" text={false} title="Card image cap" />
+    <div class="card-body">
+      <h5 class="card-title">Card with stretched link</h5>
+      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+      <a href="#" class="btn-solid theme-primary stretched-link">Go somewhere</a>
+    </div>
+  </div>`} />
+
+大多数自定义组件默认没有 `position: relative`，因此我们需要在此处添加 `.position-relative`，以防止链接拉伸到父元素之外。
+
+<Example code={`<div class="d-flex position-relative">
+    <Placeholder width="144" height="144" class="flex-shrink-0 me-3" text={false} title="Generic placeholder image" />
+    <div>
+      <h5 class="mt-0">Custom component with stretched link</h5>
+      <p>This is some placeholder content for the custom component. It is intended to mimic what some real-world content would look like, and we’re using it here to give the component a bit of body and size.</p>
+      <a href="#" class="stretched-link">Go somewhere</a>
+    </div>
+  </div>`} />
+
+<Example code={`<div class="row g-0 bg-1 position-relative">
+    <div class="md:col-6 md:mb-0 md:p-4">
+      <Placeholder width="100%" height="200" class="w-100" text={false} title="Generic placeholder image" />
+    </div>
+    <div class="md:col-6 p-4 md:ps-0">
+      <h5 class="mt-0">Columns with stretched link</h5>
+      <p>Another instance of placeholder content for this other custom component. It is intended to mimic what some real-world content would look like, and we’re using it here to give the component a bit of body and size.</p>
+      <a href="#" class="stretched-link">Go somewhere</a>
+    </div>
+  </div>`} />
+
+## 识别包含块
+
+如果拉伸链接似乎不起作用，那么[包含块](https://developer.mozilla.org/en-US/docs/Web/CSS/Containing_block#Identifying_the_containing_block)很可能是原因所在。以下 CSS 属性会使元素成为包含块：
+
+- `position` 值不是 `static`
+- `transform` 或 `perspective` 值不是 `none`
+- `will-change` 值为 `transform` 或 `perspective`
+- `filter` 值不是 `none`，或 `will-change` 值为 `filter`（仅在 Firefox 中有效）
+
+<Example code={`<div class="card" style="width: 18rem;">
+    <Placeholder width="100%" height="180" class="card-img-top" text={false} title="Card image cap" />
+    <div class="card-body">
+      <h5 class="card-title">Card with stretched links</h5>
+      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+      <p class="card-text">
+        <a href="#" class="stretched-link fg-danger" style="position: relative;">Stretched link will not work here, because <code>position: relative</code> is added to the link</a>
+      </p>
+      <p class="card-text bg-1" style="transform: rotate(0);">
+        这个<a href="#" class="fg-warning stretched-link">拉伸链接</a>只会覆盖在 <code>p</code> 标签上，因为它应用了 transform。
+      </p>
+    </div>
+  </div>`} />
+
+## CSS
+
+### 变量
+
+<CSSVariables component="Stretched links" className="stretched-link" />
+
+<ScssDocs name="stretched-link-tokens" file="scss/helpers/_stretched-link.scss" />
+
+### Sass 变量
+
+用于拉伸链接的伪元素默认为 `after`，可以通过 `$stretched-link-pseudo-element` Sass 变量进行更改。这不能是 CSS 变量，因为它会直接编译到生成的选择器中。
+
+<ScssDocs name="stretched-link-pseudo-element" file="scss/helpers/_stretched-link.scss" />

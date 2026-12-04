@@ -1,0 +1,40 @@
+---
+title: 垂直线
+description: 使用自定义垂直线辅助类创建类似 `<hr>` 元素的垂直分隔线。
+toc: true
+---
+
+## 工作原理
+
+垂直线的灵感来自 `<hr>` 元素，允许你在常见布局中创建垂直分隔线。它们的样式与 `<hr>` 元素完全一致：
+
+- 宽度为 `1px`
+- `min-height` 为 `1em`
+- 颜色通过 `currentColor` 和 `opacity` 设置
+
+可根据需要使用额外的样式对它们进行自定义。
+
+## 示例
+
+<Example code={`<div class="vr"></div>`} />
+
+垂直线在 Flex 布局中会按比例调整其高度：
+
+<Example code={`<div class="d-flex" style="height: 200px;">
+    <div class="vr"></div>
+  </div>`} />
+
+## 配合堆叠
+
+它们也可以用于[堆叠]([[docsref:/helpers/stacks]])：
+
+<Example class="bd-example-flex" code={`<div class="hstack gap-3">
+    <div class="p-2">First item</div>
+    <div class="p-2 ms-auto">Second item</div>
+    <div class="vr"></div>
+    <div class="p-2">Third item</div>
+  </div>`} />
+
+## CSS
+
+垂直线使用带后备值的 CSS 变量来设置其默认边框宽度。开箱即用时，`--vr-border-width` 未被赋值，这意味着它默认为 `--border-width` 的值。

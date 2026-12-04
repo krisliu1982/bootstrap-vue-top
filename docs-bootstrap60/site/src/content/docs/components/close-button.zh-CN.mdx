@@ -1,0 +1,35 @@
+---
+title: 关闭按钮
+description: 用于关闭模态框和警告框等内容的通用关闭按钮。
+toc: true
+css_layer: components
+---
+
+## 示例
+
+使用 `.btn-close` 提供一个关闭或用于关闭组件的选项。该图标通过 CSS `mask-image` 渲染，因此它会继承 `.btn-close` 类上的 `color`——无需内联 SVG。**请务必为屏幕阅读器包含文本**，就像我们使用 `aria-label` 所做的那样。
+
+<Example code={`<button type="button" class="btn-close" aria-label="Close"></button>`} />
+
+## 禁用状态
+
+禁用的关闭按钮会改变其 `opacity`。我们还应用了 `pointer-events: none` 和 `user-select: none` 以防止触发悬停和激活状态。
+
+<Example code={`<button type="button" class="btn-close" disabled aria-label="Close"></button>`} />
+
+## 深色变体
+
+将 `data-bs-theme="dark"` 添加到 `.btn-close` 或其父元素上，以反转关闭按钮。在深色模式下会自动发生。
+
+<Example class="bg-body color-scheme-dark" code={`<div data-bs-theme="dark">
+    <button type="button" class="btn-close" aria-label="Close"></button>
+    <button type="button" class="btn-close" disabled aria-label="Close"></button>
+  </div>`} />
+
+## CSS
+
+### 变量
+
+<CSSVariables component="Close button" className="btn-close" />
+
+<ScssDocs name="btn-close-tokens" file="scss/buttons/_close.scss" />

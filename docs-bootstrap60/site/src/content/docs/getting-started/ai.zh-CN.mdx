@@ -1,0 +1,34 @@
+---
+title: 将 Bootstrap 与 AI 结合使用
+description: 了解 Bootstrap 为与 LLM 和智能体开发者工具配合使用而提供的机器可读文档和技能文件。
+toc: true
+---
+
+Bootstrap 提供了专为大型语言模型和 AI 驱动的编码工具构建的资源：可以输入给 LLM 的机器可读文档，以及一套逐步引导智能体完成常见 Bootstrap 任务的智能体技能。
+
+## 面向 LLM 的文档
+
+我们的文档提供机器可读格式，遵循 [llms.txt](https://llmstxt.org/) 约定。
+
+<BsTable>
+| 文件 | 描述 | 链接 |
+| --- | --- | --- |
+| `llms.txt` | 每个文档页面经过整理的索引，包含链接和描述。 | [/llms.txt](/llms.txt) |
+| `llms-full.txt` | 文档全文拼接成单个文件，便于直接摄取。 | [/llms-full.txt](/llms-full.txt) |
+</BsTable>
+
+## 技能
+
+将所有 Bootstrap 技能安装到你的编码智能体中：
+
+```sh
+npx skills add twbs/bootstrap
+```
+
+Skills CLI 会将我们仓库中的每个 `SKILL.md` 复制到你的智能体中。在人们运行该命令后，[skills.sh](https://skills.sh) 会列出该包。没有提交表单。
+
+Bootstrap 还在我们仓库的 `skills/` 目录中提供了相同的[智能体技能](https://github.com/twbs/bootstrap/tree/main/skills)。每个技能都是针对一项 Bootstrap 任务的专注、分步操作手册，从迁移项目或设置新构建，到编写组件和自定义我们的颜色系统。
+
+要在不使用 CLI 的情况下使用某个技能，请让你的智能体指向相关的 `SKILL.md` 文件，并描述你想做什么。技能的 `description` 字段会告诉智能体何时适用，其步骤使智能体与我们的官方指南保持一致。请始终对照匹配的文档审查智能体的更改。
+
+<SkillsTable />

@@ -1,0 +1,288 @@
+---
+title: CSS Grid
+description: 通过示例和代码片段，学习如何使用和自定义 Bootstrap 的 CSS Grid 布局。
+toc: true
+js: required
+csstricks:
+  url: https://css-tricks.com/snippets/css/complete-guide-grid/
+  label: CSS Grid Guide
+---
+
+Bootstrap 的默认网格系统代表了十多年 CSS 布局技术的结晶，经过了数百万人的尝试与检验。但它的创建也没有采用我们在浏览器中看到的许多现代 CSS 特性和技术，比如新的 CSS Grid。
+
+<Callout type="info">
+**CSS Grid 系统在 v6 中默认启用。** `$enable-cssgrid` Sass 变量默认为 `true`，因此 `.grid` 和 `.g-col-*` 类开箱即用。设置 `$enable-cssgrid: false` 即可在不含它们的情况下编译。另请参阅我们的[容器查询工具类]([[docsref:/utilities/container-queries]])，它们涵盖了一个相关但不同的用例。
+</Callout>
+
+## 工作原理
+
+Bootstrap 包含第二个基于 CSS Grid 构建的网格系统，但带有 Bootstrap 的特色。你仍然可以获得可随手应用以构建响应式布局的类，但底层采用了不同的方法。
+
+- **CSS Grid 默认启用。** 设置 `$enable-cssgrid: false` 即可在不含 CSS Grid 类的情况下编译。Flex 布局的网格类通过 `$enable-grid-classes`（默认也为 `true`）保持可用，因此两种网格系统可以并排使用。
+
+- **用 `.grid` 替换 `.row`。** `.grid` 类会设置 `display: grid`，并创建一个可通过 HTML 扩展的 `grid-template`。
+
+- **用 `.g-col-*` 类替换 `.col-*` 类。** 这是因为我们的 CSS Grid 列使用 `grid-column` 属性而非 `width`。
+
+- **列数和间距槽大小通过 CSS 变量设置。** 在父级 `.grid` 上设置这些变量，并通过 `--bs-columns` 和 `--bs-gap` 以内联或样式表方式随心自定义。
+
+- **响应式类使用容器查询。** 每个 `.grid` 都是一个查询容器（`container-type: inline-size`），因此响应式的 `.g-col-*` 和 `.g-start-*` 类会响应 `.grid` 本身的宽度而非视口宽度。
+
+## 主要区别
+
+与默认网格系统相比：
+
+- Flex 工具类不会以相同的方式影响 CSS Grid 列。
+
+- 两种网格都使用原生 CSS `gap`。Flex 布局网格使用 `.g-*`、`.gx-*` 和 `.gy-*` 来保持列宽同步。CSS Grid 使用 `--bs-gap` 或 gap 工具类。
+
+- 两种网格都不使用负的间距槽外边距。使用 gap 控件为列设置间距，使用 padding 为列内的内容设置间距。CSS Grid 默认在两个方向上都应用间隙。详情请参阅[自定义部分](#customizing)。
+
+- 内联样式和自定义样式应被视为修饰类的替代品（例如，`style="--bs-columns: 3;"` 对比 `class="row-cols-3"`）。
+
+- 嵌套的工作方式类似，但你可能需要在每个嵌套的 `.grid` 实例上重置列数。详情请参阅[嵌套部分](#nesting)。
+
+## 示例
+
+### 三列
+
+使用 `.g-col-4` 类可在所有容器尺寸和设备上创建三个等宽的列。通过添加[响应式类](#responsive)可根据 `.grid` 容器的宽度更改布局。
+
+<Example class="bd-example-cssgrid" code={`<div class="grid">
+    <div class="g-col-4">.g-col-4</div>
+    <div class="g-col-4">.g-col-4</div>
+    <div class="g-col-4">.g-col-4</div>
+  </div>`} />
+
+### 响应式
+
+使用响应式类可在断点之间调整布局。这里我们从最窄容器中的两列开始，然后在中等容器及以上扩展为三列。拖动示例的手柄以调整 `.grid` 的大小，观察列如何根据其宽度而非视口重新排列。
+
+<Callout>
+响应式的 `.g-col-*` 和 `.g-start-*` 类由[容器查询](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries)而非媒体查询驱动。`.grid` 被设置为查询容器（`container-type: inline-size`），因此其网格项响应的是 `.grid` 本身的宽度而非视口。这意味着放在狭窄列中的 `.grid` 会根据该列的宽度而非浏览器窗口的大小来切换布局。
+</Callout>
+
+<ResizableExample class="bd-example-cssgrid" showBreakpoint code={`<div class="grid">
+    <div class="g-col-6 md:g-col-4">.g-col-6 .md:g-col-4</div>
+    <div class="g-col-6 md:g-col-4">.g-col-6 .md:g-col-4</div>
+    <div class="g-col-6 md:g-col-4">.g-col-6 .md:g-col-4</div>
+  </div>`} />
+
+将其与此在所有容器尺寸下都是两列的布局进行比较。
+
+<Example class="bd-example-cssgrid" code={`<div class="grid">
+    <div class="g-col-6">.g-col-6</div>
+    <div class="g-col-6">.g-col-6</div>
+  </div>`} />
+
+### 演练场
+
+上面的示例受限于此页面的宽度，因此你只能在空间耗尽之前将它们调整到 `sm` 范围。打开下方全屏演示，在完整断点范围内拖动一组网格，观察每个布局如何根据容器的宽度而非视口重新排列。
+
+<button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#gridPlaygroundDialog">
+  打开全屏网格演示
+</button>
+
+<dialog class="dialog dialog-fullscreen dialog-scrollable" id="gridPlaygroundDialog">
+  <div class="dialog-header">
+    <h1 class="dialog-title">CSS Grid container queries</h1>
+    <CloseButton dismiss="dialog" />
+  </div>
+  <div class="dialog-body">
+    <p>Drag the handle on the right edge of the example to resize it. The badge shows the active container-query breakpoint, and every grid below responds to the example's width&mdash;not the size of the browser window.</p>
+    <ResizableExample class="bd-example-cssgrid" showBreakpoint showMarkup={false} code={`<div class="grid">
+      <div class="g-col-12 sm:g-col-6 md:g-col-4 lg:g-col-3 xl:g-col-2">cell</div>
+      <div class="g-col-12 sm:g-col-6 md:g-col-4 lg:g-col-3 xl:g-col-2">cell</div>
+      <div class="g-col-12 sm:g-col-6 md:g-col-4 lg:g-col-3 xl:g-col-2">cell</div>
+      <div class="g-col-12 sm:g-col-6 md:g-col-4 lg:g-col-3 xl:g-col-2">cell</div>
+      <div class="g-col-12 sm:g-col-6 md:g-col-4 lg:g-col-3 xl:g-col-2">cell</div>
+      <div class="g-col-12 sm:g-col-6 md:g-col-4 lg:g-col-3 xl:g-col-2">cell</div>
+    </div>
+    <div class="grid">
+      <div class="g-col-6 md:g-col-3">card</div>
+      <div class="g-col-6 md:g-col-3">card</div>
+      <div class="g-col-6 md:g-col-3">card</div>
+      <div class="g-col-6 md:g-col-3">card</div>
+    </div>
+    <div class="grid">
+      <div class="g-col-12 lg:g-col-3">sidebar</div>
+      <div class="g-col-12 lg:g-col-9">main content</div>
+    </div>
+    <div class="grid">
+      <div class="g-col-12 lg:g-col-8">primary</div>
+      <div class="g-col-12 lg:g-col-4">secondary</div>
+    </div>
+    <div class="grid">
+      <div class="g-col-12 md:g-col-6 md:g-start-4">centered with .md:g-start-4</div>
+    </div>`} />
+  </div>
+  <div class="dialog-footer">
+    <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
+  </div>
+</dialog>
+
+## 换行
+
+当水平方向没有更多空间时，网格项会自动换行到下一行。请注意，`gap` 适用于网格项之间的水平和垂直间隙。
+
+<Example class="bd-example-cssgrid" code={`<div class="grid">
+    <div class="g-col-6">.g-col-6</div>
+    <div class="g-col-6">.g-col-6</div>
+
+    <div class="g-col-6">.g-col-6</div>
+    <div class="g-col-6">.g-col-6</div>
+  </div>`} />
+
+## 起始位置
+
+起始类旨在取代我们默认网格的偏移类，但它们并不完全相同。CSS Grid 通过告诉浏览器“从此列开始”和“到此列结束”的样式来创建网格模板。这些属性是 `grid-column-start` 和 `grid-column-end`。起始类是前者的简写。将它们与列类搭配，即可按需调整列的尺寸和对齐。起始类从 `1` 开始，因为 `0` 对于这些属性是无效值。
+
+<Example class="bd-example-cssgrid" code={`<div class="grid">
+    <div class="g-col-3 g-start-2">.g-col-3 .g-start-2</div>
+    <div class="g-col-4 g-start-6">.g-col-4 .g-start-6</div>
+  </div>`} />
+
+## 自动列
+
+当网格项（`.grid` 的直接子元素）上没有类时，每个网格项将自动调整为一列的尺寸。
+
+<Example class="bd-example-cssgrid" code={`<div class="grid">
+    <div>1</div>
+    <div>1</div>
+    <div>1</div>
+    <div>1</div>
+    <div>1</div>
+    <div>1</div>
+    <div>1</div>
+    <div>1</div>
+    <div>1</div>
+    <div>1</div>
+    <div>1</div>
+    <div>1</div>
+  </div>`} />
+
+此行为可以与网格列类混合使用。
+
+<Example class="bd-example-cssgrid" code={`<div class="grid">
+    <div class="g-col-6">.g-col-6</div>
+    <div>1</div>
+    <div>1</div>
+    <div>1</div>
+    <div>1</div>
+    <div>1</div>
+    <div>1</div>
+  </div>`} />
+
+## 嵌套
+
+与我们的默认网格系统类似，我们的 CSS Grid 允许轻松嵌套 `.grid`。然而与默认网格不同的是，此网格会继承行、列和间隙的更改。请看下面的示例：
+
+- 我们使用局部 CSS 变量覆盖默认列数：`--bs-columns: 3`。
+- 在第一个自动列中，列数被继承，每列占可用宽度的三分之一。
+- 在第二个自动列中，我们将嵌套 `.grid` 的列数重置为 12（我们的默认值）。
+- 第三个自动列没有嵌套内容。
+
+与我们的默认网格系统相比，这实际上允许更复杂、更自定义的布局。
+
+<Example class="bd-example-cssgrid" code={`<div class="grid overflow-x-auto" style="--bs-columns: 3;">
+    <div>
+      First auto-column
+      <div class="grid">
+        <div>Auto-column</div>
+        <div>Auto-column</div>
+      </div>
+    </div>
+    <div>
+      Second auto-column
+      <div class="grid" style="--bs-columns: 12;">
+        <div class="g-col-6">6 of 12</div>
+        <div class="g-col-4">4 of 12</div>
+        <div class="g-col-2">2 of 12</div>
+      </div>
+    </div>
+    <div>Third auto-column</div>
+  </div>`} />
+
+## 自定义
+
+使用局部 CSS 变量自定义列数、行数和间隙宽度。
+
+<BsTable>
+| 变量 | 后备值 | 描述 |
+| --- | --- | --- |
+| `--bs-rows` | `1` | 网格模板中的行数 |
+| `--bs-columns` | `12` | 网格模板中的列数 |
+| `--bs-gap` | `1.5rem` | 列之间（垂直和水平）的间隙大小 |
+</BsTable>
+
+这些 CSS 变量没有默认值；相反，它们应用后备值，这些后备值会在提供局部实例*之前*使用。例如，我们为 CSS Grid 的行使用 `var(--bs-rows, 1)`，这会忽略 `--bs-rows`，因为它尚未在任何地方设置。一旦设置了它，`.grid` 实例将使用该值而非后备值 `1`。
+
+### 不使用网格类
+
+`.grid` 的直接子元素是网格项，因此它们无需显式添加 `.g-col` 类即可调整尺寸。
+
+<Example class="bd-example-cssgrid" code={`<div class="grid" style="--bs-columns: 3;">
+    <div>Auto-column</div>
+    <div>Auto-column</div>
+    <div>Auto-column</div>
+  </div>`} />
+
+### 列与间隙
+
+调整列数和间隙。
+
+<Example class="bd-example-cssgrid" code={`<div class="grid" style="--bs-columns: 4; --bs-gap: 5rem;">
+    <div class="g-col-2">.g-col-2</div>
+    <div class="g-col-2">.g-col-2</div>
+  </div>`} />
+
+<Example class="bd-example-cssgrid" code={`<div class="grid" style="--bs-columns: 10; --bs-gap: 1rem;">
+    <div class="g-col-6">.g-col-6</div>
+    <div class="g-col-4">.g-col-4</div>
+  </div>`} />
+
+### 添加行
+
+添加更多行并更改列的位置：
+
+<Example class="bd-example-cssgrid" code={`<div class="grid" style="--bs-rows: 3; --bs-columns: 3;">
+    <div>Auto-column</div>
+    <div class="g-start-2" style="grid-row: 2">Auto-column</div>
+    <div class="g-start-3" style="grid-row: 3">Auto-column</div>
+  </div>`} />
+
+### 间隙
+
+仅通过修改 `row-gap` 来更改垂直间隙。请注意，我们在 `.grid` 上使用 `gap`，但可以根据需要修改 `row-gap` 和 `column-gap`。
+
+<Example class="bd-example-cssgrid" code={`<div class="grid" style="row-gap: 0;">
+    <div class="g-col-6">.g-col-6</div>
+    <div class="g-col-6">.g-col-6</div>
+
+    <div class="g-col-6">.g-col-6</div>
+    <div class="g-col-6">.g-col-6</div>
+  </div>`} />
+
+因此，你可以拥有不同的垂直和水平 `gap`，它们可以接受单个值（所有边）或一对值（垂直和水平）。这可以通过 `gap` 的内联样式应用，或使用我们的 `--bs-gap` CSS 变量。
+
+<Example class="bd-example-cssgrid" code={`<div class="grid" style="--bs-gap: .25rem 1rem;">
+    <div class="g-col-6">.g-col-6</div>
+    <div class="g-col-6">.g-col-6</div>
+
+    <div class="g-col-6">.g-col-6</div>
+    <div class="g-col-6">.g-col-6</div>
+  </div>`} />
+
+## Sass
+
+CSS Grid 的一个限制是，我们的默认类仍由两个 Sass 变量生成：`$grid-columns` 和 `$grid-gutter-x`。这实际上预先决定了我们编译后的 CSS 中生成的类数量。这里你有两个选择：
+
+- 修改这些默认 Sass 变量并重新编译你的 CSS。
+- 使用内联或自定义样式来增强提供的类。
+
+例如，你可以增加列数并更改间隙大小，然后用内联样式和预定义的 CSS Grid 列类（例如 `.g-col-4`）混合来设定“列”的尺寸。
+
+<Example class="bd-example-cssgrid" code={`<div class="grid" style="--bs-columns: 18; --bs-gap: .5rem;">
+    <div style="grid-column: span 14;">14 columns</div>
+    <div class="g-col-4">.g-col-4</div>
+  </div>`} />

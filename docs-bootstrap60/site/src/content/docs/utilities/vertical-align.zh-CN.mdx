@@ -1,0 +1,44 @@
+---
+title: 垂直对齐
+description: 轻松更改内联、inline-block、inline-table 以及表格单元格元素的垂直对齐方式。
+utility:
+  - align
+---
+
+使用 [`vertical-alignment`](https://developer.mozilla.org/en-US/docs/Web/CSS/vertical-align) 工具类更改元素的对齐方式。请注意，vertical-align 仅影响内联、inline-block、inline-table 以及表格单元格元素。
+
+根据需要从 `.align-baseline`、`.align-top`、`.align-middle`、`.align-bottom`、`.align-text-bottom` 和 `.align-text-top` 中选择。
+
+要垂直居中非内联内容（如 `<div>` 等），请使用我们的 [flexbox 工具类]([[docsref:/utilities/flex#align-items]])。
+
+对于内联元素：
+
+<Example code={`<span class="align-baseline">baseline</span>
+<span class="align-top">top</span>
+<span class="align-middle">middle</span>
+<span class="align-bottom">bottom</span>
+<span class="align-text-top">text-top</span>
+<span class="align-text-bottom">text-bottom</span>`} />
+
+对于表格单元格：
+
+<Example code={`<table style="height: 100px;">
+    <tbody>
+      <tr>
+        <td class="align-baseline">baseline</td>
+        <td class="align-top">top</td>
+        <td class="align-middle">middle</td>
+        <td class="align-bottom">bottom</td>
+        <td class="align-text-top">text-top</td>
+        <td class="align-text-bottom">text-bottom</td>
+      </tr>
+    </tbody>
+  </table>`} />
+
+## CSS
+
+### Sass 工具类 API
+
+垂直对齐工具类在我们的工具类 API 中于 `scss/_utilities.scss` 内声明。[了解如何使用工具类 API。]([[docsref:/utilities/api#using-the-api]])
+
+<ScssDocs name="utils-vertical-align" file="scss/_utilities.scss" />

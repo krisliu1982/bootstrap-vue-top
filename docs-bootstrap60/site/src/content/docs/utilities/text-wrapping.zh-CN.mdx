@@ -1,0 +1,45 @@
+---
+title: 文本换行
+description: 用于控制文本换行、溢出和断词行为的工具类。
+toc: true
+mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/white-space
+utility:
+  - text-wrap
+  - word-wrap
+---
+
+## 换行
+
+使用 `text-wrap` 工具类控制文本在元素内的换行方式。这是一个较新的 CSS 属性，它取代了较旧的 `white-space` 属性，并新增了功能。
+
+<Example class="d-flex flex-column gap-3" code={`<div class="w-12 p-3 bg-subtle-accent text-wrap">
+    此文本应在父元素内跨多行换行。
+  </div>
+  <div class="w-12 p-3 bg-subtle-accent text-nowrap">
+    此文本不应在父元素内跨多行换行。
+  </div>
+  <div class="w-12 p-3 bg-subtle-accent text-balance">
+    此文本应在父元素内以均衡的方式跨多行换行。
+  </div>
+  <div class="w-12 p-3 bg-subtle-accent text-pretty">
+    此文本应在父元素内以更美观的方式跨多行换行。
+  </div>`} customMarkup={`<div class="text-wrap">…</div>
+  <div class="text-nowrap">…</div>
+  <div class="text-balance">…</div>
+  <div class="text-pretty">…</div>`} />
+
+## 断词
+
+使用 `.text-break` 设置 `word-wrap: break-word` 和 `word-break: break-word`，防止长字符串文本破坏组件布局。为了获得更广泛的浏览器支持，我们使用 `word-wrap` 而非更常见的 `overflow-wrap`，并添加了已弃用的 `word-break: break-word` 以避免 flex 容器出现问题。
+
+<Example code={`<p class="text-break">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</p>`} />
+
+## CSS
+
+### Sass 工具类 API
+
+文本换行工具类在我们的工具类 API 中于 `scss/_utilities.scss` 内声明。[了解如何使用工具类 API。]([[docsref:/utilities/api#using-the-api]])
+
+<ScssDocs name="utils-text-wrap" file="scss/_utilities.scss" />
+
+<ScssDocs name="utils-text-break" file="scss/_utilities.scss" />

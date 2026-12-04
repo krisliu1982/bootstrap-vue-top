@@ -1,0 +1,92 @@
+---
+title: Display 属性
+description: 使用我们的显示工具类快速、响应式地切换组件等的 display 值。
+toc: true
+utility:
+  - display
+---
+
+## 工作原理
+
+使用我们的响应式显示工具类更改 [`display` 属性](https://developer.mozilla.org/en-US/docs/Web/CSS/display)的值。我们有意仅支持 `display` 所有可能值的一个子集。你可以根据需要组合这些类以实现各种效果。
+
+## 命名规则
+
+应用于所有[断点]([[docsref:/layout/breakpoints]])（从 `xs` 到 `2xl`）的显示工具类中不包含断点缩写。这是因为这些类从 `min-width: 0;` 开始向上应用，因此不受媒体查询的约束。然而，其余的断点确实包含断点缩写。
+
+因此，这些类的命名格式如下：
+
+- `xs` 使用 `.d-{value}`
+- `sm`、`md`、`lg`、`xl` 和 `2xl` 使用 `.{breakpoint}:d-{value}`（例如 `.md:d-none`）。
+
+其中 *value* 是以下之一：
+
+- `none`
+- `inline`
+- `inline-block`
+- `block`
+- `grid`
+- `inline-grid`
+- `table`
+- `table-cell`
+- `table-row`
+- `flex`
+- `inline-flex`
+
+可以通过修改 `$utilities` 中定义的 `display` 值并重新编译 SCSS 来更改这些显示值。
+
+媒体查询会影响具有给定断点*或更大*的屏幕宽度。例如，`.lg:d-none` 会在 `lg`、`xl` 和 `2xl` 屏幕上设置 `display: none;`。
+
+## 清除浮动
+
+Bootstrap 6 中不再有 clearfix 辅助类，因为它是一种过时的技术。取而代之，请使用 `display: flow-root` 工具类，即 `.d-flow-root`。这会强制容器元素创建一个新的块格式化上下文，而无需 clearfix。
+
+<Example code={`<div class="d-flow-root">
+    <div class="float-end px-3 py-2 border rounded-3">Floated element</div>
+  </div>`} />
+
+## 示例
+
+<Example code={`<div class="d-inline p-2 theme-primary theme-contrast">d-inline</div>
+<div class="d-inline p-2 theme-secondary theme-contrast">d-inline</div>`} />
+
+<Example code={`<span class="d-block p-2 theme-primary theme-contrast">d-block</span>
+<span class="d-block p-2 theme-secondary theme-contrast">d-block</span>`} />
+
+## 隐藏元素
+
+为了实现更快的移动友好开发，请使用响应式显示类按设备显示和隐藏元素。避免创建同一站点的完全不同的版本，而应为每种屏幕尺寸响应式地隐藏元素。
+
+要隐藏元素，只需使用 `.d-none` 类或任何一种响应式屏幕变体的 `.{sm,md,lg,xl,2xl}:d-none` 类。
+
+要仅在给定的屏幕尺寸区间显示元素，你可以将一个 `.{breakpoint}:d-none` 类与一个 `.{breakpoint}:d-block` 类组合使用，例如 `.d-none .md:d-block .xl:d-none` 会在除中等和大型设备外的所有屏幕尺寸上隐藏该元素。
+
+<BsTable>
+| 屏幕尺寸 | 类 |
+| --- | --- |
+| 全部隐藏 | `.d-none` |
+| 仅在 xs 隐藏 | `.d-none .sm:d-block` |
+| 仅在 sm 隐藏 | `.sm:d-none .md:d-block` |
+| 仅在 md 隐藏 | `.md:d-none .lg:d-block` |
+| 仅在 lg 隐藏 | `.lg:d-none .xl:d-block` |
+| 仅在 xl 隐藏 | `.xl:d-none .2xl:d-block` |
+| 仅在 2xl 隐藏 | `.2xl:d-none` |
+| 全部可见 | `.d-block` |
+| 仅在 xs 可见 | `.d-block .sm:d-none` |
+| 仅在 sm 可见 | `.d-none .sm:d-block .md:d-none` |
+| 仅在 md 可见 | `.d-none .md:d-block .lg:d-none` |
+| 仅在 lg 可见 | `.d-none .lg:d-block .xl:d-none` |
+| 仅在 xl 可见 | `.d-none .xl:d-block .2xl:d-none` |
+| 仅在 2xl 可见 | `.d-none .2xl:d-block` |
+</BsTable>
+
+<Example code={`<div class="lg:d-none">hide on lg and wider screens</div>
+<div class="d-none lg:d-block">hide on screens smaller than lg</div>`} />
+
+## CSS
+
+### Sass 工具类 API
+
+显示工具类在我们的工具类 API 中声明，位于 `scss/_utilities.scss`。[了解如何使用工具类 API。]([[docsref:/utilities/api#using-the-api]])
+
+<ScssDocs name="utils-display" file="scss/_utilities.scss" />

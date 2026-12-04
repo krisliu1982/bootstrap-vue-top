@@ -1,0 +1,154 @@
+---
+title: 切换器
+description: 使用仅 data 属性和我们的 JavaScript 插件在点击时切换属性或类。适用于除 `id`、事件处理器、`style` 和接受 URL 的属性之外的任何属性。
+toc: true
+js: required
+---
+
+切换器是一个纯 JavaScript 组件，可用于避免编写小型或一次性的 JavaScript 片段来创建交互元素。无需编写自定义 JavaScript，使用 data 属性即可在 `click` 事件中切换属性值、更改类等。
+
+## 示例
+
+### 切换类
+
+通过为元素添加 `data-bs-toggle="toggler"` 属性，并为要切换的值添加 `data-bs-value` 属性，来切换元素的类。
+
+<Example code={`<div class="w-100 p-3 rounded border"
+       data-bs-toggle="toggler"
+       data-bs-value="fg-danger"
+       data-bs-attribute="class">
+    点击切换 \`fg-danger\`
+  </div>`} />
+
+### 移除现有
+
+如果元素已具有 `data-bs-value` 中指定的类，切换将移除它。再次点击会将其添加回来。
+
+<Example code={`<div class="w-100 p-3 rounded border bg-subtle-info"
+       data-bs-toggle="toggler"
+       data-bs-value="bg-subtle-info"
+       data-bs-attribute="class">
+    初始包含 \`bg-subtle-info\`。点击以移除它。
+  </div>`} />
+
+### 目标元素
+
+将 `data-bs-toggle` 与 `data-bs-target` 配合使用，以切换另一个元素的类。
+
+<Example class="d-flex gap-2 flex-column align-items-start" code={`<button class="btn-solid theme-primary" data-bs-toggle="toggler" data-bs-target="#togglerExample1">Toggle</button>
+
+  <div id="togglerExample1" class="w-100 p-3 rounded border" data-bs-value="bg-2" data-bs-attribute="class">
+    使用按钮更改 \`bg-2\`
+  </div>`} />
+
+### 多个元素
+
+将 `data-bs-toggle` 与 `data-bs-target` 中的类名选择器配合使用，以切换多个元素的类。
+
+<Example class="vstack gap-2" code={`<button class="btn-solid theme-primary align-self-start"
+          data-bs-toggle="toggler" data-bs-target=".togglerExampleClass1">Toggle</button>
+
+  <div class="w-100 p-3 rounded border togglerExampleClass1"
+       data-bs-value="bg-subtle-info"
+       data-bs-attribute="class">
+    使用按钮切换 \`bg-subtle-info\`
+  </div>
+
+  <div class="w-100 p-3 rounded border togglerExampleClass1"
+       data-bs-value="bg-subtle-warning"
+       data-bs-attribute="class">
+    使用按钮切换 \`bg-subtle-warning\`
+  </div>`} />
+
+### 切换属性
+
+通过将 `data-bs-toggle` 属性与 `data-bs-attribute` 和 `data-bs-value` 属性配合使用来切换属性。例如，切换 `hidden` 属性：
+
+<Example code={`<div class="w-100 p-3 rounded border"
+       data-bs-toggle="toggler"
+       data-bs-value="true"
+       data-bs-attribute="hidden">
+    点击切换 \`hidden\` 属性
+  </div>`} />
+
+你也可以用它来切换 `fieldset` 元素上的 `disabled` 属性，以禁用其中的所有控件。或者用属性实现你能想到的任何其他想法。
+
+### 被拒绝的属性
+
+切换器永远不会设置可以运行脚本或加载 URL 的属性，因为其选项来自 HTML 清理器通常会保留的 `data-bs-*` 属性。它对 `id`、`style`、任何事件处理器（`onclick`、`onmouseover` 以及其他所有 `on*` 属性）以及 URL 属性 `action`、`background`、`data`、`formaction`、`href`、`poster`、`src`、`srcdoc`、`srcset` 和 `xlink:href` 都不起作用。请切换类而不是 `style`。
+
+## 用法
+
+### 通过 data 属性
+
+为元素添加 `data-bs-toggle="toggler"` 即可自动启用。`data-bs-target` 是可选的，该属性接受一个 CSS 选择器以将切换器功能应用于目标。请务必在被切换元素的标记中添加 `data-bs-attribute` 和 `data-bs-value` 属性。
+
+<BsTable>
+| 属性 | 描述 |
+| --- | --- |
+| `data-bs-toggle="toggler"` | 在触发元素上初始化切换器。 |
+| `data-bs-target` | 可选，用于指定切换属性的元素的 CSS 选择器。 |
+| `data-bs-attribute` | 要切换的 HTML 属性名称（例如 `hidden`、`disabled`）。 |
+| `data-bs-value` | 属性“开启”时要设置的值（通常与“关闭”时的移除配对使用）。 |
+</BsTable>
+
+### 通过 JavaScript
+
+我们不建议以编程方式使用此组件，因为它的初衷是避免使用 JavaScript。不过，你可以手动启用：
+
+```js
+var togglerElementList = Array.prototype.slice.call(document.querySelectorAll('[data-bs-toggle="toggler"]'))
+var togglerList = togglerElementList.map(function (togglerEl) {
+  return new bootstrap.Toggler(togglerEl)
+})
+```
+
+### 依赖
+
+<JsDependencies component="toggler" />
+
+### 选项
+
+选项可以通过 data 属性或 JavaScript 传递。对于 data 属性，将选项名追加到 `data-bs-` 后，如 `data-bs-value="foo"`。
+
+<BsTable>
+| 名称 | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `attribute` | string | `class` | 每次点击时要切换的属性 |
+| `value` | string, number, boolean, null | null | 为给定属性切换的值，例如类名。未设置值时切换为空操作。 |
+</BsTable>
+
+### 方法
+
+你可以使用构造函数创建切换器实例，例如：
+
+```js
+var myToggler = document.getElementById('myToggler')
+var bsToggler = new bootstrap.Toggler(myToggler)
+```
+
+<BsTable>
+| 方法 | 描述 |
+| --- | --- |
+| `toggle` | 切换切换器元素所选的属性 |
+| `getInstance` | *静态* 方法，允许你获取与 DOM 元素关联的切换器实例 |
+| `getOrCreateInstance` | *静态* 方法，允许你获取与 DOM 元素关联的切换器实例，如果尚未初始化则创建一个新实例 |
+</BsTable>
+
+### 事件
+
+Bootstrap 的切换器类公开了一些用于接入切换器功能的事件。
+
+<BsTable>
+| 事件类型 | 描述 |
+| --- | --- |
+| `toggle.bs.toggler` | 在调用 `toggle` 实例方法时立即触发此事件。 |
+| `toggled.bs.toggler` | 当实例元素的属性已更改时触发此事件。 |
+</BsTable>
+
+```js
+var myToggler = document.getElementById('myToggler')
+myToggler.addEventListener('toggle.bs.toggler', function () {
+  // do something...
+})
+```

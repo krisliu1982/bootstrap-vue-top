@@ -1,0 +1,445 @@
+---
+title: 吐司
+description: 使用吐司向你的访客推送通知，这是一种轻量且易于自定义的提醒消息。
+toc: true
+css_layer: components
+js: required
+---
+
+吐司是轻量级通知，旨在模仿移动和桌面操作系统流行的推送通知。它们使用 Flex 布局构建，因此易于对齐和定位。
+
+## 概述
+
+使用吐司插件时需要注意的事项：
+
+- 出于性能原因，吐司需要自行选择启用，因此**你必须自己初始化它们**。
+- 如果你未指定 `autohide: false`，吐司会自动隐藏。
+
+<Callout name="info-prefersreducedmotion" />
+
+## 示例
+
+### 基础
+
+为了鼓励可扩展和可预测的吐司，我们推荐使用头部和主体。吐司头部使用 `display: flex`，借助我们的外边距和 Flex 布局工具类可以轻松对齐内容。
+
+吐司完全按你的需要灵活定制，所需标记非常少。至少，我们需要一个元素来包含你“吐司化”的内容，并强烈建议添加一个关闭按钮。
+
+<Example addStackblitzJs class="bg-1" code={`<div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <Placeholder width="20" height="20" background="#007aff" class="rounded me-2" text={false} title={false} />
+      <strong class="me-auto">Bootstrap</strong>
+      <small>11 mins ago</small>
+      <CloseButton dismiss="toast" />
+    </div>
+    <div class="toast-body">
+      你好，世界！这是一条吐司消息。
+    </div>
+  </div>`} />
+### 实际演示
+
+点击下面的按钮，显示一个默认隐藏的吐司（使用我们的工具类定位在右下角）。
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <Placeholder width="20" height="20" background="#007aff" class="rounded me-2" text={false} title={false} />
+      <strong class="me-auto">Bootstrap</strong>
+      <small>11 mins ago</small>
+      <CloseButton dismiss="toast" />
+    </div>
+    <div class="toast-body">
+      你好，世界！这是一条吐司消息。
+    </div>
+  </div>
+</div>
+
+<Example showMarkup={false} code={`
+<button type="button" class="btn-solid theme-primary" id="liveToastBtn">Show live toast</button>
+`} />
+
+```html
+<button type="button" class="btn-solid theme-primary" id="liveToastBtn">Show live toast</button>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <img src="..." class="rounded me-2" alt="...">
+      <strong class="me-auto">Bootstrap</strong>
+      <small>11 mins ago</small>
+      <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body">
+      你好，世界！这是一条吐司消息。
+    </div>
+  </div>
+</div>
+```
+
+我们使用以下 JavaScript 触发实际演示吐司：
+
+<JsDocs name="live-toast" file="site/src/assets/partials/snippets.js" />
+
+### 半透明
+
+吐司略微半透明，以融入其下方的背景。
+
+<Example addStackblitzJs class="bg-1" code={`<div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <Placeholder width="20" height="20" background="#007aff" class="rounded me-2" text={false} title={false} />
+      <strong class="me-auto">Bootstrap</strong>
+      <small class="fg-2">11 mins ago</small>
+      <CloseButton dismiss="toast" />
+    </div>
+    <div class="toast-body">
+      你好，世界！这是一条吐司消息。
+    </div>
+  </div>`} />
+
+添加 `.toast-translucent`，通过背景模糊和饱和度滤镜增强半透明效果。
+
+<Example addStackblitzJs class="bg-black" code={`<div class="toast toast-translucent" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <Placeholder width="20" height="20" background="#007aff" class="rounded me-2" text={false} title={false} />
+      <strong class="me-auto">Bootstrap</strong>
+      <small class="fg-2">11 mins ago</small>
+      <CloseButton dismiss="toast" />
+    </div>
+    <div class="toast-body">
+      你好，世界！这是一条半透明吐司消息。
+    </div>
+  </div>`} />
+
+### 堆叠
+
+你可以通过将吐司包裹在吐司容器中来堆叠它们，这会在垂直方向增加一些间距。
+
+<Example addStackblitzJs code={`<div class="toast-container position-static">
+    <div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header">
+        <Placeholder width="20" height="20" background="#007aff" class="rounded me-2" text={false} title={false} />
+        <strong class="me-auto">Bootstrap</strong>
+        <small class="fg-2">just now</small>
+        <CloseButton dismiss="toast" />
+      </div>
+      <div class="toast-body">
+        See? Just like this.
+      </div>
+    </div>
+
+    <div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header">
+        <Placeholder width="20" height="20" background="#007aff" class="rounded me-2" text={false} title={false} />
+        <strong class="me-auto">Bootstrap</strong>
+        <small class="fg-2">2 seconds ago</small>
+        <CloseButton dismiss="toast" />
+      </div>
+      <div class="toast-body">
+        注意，吐司会自动堆叠
+      </div>
+    </div>
+  </div>`} />
+
+### 深色吐司
+
+为 `.toast` 元素添加 `data-bs-theme="dark"` 属性，将吐司设置为深色模式。
+
+<Example addStackblitzJs class="vstack gap-3" code={`<div class="toast" data-bs-theme="dark" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <Placeholder width="20" height="20" background="#007aff" class="rounded me-2" text={false} title={false} />
+      <strong class="me-auto">Bootstrap</strong>
+      <small class="opacity-60">2 seconds ago</small>
+      <CloseButton dismiss="toast" />
+    </div>
+    <div class="toast-body">
+      此吐司默认处于深色模式。
+      <div class="hstack gap-2 mt-2">
+        <button type="button" class="btn-solid theme-primary btn-sm">采取操作</button>
+        <button type="button" class="btn-solid theme-secondary btn-sm" data-bs-dismiss="toast">Close</button>
+      </div>
+    </div>
+  </div>`} />
+
+### 变体
+
+吐司可以使用我们的[主题颜色工具类]([[docsref:/customize/theme]])进行主题化。可应用于整个吐司或吐司内的各个元素。
+
+<Example addStackblitzJs class="vstack gap-3" code={`<div class="toast theme-primary" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <Placeholder width="20" height="20" background="#007aff" class="rounded me-2" text={false} title={false} />
+      <strong class="me-auto">Bootstrap</strong>
+      <small class="opacity-60">2 seconds ago</small>
+      <CloseButton dismiss="toast" />
+    </div>
+    <div class="toast-body">
+      此吐司是主色调主题的吐司。
+      <div class="hstack gap-2 mt-2">
+        <button type="button" class="btn-solid btn-sm">采取操作</button>
+        <button type="button" class="btn-solid theme-secondary btn-sm" data-bs-dismiss="toast">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast theme-accent" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <Placeholder width="20" height="20" background="#007aff" class="rounded me-2" text={false} title={false} />
+      <strong class="me-auto">Bootstrap</strong>
+      <small class="opacity-60">2 seconds ago</small>
+      <CloseButton dismiss="toast" />
+    </div>
+    <div class="toast-body">
+      此吐司是强调色主题的吐司。
+      <div class="hstack gap-2 mt-2">
+        <button type="button" class="btn-solid btn-sm">采取操作</button>
+        <button type="button" class="btn-solid theme-secondary btn-sm" data-bs-dismiss="toast">关闭</button>
+      </div>
+    </div>
+  </div>`} />
+
+### 自定义内容
+
+通过移除子组件、使用[工具类]([[docsref:/utilities/api]])调整它们或添加你自己的标记来自定义吐司。这里我们通过移除默认的 `.toast-header`、从 [Bootstrap Icons]([[config:icons]])添加自定义隐藏图标，以及使用一些 [Flex 布局工具类]([[docsref:/utilities/flex]])调整布局，创建了一个更简单的吐司。
+
+<Example addStackblitzJs code={`<div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex justify-content-between">
+      <div class="toast-body">
+        你好，世界！这是一条吐司消息。
+      </div>
+      <CloseButton dismiss="toast" class="me-3 m-auto" />
+    </div>
+  </div>`} />
+
+或者，你也可以向吐司添加额外的控件和组件。
+
+<Example addStackblitzJs code={`<div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-body">
+      这是一条自定义吐司消息，包含水平线和按钮等额外内容。
+      <hr class="my-3" />
+      <div class="hstack gap-2">
+        <button type="button" class="btn-solid theme-primary btn-sm">采取操作</button>
+        <button type="button" class="btn-solid theme-secondary btn-sm" data-bs-dismiss="toast">关闭</button>
+      </div>
+    </div>
+  </div>`} />
+
+### 即时
+
+默认情况下，吐司会淡入淡出。要禁用动画，请为吐司添加 `.toast-instant`。随后 `show` 和 `hide` 方法会立即完成，因此 `shown.bs.toast` 和 `hidden.bs.toast` 会立即触发。
+
+<Example addStackblitzJs class="bg-1" code={`<div class="toast toast-instant" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <Placeholder width="20" height="20" background="#007aff" class="rounded me-2" text={false} title={false} />
+      <strong class="me-auto">Bootstrap</strong>
+      <small>11 mins ago</small>
+      <CloseButton dismiss="toast" />
+    </div>
+    <div class="toast-body">
+      此吐司会立即出现并消失。
+    </div>
+  </div>`} />
+
+## 定位
+
+根据需要，使用自定义 CSS 放置吐司。右上角常用于通知，顶部中间也是如此。如果你一次只显示一个吐司，可以将定位样式直接放在 `.toast` 上。
+
+<Example addStackblitzJs code={`<form>
+    <div class="mb-3">
+      <label for="selectToastPlacement">Toast placement</label>
+      <select class="form-control mt-2" id="selectToastPlacement">
+        <option value="" selected disabled>Select a position...</option>
+        <option value="top-0 start-0">Top left</option>
+        <option value="top-0 start-50 translate-middle-x">Top center</option>
+        <option value="top-0 end-0">Top right</option>
+        <option value="top-50 start-0 translate-middle-y">Middle left</option>
+        <option value="top-50 start-50 translate-middle">Middle center</option>
+        <option value="top-50 end-0 translate-middle-y">Middle right</option>
+        <option value="bottom-0 start-0">Bottom left</option>
+        <option value="bottom-0 start-50 translate-middle-x">Bottom center</option>
+        <option value="bottom-0 end-0">Bottom right</option>
+      </select>
+    </div>
+  </form>
+  <div aria-live="polite" aria-atomic="true" class="bg-1 position-relative bd-example-toasts rounded-3">
+    <div class="toast-container p-3" id="toastPlacement">
+      <div class="toast">
+        <div class="toast-header">
+          <Placeholder width="20" height="20" background="#007aff" class="rounded me-2" text={false} title={false} />
+          <strong class="me-auto">Bootstrap</strong>
+          <small>11 mins ago</small>
+        </div>
+        <div class="toast-body">
+          你好，世界！这是一条吐司消息。
+        </div>
+      </div>
+    </div>
+  </div>`} />
+
+对于生成更多通知的系统，考虑使用包裹元素，以便它们可以轻松堆叠。
+
+<Example addStackblitzJs class="bd-example-toasts p-0" code={`<div aria-live="polite" aria-atomic="true" class="position-relative">
+    <!-- Position it: -->
+    <!-- - \`.toast-container\` for spacing between toasts -->
+    <!-- - \`top-0\` & \`end-0\` to position the toasts in the upper right corner -->
+    <!-- - \`.p-3\` to prevent the toasts from sticking to the edge of the container  -->
+    <div class="toast-container top-0 end-0 p-3">
+
+      <!-- Then put toasts within -->
+      <div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+          <Placeholder width="20" height="20" background="#007aff" class="rounded me-2" text={false} title={false} />
+          <strong class="me-auto">Bootstrap</strong>
+          <small class="fg-2">just now</small>
+          <CloseButton dismiss="toast" />
+        </div>
+        <div class="toast-body">
+          See? Just like this.
+        </div>
+      </div>
+
+      <div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+          <Placeholder width="20" height="20" background="#007aff" class="rounded me-2" text={false} title={false} />
+          <strong class="me-auto">Bootstrap</strong>
+          <small class="fg-2">2 seconds ago</small>
+          <CloseButton dismiss="toast" />
+        </div>
+        <div class="toast-body">
+          注意，吐司会自动堆叠
+        </div>
+      </div>
+    </div>
+  </div>`} />
+
+你还可以使用 Flex 布局工具类来水平或垂直对齐吐司。
+
+<Example addStackblitzJs class="bd-example-toasts d-flex" code={`<!-- Flexbox container for aligning the toasts -->
+  <div aria-live="polite" aria-atomic="true" class="d-flex justify-content-center align-items-center w-100">
+
+    <!-- Then put toasts within -->
+    <div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header">
+        <Placeholder width="20" height="20" background="#007aff" class="rounded me-2" text={false} title={false} />
+        <strong class="me-auto">Bootstrap</strong>
+        <small>11 mins ago</small>
+        <CloseButton dismiss="toast" />
+      </div>
+      <div class="toast-body">
+        你好，世界！这是一条吐司消息。
+      </div>
+    </div>
+  </div>`} />
+
+### 抽屉和对话框
+
+模态[抽屉]([[docsref:/components/drawer]])和[对话框]([[docsref:/components/dialog]])渲染在浏览器的顶层。请将吐司容器及其吐司放在打开的抽屉或对话框内。提高吐司的 z-index 无法使页面级吐司显示在其上方。请参阅[对话框浮层示例]([[docsref:/components/dialog#overlays]])。
+
+## 可访问性
+
+吐司旨在作为对访客或用户的小型打断，因此为帮助屏幕阅读器和类似辅助技术用户，你应将吐司包裹在 [`aria-live` 区域](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Live_Regions)中。实时区域的更改（例如注入/更新吐司组件）会自动由屏幕阅读器播报，无需移动用户焦点或以其他方式打断用户。此外，包含 `aria-atomic="true"` 以确保整个吐司始终作为单个（原子）单元播报，而不是仅播报更改的内容（如果你只更新吐司内容的一部分，或在稍后的时间点显示相同的吐司内容，这可能导致问题）。如果所需信息对流程很重要，例如表单中的错误列表，请使用[提示组件]([[docsref:/components/alerts]])而不是吐司。
+
+请注意，实时区域需要在生成或更新吐司*之前*存在于标记中。如果你同时动态生成两者并将它们注入页面，辅助技术通常不会播报它们。
+
+你还需要根据内容调整 `role` 和 `aria-live` 级别。如果是错误等重要消息，请使用 `role="alert" aria-live="assertive"`，否则使用 `role="status" aria-live="polite"` 属性。
+
+随着你显示的内容变化，请务必更新 [`delay` 超时](#options)，以便用户有足够时间阅读吐司。
+
+```html
+<div class="toast" role="alert" aria-live="polite" aria-atomic="true" data-bs-delay="10000">
+  <div role="alert" aria-live="assertive" aria-atomic="true">...</div>
+</div>
+```
+
+使用 `autohide: false` 时，你必须添加关闭按钮以允许用户关闭吐司。
+
+<Example addStackblitzJs code={`<div role="alert" aria-live="assertive" aria-atomic="true" class="toast" data-bs-autohide="false">
+    <div class="toast-header">
+      <Placeholder width="20" height="20" background="#007aff" class="rounded me-2" text={false} title={false} />
+      <strong class="me-auto">Bootstrap</strong>
+      <small>11 mins ago</small>
+      <CloseButton dismiss="toast" />
+    </div>
+    <div class="toast-body">
+      你好，世界！这是一条吐司消息。
+    </div>
+  </div>`} />
+
+虽然在吐司中技术上是可行的添加可聚焦/可操作的控件（例如额外的按钮或链接），但你应避免为自动隐藏的吐司这样做。即使你为吐司设置了很长的 [`delay` 超时](#options)，键盘和辅助技术用户也可能难以及时到达吐司以采取操作（因为吐司显示时不会获得焦点）。如果你确实必须有更多控件，我们建议使用 `autohide: false` 的吐司。
+
+## CSS
+
+### 变量
+
+<CSSVariables component="Toasts" className="toast" />
+
+<ScssDocs name="toast-tokens" file="scss/_toasts.scss" />
+
+## 用法
+
+通过 JavaScript 初始化吐司：
+
+```js
+const toastElList = document.querySelectorAll('.toast')
+const toastList = [...toastElList].map(toastEl => new bootstrap.Toast(toastEl, option))
+```
+
+### 通过 data 属性
+
+<BsTable>
+| 属性 | 描述 |
+| --- | --- |
+| `data-bs-dismiss="toast"` | 在关闭控件上，激活时关闭吐司。 |
+| `data-bs-autohide` | 吐司是否在延迟后自动隐藏。 |
+| `data-bs-delay` | 隐藏前的毫秒数（启用自动隐藏时）。 |
+</BsTable>
+
+### 触发器
+
+<JsDismiss name="toast" />
+
+### 依赖
+
+<JsDependencies component="toast" />
+
+### 选项
+
+<JsDataAttributes />
+
+<BsTable>
+| 名称 | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `autohide` | boolean | `true` | 延迟后自动隐藏吐司。 |
+| `delay` | number | `5000` | 隐藏吐司前的延迟毫秒数。 |
+</BsTable>
+
+### 方法
+
+<Callout name="info-promise-methods" />
+
+<BsTable>
+| 方法 | 描述 |
+| --- | --- |
+| `dispose` | 隐藏元素的吐司。你的吐司将保留在 DOM 中但不再显示。 |
+| `getInstance` | *静态* 方法，允许你获取与 DOM 元素关联的吐司实例。<br/>例如：`const myToastEl = document.getElementById('myToastEl')` `const myToast = bootstrap.Toast.getInstance(myToastEl)` 返回一个 Bootstrap 吐司实例。 |
+| `getOrCreateInstance` | *静态* 方法，允许你获取与 DOM 元素关联的吐司实例，如果尚未初始化则创建一个新实例。<br/>`const myToastEl = document.getElementById('myToastEl')` `const myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)` 返回一个 Bootstrap 吐司实例。 |
+| `hide` | 隐藏元素的吐司。**返回一个 promise，在吐司隐藏后解析**（即在 `hidden.bs.toast` 事件触发后）。如果你将 `autohide` 设为 `false`，则必须手动调用此方法。 |
+| `isShown` | 根据吐司的可见状态返回布尔值。 |
+| `show` | 显示元素的吐司。**返回一个 promise，在吐司显示后解析**（即在 `shown.bs.toast` 事件触发后）。你必须手动调用此方法，否则你的吐司不会显示。 |
+</BsTable>
+
+### 事件
+
+<BsTable>
+| 事件 | 描述 |
+| --- | --- |
+| `hide.bs.toast` | 在调用 `hide` 实例方法时立即触发此事件。 |
+| `hidden.bs.toast` | 当吐司完成对用户的隐藏后触发此事件。 |
+| `show.bs.toast` | 在调用 `show` 实例方法时立即触发此事件。 |
+| `shown.bs.toast` | 当吐司已对用户可见时触发此事件。 |
+</BsTable>
+
+```js
+const myToastEl = document.getElementById('myToast')
+myToastEl.addEventListener('hidden.bs.toast', () => {
+  // do something...
+})
+```

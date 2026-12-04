@@ -1,0 +1,65 @@
+---
+title: 自定义
+description: 了解 Bootstrap 的颜色如何为我们的设计系统主题提供动力。使用 Sass、大量全局选项以及丰富的全局和组件专用 CSS 变量来自定义和扩展 Bootstrap。
+toc: false
+aliases:
+ - "/docs/[[config:docs_version]]/customize/"
+ - "/docs/customize/"
+ - "/customize/"
+sections:
+  - title: Sass
+    description: 利用我们的 Sass 源文件来使用变量、映射、混入和函数。
+  - title: Options
+    description: 使用内置变量自定义 Bootstrap，轻松切换全局 CSS 偏好。
+  - title: Color
+    description: Bootstrap 的颜色系统中包含 14 种颜色的 11 个色阶，可用于为我们的主题提供动力。
+  - title: Theme
+    description: 语义颜色、排版、设置以及更多可自定义以契合你品牌的内容。
+  - title: Color modes
+    description: 构建浅色模式、深色模式或两者兼有。
+  - title: Components
+    description: 了解我们如何以响应式方式并使用基础类和修饰类来构建几乎所有组件。
+  - title: CSS variables
+    description: 使用 Bootstrap 的 CSS 自定义属性进行快速且前瞻性的设计和开发。
+  - title: Optimize
+    description: 保持你的项目精简、响应迅速且易于维护，以便你能提供最佳体验。
+---
+
+## 概述
+
+有多种方式可以自定义 Bootstrap。你的最佳路径可能取决于你的项目、构建工具的复杂性、你使用的 Bootstrap 版本、浏览器支持等。
+
+我们推荐的两种方法是：
+
+1. [通过包管理器]([[docsref:/getting-started/install]])使用 Bootstrap，以便你可以使用和扩展我们的源文件。
+2. 使用 Bootstrap 编译后的分发文件或 [jsDelivr]([[docsref:/getting-started/install#cdn]])，以便你可以在 Bootstrap 样式之上添加或覆盖。
+
+虽然我们无法在此详细介绍如何使用每个包管理器，但我们可以提供一些关于[将 Bootstrap 与你自己的 Sass 编译器一起使用]([[docsref:/customize/sass]])的指导。
+
+对于想使用分发文件的人，请查看[入门页面]([[docsref:/guides/quickstart]])，了解如何包含这些文件以及示例 HTML 页面。然后，查阅你想要使用的布局、组件和行为的文档。
+
+当你逐渐熟悉 Bootstrap 时，请继续探索本节，了解更多关于如何使用我们的全局选项、使用和更改我们的颜色系统、我们如何构建组件、如何使用我们不断增加的 CSS 自定义属性列表，以及在使用 Bootstrap 构建时如何优化代码的详细信息。
+
+## Sass 与 CSS
+
+当 Bootstrap 5 首次引入 CSS 变量时，Sass 与 CSS 变量的设置有些令人困惑且有一定限制。因此，Sass 和 CSS 变量之间的关系非常不清晰。在 Bootstrap 6 中，我们澄清了这一点——以下是两者如何交互。
+
+- 在高层次上，Sass 是一种管理[全局配置选项]([[docsref:/customize/options]])并为我们工具类、组件、排版、自定义属性（即 CSS 变量）等生成 CSS 的方式。
+- 我们将 CSS 变量视为用户的**一等自定义层**。
+- 几乎所有组件都有 Sass 变量可用——例如用于复选框的新 `$check-*` 变量。这些 Sass 变量随后被相关选择器上的 CSS 变量使用（例如 `.check` 中的 `--bs-check-bg: #{$check-bg}`），并通过各种属性应用。
+- CSS 变量根据上下文从 Sass 变量或 CSS 变量获取其值。
+- Sass 也帮助我们生成 CSS 变量。想想主题和配置值，但在各组件中，Sass 都在使用 CSS 变量。这为你提供了两条更清晰的自定义途径。
+
+考虑到这一点，你可以通过 CSS 或 Sass 自定义 Bootstrap 6，得益于全新设计的颜色系统和主题配置，两者都比以往更加容易。
+
+## CSP 和内嵌 SVG
+
+若干 Bootstrap 组件在我们的 CSS 中包含内嵌 SVG，以便跨浏览器和设备一致且轻松地为组件设置样式。**对于具有更严格 <abbr title="Content Security Policy">CSP</abbr> 配置的组织**，我们记录了所有内嵌 SVG 的实例（所有这些都通过 `background-image` 应用），以便你可以更彻底地审查你的选项。
+
+- [手风琴]([[docsref:/components/accordion]])
+- [轮播控件]([[docsref:/components/carousel#with-controls]])
+- [关闭按钮]([[docsref:/components/close-button]])（用于提示和模态框）
+- [表单验证图标]([[docsref:/forms/validation#server-side]])
+- [导航栏切换按钮]([[docsref:/components/navbar#responsive-behaviors]])
+
+基于[社区讨论](https://github.com/twbs/bootstrap/issues/25394)，在你自己的代码库中解决此问题的一些选项包括[将 URL 替换为本地托管的资源]([[docsref:/guides/webpack#extracting-svg-files]])、移除图片并使用内联图片（并非所有组件都可行），以及修改你的 CSP。我们建议谨慎审查你自己的安全策略，并在必要时决定最佳的前进路径。

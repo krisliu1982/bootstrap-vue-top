@@ -1,0 +1,163 @@
+---
+title: 颜色
+description: Bootstrap 由一套丰富的颜色系统支持，为我们的全新主题、组件和颜色模式提供动力。这使任何项目都能进行更全面的自定义和扩展。
+toc: true
+---
+
+import { getData } from '@libs/data'
+import { getSequence } from '@libs/utils'
+
+export const additionalColors = [
+  'white',
+  'black',
+]
+
+## 颜色
+
+Bootstrap 的新颜色系统中有 16 种颜色的 13 个色阶，这意味着在使用 Bootstrap 时我们有 208 种颜色可供使用。
+
+所有 Bootstrap 颜色都以 Sass 变量和 `scss/_config.scss` 文件中的 Sass 映射形式提供。为避免文件大小增加，我们不为每个变量创建文本或背景颜色类。相反，我们为[主题调色板]([[docsref:/customize/theme]])选择了这些颜色的一个子集。
+
+自定义颜色时请务必监控对比度。如下所示，我们为主要颜色各添加了三个对比度——一个用于色板当前的颜色，一个用于与白色对比，一个用于与黑色对比。
+
+<div class="grid bd-colors-grid">
+  {getData('colors').map((color) => {
+     return (
+       <div class="d-contents grid-cols-fill">
+         <h5 class="d-block text-capitalize grid-cols-fill">{color.name.replace('-', ' ')}</h5>
+
+         {["025", "050", ...getSequence(100, 900, 100), 950, 975].map((value) => {
+           return (
+             <div class="mb-3 font-monospace small">
+               <Swatch bg={`${color.name}-${value}`} size="medium" />
+               <div class="text-center fg-3">{value}</div>
+             </div>
+           )
+         })}
+       </div>
+     )
+   })}
+
+   <div class="d-contents grid-cols-fill">
+    <h5 class="d-block text-capitalize grid-cols-fill">Additional</h5>
+    {additionalColors.map((color) => {
+      return (
+        <div class="mb-3 font-monospace small">
+          <Swatch bg={`${color}`} size="medium" />
+          <div class="text-center fg-3">{color}</div>
+        </div>
+      )
+    })}
+   </div>
+</div>
+
+## 工作原理
+
+Bootstrap 从一系列 Sass 变量和 `scss/_colors.scss` 中名为 `$colors` 的 Sass 映射生成颜色。这些是我们的基础颜色——blue、indigo、violet 等——用于生成你上面看到的每种颜色的浅色调和深色调。你可以通过向 `$colors` 映射添加或移除颜色来自定义这些颜色。
+
+### 默认颜色
+
+以下是我们的默认颜色列表。颜色在 Bootstrap 中的独特之处在于它们默认仍然是 Sass 变量。此外，它们采用 `oklch()` 格式，这是一种旨在感知均匀的现代色彩空间。
+
+<ScssDocs name="colors-list" file="scss/_colors.scss" />
+
+上述颜色随后被转换为名为 `$colors` 的 Sass 映射。
+
+<ScssDocs name="colors-map" file="scss/_colors.scss" />
+
+### 颜色混合
+
+如前所述，我们使用 `color-mix()` 函数生成每种颜色的较浅（浅色调）和较深（深色调）版本。这使我们能够快速轻松地生成完整的颜色比例。
+
+浅色调和深色调的停靠点、`color-mix()` 色彩空间以及混合颜色均可自定义。
+
+<ScssDocs name="color-mix-options" file="scss/_colors.scss" />
+
+这些选项和 `$colors` 映射用于生成 `$color-tokens` 映射，该映射作为 `:root` 上的 CSS 自定义属性输出。
+
+<ScssDocs name="color-tokens" file="scss/_colors.scss" />
+
+在实践中，由此输出的 CSS 变量如下所示：
+
+```scss
+// Example generated custom properties from _colors.scss
+--bs-blue-025: color-mix(in lab, var(--bs-white) 94%, oklch(60% 0.24 240));
+--bs-blue-050: color-mix(in lab, var(--bs-white) 90%, oklch(60% 0.24 240));
+--bs-blue-100: color-mix(in lab, var(--bs-white) 80%, oklch(60% 0.24 240));
+// ...
+--bs-blue-500: oklch(60% 0.24 240);
+// ...
+--bs-blue-900: color-mix(in lab, var(--bs-black) 64%, oklch(60% 0.24 240));
+--bs-blue-975: color-mix(in lab, var(--bs-black) 88%, oklch(60% 0.24 240));
+```
+
+<Callout type="info">
+我们使用 CSS 变量 `var(--bs-white)` 和 `var(--bs-black)` 来防止 LightningCSS 将实时混合转换为静态的 `lab()` 值。遗憾的是，此功能目前在 LightningCSS 中无法禁用。
+</Callout>
+
+## 自定义
+
+你可以通过向 `$colors` 映射添加或移除颜色来自定义颜色。你还可以自定义浅色调和深色调的停靠点、`color-mix()` 色彩空间以及混合颜色。假设你想添加另一种蓝灰色，比如 slate。
+
+1. 在 `oklch()` 格式中为新颜色创建一个新的 Sass 变量。
+2. 将新颜色添加到 `$colors` 映射。
+3. 重新编译 Sass 源文件以生成新颜色。
+
+具体做法如下：
+
+```scss
+$slate: oklch(55% 0.07 260);
+
+@use "bootstrap" as * with (
+  $colors: (
+    "slate": $slate,
+  ),
+);
+```
+
+要移除颜色，将值设置为 `null`。
+
+```scss
+@use "bootstrap" as * with (
+  $colors: (
+    "pewter": null,
+  ),
+);
+```
+
+## 从颜色到主题
+
+上面的 `--bs-{color}-{stop}` tokens 是原始调色板。它们本身并不设置组件样式——Bootstrap 将选定的子集输入到**主题层**，在那里它们被分配语义角色（背景、前景、边框等），并作为组件读取的 `.theme-*` 类公开。
+
+完整的管道如下所示：
+
+1. **`$colors`**（`scss/_colors.scss`）定义基础色相并生成 `--bs-{color}-{stop}` tokens（例如 `--bs-blue-500`）。
+2. **`$theme-colors`**（`scss/_theme.scss`）将语义名称（`primary`、`success`、`danger` 等）一次一个角色地（`base`、`fg`、`bg`、`bg-subtle`、`border`、`contrast` 等）映射到这些 tokens，大多数被包裹在 `light-dark()` 中，以便它们适应颜色模式。
+3. 这些角色被输出为 **`--bs-{name}-{role}`** tokens（例如 `--bs-primary-bg`）。
+4. **`.theme-{name}`** 类将它们重新映射到通用的 **`--bs-theme-{role}`** tokens（例如 `.theme-primary` 设置 `--bs-theme-bg: var(--bs-primary-bg)`）。
+5. **组件**读取 `--bs-theme-*` tokens，因此单个 `.theme-primary` 类即可为任何主题感知组件重新设置样式。
+
+主题层——语义 tokens、`.theme-*` 类、层颜色和颜色模式——在[主题页面]([[docsref:/customize/theme]])中有完整文档。本页其余部分停留在基础颜色层。
+
+## 生成工具类
+
+Bootstrap 不会为每个调色板 token 提供 `color` 和 `background-color` 工具类——那会增加大量很少使用的 CSS。如果你需要几个特定色阶作为工具类，请通过[工具类 API]([[docsref:/utilities/api]])添加一个工具类组。在导入 `utilities` 时配置 `$utilities` 映射，然后加载 `utilities/api` 以输出 CSS。每个值指向一个生成的颜色 token（`--bs-{color}-{stop}`）：
+
+```scss
+@use "../node_modules/bootstrap/scss/utilities" with (
+  $utilities: (
+    "fg-palette": (
+      property: color,
+      class: fg,
+      values: (
+        "purple-300": var(--bs-purple-300),
+        "purple-500": var(--bs-purple-500),
+        "purple-700": var(--bs-purple-700),
+      ),
+    ),
+  )
+);
+@use "../node_modules/bootstrap/scss/utilities/api";
+```
+
+这会添加 `.fg-purple-300`、`.fg-purple-500` 和 `.fg-purple-700`。Bootstrap 会将你的条目合并到默认 `$utilities` 映射之上，因此内置工具类保持不变。列出你需要的任意多个色阶，并设置 `property: background-color` 和 `class: bg` 来生成背景。（颜色 tokens 本身来自你的主 Bootstrap 导入；此片段仅输出额外的工具类。）

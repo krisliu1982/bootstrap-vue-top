@@ -1,0 +1,106 @@
+---
+title: 背景
+description: 通过 `background-color` 传达含义，并使用渐变添加装饰。
+toc: true
+mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/background-color
+utility:
+  - bg-color
+  - bg-color-muted
+  - bg-color-subtle
+  - bg-opacity
+  - gradient
+---
+
+import { getData } from '@libs/data'
+
+<Details name="warning-color-assistive-technologies" />
+
+## 颜色
+
+使用基于主题色构建的 `.bg-{color}`、`.bg-muted-{color}` 和 `.bg-subtle-{color}` 工具类更改 `background-color`。所有这些背景色工具类都会将 `background-color` 属性设置为一个局部 CSS 变量 `--bs-bg`，其值为主题色。根颜色 tokens 还使用 `light-dark()`，以确保在浅色和深色两种颜色模式下都具有足够的对比度。
+
+例如，`.bg-primary` 将 `--bs-bg` 变量设置为 `var(--bs-primary-bg)`：
+
+```css
+.bg-primary {
+  --bs-bg: var(--bs-primary-bg);
+  background-color: var(--bs-bg);
+}
+```
+
+这种方法还使我们能够通过 `.bg-opacity-{n}` 工具类轻松支持半透明效果，因为我们可以将 `color-mix()` 与该 CSS 变量结合使用来生成合适的颜色。详情请参阅[不透明度部分](#opacity)。
+
+<Example code={[
+  ...getData('theme-colors').map((themeColor) => `<div class="p-3 mb-2 bg-${themeColor.name} fg-contrast-${themeColor.name}">.bg-${themeColor.name}</div>
+<div class="p-3 mb-2 bg-muted-${themeColor.name} fg-${themeColor.name}">.bg-muted-${themeColor.name}</div>
+<div class="p-3 mb-2 bg-subtle-${themeColor.name} fg-${themeColor.name}">.bg-subtle-${themeColor.name}</div>`),
+  `<div class="p-3 mb-2 bg-body fg-body">.bg-body</div>
+<div class="p-3 mb-2 bg-1">.bg-1</div>
+<div class="p-3 mb-2 bg-2">.bg-2</div>
+<div class="p-3 mb-2 bg-3">.bg-3</div>
+<div class="p-3 mb-2 bg-4">.bg-4</div>
+<div class="p-3 mb-2 bg-black fg-white">.bg-black</div>
+<div class="p-3 mb-2 bg-white fg-black">.bg-white</div>
+<div class="p-3 mb-2 bg-transparent fg-body">.bg-transparent</div>`
+]} />
+
+## 背景渐变
+
+通过添加 `.bg-gradient` 类，会将一个线性渐变作为背景图像添加到背景中。此渐变以半透明白色开始，并向下逐渐淡出。
+
+需要在你自定义的 CSS 中使用渐变？只需添加 `background-image: var(--bs-gradient);`。
+
+<Example class="d-flex flex-column gap-2" code={[
+  ...getData('theme-colors').map((themeColor) => `<div class="p-3 bg-${themeColor.name} bg-gradient fg-contrast-${themeColor.name}">.bg-${themeColor.name}.bg-gradient</div>`),
+  `<div class="p-3 bg-black bg-gradient fg-white">.bg-black.bg-gradient</div>`
+]} />
+
+## 不透明度
+
+使用任何 `.bg-opacity-{n}` 工具类更改背景色的不透明度，它们使用 `color-mix()` 将背景色与 `transparent` 混合。
+
+<Example class="d-flex flex-column gap-2" code={`<div class="bg-success p-2">This is default success background</div>
+<div class="bg-success p-2 bg-opacity-90">This is 90% opacity success background</div>
+<div class="bg-success p-2 bg-opacity-80">This is 80% opacity success background</div>
+<div class="bg-success p-2 bg-opacity-70">This is 70% opacity success background</div>
+<div class="bg-success p-2 bg-opacity-60">This is 60% opacity success background</div>
+<div class="bg-success p-2 bg-opacity-50">This is 50% opacity success background</div>
+<div class="bg-success p-2 bg-opacity-40">This is 40% opacity success background</div>
+<div class="bg-success p-2 bg-opacity-30">This is 30% opacity success background</div>
+<div class="bg-success p-2 bg-opacity-20">This is 20% opacity success background</div>
+<div class="bg-success p-2 bg-opacity-10">This is 10% opacity success background</div>`} />
+
+同样的方法也可以应用于微弱和柔和背景色。
+
+<Example class="d-flex flex-column gap-2" code={`<div class="bg-subtle-success p-2">This is subtle success background</div>
+<div class="bg-muted-success bg-opacity-40 p-2">This is 40% success background</div>
+<div class="bg-muted-success bg-opacity-20 p-2">This is 20% success background</div>
+`} />
+
+## CSS
+
+除了以下 Sass 功能之外，也请考虑阅读我们内置的[CSS 自定义属性]([[docsref:/getting-started/css-variables]])（又称 CSS 变量），了解颜色等更多内容。
+
+### Sass 变量
+
+大多数 `background-color` 工具类由我们的主题色生成，这些主题色从我们的通用颜色调色板变量重新赋值。灰度颜色也可用，但只有一部分用于生成任何工具类。有关我们的基础颜色变量和 map，请参阅[颜色]([[docsref:/customize/color]])文档。
+
+<ScssDocs name="variable-gradient" file="scss/_config.scss" />
+
+### Sass map
+
+然后将主题色放入一个 Sass map 中，以便我们遍历它们来生成工具类、组件修饰符等。有关完整的 `$theme-colors` Sass map，请参阅[主题]([[docsref:/customize/theme]])文档。
+
+### Sass mixin
+
+**我们没有使用 mixin 来生成背景工具类**，但确实提供了一些额外的 mixin，用于你可能想要创建自己的渐变的其他情况。
+
+<ScssDocs name="gradient-bg-mixin" file="scss/mixins/_gradients.scss" />
+
+<ScssDocs name="gradient-mixins" file="scss/mixins/_gradients.scss" />
+
+### Sass 工具类 API
+
+背景工具类在我们的工具类 API 中声明，位于 `scss/_utilities.scss`。[了解如何使用工具类 API。]([[docsref:/utilities/api#using-the-api]])
+
+<ScssDocs name="utils-bg-color" file="scss/_utilities.scss" />

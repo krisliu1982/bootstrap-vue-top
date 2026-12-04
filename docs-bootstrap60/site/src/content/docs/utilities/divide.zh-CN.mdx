@@ -1,0 +1,78 @@
+---
+title: 分隔线
+description: 使用边框在元素的直接子元素之间分隔内容。支持具有响应式变体的水平和垂直分隔线。
+toc: true
+mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/border
+utility:
+  - divide-x
+  - divide-y
+---
+
+import { getData } from '@libs/data'
+
+## 示例
+
+无需为各个子元素添加边框类，而是在父元素上使用 `.divide-x` 或 `.divide-y`。
+
+<Example class="d-flex align-items-center justify-content-center text-center" code={`
+  <div class="d-flex divide-x">
+    <div class="px-3 py-2">Item 1</div>
+    <div class="px-3 py-2">Item 2</div>
+    <div class="px-3 py-2">Item 3</div>
+  </div>`} />
+
+为分隔线工具类生成的选择器被包裹在 `:where()` 中以实现零优先级，使其易于通过额外的工具类或自定义 CSS 覆盖。
+
+## 水平
+
+使用 `.divide-x` 在水平排列的子元素之间添加垂直边框线：
+
+<Example class="d-flex align-items-center justify-content-center text-center" code={`
+  <div class="d-flex divide-x rounded-3 border">
+    <div class="px-4 py-3">One</div>
+    <div class="px-4 py-3">Two</div>
+    <div class="px-4 py-3">Three</div>
+  </div>`} />
+
+## 垂直
+
+使用 `.divide-y` 在垂直堆叠的子元素之间添加水平边框线：
+
+<Example class="d-flex align-items-center justify-content-center text-center" code={`
+  <div class="divide-y rounded-3 border d-inline-block">
+    <div class="px-4 py-3">One</div>
+    <div class="px-4 py-3">Two</div>
+    <div class="px-4 py-3">Three</div>
+  </div>`} />
+
+### 移除分隔线
+
+使用 `.divide-x-0` 或 `.divide-y-0` 移除分隔线，这在特定断点处尤其有用：
+
+```html
+<div class="divide-y divide-y-md-0 divide-x-md">
+  ...
+</div>
+```
+
+### 工作原理
+
+分隔线工具类通过选择器 `:where(.divide-y > :not(:first-child))` 为除第一个之外的所有直接子元素应用 `border-inline-start` 或 `border-block-start`。`:where()` 包装器将优先级保持为零。边框样式由现有的 `--border-width`、`--border-style` 和 `--border-color` CSS 变量控制。
+
+```css
+:where(.divide-y > :not(:first-child)) {
+  border-block-start: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color);
+}
+```
+
+<Callout>
+分隔线颜色来自可继承的设计 token `--bs-border-color`，因此请在父元素上设置它以重新着色分隔线。请注意，这与 `.border-{color}` 工具类不同，后者是元素作用域的（它们设置非继承的 `--bs-bc` 变量），因此不会为父元素的分隔线重新着色。
+</Callout>
+
+## CSS
+
+### Sass 工具类 API
+
+分隔线工具类在我们的工具类 API 中声明，位于 `scss/_utilities.scss`。[了解如何使用工具类 API。]([[docsref:/utilities/api#using-the-api]])
+
+<ScssDocs name="utils-divide" file="scss/_utilities.scss" />

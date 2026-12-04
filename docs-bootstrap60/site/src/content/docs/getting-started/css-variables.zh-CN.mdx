@@ -1,0 +1,84 @@
+---
+title: CSS 变量
+description: 使用 Bootstrap 的 CSS 自定义属性进行快速且面向未来的设计和开发。
+aliases: "/docs/[[config:docs_version]]/customize/css-variables/"
+toc: true
+---
+
+Bootstrap 在其编译后的 CSS 中包含许多 [CSS 自定义属性（变量）](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties)，用于实时自定义而无需重新编译 Sass。在浏览器检查器、代码沙箱或一般原型设计中工作时，这些变量可以方便地访问常用值，例如我们的主题颜色、断点和主字体栈。
+
+**我们所有的自定义属性都以 `bs-` 为前缀**，以避免与第三方 CSS 冲突。
+
+## 根变量
+
+以下是我们包含的变量（注意 `:root, :host` 选择器是必需的），可以在加载 Bootstrap 的 CSS 的任何地方访问。它们位于我们的 `_root.scss` 文件中，并包含在编译后的 dist 文件中。其中许多变量会通过 CSS [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark) 函数自动解析其亮色和暗色值，因此单个 `:root, :host` 声明即可涵盖两种[颜色模式]([[docsref:/customize/color-modes]])。
+
+<Code lang="css" filePath="dist/css/bootstrap.css" fileMatch=":(root,\s*:host {[^}]*})" />
+
+## 组件变量
+
+Bootstrap 将自定义属性用作各种组件的局部变量。这样我们可以减少编译后的 CSS，确保样式不会在嵌套表格等地方被继承，并允许在 Sass 编译后对 Bootstrap 组件进行一些基本的重新设置样式和扩展。
+
+几乎每个组件都暴露其自己的一组 CSS 变量，作用域限定在组件的基础类上。例如，alert 组件读取一些 `--bs-alert-*` 变量，你可以在自己的 CSS 中覆盖它们——无需编译 Sass：
+
+```css
+.alert {
+  --bs-alert-padding-x: 1.5rem;
+  --bs-alert-padding-y: 1rem;
+  --bs-alert-border-radius: var(--bs-radius-5);
+}
+```
+
+请查看我们的表格文档，了解[我们如何使用 CSS 变量]([[docsref:/content/tables#how-do-the-variants-and-accented-tables-work]])的一些见解。我们的[导航栏也使用 CSS 变量]([[docsref:/components/navbar#css]])，并且我们在网格中使用了 CSS 变量——主要用于间距和[可选的 CSS 网格]([[docsref:/layout/css-grid]])。
+
+在可能的情况下，我们会在基础组件级别（例如，导航栏及其子组件的 `.navbar`）分配 CSS 变量。这减少了关于在何处以及如何自定义的猜测，并便于我们的团队在未来更新中进行轻松修改。
+
+## 前缀
+
+大多数 CSS 变量使用前缀以避免与你的代码库冲突。此外，每个 CSS 变量都必须带有的 `--` 也是必需的。
+
+`bs-` 前缀在我们的构建过程中使用 `postcss-prefix-custom-properties` 插件通过 [PostCSS](https://postcss.org/) 自动添加。这意味着你在源 Sass 中编写无前缀的自定义属性（例如 `--border-radius`），它们在编译后的 CSS 中会带有前缀（例如 `--bs-border-radius`）。
+
+如果你自行编译 Bootstrap 的 Sass，你也必须运行此插件。我们的 JavaScript 插件（例如 Range 和 Carousel）读取带前缀的名称。没有该插件，你的 CSS 会保留无前缀的名称，这些插件会静默失败。[Bootstrap 与 npm]([[docsref:/guides/npm]])指南包含所需的 PostCSS 设置。
+
+如果你正在构建自己自定义版本的 Bootstrap CSS 并想更改前缀，请更新 PostCSS 配置中的 `prefix` 选项：
+
+```js
+// postcss.config.js
+import postcssPrefixCustomProperties from 'postcss-prefix-custom-properties'
+
+export default {
+  plugins: [
+    postcssPrefixCustomProperties({ prefix: 'custom-' })
+  ]
+}
+```
+
+## 示例
+
+CSS 变量提供了与 Sass 变量类似的灵活性，但无需在提供给浏览器之前进行编译。例如，这里我们使用 CSS 变量重置页面的字体和链接样式。
+
+```css
+body {
+  font: 1rem/1.5 var(--bs-body-font-family);
+}
+a {
+  color: var(--bs-blue);
+}
+```
+
+## 焦点变量
+
+Bootstrap 使用 Sass 和 CSS 变量的组合提供自定义 `:focus` 样式，可以选择性地添加到特定组件和元素上。我们尚未全局覆盖所有 `:focus` 样式。
+
+在我们的 Sass 中，我们设置了可以在编译前自定义的默认值。
+
+{/* <ScssDocs name="focus-ring-variables" file="scss/_config.scss" /> */}
+
+然后这些变量被重新赋值给 `:root` 级别的 CSS 变量，可以实时自定义，包括 `x` 和 `y` 偏移选项（默认值为其回退值 `0`）。
+
+<ScssDocs name="root-focus-variables" file="scss/_root.scss" />
+
+## 网格断点
+
+虽然我们将网格断点作为 CSS 变量包含在内（`xs` 除外），但请注意 **CSS 变量在媒体查询中不起作用**。这是 CSS 规范中对变量的设计，但随着对 `env()` 变量的支持，未来几年可能会改变。查看[这个 Stack Overflow 回答](https://stackoverflow.com/a/47212942)以获取一些有用的链接。与此同时，你可以在其他 CSS 场景以及 JavaScript 中使用这些变量。

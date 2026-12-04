@@ -1,0 +1,143 @@
+---
+title: 内边距
+description: 使用内边距工具类以响应式方式控制元素的内部间距。
+toc: true
+mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/padding
+utility:
+  - padding
+  - padding-x
+  - padding-y
+  - padding-top
+  - padding-end
+  - padding-bottom
+  - padding-start
+---
+
+## 概述
+
+使用内边距工具类控制元素的内部空间。内边距工具类基于默认的 Sass map 构建，范围从 `0` 到 `3rem`（`.p-0` 到 `.p-12`）。使用 `.p-3` 和 `.p-5` 等工具类控制元素四边的内边距：
+
+<Example class="d-flex align-items-center justify-content-center gap-4 text-center" showMarkup={false} code={`
+  <div class="p-3 bg-primary bd-pattern-diagonal-inner fg-contrast-accent rounded-3">
+    <div class="p-3 bg-primary rounded-3">
+      .p-3
+    </div>
+  </div>
+  <div class="p-5 bg-primary bd-pattern-diagonal-inner fg-contrast-accent rounded-3">
+    <div class="p-3 bg-primary rounded-3">
+      .p-5
+    </div>
+  </div>`} />
+
+```html
+<div class="p-3">.p-3</div>
+<div class="p-5">.p-5</div>
+```
+
+## 表示法
+
+<SpacingNotation
+  noun="padding"
+  format="{property}{sides}-{size}"
+  properties={[{ class: 'p', property: 'padding' }]}
+  sides={[
+    { abbr: 't', desc: 'for classes that set <code>padding-block-start</code>' },
+    { abbr: 'b', desc: 'for classes that set <code>padding-block-end</code>' },
+    { abbr: 's', desc: '(start) for classes that set <code>padding-inline-start</code>' },
+    { abbr: 'e', desc: '(end) for classes that set <code>padding-inline-end</code>' },
+    { abbr: 'x', desc: 'for classes that set <code>padding-inline</code>' },
+    { abbr: 'y', desc: 'for classes that set <code>padding-block</code>' },
+    { abbr: 'blank', desc: 'for classes that set a <code>padding</code> on all 4 sides of the element' }
+  ]}
+/>
+
+## 示例
+
+### 单边
+
+使用 `.pt-4`、`.pe-4`、`.pb-4` 和 `.ps-4` 等工具类控制元素某一侧的内边距：
+
+<Example showMarkup={false} class="d-flex align-items-center justify-content-center gap-4 text-center" code={`
+  <div class="pt-4 bg-primary bd-pattern-diagonal-inner fg-contrast-accent rounded-3">
+    <div class="p-3 bg-primary rounded-3">
+      .pt-4
+    </div>
+  </div>
+  <div class="pe-4 bg-primary bd-pattern-diagonal-inner fg-contrast-accent rounded-3">
+    <div class="p-3 bg-primary rounded-3">
+      .pe-4
+    </div>
+  </div>
+  <div class="pb-4 bg-primary bd-pattern-diagonal-inner fg-contrast-accent rounded-3">
+    <div class="p-3 bg-primary rounded-3">
+      .pb-4
+    </div>
+  </div>
+  <div class="ps-4 bg-primary bd-pattern-diagonal-inner fg-contrast-accent rounded-3">
+    <div class="p-3 bg-primary rounded-3">
+      .ps-4
+    </div>
+  </div>`} />
+
+```html
+<div class="pt-4">.pt-4</div>
+<div class="pe-4">.pe-4</div>
+<div class="pb-4">.pb-4</div>
+<div class="ps-4">.ps-4</div>
+```
+
+### 水平内边距
+
+使用 `.px-3` 和 `.px-5` 等工具类控制元素的水平内边距：
+
+<Example showMarkup={false} class="d-flex flex-column align-items-center justify-content-center gap-4 text-center" code={`
+  <div class="px-3 bg-primary bd-pattern-diagonal-inner fg-contrast-accent rounded-3">
+    <div class="p-3 bg-primary rounded-3">
+      .px-3
+    </div>
+  </div>
+  <div class="px-5 bg-primary bd-pattern-diagonal-inner fg-contrast-accent rounded-3">
+    <div class="p-3 bg-primary rounded-3">
+      .px-5
+    </div>
+  </div>`} />
+
+```html
+<div class="px-3">.px-3</div>
+<div class="px-5">.px-5</div>
+```
+
+### 垂直内边距
+
+使用 `.py-3` 和 `.py-5` 等工具类控制元素的垂直内边距：
+
+<Example showMarkup={false} class="d-flex align-items-center justify-content-center gap-4 text-center" code={`
+  <div class="py-3 bg-primary bd-pattern-diagonal-inner fg-contrast-accent rounded-3">
+    <div class="p-3 bg-primary rounded-3">
+      .py-3
+    </div>
+  </div>
+  <div class="py-5 bg-primary bd-pattern-diagonal-inner fg-contrast-accent rounded-3">
+    <div class="p-3 bg-primary rounded-3">
+      .py-5
+    </div>
+  </div>`} />
+
+```html
+<div class="py-3">.py-3</div>
+<div class="py-5">.py-5</div>
+```
+
+## 响应式
+
+所有内边距工具类都是响应式的，并包含所有断点。
+
+<SpacingResponsive classes={['p']} />
+
+## CSS
+
+### Sass 工具类 API
+
+内边距工具类在我们的工具类 API 中于 `scss/_utilities.scss` 内声明。[了解如何使用工具类 API。]([[docsref:/utilities/api#using-the-api]])
+
+<ScssDocs name="utils-padding" file="scss/_utilities.scss" />

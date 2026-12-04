@@ -1,0 +1,585 @@
+---
+title: 组合框
+description: 从可自定义的菜单中搜索并选择一个或多个值。
+aliases: "/docs/[[config:docs_version]]/forms/chips/"
+toc: true
+css_layer: components
+js: required
+deps:
+  - title: Menu
+---
+
+<Callout type="warning">
+**Chip 输入框现在是组合框的一部分。** 使用可编辑的组合框来实现自由输入值，以及以 chip 形式进行多项选择。请参阅[迁移指南]([[docsref:/guides/migration#chip-input-becomes-combobox]])以更新现有的 chip 输入框。
+</Callout>
+
+## 概览
+
+组合框组件使用标准 HTML 标记提供样式化的选择体验。将可编辑输入框或[切换按钮]([[docsref:/forms/combobox#button-examples]])与 `.menu` 覆盖层搭配使用。组合框以标记为先：你在 HTML 中编写控件和菜单项，Bootstrap 处理过滤、键盘导航、选择和表单提交。
+
+- 自定义菜单项内容，包括图标、描述、徽章和图像
+- 在字段或按钮的菜单搜索输入框中输入时进行实时过滤
+- 可选的选中项复选标记
+- 单选和多选，可编辑字段中的多值使用可移除的 chips
+- 可选地自由输入菜单之外的值
+- 建议项的键盘导航，带有选择和移除 chips 的快捷键
+- 通过生成的或提供的隐藏输入框提交表单，在多选模式下每个选中值对应一个条目
+- 选择变化时冒泡 `input` 和 `change` 事件
+
+## 示例
+
+向带有 `.combobox-input` 的 `.combobox` 包装器添加 `data-bs-toggle="combobox"`。将 `.menu` 放在包装器之后，并为每个可选择的 `.menu-item` 提供 `data-bs-value`。
+
+在输入框中输入以过滤选项。输入框保持焦点，同时方向键高亮建议项。按 <kbd>Enter</kbd> 提交高亮的选项。仅输入不会选中它。
+
+<Example code={`<label class="form-label" for="editableLanguage">语言</label>
+  <div class="combobox" data-bs-toggle="combobox" data-bs-name="language">
+    <input class="form-control combobox-input" id="editableLanguage" placeholder="选择一种语言">
+  </div>
+  <div class="menu" aria-label="语言">
+    <button class="menu-item" type="button" data-bs-value="en">英语</button>
+    <button class="menu-item" type="button" data-bs-value="fr">法语</button>
+    <button class="menu-item" type="button" data-bs-value="ja">日语</button>
+  </div>`} />
+
+我们设置输入框的组合框属性和列表框选项 ID。使用标签为输入框提供无障碍名称。让查询输入框保持无名；`data-bs-name` 为提交的后备字段命名。编辑选中的单个值会清除其已提交的值，直到你再次选择一个选项。
+
+### 占位符
+
+使用输入框的 `placeholder` 属性在输入或选择值之前显示提示。
+
+<Example code={`<label class="form-label" for="comboboxCountry">国家</label>
+  <div class="combobox" data-bs-toggle="combobox" data-bs-name="country">
+    <input class="form-control combobox-input" id="comboboxCountry" placeholder="选择一个国家…">
+  </div>
+  <div class="menu">
+    <button class="menu-item" type="button" data-bs-value="us">美国</button>
+    <button class="menu-item" type="button" data-bs-value="uk">英国</button>
+    <button class="menu-item" type="button" data-bs-value="ca">加拿大</button>
+  </div>`} />
+
+### 预选值
+
+向菜单项添加 `.selected` 以预先选中它。组合框初始化时，输入框会显示该选项的标签。
+
+<Example code={`<label class="form-label" for="comboboxRole">角色</label>
+  <div class="combobox" data-bs-toggle="combobox" data-bs-name="role">
+    <input class="form-control combobox-input" id="comboboxRole" placeholder="选择一个角色…">
+  </div>
+  <div class="menu">
+    <button class="menu-item" type="button" data-bs-value="admin">管理员</button>
+    <button class="menu-item selected" type="button" data-bs-value="editor" aria-selected="true">编辑者</button>
+    <button class="menu-item" type="button" data-bs-value="viewer">查看者</button>
+  </div>`} />
+
+### 配合表单字段
+
+使用[表单字段]([[docsref:/forms/field]])组件堆叠标签、组合框以及任何帮助文本或验证消息。
+
+<Example code={`<div class="form-field">
+    <label for="exampleCombobox" class="form-label">组合框</label>
+    <div class="combobox" data-bs-toggle="combobox" data-bs-name="country">
+      <input class="form-control combobox-input" id="exampleCombobox" placeholder="选择一个国家…">
+    </div>
+    <div class="menu">
+      <button class="menu-item" type="button" data-bs-value="us">美国</button>
+      <button class="menu-item" type="button" data-bs-value="uk">英国</button>
+      <button class="menu-item" type="button" data-bs-value="ca">加拿大</button>
+    </div>
+  </div>`} />
+
+## 以 chips 形式进行多项选择
+
+将 `.combobox-control` 用作包装字段，并添加 `data-bs-multiple="true"`。输入框使用 `.form-ghost` 与选中的 chips 共享字段。移除按钮包含选项的名称。空的多个选择不提交任何条目。
+
+<Example code={`<label for="editableInterests" class="form-label">兴趣</label>
+  <div class="combobox-control" data-bs-toggle="combobox"
+       data-bs-name="interests" data-bs-multiple="true">
+    <input class="form-ghost combobox-input" id="editableInterests" placeholder="添加一个兴趣">
+  </div>
+  <div class="menu" aria-label="兴趣">
+    <button class="menu-item" type="button" data-bs-value="design">设计</button>
+    <button class="menu-item" type="button" data-bs-value="art,music">艺术、音乐</button>
+    <button class="menu-item" type="button" data-bs-value="engineering">工程</button>
+  </div>`} />
+
+选择一个选项会清除查询，并让编辑器准备好进行下一次搜索。chips 使用现有的 [chip 样式]([[docsref:/components/chips]])。菜单仍然是选项身份和提交值的来源。
+
+## 自由输入值
+
+设置 `data-bs-allow-custom="true"` 以接受选项列表之外的值。按 <kbd>Enter</kbd> 提交文本。对于没有预定义选项的字段，弹出框是可选的；我们在需要时创建一个。我们将值标签渲染为文本。
+
+<Example code={`<label for="editableTags" class="form-label">标签</label>
+  <div class="combobox-control" data-bs-toggle="combobox"
+       data-bs-name="tags" data-bs-multiple="true" data-bs-allow-custom="true">
+    <input class="form-ghost combobox-input" id="editableTags" placeholder="输入标签并按 Enter">
+  </div>`} />
+
+默认情况下，逗号仍是值的一部分。显式设置 `separator` 以拆分输入或粘贴的值。`createOnBlur` 默认关闭，因此移动焦点不会提交未完成的文本。`maxItems` 限制已提交的多项选择。重复的自由输入字符串会复用现有选项，而不是创建另一个 chip。
+
+## 编辑器键盘行为
+
+- <kbd>↑</kbd> 和 <kbd>↓</kbd> 高亮可用建议，同时焦点保持在输入框中。
+- <kbd>Enter</kbd> 提交活动建议，或者在启用自由输入时提交查询。
+- <kbd>Escape</kbd> 关闭弹出框。<kbd>Tab</kbd> 离开字段而不选择建议。
+- 当查询为空时，<kbd>Backspace</kbd> 或 <kbd>Delete</kbd> 聚焦并高亮最后一个启用的 chip。在 chip 上按任一键可移除高亮的 chips。
+- 水平方向键按字段的方向在 chips 之间移动。按住 <kbd>Shift</kbd> 从锚点扩展或缩小范围。<kbd>Home</kbd> 选择第一个 chip；<kbd>Shift+End</kbd> 扩展到最后一个。单独按 <kbd>End</kbd> 或 <kbd>Escape</kbd> 会清除 chip 高亮并返回编辑器。
+- 点击 chip 以高亮它。点击时使用 <kbd>Ctrl</kbd> 或 <kbd>Cmd</kbd> 切换单个高亮，或使用 <kbd>Shift</kbd> 选择范围。
+- 当 chip 获得焦点或查询为空时，<kbd>Ctrl+A</kbd> 或 <kbd>Cmd+A</kbd> 选择所有启用的 chips。有查询文本时，输入框保留原生文本选择。
+
+Chip 高亮使用填充的 `.active` 样式。聚焦 chip 或 Tab 到其移除按钮也会高亮该 chip。它们为移除操作选择值；它们不改变提交的值。返回输入框会清除这些高亮。批量移除会发出一次已提交的更改，并遵循每个选项可取消的移除事件。
+
+输入法组合优先于组件快捷键。可移除的 chips 还提供命名按钮以便直接键盘访问。在发布前，请在你的受支持浏览器和辅助技术中检查完整的多值交互。
+
+## 自定义内容
+
+菜单项可以包含图标、图像、描述和徽章。
+
+### 图标
+
+将 `.menu-item-icon` 直接添加到菜单项内 `<svg>` 元素上，以显示前置图标。
+
+<Example code={`<label class="form-label" for="comboboxIconLanguage">语言</label>
+  <div class="combobox" data-bs-toggle="combobox" data-bs-name="language">
+    <input class="form-control combobox-input" id="comboboxIconLanguage" placeholder="选择一种语言…">
+  </div>
+  <div class="menu">
+    <button class="menu-item" type="button" data-bs-value="html">
+      <svg class="menu-item-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5z"/></svg>
+      <span>HTML</span>
+    </button>
+    <button class="menu-item" type="button" data-bs-value="css">
+      <svg class="menu-item-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5z"/></svg>
+      <span>CSS</span>
+    </button>
+    <button class="menu-item" type="button" data-bs-value="js">
+      <svg class="menu-item-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5z"/></svg>
+      <span>JavaScript</span>
+    </button>
+  </div>`} />
+
+### 描述
+
+使用 `.menu-item-content` 实现 flex 列布局，使用 `.menu-item-description` 显示次要文本。
+
+<Example code={`<label class="form-label" for="comboboxRoleDetails">角色</label>
+  <div class="combobox" data-bs-toggle="combobox" data-bs-name="role">
+    <input class="form-control combobox-input" id="comboboxRoleDetails" placeholder="选择一个角色…">
+  </div>
+  <div class="menu">
+    <button class="menu-item" type="button" data-bs-value="admin">
+      <span class="menu-item-content">
+        <span>管理员</span>
+        <small class="menu-item-description">对所有资源的完全访问权限</small>
+      </span>
+    </button>
+    <button class="menu-item" type="button" data-bs-value="editor">
+      <span class="menu-item-content">
+        <span>编辑者</span>
+        <small class="menu-item-description">可以编辑和发布内容</small>
+      </span>
+    </button>
+    <button class="menu-item" type="button" data-bs-value="viewer">
+      <span class="menu-item-content">
+        <span>查看者</span>
+        <small class="menu-item-description">只读访问</small>
+      </span>
+    </button>
+  </div>`} />
+
+### 选中图标
+
+在每个菜单项内的 `<svg>` 上直接添加 `.menu-item-check` 以显示复选标记指示器。它默认隐藏，当项目具有 `.selected` 类时变为可见。
+
+<Example code={`<label class="form-label" for="comboboxStatus">状态</label>
+  <div class="combobox" data-bs-toggle="combobox" data-bs-name="status">
+    <input class="form-control combobox-input" id="comboboxStatus" placeholder="选择一个状态…">
+  </div>
+  <div class="menu">
+    <button class="menu-item selected" type="button" data-bs-value="active" aria-selected="true">
+      <span class="menu-item-content">
+        <span>活动</span>
+        <small class="menu-item-description">对用户可见</small>
+      </span>
+      <svg class="menu-item-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 16 16"><path d="m2 7 4 5 8-8"/></svg>
+    </button>
+    <button class="menu-item" type="button" data-bs-value="draft">
+      <span class="menu-item-content">
+        <span>草稿</span>
+        <small class="menu-item-description">尚未发布</small>
+      </span>
+      <svg class="menu-item-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 16 16"><path d="m2 7 4 5 8-8"/></svg>
+    </button>
+    <hr class="menu-divider">
+    <button class="menu-item" type="button" data-bs-value="archived">
+      <span>已归档</span>
+      <svg class="menu-item-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 16 16"><path d="m2 7 4 5 8-8"/></svg>
+    </button>
+  </div>`} />
+
+### 全部组合
+
+将三者结合以获得丰富的菜单项布局。
+
+<Example code={`<label class="form-label" for="comboboxPriority">优先级</label>
+  <div class="combobox" data-bs-toggle="combobox" data-bs-name="priority">
+    <input class="form-control combobox-input" id="comboboxPriority" placeholder="设置优先级…">
+  </div>
+  <div class="menu">
+    <button class="menu-item" type="button" data-bs-value="low">
+      <svg class="menu-item-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/></svg>
+      <span class="menu-item-content">
+        <span>低</span>
+        <small class="menu-item-description">不着急</small>
+      </span>
+      <svg class="menu-item-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 16 16"><path d="m2 7 4 5 8-8"/></svg>
+    </button>
+    <button class="menu-item" type="button" data-bs-value="medium">
+      <svg class="menu-item-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M6.79 5.093A.5.5 0 0 0 6 5.5v5a.5.5 0 0 0 .79.407l3.5-2.5a.5.5 0 0 0 0-.814z"/></svg>
+      <span class="menu-item-content">
+        <span>中</span>
+        <small class="menu-item-description">正常优先级</small>
+      </span>
+      <svg class="menu-item-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 16 16"><path d="m2 7 4 5 8-8"/></svg>
+    </button>
+    <button class="menu-item" type="button" data-bs-value="high">
+      <svg class="menu-item-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8 4a.905.905 0 0 0-.9.995l.35 3.507a.552.552 0 0 0 1.1 0l.35-3.507A.905.905 0 0 0 8 4m.002 6a1 1 0 1 0 0 2 1 1 0 0 0 0-2"/></svg>
+      <span class="menu-item-content">
+        <span>高</span>
+        <small class="menu-item-description">需要关注</small>
+      </span>
+      <svg class="menu-item-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 16 16"><path d="m2 7 4 5 8-8"/></svg>
+    </button>
+  </div>`} />
+
+## 分组
+
+使用 `.menu-header` 元素在菜单内创建带标签的分组。
+
+<Example code={`<label class="form-label" for="comboboxLanguageGroup">语言</label>
+  <div class="combobox" data-bs-toggle="combobox" data-bs-name="language">
+    <input class="form-control combobox-input" id="comboboxLanguageGroup" placeholder="选择一种语言…">
+  </div>
+  <div class="menu">
+    <div class="menu-header">前端</div>
+    <button class="menu-item" type="button" data-bs-value="html">HTML</button>
+    <button class="menu-item" type="button" data-bs-value="css">CSS</button>
+    <button class="menu-item" type="button" data-bs-value="js">JavaScript</button>
+    <div class="menu-header">后端</div>
+    <button class="menu-item" type="button" data-bs-value="python">Python</button>
+    <button class="menu-item" type="button" data-bs-value="ruby">Ruby</button>
+    <button class="menu-item" type="button" data-bs-value="go">Go</button>
+  </div>`} />
+
+## 尺寸
+
+在输入框上使用 `.form-control-sm` 或 `.form-control-lg` 来更改尺寸。
+
+多选字段遵循共享的 `--bs-btn-input-*` 尺寸 tokens。Chips 使用垂直内边距和边框之后剩余的高度。使用 `--bs-combobox-control-chip-height` 设置自定义 chip 高度。
+
+<Example code={`<label class="form-label" for="comboboxSmall">小号</label>
+  <div class="combobox" data-bs-toggle="combobox">
+    <input class="form-control form-control-sm combobox-input" id="comboboxSmall" placeholder="小号选择…">
+  </div>
+  <div class="menu">
+    <button class="menu-item" type="button" data-bs-value="1">选项一</button>
+    <button class="menu-item" type="button" data-bs-value="2">选项二</button>
+  </div>
+
+  <label class="form-label mt-3" for="comboboxDefault">默认</label>
+  <div class="combobox" data-bs-toggle="combobox">
+    <input class="form-control combobox-input" id="comboboxDefault" placeholder="默认选择…">
+  </div>
+  <div class="menu">
+    <button class="menu-item" type="button" data-bs-value="1">选项一</button>
+    <button class="menu-item" type="button" data-bs-value="2">选项二</button>
+  </div>
+
+  <label class="form-label mt-3" for="comboboxLarge">大号</label>
+  <div class="combobox" data-bs-toggle="combobox">
+    <input class="form-control form-control-lg combobox-input" id="comboboxLarge" placeholder="大号选择…">
+  </div>
+  <div class="menu">
+    <button class="menu-item" type="button" data-bs-value="1">选项一</button>
+    <button class="menu-item" type="button" data-bs-value="2">选项二</button>
+  </div>`} />
+
+## 禁用
+
+向输入框或单个菜单项添加 `disabled`。
+
+<Example code={`<label class="form-label" for="comboboxDisabled">禁用的字段</label>
+  <div class="combobox" data-bs-toggle="combobox">
+    <input class="form-control combobox-input" id="comboboxDisabled" placeholder="无法交互…" disabled>
+  </div>
+  <div class="menu">
+    <button class="menu-item" type="button" data-bs-value="1">选项一</button>
+    <button class="menu-item" type="button" data-bs-value="2">选项二</button>
+  </div>
+
+  <label class="form-label mt-3" for="comboboxDisabledOption">禁用的选项</label>
+  <div class="combobox" data-bs-toggle="combobox">
+    <input class="form-control combobox-input" id="comboboxDisabledOption" placeholder="选择一个选项…">
+  </div>
+  <div class="menu">
+    <button class="menu-item" type="button" data-bs-value="1">可用</button>
+    <button class="menu-item" type="button" data-bs-value="2" disabled>不可用</button>
+    <button class="menu-item" type="button" data-bs-value="3">可用</button>
+  </div>`} />
+
+## 按钮示例
+
+当你想从菜单中选择而不在字段中输入时，请使用按钮。
+
+### 基本按钮
+
+向 `<button>` 元素添加 `data-bs-toggle="combobox"`，后跟一个带有 `.menu-item` 按钮的 `.menu`。每个可选择的项都需要一个 `data-bs-value` 属性。设置 `data-bs-placeholder` 以在选择前在 `.combobox-value` 中显示提示。
+
+<Example code={`<button class="form-control combobox-toggle" type="button"
+        data-bs-toggle="combobox"
+        aria-haspopup="listbox" aria-expanded="false" aria-controls="comboboxButtonOptions"
+        data-bs-name="option"
+        data-bs-placeholder="选择一个项目…">
+    <span class="combobox-value">选择一个项目…</span>
+    <svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z" fill="currentcolor"/></svg>
+  </button>
+  <div class="menu" id="comboboxButtonOptions" role="listbox" aria-label="选项">
+    <button class="menu-item" type="button" data-bs-value="1" aria-selected="false" role="option">选项一</button>
+    <button class="menu-item" type="button" data-bs-value="2" aria-selected="false" role="option">选项二</button>
+    <button class="menu-item" type="button" data-bs-value="3" aria-selected="false" role="option">选项三</button>
+  </div>`} />
+
+### 搜索菜单项
+
+在 toggle 上使用 `data-bs-search="true"` 启用过滤。在 `.menu` 内、项目之前添加搜索输入框和可选的“无结果”消息。项目通过将其 `textContent` 与查询匹配来过滤。
+
+<Example code={`<button class="form-control combobox-toggle" type="button"
+        data-bs-toggle="combobox"
+        aria-expanded="false" aria-controls="comboboxButtonCountries"
+        data-bs-name="country"
+        data-bs-placeholder="选择一个国家…"
+        data-bs-search="true">
+    <span class="combobox-value">选择一个国家…</span>
+    <svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z" fill="currentcolor"/></svg>
+  </button>
+  <div class="menu" id="comboboxButtonCountries">
+    <div class="combobox-search">
+      <input type="text" class="form-control combobox-search-input" placeholder="搜索…" autocomplete="off" aria-label="搜索…">
+    </div>
+    <button class="menu-item" type="button" data-bs-value="us">美国</button>
+    <button class="menu-item" type="button" data-bs-value="uk">英国</button>
+    <button class="menu-item" type="button" data-bs-value="ca">加拿大</button>
+    <button class="menu-item" type="button" data-bs-value="au">澳大利亚</button>
+    <button class="menu-item" type="button" data-bs-value="de">德国</button>
+    <button class="menu-item" type="button" data-bs-value="fr">法国</button>
+    <button class="menu-item" type="button" data-bs-value="jp">日本</button>
+    <button class="menu-item" type="button" data-bs-value="br">巴西</button>
+    <button class="menu-item" type="button" data-bs-value="in">印度</button>
+    <button class="menu-item" type="button" data-bs-value="mx">墨西哥</button>
+    <div class="combobox-no-results d-none">未找到结果</div>
+  </div>`} />
+
+### 多选
+
+向 toggle 添加 `data-bs-multiple="true"` 以实现多选行为。点击时切换选中项，菜单保持打开。当选择多个项目时，toggle 会显示计数。
+
+<Example code={`<button class="form-control combobox-toggle" type="button"
+        data-bs-toggle="combobox"
+        aria-haspopup="listbox" aria-expanded="false" aria-controls="comboboxButtonLanguages"
+        data-bs-name="skills"
+        data-bs-placeholder="选择技能…"
+        data-bs-multiple="true">
+    <span class="combobox-value">选择技能…</span>
+    <svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z" fill="currentcolor"/></svg>
+  </button>
+  <div class="menu" id="comboboxButtonLanguages" role="listbox" aria-label="语言" aria-multiselectable="true">
+    <button class="menu-item" type="button" data-bs-value="html" aria-selected="false" role="option">
+      HTML
+      <svg class="menu-item-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 16 16"><path d="m2 7 4 5 8-8"/></svg>
+    </button>
+    <button class="menu-item" type="button" data-bs-value="css" aria-selected="false" role="option">
+      CSS
+      <svg class="menu-item-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 16 16"><path d="m2 7 4 5 8-8"/></svg>
+    </button>
+    <button class="menu-item" type="button" data-bs-value="js" aria-selected="false" role="option">
+      JavaScript
+      <svg class="menu-item-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 16 16"><path d="m2 7 4 5 8-8"/></svg>
+    </button>
+    <button class="menu-item" type="button" data-bs-value="python" aria-selected="false" role="option">
+      Python
+      <svg class="menu-item-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 16 16"><path d="m2 7 4 5 8-8"/></svg>
+    </button>
+    <button class="menu-item" type="button" data-bs-value="ruby" aria-selected="false" role="option">
+      Ruby
+      <svg class="menu-item-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 16 16"><path d="m2 7 4 5 8-8"/></svg>
+    </button>
+  </div>`} />
+
+## 表单提交
+
+当在包装器或按钮上设置 `data-bs-name` 时，组合框会创建一个隐藏的 `<input>` 用于表单提交。隐藏输入框的 `name` 与该属性值匹配，其 `value` 在每次选择变化时更新。
+
+```html
+<!-- What you write -->
+<label for="countryPickerInput">国家</label>
+<div id="countryPicker" class="combobox" data-bs-toggle="combobox" data-bs-name="country">
+  <input class="form-control combobox-input" id="countryPickerInput">
+</div>
+<div class="menu">...</div>
+
+<!-- What the JS creates (inserted before the wrapper) -->
+<input type="hidden" name="country" value="us">
+```
+
+对于多选，每个选中的选项会以相同名称提交一个单独的字段。例如，选择 `us` 和 `ca` 会提交 `countries=us&countries=ca`。包含逗号的值保持不变。如果你的服务器需要方括号，请使用 `data-bs-name="countries[]"`；我们按原样复制名称。
+
+第一个隐藏输入框保留在 DOM 中，以便事件监听器保持稳定的目标。它保存第一个提交的值。其他输入框按菜单顺序保存剩余的值。没有多个选择时，第一个输入框被禁用，不提交任何值。单选保持一个字段，未选择选项时为空。
+
+```js
+const form = document.querySelector('#preferences')
+const selectedCountries = new FormData(form).getAll('countries')
+```
+
+### 使用现有的输入框
+
+将 `data-bs-input` 设置为隐藏输入框的选择器，或将元素作为 `input` 选项传递。我们使用该字段的名称和表单所有者。`name` 选项仅适用于自动创建的字段。
+
+```html
+<input type="hidden" id="comboboxCountryValue" name="country">
+<label for="comboboxBoundCountry">国家</label>
+<div class="combobox" data-bs-toggle="combobox" data-bs-input="#comboboxCountryValue">
+  <input class="form-control combobox-input" id="comboboxBoundCountry">
+</div>
+<div class="menu" aria-label="Countries">
+  <button class="menu-item selected" type="button" data-bs-value="us" role="option" aria-selected="true">美国</button>
+  <button class="menu-item" type="button" data-bs-value="ca" role="option" aria-selected="false">加拿大</button>
+</div>
+```
+
+在选项上使用 `.selected` 标记初始选择。我们从该标记同步字段；现有的字段值不会选择选项。为每个组件使用显式选择器，即使多行使用相同的字段名称。我们不会从相邻元素或共享名称推断绑定。
+
+调用 `dispose()` 会保留提供的输入框、其当前第一个值及其应用属性。它会移除生成的输入框和组件监听器。在多选模式下，其他值的生成字段也会被移除。一个提供的输入框无法在销毁后保留整个重复值载荷。
+
+### 禁用状态、重置和更新
+
+禁用的输入框或按钮不会提交其生成的字段。提供的输入框保留其自己的禁用设置。生成的字段遵循输入框或按钮的 `form` 属性，包括组件父级之外的表单。
+
+重置表单会恢复初始选项选择、标签和提交的值。阻止表单的 `reset` 事件会取消该更改。初始化、重置和 `update()` 不会发出选择变化事件。
+
+我们会观察禁用和表单属性变化。当你移动组件或更改其选中选项标记时，请调用 `update()`。在与属性更改同一任务中读取 `FormData` 或提交到新表单之前，也请调用它：
+
+```js
+const picker = document.querySelector('#countryPicker')
+const input = picker.querySelector('input')
+const combobox = bootstrap.Combobox.getInstance(picker)
+
+input.disabled = true
+combobox.update()
+const data = new FormData(input.form)
+```
+
+普通表单提交也会在提交前同步字段。如果你替换整个菜单元素，请销毁组件并重新初始化它。应用程序负责异步选项加载。
+
+隐藏输入框不参与原生约束验证。为应用程序验证器保留属性并不会添加原生 `required` 或 `pattern` 验证。
+
+## JavaScript
+
+### 通过 data 属性
+
+<BsTable>
+| 属性 | 描述 |
+| --- | --- |
+| `data-bs-toggle="combobox"` | 在可编辑包装器或按钮上初始化组合框。 |
+| `data-bs-value` | 在 `.menu-item` 上，选中该选项时提交并显示的值。 |
+| `data-bs-search` | 为按钮组合框启用菜单内的搜索字段。 |
+| `data-bs-multiple` | 启用多选行为。 |
+| `data-bs-name` | 为表单提交自动创建字段的 `name`。 |
+| `data-bs-input` | 要复用的提供的隐藏输入框的选择器。 |
+| `data-bs-placeholder` | 未选择任何内容时在 toggle 中显示的占位符文本。 |
+</BsTable>
+
+### 依赖项
+
+<JsDependencies component="combobox" />
+
+### 选项
+
+选项可以通过包装器或按钮上的 data 属性（例如 `data-bs-search="true"`）传递，或者在通过 JavaScript 初始化时作为配置对象传递。
+
+<BsTable>
+| 名称 | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `allowCustom` | boolean | `false` | 允许从可编辑输入框自由输入值。 |
+| `createOnBlur` | boolean | `false` | 当编辑器失去焦点时提交自由输入文本。 |
+| `maxItems` | number \| null | `null` | 已提交多项选择的正数最大值。 |
+| `separator` | string \| null | `null` | 用于输入或粘贴的自由输入值的显式分隔符。 |
+| `multiple` | boolean | `false` | 启用多选模式。选择会切换，菜单保持打开。 |
+| `name` | string \| null | `null` | 自动创建字段的名称。也可以通过 `data-bs-name` 设置。 |
+| `input` | string \| element \| null | `null` | 提供的隐藏输入框的选择器或元素。保留其名称和表单所有者。 |
+| `placeholder` | string | `''` | 按钮的占位符文本。也可以通过 `data-bs-placeholder` 设置。 |
+| `search` | boolean | `false` | 在按钮的菜单中启用搜索输入框。也可以通过 `data-bs-search` 设置。 |
+| `searchNormalize` | boolean | `false` | 为搜索匹配规范化重音字符。 |
+| `placement` | string | `'bottom-start'` | 菜单位置（使用 Floating UI）。 |
+| `offset` | array | `[0, 2]` | 相对于 toggle 的偏移 `[skidding, distance]`。 |
+| `boundary` | string \| element | `'clippingParents'` | 菜单的溢出边界。 |
+</BsTable>
+
+### 方法
+
+<BsTable>
+| 方法 | 描述 |
+| --- | --- |
+| `getValues` | 按菜单顺序返回已提交的值。 |
+| `getSelectedValues` | 返回高亮 chips 的值，不改变已提交的选择。 |
+| `selectChip(chip, options)` | 高亮拥有的 chip。使用 `addToSelection` 进行切换，或使用 `rangeSelect` 从锚点扩展。 |
+| `clearSelection` | 清除 chip 高亮而不移除值。 |
+| `removeSelected` | 在一次更改中移除高亮的 chips，然后聚焦最近的剩余 chip 或编辑器。返回值是否发生变化。 |
+| `add(value)` | 选择现有值，或在允许时创建一个。返回其 chip 或选项，或 `null`。 |
+| `remove(valueOrElement)` | 移除选中的值、选项或 chip。返回是否发生了变化。 |
+| `clear` | 在一次更改中移除启用的选择。 |
+| `focus` | 聚焦 toggle 或可编辑输入框。 |
+| `toggle` | 切换菜单。 |
+| `show` | 显示菜单。 |
+| `hide` | 隐藏菜单。 |
+| `dispose` | 销毁组合框及其 Menu 实例，移除生成的字段，并保留提供的输入框。 |
+| `update` | 同步选择的标记、标签和表单属性，不触发 change 事件。 |
+| `getInstance` | 静态方法，用于从 DOM 元素获取组合框实例。 |
+| `getOrCreateInstance` | 静态方法，用于获取或创建组合框实例。 |
+</BsTable>
+
+Menu 控制显示和隐藏过渡。组合框转发其生命周期事件，包括外部点击关闭。取消 `show.bs.combobox` 或 `hide.bs.combobox` 以阻止该操作。await `show()` 或 `hide()` 以等待过渡完成。
+
+组合框拥有在其输入框或按钮上注册的 Menu 实例。让组合框创建和销毁该实例。不要单独替换或销毁 Menu。
+
+### 事件
+
+组件事件在组件根上触发：可编辑字段的包装器，或按钮。查询输入框事件保持为原生输入事件；它们不提交值。当选择变化时，我们首先更新标签和所有提交字段。然后我们从稳定的隐藏输入框派发冒泡的 `input` 和 `change` 事件，随后在根上触发 `change.bs.combobox`。没有后备字段时，普通事件也会在根上触发。
+
+再次选择相同的单个选项不会发出更改。选择具有相同值的不同选项会发出更改。请从组件事件的 `event.value` 或 `FormData.getAll(name)` 读取所有多值，而不是第一个隐藏输入框的值。
+
+<BsTable>
+| 事件 | 描述 |
+| --- | --- |
+| `add.bs.combobox` | 在选择选项之前触发。取消它以阻止选择。具有 `value` 和 `item` 属性。 |
+| `remove.bs.combobox` | 在移除选中选项之前触发。取消它以保留该值。具有 `value` 和 `item` 属性。 |
+| `show.bs.combobox` | 当调用 `show` 方法时立即触发。 |
+| `shown.bs.combobox` | 当菜单变为可见时触发。 |
+| `hide.bs.combobox` | 当调用 `hide` 方法时立即触发。 |
+| `hidden.bs.combobox` | 当菜单被隐藏时触发。 |
+| `select.bs.combobox` | 在 chip 高亮变化后触发。包含 `selected` 值及其选项 `items`。不改变表单值。 |
+| `change.bs.combobox` | 在选择变化后触发。事件具有 `value` 和 `item` 属性。在多选模式下 `value` 是数组。 |
+</BsTable>
+
+## 无障碍
+
+为输入框提供可见标签。我们设置其 `role="combobox"`，将其连接到列表框，并在菜单打开和关闭时更新 `aria-expanded`。当你使用方向键导航建议时，输入框保持焦点。
+
+对于打开列表框的按钮，请为按钮提供 `aria-haspopup="listbox"` 和 `aria-expanded="false"`。在菜单上设置 `role="listbox"`，并在其选项上使用 `role="option"` 和 `aria-selected`。对不可用的选项按钮使用 `disabled`。
+
+## CSS 自定义属性
+
+组合框为 toggle 使用以 `--combobox-*` 为前缀的 CSS 自定义属性，并从 Menu 组件继承用于菜单覆盖层的 `--menu-*` 属性。有关可用 tokens 的完整列表，请参阅[源 SCSS](https://github.com/twbs/bootstrap/blob/main/scss/forms/_combobox.scss)。
+
+### 可编辑字段变量
+
+<ScssDocs name="combobox-control-tokens" file="scss/forms/_combobox-control.scss" />

@@ -1,0 +1,196 @@
+---
+title: 警告框
+description: 使用少量可用且灵活的警告框消息，为典型用户操作提供上下文反馈消息。
+toc: true
+aliases:
+  - /docs/[[config:docs_version]]/components/alerts/
+css_layer: components
+js: optional
+---
+
+import { getData } from '@libs/data'
+
+## 默认警告框
+
+警告框是 Flex 容器，可以包含任意长度的文本，以及可选的关闭按钮。它们设计为与主题颜色一起使用，但在未应用主题颜色时具有中性回退颜色。若要内联关闭，请使用[警告框 JavaScript 插件](#dismiss)。也支持[自定义内容](#additional-content)，但需要额外的工具类或标记。
+
+<Example code={`<div class="alert" role="alert">
+    <p>A simple alert—check it out!</p>
+  </div>`} />
+
+## 变体
+
+使用我们任意一个变体主题类，实现颜色模式自适应的上下文样式。
+
+<Example class="vstack gap-3" code={getData('theme-colors').map((themeColor) => `<div class="alert theme-${themeColor.name}" role="alert">
+    <p>A simple ${themeColor.name} alert—check it out!</p>
+  </div>`)} />
+
+<Details name="warning-color-assistive-technologies" />
+
+## 实时示例
+
+点击下面的按钮以显示一个警告框（初始时通过内联样式隐藏），然后使用内置关闭按钮将其关闭（并销毁）。
+
+<Example addStackblitzJs class="d-flex flex-column align-items-start gap-3" code={`<div id="liveAlertPlaceholder"></div>
+<button type="button" class="btn-solid theme-primary flex-grow-0" id="liveAlertBtn">Show live alert</button>`} />
+
+我们使用以下 JavaScript 来触发实时警告框演示：
+
+<JsDocs name="live-alert" file="site/src/assets/partials/snippets.js" />
+
+## 链接颜色
+
+使用 `.alert-link` 工具类即可在任何警告框内快速提供匹配颜色的链接。
+
+<Example class="vstack gap-3" code={getData('theme-colors').map((themeColor) => `<div class="alert theme-${themeColor.name}" role="alert">
+    <p>A simple ${themeColor.name} alert with <a href="#" class="alert-link">an example link</a>. Give it a click if you like.</p>
+  </div>`)} />
+
+## 带图标
+
+同样，你可以使用 [Flex 布局工具类]([[docsref:/utilities/flex]]) 和 [Bootstrap Icons]([[config:icons]]) 创建带图标的警告框。根据你的图标和内容，你可能需要添加更多工具类或自定义样式。
+
+<Example code={`<div class="alert theme-primary align-items-center" role="alert"><!-- [!code highlight] -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="bi flex-shrink-0" viewBox="0 0 16 16" role="img" aria-label="Warning:">
+      <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+    </svg>
+    <p>An example alert with an icon</p>
+  </div>`} />
+
+## 关闭
+
+使用警告框 JavaScript 插件，可以内联关闭任何警告框。方法如下：
+
+- 确保你已加载警告框插件，或已编译的 Bootstrap JavaScript。
+- 添加一个[关闭按钮]([[docsref:/components/close-button]])，并使用 Flex 布局工具类（例如 `ms-auto`）将其定位在警告框内。
+- 在关闭按钮上，添加 `data-bs-dismiss="alert"` 属性，它会触发 JavaScript 功能。请务必搭配使用 `<button>` 元素，以便在所有设备上都具有正确行为。
+
+警告框在移除之前会淡出。插件会在过渡期间添加 `.hiding`，因此你的标记中无需额外的类。添加 `.alert-instant` 可立即移除警告框。有关调节淡出效果的 tokens，请参阅[过渡]([[docsref:/customize/transitions]])。
+
+你可以通过实时演示查看实际操作：
+
+<Example code={`<div class="alert theme-warning" role="alert">
+    <p>Something’s wrong, check the fields below and try again.</p>
+    <CloseButton dismiss="alert" class="ms-auto" />
+  </div>`} />
+
+<Callout type="warning">
+关闭警告框时，该元素会从页面结构中完全移除。如果键盘用户使用关闭按钮关闭警告框，他们的焦点会突然丢失，并视浏览器而定重置到页面/文档的开头。因此，我们建议包含额外的 JavaScript，监听 `closed.bs.alert` 事件并以编程方式将 `focus()` 设置到页面中最合适的位置。如果你打算将焦点移动到通常不接收焦点的非交互元素，请确保为该元素添加 `tabindex="-1"`。
+</Callout>
+
+## 额外内容
+
+对于简单的垂直布局，为警告框添加 `flex-column` 类通常就足够了。
+
+<Example code={`<div class="alert theme-success flex-column align-items-stretch" role="alert"><!-- [!code highlight] -->
+    <h4 class="alert-heading mb-2">Well done!</h4>
+    <p>Aww yeah, you successfully read this important alert message. This example text is going to run a bit longer so that you can see how spacing within an alert works with this kind of content.</p>
+    <hr class="my-3" />
+    <p>Whenever you need to, be sure to use margin utilities to keep things nice and tidy.</p>
+  </div>`} />
+
+更复杂的布局可能需要在警告框内添加额外的 HTML——例如混合图标和关闭按钮时。
+
+<Example code={`<div class="alert theme-warning" role="alert">
+    <div class="pe-3">
+      <h5 class="alert-heading mb-2">More complex alert</h5>
+      <p class="fs-sm mb-0">Aww yeah, you successfully read this important alert message. This example text is going to run a bit longer so that you can see how spacing within an alert works with this kind of content.</p>
+    </div>
+    <CloseButton dismiss="alert" class="ms-auto" />
+  </div>`} />
+
+## CSS
+
+### 变量
+
+<CSSVariables component="Alerts" className="alert" />
+
+<ScssDocs name="alert-tokens" file="scss/_alert.scss" />
+
+### Sass 循环
+
+用于生成修饰符类的循环，并覆盖 CSS 变量。
+
+## JavaScript 行为
+
+### 初始化
+
+将元素初始化为警告框
+
+```js
+const alertList = document.querySelectorAll('.alert')
+const alerts = [...alertList].map(element => new bootstrap.Alert(element))
+```
+
+<Callout>
+如果仅仅是为了关闭警告框，则无需通过 JS API 手动初始化组件。通过使用 `data-bs-dismiss="alert"`，组件将自动初始化并正确关闭。
+
+有关更多详细信息，请参阅[触发器](#triggers)部分。
+</Callout>
+
+### 通过数据属性
+
+<BsTable>
+| 属性 | 描述 |
+| --- | --- |
+| `data-bs-dismiss="alert"` | 在关闭控件上，激活时关闭（并移除）警告框。 |
+</BsTable>
+
+### 触发器
+
+<JsDismiss name="alert" />
+
+**请注意，关闭警告框会将其从 DOM 中移除。**
+
+### 依赖
+
+<JsDependencies component="alert" />
+
+### 方法
+
+<Callout name="info-promise-methods" />
+
+你可以使用警告框构造函数创建警告框实例，例如：
+
+```js
+const bsAlert = new bootstrap.Alert('#myAlert')
+```
+
+这会使警告框监听具有 `data-bs-dismiss="alert"` 属性的后代元素上的点击事件。（使用 data-api 自动初始化时无需这样做。）
+
+<BsTable>
+| 方法 | 描述 |
+| --- | --- |
+| `close` | 通过从 DOM 中移除警告框来关闭它。警告框会先淡出，除非它具有 `.alert-instant`。**返回一个 promise，在警告框被移除后 resolves**（即在 `closed.bs.alert` 事件触发之后）。 |
+| `dispose` | 销毁元素的警告框。（移除 DOM 元素上存储的数据） |
+| `getInstance` | 静态方法，允许你获取与 DOM 元素关联的警告框实例。例如：`bootstrap.Alert.getInstance(alert)`。 |
+| `getOrCreateInstance` | 静态方法，返回与 DOM 元素关联的警告框实例，如果尚未初始化则创建一个新实例。你可以这样使用：`bootstrap.Alert.getOrCreateInstance(element)`。 |
+</BsTable>
+
+基本用法：
+
+```js
+const alert = bootstrap.Alert.getOrCreateInstance('#myAlert')
+alert.close()
+```
+
+### 事件
+
+Bootstrap 的警告框插件公开了几个事件，用于挂钩警告框功能。
+
+<BsTable>
+| 事件 | 描述 |
+| --- | --- |
+| `close.bs.alert` | 当调用 `close` 实例方法时立即触发。 |
+| `closed.bs.alert` | 当警告框已关闭且 CSS 过渡已完成时触发。 |
+</BsTable>
+
+```js
+const myAlert = document.getElementById('myAlert')
+myAlert.addEventListener('closed.bs.alert', event => {
+  // do something, for instance, explicitly move focus to the most appropriate element,
+  // so it doesn’t get lost/reset to the start of the page
+  // document.getElementById('...').focus()
+})
+```

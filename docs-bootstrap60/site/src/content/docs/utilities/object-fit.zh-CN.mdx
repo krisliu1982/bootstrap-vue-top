@@ -1,0 +1,59 @@
+---
+title: 对象适应
+description: 使用对象适应工具类修改<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Replaced_element" target="_blank" rel="noopener noreferrer">替换元素</a>（例如 `<img>` 或 `<video>`）的内容应如何调整大小以适配其容器。
+toc: true
+utility:
+  - object-fit
+---
+
+## 工作原理
+
+使用响应式 `object-fit` 工具类更改 [`object-fit` 属性](https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit)的值。此属性以多种方式指示内容填充父容器，例如保持宽高比或拉伸以占据尽可能多的空间。
+
+`object-fit` 值的类使用 `.object-fit-{value}` 格式命名。可从以下值中选择：
+
+- `contain`
+- `cover`
+- `fill`
+- `scale`（用于 scale-down）
+- `none`
+
+## 示例
+
+将 `object-fit-{value}` 类添加到[替换元素](https://developer.mozilla.org/en-US/docs/Web/CSS/Replaced_element)：
+
+<Example class="d-flex overflow-auto" code={`<Placeholder width="140" height="120" class="object-fit-contain border rounded" text="Object fit contain" markup="img" />
+<Placeholder width="140" height="120" class="object-fit-cover border rounded" text="Object fit cover" markup="img" />
+<Placeholder width="140" height="120" class="object-fit-fill border rounded" text="Object fit fill" markup="img" />
+<Placeholder width="140" height="120" class="object-fit-scale border rounded" text="Object fit scale down" markup="img" />
+<Placeholder width="140" height="120" class="object-fit-none border rounded" text="Object fit none" markup="img" />`} />
+
+## 响应式
+
+每个 `object-fit` 值也有响应式变体，使用 `.{breakpoint}:object-fit-{value}` 格式，适用于以下断点缩写：`sm`、`md`、`lg`、`xl` 和 `2xl`。你可以根据需要组合这些类以实现各种效果。
+
+<Example class="d-flex overflow-auto" code={`<Placeholder width="140" height="80" class="sm:object-fit-contain border rounded" text="Contain on sm" markup="img" />
+<Placeholder width="140" height="80" class="md:object-fit-contain border rounded" text="Contain on md" markup="img" />
+<Placeholder width="140" height="80" class="lg:object-fit-contain border rounded" text="Contain on lg" markup="img" />
+<Placeholder width="140" height="80" class="xl:object-fit-contain border rounded" text="Contain on xl" markup="img" />
+<Placeholder width="140" height="80" class="2xl:object-fit-contain border rounded" text="Contain on 2xl" markup="img" />`} />
+
+## 视频
+
+`.object-fit-{value}` 和响应式 `.{breakpoint}:object-fit-{value}` 工具类同样适用于 `<video>` 元素。
+
+```html
+<video src="..." class="object-fit-contain" autoplay></video>
+<video src="..." class="object-fit-cover" autoplay></video>
+<video src="..." class="object-fit-fill" autoplay></video>
+<video src="..." class="object-fit-scale" autoplay></video>
+<video src="..." class="object-fit-none" autoplay></video>
+```
+
+## CSS
+
+### Sass 工具类 API
+
+对象适应工具类在我们的工具类 API 中于 `scss/_utilities.scss` 内声明。[了解如何使用工具类 API。]([[docsref:/utilities/api#using-the-api]])
+
+<ScssDocs name="utils-object-fit" file="scss/_utilities.scss" />

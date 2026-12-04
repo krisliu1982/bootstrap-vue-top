@@ -1,0 +1,123 @@
+---
+title: 颜色
+description: 通过 `color` 和少量颜色工具类传达含义，包括内置的颜色模式自适应和对半透明的支持。
+toc: true
+utility:
+  - fg
+  - fg-emphasis
+  - fg-opacity
+  - fg-contrast
+---
+
+import { getData } from '@libs/data'
+
+<Details name="warning-color-assistive-technologies" />
+
+## 颜色
+
+使用基于主题色构建的 `.fg-{color}` 和 `.fg-emphasis-{color}` 工具类更改 `color`。所有这些颜色工具类都会将 `color` 属性设置为一个局部 CSS 变量 `--bs-fg`，其值为主题色。根颜色 tokens 的颜色值还使用 `light-dark()`，以确保在浅色和深色两种颜色模式下都具有足够的对比度。
+
+例如，`.fg-primary` 将 `--bs-fg` 变量设置为 `var(--bs-primary-fg)`：
+
+```css
+.fg-primary {
+  --bs-fg: var(--bs-primary-fg);
+  color: var(--bs-fg);
+}
+```
+
+这种方法还使我们能够通过 `.fg-opacity-{n}` 工具类轻松支持半透明效果，因为我们可以将 `color-mix()` 与该 CSS 变量结合使用来生成合适的颜色。详情请参阅[不透明度部分](#opacity)。
+
+如果你想为链接着色，可以使用 [`.link-{color}` 工具类]([[docsref:/utilities/link]])，它们具有 `:hover` 和 `:focus` 状态。
+
+<Example code={[
+  ...getData('theme-colors').map((themeColor) => `<p class="fg-${themeColor.name}">.fg-${themeColor.name}</p>
+<p class="fg-emphasis-${themeColor.name}">.fg-emphasis-${themeColor.name}</p>`),
+  `
+<p class="fg-body">.fg-body</p>
+<p class="fg-1">.fg-1</p>
+<p class="fg-2">.fg-2</p>
+<p class="fg-3">.fg-3</p>
+<p class="fg-4">.fg-4</p>
+
+<p class="fg-black bg-white">.fg-black</p>
+<p class="fg-white bg-black">.fg-white</p>`
+]} />
+
+## 不透明度
+
+使用任何 `.fg-opacity-{n}` 工具类更改文本颜色的不透明度，得益于上文提到的 CSS 变量方法，它们使用 `color-mix()` 将文本颜色与 `transparent` 混合。
+
+<Example class="d-flex flex-column gap-2" code={`<div class="fg-primary">This is default primary text</div>
+<div class="fg-primary fg-opacity-90">This is 90% opacity primary text</div>
+<div class="fg-primary fg-opacity-80">This is 80% opacity primary text</div>
+<div class="fg-primary fg-opacity-70">This is 70% opacity primary text</div>
+<div class="fg-primary fg-opacity-60">This is 60% opacity primary text</div>
+<div class="fg-primary fg-opacity-50">This is 50% opacity primary text</div>
+<div class="fg-primary fg-opacity-40">This is 40% opacity primary text</div>
+<div class="fg-primary fg-opacity-30">This is 30% opacity primary text</div>
+<div class="fg-primary fg-opacity-20">This is 20% opacity primary text</div>
+<div class="fg-primary fg-opacity-10">This is 10% opacity primary text</div>`} />
+
+## 对比色
+
+使用 `.fg-contrast-{color}` 更改文本或链接的对比色。这会将 `--bs-fg` 变量设置为主题的 `contrast` 键颜色。
+```css
+.fg-contrast-primary {
+  --bs-fg: var(--bs-white);
+  color: var(--bs-fg);
+}
+```
+
+<Example class="d-flex flex-column gap-2" code={`<p class="bg-primary fg-contrast-primary">.fg-contrast-primary</p>
+<p class="bg-accent fg-contrast-accent">.fg-contrast-accent</p>
+<p class="bg-success fg-contrast-success">.fg-contrast-success</p>
+<p class="bg-danger fg-contrast-danger">.fg-contrast-danger</p>
+<p class="bg-warning fg-contrast-warning">.fg-contrast-warning</p>
+<p class="bg-info fg-contrast-info">.fg-contrast-info</p>
+<p class="bg-inverse fg-contrast-inverse">.fg-contrast-inverse</p>
+<p class="bg-secondary fg-contrast-secondary">.fg-contrast-secondary</p>`} />
+
+它们甚至可以与不透明度工具类混合使用。
+
+<Example class="d-flex flex-column gap-2" code={`<p class="bg-primary fg-contrast-primary fg-opacity-100">.fg-contrast-primary fg-opacity-100</p>
+<p class="bg-primary fg-contrast-primary fg-opacity-90">.fg-contrast-primary fg-opacity-90</p>
+<p class="bg-primary fg-contrast-primary fg-opacity-80">.fg-contrast-primary fg-opacity-80</p>
+<p class="bg-primary fg-contrast-primary fg-opacity-70">.fg-contrast-primary fg-opacity-70</p>
+<p class="bg-primary fg-contrast-primary fg-opacity-60">.fg-contrast-primary fg-opacity-60</p>
+<p class="bg-primary fg-contrast-primary fg-opacity-50">.fg-contrast-primary fg-opacity-50</p>
+<p class="bg-primary fg-contrast-primary fg-opacity-40">.fg-contrast-primary fg-opacity-40</p>
+<p class="bg-primary fg-contrast-primary fg-opacity-30">.fg-contrast-primary fg-opacity-30</p>
+<p class="bg-primary fg-contrast-primary fg-opacity-20">.fg-contrast-primary fg-opacity-20</p>
+<p class="bg-primary fg-contrast-primary fg-opacity-10">.fg-contrast-primary fg-opacity-10</p>`} />
+
+## 重置颜色
+
+使用 `.fg-reset` 重置文本或链接的颜色，使其从父元素继承颜色。
+
+<Example code={`<p class="fg-danger">
+    危险文本，包含一个 <a href="#">普通链接</a> 和一个 <a href="#" class="fg-reset">重置链接</a>。
+  </p>
+  `} />
+
+## 优先级
+
+有时，上下文类由于另一个选择器的优先级而无法应用。在某些情况下，一个足够的变通方法是将元素的内容包裹在具有所需类的 `<div>` 或更具语义的元素中。
+
+## CSS
+
+除了以下 Sass 功能之外，也请考虑阅读我们内置的[CSS 自定义属性]([[docsref:/getting-started/css-variables]])（又称 CSS 变量），了解颜色等更多内容。
+
+### Sass 变量
+
+大多数 `color` 工具类由我们的主题色生成，这些主题色从我们的通用颜色调色板变量重新赋值。灰度颜色也可用，但只有一部分用于生成任何工具类。有关我们的基础颜色变量和 map，请参阅[颜色]([[docsref:/customize/color]])文档。
+
+### Sass map
+
+然后将主题色放入一个 Sass map 中，以便我们遍历它们来生成工具类、组件修饰符等。有关完整的 `$theme-colors` Sass map，请参阅[主题]([[docsref:/customize/theme]])文档。
+
+### Sass 工具类 API
+
+颜色工具类在我们的工具类 API 中声明，位于 `scss/_utilities.scss`。[了解如何使用工具类 API。]([[docsref:/utilities/api#using-the-api]])
+
+<ScssDocs name="utils-color" file="scss/_utilities.scss" />

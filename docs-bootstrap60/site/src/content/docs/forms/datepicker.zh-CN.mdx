@@ -1,0 +1,455 @@
+---
+title: 日期选择器
+description: 一个灵活的日历和日期选择器弹出框，支持输入框或按钮触发、范围选择、多个月份等。
+toc: true
+css_layer: components
+js: required
+deps:
+  - title: Floating UI
+    url: https://floating-ui.com/
+  - title: Vanilla Calendar Pro
+    url: https://vanilla-calendar.pro/
+---
+
+## 概览
+
+使用日期选择器处理单个日期、范围或多个日期。它将 [Vanilla Calendar Pro](https://vanilla-calendar.pro/) 与 Bootstrap 的弹出层定位、焦点和事件相结合。
+
+从按钮开始可打开日历而不显示移动键盘。将按钮标签放在带有 `data-bs-datepicker-display` 的 span 中。日期选择器会更新该 span，并在你清除选择时恢复标签。
+
+<Example code={`<button type="button" class="btn-solid theme-primary justify-content-start" id="datepicker1" aria-labelledby="datepicker1Label datepicker1Value" data-bs-locale="en-US" data-bs-date-format='{"month":"2-digit","day":"2-digit","year":"numeric"}' data-bs-toggle="datepicker">
+    <span class="visually-hidden" id="datepicker1Label">Appointment date</span>
+    <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar-week" /></svg>
+    <span id="datepicker1Value" data-bs-datepicker-display>Choose a date…</span>
+  </button>`} />
+
+## 工作原理
+
+- 向按钮或文本输入框添加 `data-bs-toggle="datepicker"`。
+- 选择单个日期或完成范围选择会关闭弹出框。多日期选择会保持其打开。以未完成的范围关闭弹出框会恢复之前的选择。
+- 点击外部或按 <kbd>Escape</kbd> 关闭它。
+- 使用[带日历按钮的输入框](#input-with-calendar-button)进行输入。有关 ISO 值和重置行为，请参阅[表单提交](#form-submission)。
+
+## 示例
+
+### 日期范围
+
+使用 `data-bs-selection-mode="multiple-ranged"` 选择开始和结束日期。添加 `data-bs-selected-dates` 设置初始范围。在显示 span 上设置 `data-bs-datepicker-end-placeholder`，以便在结束日期为空时显示提示。只有完成的范围才会更新提交的值。
+
+<Example code={`<button type="button" class="btn-outline theme-secondary max-w-100 justify-content-start" style="inline-size: 17rem;" id="datepicker4" aria-labelledby="datepicker4Label datepicker4Value" data-bs-locale="en-US" data-bs-date-format='{"month":"2-digit","day":"2-digit","year":"numeric"}' data-bs-toggle="datepicker" data-bs-selection-mode="multiple-ranged" data-bs-selected-dates='["2026-06-10", "2026-06-18"]'>
+    <span class="visually-hidden" id="datepicker4Label">Date range</span>
+    <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar-week" /></svg>
+    <span id="datepicker4Value" data-bs-datepicker-display data-bs-datepicker-end-placeholder="MM/DD/YYYY">MM/DD/YYYY – MM/DD/YYYY</span>
+  </button>`} />
+
+### 多个日期
+
+使用 `data-bs-selection-mode="multiple"` 在选择不同日期时保持日历打开。
+
+<Example code={`<button type="button" class="btn-outline theme-secondary max-w-100 justify-content-start" style="inline-size: 16rem;" id="datepicker3" aria-labelledby="datepicker3Label datepicker3Value" data-bs-locale="en-US" data-bs-date-format='{"month":"2-digit","day":"2-digit","year":"numeric"}' data-bs-toggle="datepicker" data-bs-selection-mode="multiple">
+    <span class="visually-hidden" id="datepicker3Label">Selected dates</span>
+    <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar-week" /></svg>
+    <span id="datepicker3Value" data-bs-datepicker-display>Choose dates</span>
+  </button>`} />
+
+### 多个月份
+
+设置 `data-bs-display-months-count="2"` 以显示两个月。在 576px 以下弹出框显示一个月。内联日历仍然可以换行。
+
+<Example code={`<button type="button" class="btn-outline theme-secondary max-w-100 justify-content-start" style="inline-size: 17rem;" id="datepickerMultiMonth" aria-labelledby="datepickerMultiMonthLabel datepickerMultiMonthValue" data-bs-locale="en-US" data-bs-date-format='{"month":"2-digit","day":"2-digit","year":"numeric"}' data-bs-toggle="datepicker" data-bs-selection-mode="multiple-ranged" data-bs-display-months-count="2">
+    <span class="visually-hidden" id="datepickerMultiMonthLabel">Travel dates</span>
+    <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar-week" /></svg>
+    <span id="datepickerMultiMonthValue" data-bs-datepicker-display data-bs-datepicker-end-placeholder="MM/DD/YYYY">MM/DD/YYYY – MM/DD/YYYY</span>
+  </button>`} />
+
+### 日期预设
+
+使用 `setSelectedDates()` 应用常用范围。此示例在本地时区计算日期。
+
+<Example addStackblitzJs code={`<div class="d-flex flex-column align-items-start gap-2" id="datepickerPresets">
+    <span class="form-label mb-0" id="datepickerPresetLabel">Report dates</span>
+    <button type="button" class="btn-outline theme-secondary max-w-100 justify-content-start" style="inline-size: 17rem;" id="datepickerPresetTrigger" data-bs-locale="en-US" data-bs-date-format='{"month":"2-digit","day":"2-digit","year":"numeric"}' data-bs-toggle="datepicker" data-bs-selection-mode="multiple-ranged" aria-labelledby="datepickerPresetLabel datepickerPresetDisplay">
+      <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar-week" /></svg>
+      <span id="datepickerPresetDisplay" data-bs-datepicker-display>MM/DD/YYYY – MM/DD/YYYY</span>
+    </button>
+    <div class="d-flex flex-wrap gap-2" role="group" aria-label="Report date presets">
+      <button type="button" class="btn-outline btn-sm theme-secondary" data-datepicker-preset="1">Today</button>
+      <button type="button" class="btn-outline btn-sm theme-secondary" data-datepicker-preset="7">Last 7 days</button>
+      <button type="button" class="btn-outline btn-sm theme-secondary" data-datepicker-preset="30">Last 30 days</button>
+    </div>
+  </div>`} />
+
+<JsDocs name="datepicker-presets" file="site/src/assets/partials/snippets.js" />
+
+### 带日历按钮的输入框
+
+使用[表单装饰]([[docsref:/forms/form-adorn]])为可编辑输入框在其边框内提供日历按钮。将 `data-bs-toggle-element` 设置为按钮的选择器。添加 `data-bs-show-on-focus="false"` 使输入与打开日历分开。
+
+<Example code={`<div class="form-field">
+    <label for="datepickerToggleInput" class="form-label">Departure date</label>
+    <div class="form-control form-adorn max-w-100" style="inline-size: 16rem;">
+      <input type="text" class="form-ghost" id="datepickerToggleInput" name="departure" data-bs-toggle="datepicker" data-bs-toggle-element="#datepickerToggleButton" data-bs-show-on-focus="false" data-bs-locale="en-GB" aria-describedby="datepickerToggleHelp" autocomplete="off" placeholder="DD/MM/YYYY">
+      <button type="button" class="btn-icon" id="datepickerToggleButton" aria-label="Choose departure date">
+        <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar-week" /></svg>
+      </button>
+    </div>
+    <div class="form-text" id="datepickerToggleHelp">Enter DD/MM/YYYY, or use the calendar button.</div>
+  </div>`} />
+
+当包装器包含按钮时，请使用 `<div>` 作为包装器。将标签留在外部。选择和 <kbd>Escape</kbd> 会将焦点返回到按钮。
+
+### 出生日期
+
+使用日历标题选择月份或年份。设置最小日期并禁用未来日期。
+
+<Example code={`<div class="form-field">
+    <label for="datepickerBirthday" class="form-label">Date of birth</label>
+    <div class="form-control form-adorn max-w-100" style="inline-size: 16rem;">
+      <input type="text" class="form-ghost" id="datepickerBirthday" name="birthday" value="1990-06-15" data-bs-toggle="datepicker" data-bs-toggle-element="#datepickerBirthdayButton" data-bs-show-on-focus="false" data-bs-locale="en-GB" data-bs-date-min="1900-01-01" data-bs-vcp-options='{"disableDatesFuture": true}' aria-describedby="datepickerBirthdayHelp" autocomplete="bday" placeholder="DD/MM/YYYY">
+      <button type="button" class="btn-icon" id="datepickerBirthdayButton" aria-label="Choose date of birth">
+        <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar-week" /></svg>
+      </button>
+    </div>
+    <div class="form-text" id="datepickerBirthdayHelp">Enter DD/MM/YYYY. Use the calendar heading to move across years.</div>
+  </div>`} />
+
+### 输入框
+
+文本输入框可以在聚焦时打开日历。使用[表单字段]([[docsref:/forms/field]])对其标签和帮助文本进行分组。当浏览器的日历满足你的需求时，请使用原生 `<input type="date">`。
+
+<Example code={`<div class="form-field">
+    <label for="datepicker2" class="form-label">Appointment date</label>
+    <input type="text" class="form-control w-12" id="datepicker2" data-bs-locale="en-US" data-bs-date-format='{"month":"2-digit","day":"2-digit","year":"numeric"}' aria-describedby="datepicker2Help" data-bs-toggle="datepicker" autocomplete="off" placeholder="MM/DD/YYYY">
+    <div class="form-text" id="datepicker2Help">Enter a date or choose one from the calendar.</div>
+  </div>`} />
+
+## 尺寸
+
+使用 `.form-control-sm` 或 `.form-control-lg` 更改输入框大小。
+
+<Example code={`<label for="datepickerSmall" class="form-label">Small</label>
+  <input type="text" class="form-control form-control-sm w-12" id="datepickerSmall" data-bs-toggle="datepicker" autocomplete="off" placeholder="Choose date…">
+
+  <label for="datepickerDefault" class="form-label mt-3">Default</label>
+  <input type="text" class="form-control w-12" id="datepickerDefault" data-bs-toggle="datepicker" autocomplete="off" placeholder="Choose date…">
+
+  <label for="datepickerLarge" class="form-label mt-3">Large</label>
+  <input type="text" class="form-control form-control-lg w-12" id="datepickerLarge" data-bs-toggle="datepicker" autocomplete="off" placeholder="Choose date…">`} />
+
+## 选项
+
+### 最小和最大日期
+
+使用 `data-bs-date-min` 和 `data-bs-date-max` 限制可选范围。
+
+<Example code={`<button type="button" class="btn-outline theme-secondary" id="datepickerMinMax" data-bs-toggle="datepicker" data-bs-date-min="2026-01-01" data-bs-date-max="2026-12-31">
+    <span data-bs-datepicker-display>Choose a date in 2026…</span>
+  </button>`} />
+
+### 一周的第一天
+
+使用 `data-bs-first-weekday` 设置一周的第一天（0 = 星期日，1 = 星期一，等等）。
+
+<Example code={`<label for="datepicker6" class="form-label">Week starts on Sunday</label>
+  <input type="text" class="form-control w-12" id="datepicker6" data-bs-toggle="datepicker" autocomplete="off" data-bs-first-weekday="0" placeholder="Select a date…">`} />
+
+### 定位
+
+使用 `data-bs-placement` 选择 `left`（默认）、`center`、`right` 或 `auto` 对齐方式。
+
+<Example code={`<div class="d-flex flex-wrap gap-3">
+    <div>
+      <label for="datepickerLeft" class="form-label">Left aligned</label>
+      <input type="text" class="form-control" id="datepickerLeft" data-bs-toggle="datepicker" autocomplete="off" data-bs-placement="left" placeholder="Left">
+    </div>
+    <div>
+      <label for="datepickerCenter" class="form-label">Center aligned</label>
+      <input type="text" class="form-control" id="datepickerCenter" data-bs-toggle="datepicker" autocomplete="off" data-bs-placement="center" placeholder="Center">
+    </div>
+    <div>
+      <label for="datepickerRight" class="form-label">Right aligned</label>
+      <input type="text" class="form-control" id="datepickerRight" data-bs-toggle="datepicker" autocomplete="off" data-bs-placement="right" placeholder="Right">
+    </div>
+  </div>`} />
+
+### 内联模式
+
+使用 `data-bs-inline="true"` 内联渲染日历（始终可见，无弹出框）。这对于直接将日历嵌入页面很有用。
+
+<Example code={`<div data-bs-toggle="datepicker" data-bs-inline="true"></div>`} />
+
+支持日期范围选择的内联日期选择器：
+
+<Example code={`<div data-bs-toggle="datepicker" data-bs-inline="true" data-bs-selection-mode="multiple-ranged"></div>`} />
+
+内联多个月份：
+
+<Example code={`<div data-bs-toggle="datepicker" data-bs-inline="true" data-bs-display-months-count="2"></div>`} />
+
+要绑定到表单字段，请在容器内包含一个隐藏输入框。单个日期使用 `YYYY-MM-DD`。多个日期和范围使用逗号分隔的 ISO 日期：
+
+<Example code={`<form>
+    <div data-bs-toggle="datepicker" data-bs-inline="true">
+      <input type="hidden" name="selected_date">
+    </div>
+    <button type="submit" class="btn-solid theme-primary mt-3">Submit</button>
+  </form>`} />
+
+### 自定义日期格式
+
+使用 `dateFormat` 选项控制日期的显示方式。传入 [`Intl.DateTimeFormat` 选项对象](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#options)或自定义函数。
+
+```js
+// Using Intl.DateTimeFormat options
+const datepicker = new bootstrap.Datepicker(element, {
+  dateFormat: { month: 'short', day: 'numeric', year: 'numeric' }
+  // Output: "Dec 23, 2026 – Dec 28, 2026"
+})
+
+// Using a custom function
+const customDatepicker = new bootstrap.Datepicker(element, {
+  dateFormat: (date, locale) => {
+    return date.toLocaleDateString(locale, { month: 'short', day: 'numeric' })
+  }
+  // Output: "Dec 23 – Dec 28"
+})
+```
+
+格式化器的结果会作为文本插入，包括包含 HTML 的字符串。格式化只改变显示，不改变提交的 ISO 日期。
+
+## 暗色模式
+
+日期选择器会自动适应 Bootstrap 的颜色模式。当在父元素或 `<html>` 标签上设置 `data-bs-theme="dark"` 时，日历弹出框会继承该主题。
+
+### 从父级继承
+
+当父元素有主题时，输入框和日历弹出框都会继承它：
+
+<Example code={`<div data-bs-theme="dark" class="p-3 bg-body fg-body rounded">
+    <label for="datepickerDark" class="form-label">Dark mode datepicker</label>
+    <input type="text" class="form-control" id="datepickerDark" data-bs-toggle="datepicker" autocomplete="off" placeholder="Select a date">
+  </div>`} />
+
+### 仅日期选择器主题
+
+使用 `data-bs-datepicker-theme` 独立于输入框设置日期选择器弹出框的主题。当你想要浅色输入框配深色日期选择器（或反之）时，这很有用：
+
+<Example code={`<label for="datepickerTheme" class="form-label">Light input, dark datepicker</label>
+  <input type="text" class="form-control w-12" id="datepickerTheme" data-bs-toggle="datepicker" autocomplete="off" data-bs-datepicker-theme="dark" placeholder="Select a date">`} />
+
+## Shadow DOM
+
+当触发器位于 shadow root 内时，日历会留在该根内。与正常使用有两点不同：
+
+- 使用 JavaScript 初始化日期选择器。委托事件会在 shadow 边界处重新定位，因此 `data-bs-toggle="datepicker"` 不会到达 shadow root 内的元素。
+- 将 Bootstrap 的样式表纳入 shadow root。文档样式不会跨越边界，因此没有它日历会渲染为无样式。
+
+```js
+const sheet = new CSSStyleSheet()
+sheet.replaceSync(await (await fetch('/path/to/bootstrap.min.css')).text())
+
+const root = host.attachShadow({ mode: 'open' })
+root.adoptedStyleSheets = [sheet]
+root.innerHTML = '<input type="text" id="shadowDatepicker">'
+
+new bootstrap.Datepicker(root.getElementById('shadowDatepicker'))
+```
+
+## 无障碍
+
+为每个输入框提供关联的标签。为仅图标的日历按钮提供无障碍名称。按钮触发器会将焦点置于所选日期或今天。如果两者都不可用，焦点会移动到启用的日历控件上。
+
+当输入框打开弹出框时，<kbd>Tab</kbd> 进入其控件。在最后一个控件之后，<kbd>Tab</kbd> 关闭弹出框并在打开控件之后继续。<kbd>Shift</kbd>+<kbd>Tab</kbd> 从第一个控件返回到打开控件。<kbd>Escape</kbd> 和日期选择也会将焦点返回到那里。隐藏的日历不会接收键盘焦点。
+
+使用方向键按天或周移动。使用 <kbd>Home</kbd> 和 <kbd>End</kbd> 转到一周的开头或结尾。<kbd>Page Up</kbd> 和 <kbd>Page Down</kbd> 按月移动。按住 <kbd>Shift</kbd> 按年移动。弹出框使用字段的标签，并且日历会宣布下一步是选择结束日期。
+
+弹出框像 Menu 一样淡入和缩放。当启用减少动效时，它会跳过动效。
+
+弹出框使用浏览器的顶层，包括在对话框内。它保持在视口内，并在需要时滚动其自身内容。打开它不会锁定页面滚动或改变页面宽度。
+
+## CSS
+
+### 变量
+
+<ScssDocs name="datepicker-tokens" file="scss/forms/_datepicker.scss" />
+
+## 用法
+
+### 表单提交
+
+为输入框提供 `name` 和 ISO 初始值。尝试输入无效日期并提交表单。输入框显示本地化日期并提交 `YYYY-MM-DD`。重置会恢复初始选择。
+
+<Example code={`<form>
+    <div class="form-field w-12">
+      <label for="datepickerSubmit" class="form-label">Departure date</label>
+      <input type="text" class="form-control" id="datepickerSubmit" name="departure" value="2026-10-05" data-bs-toggle="datepicker" data-bs-locale="en-GB" autocomplete="off">
+    </div>
+    <div class="d-flex gap-2 mt-3">
+      <button type="submit" class="btn-solid theme-primary">Submit</button>
+      <button type="reset" class="btn-outline theme-secondary">Reset</button>
+    </div>
+  </form>`} />
+
+多个日期和范围会提交逗号分隔的 ISO 日期。空选择提交空字符串。禁用的字段会被省略。请始终在服务器上验证提交的日期。
+
+按钮触发器不会提交日期。请使用带名称的输入框，或将 `getSelectedDates()` 复制到你的表单中。
+
+<details>
+  <summary>输入解析和表单行为</summary>
+
+  手动输入接受 ISO 日期以及与选择器区域设置格式匹配的数字日期，使用 ASCII 数字和四位数年份。月份名称、自定义格式化器输出和多日期文本不会被解析。无效输入和不可用日期会清除选择。输入的文本保持可见，并阻止表单提交，直到你更正它。当字段失去焦点或表单验证失败时，日期选择器会显示错误。对于范围和多日期，请使用只读字段或按钮。
+
+  预填充的输入框会在页面加载时初始化。空输入框在聚焦时初始化，或者当它们有单独的日历按钮时在页面加载时初始化。如果你需要在焦点之前进行表单绑定，请显式初始化空字段。
+
+  使用 `getSelectedDates()` 读取 ISO 值。表单提交和 `new FormData(form)` 也使用 ISO 值。不要查询生成的隐藏输入框。如果你在表单之间移动输入框，请销毁并重新初始化选择器。
+
+  `dispose()` 会保留输入框及其监听器，恢复其名称，并移除选择器的表单绑定。然后输入框会提交其可见值。取消的重置会使选择保持不变，并且不会取消较早完成的重置。
+</details>
+
+### 通过 data 属性
+
+向按钮或文本输入框添加 `data-bs-toggle="datepicker"`。
+
+<BsTable>
+| 属性 | 描述 |
+| --- | --- |
+| `data-bs-toggle="datepicker"` | 在输入框（或按钮）元素上初始化日期选择器。 |
+| `data-bs-toggle-element` | 单独的日历按钮的选择器。在页面加载时初始化字段。 |
+| `data-bs-show-on-focus` | 设置为 `false` 以从按钮而非输入框聚焦打开。 |
+| `data-bs-inline` | 当为 `true` 时，内联渲染日历而不是弹出框。 |
+| `data-bs-selected-dates` | ISO 日期的 JSON 数组。在页面加载时初始化字段。 |
+| `data-bs-selection-mode` | `single`、`multiple` 或 `multiple-ranged`。 |
+| `data-bs-display-months-count` | 显示的月份数。 |
+| `data-bs-first-weekday` | 一周的第一天，从 `0`（星期日）到 `6`（星期六）。 |
+| `data-bs-date-min` | `YYYY-MM-DD` 格式的最小日期。 |
+| `data-bs-date-max` | `YYYY-MM-DD` 格式的最大日期。 |
+| `data-bs-invalid-date-message` | 无效或不可用输入日期的错误消息。 |
+| `data-bs-range-end-message` | 选择范围开始后屏幕阅读器的播报。 |
+| `data-bs-locale` | 用于显示日期的区域设置。 |
+| `data-bs-date-format` | `Intl.DateTimeFormat` 选项的 JSON 对象。函数需要 JavaScript。 |
+| `data-bs-display-element` | 显示目标选择器，或 `false` 禁用。 |
+| `data-bs-position-element` | 定位目标选择器。 |
+| `data-bs-placement` | `left`、`center`、`right` 或 `auto`。 |
+| `data-bs-datepicker-theme` | `light`、`dark` 或 `auto`。省略以继承。 |
+| `data-bs-vcp-options` | 支持的 Vanilla Calendar Pro 设置的 JSON 对象。 |
+</BsTable>
+
+```html
+<input type="text" class="form-control" data-bs-toggle="datepicker">
+```
+
+### 通过 JavaScript
+
+以编程方式初始化日期选择器：
+
+```js
+const datepickerEl = document.getElementById('myDatepicker')
+const datepicker = new bootstrap.Datepicker(datepickerEl, {
+  selectionMode: 'single',
+  firstWeekday: 1
+})
+```
+
+### 依赖项
+
+<JsDependencies component="datepicker" />
+
+### 选项
+
+<BsTable>
+| 名称 | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `dateMin` | string, number, Date | `null` | 可选的最小日期。格式：`YYYY-MM-DD` |
+| `dateMax` | string, number, Date | `null` | 可选的最大日期。格式：`YYYY-MM-DD` |
+| `invalidDateMessage` | string | `'Enter a valid date available in the calendar.'` | 无效或不可用输入日期的错误消息。 |
+| `rangeEndMessage` | string | `'Choose an end date.'` | 选择范围开始后屏幕阅读器的播报。 |
+| `dateFormat` | object, function | `null` | 日期格式化。传入 `Intl.DateTimeFormat` 选项或 `function(date, locale)`。 |
+| `displayElement` | string, element, boolean | `null` | 用于显示格式化日期的元素。对于按钮，默认为按钮本身。设置为 `false` 以禁用。 |
+| `displayMonthsCount` | number | `1` | 要显示的月份数。在 576px 以下弹出框显示一个月。 |
+| `firstWeekday` | number | `1` | 一周的第一天（0 = 星期日，1 = 星期一，等等） |
+| `toggleElement` | string, element | `null` | 用于输入框日期选择器的单独日历按钮。 |
+| `showOnFocus` | boolean | `true` | 当输入框获得焦点或点击时打开。显式的 `show()` 调用仍然有效。 |
+| `inline` | boolean | `false` | 内联渲染日历（始终可见，无弹出框）。 |
+| `locale` | string | `'default'` | 用于日期格式化的区域设置（例如 `'en-US'`、`'de-DE'`） |
+| `positionElement` | string, element | `null` | 相对于其定位日历的元素。如果存在 `.form-adorn` 包装器则自动检测。 |
+| `selectedDates` | array | `[]` | `YYYY-MM-DD` 格式的预选日期 |
+| `selectionMode` | string | `'single'` | 选择模式：`'single'`、`'multiple'` 或 `'multiple-ranged'` |
+| `placement` | string | `'left'` | 日历相对于输入框的位置：`'left'`、`'center'`、`'right'`、`'auto'` |
+| `datepickerTheme` | string | `null` | 强制日期选择器弹出框主题：`'light'`、`'dark'`、`'auto'`，或 `null` 以从祖先 `[data-bs-theme]` 继承 |
+| `vcpOptions` | object | `{}` | 用于传递支持的 [Vanilla Calendar Pro 选项](https://vanilla-calendar.pro/docs/reference/settings)的对象。仅限 JavaScript。 |
+</BsTable>
+
+### 高级配置
+
+使用 `vcpOptions` 设置 Bootstrap 未暴露的日历设置。设置 `vcpOptions.locale` 自定义日历标签。Bootstrap 仍然使用其 `locale` 选项来格式化日期。
+
+```js
+const datepicker = new bootstrap.Datepicker(element, {
+  vcpOptions: {
+    disableDatesPast: true,                     // Disable past dates
+    disableWeekdays: [0, 6],                    // Disable weekends
+    disableDates: ['2026-12-25', '2026-12-26'], // Disable specific dates
+    selectedHolidays: ['2026-01-01']            // Highlight holidays
+  }
+})
+```
+
+有关可用设置，请参阅 [Vanilla Calendar Pro 文档](https://vanilla-calendar.pro/docs/reference/settings)。Bootstrap 会覆盖输入模式、定位、主题、扩展及其初始化、更新和日期点击回调，以保持其公开行为一致。
+
+Vanilla Calendar Pro 模板（包括 `layouts`）包含可信 HTML。不要用不可信内容或用户提供的 JSON 填充它们。Bootstrap 不会清理这些模板。请对纯文本使用格式化函数。
+
+`vcpOptions` 仅从 JavaScript 读取。一些 Vanilla Calendar Pro 选项（如 `layouts`）会渲染为 HTML，因此 `data-bs-vcp-options` 属性或 `data-bs-config` 中的 `vcpOptions` 键会被忽略。
+
+Vanilla Calendar Pro 将其可选功能作为扩展提供。Bootstrap 仅使用 `months` 扩展，`displayMonthsCount` 需要它。不支持其他扩展的选项，当你设置它们时 Vanilla Calendar Pro 会抛出错误。这些包括 `animation`、`enableSwipe`、`selectionTimeMode`、`popups` 以及周视图选项。
+
+#### 日历操作
+
+在日历内添加一行用于诸如 **Today** 和 **Clear** 之类的操作。两者都会更新选择、关闭弹出框，并将焦点返回到日期按钮。
+
+<Example stackblitz={false} code={`<button type="button" class="btn-outline theme-secondary" id="datepickerActions" data-bs-toggle="datepicker" aria-labelledby="datepickerActionsLabel datepickerActionsValue">
+    <span class="visually-hidden" id="datepickerActionsLabel">Appointment date</span>
+    <svg class="bi" width="16" height="16" aria-hidden="true"><use href="#calendar-week" /></svg>
+    <span id="datepickerActionsValue" data-bs-datepicker-display>Choose a date…</span>
+  </button>
+  <template id="datepickerActionsTemplate">
+    <div class="d-grid grid-cols-2 gap-2 mt-3">
+      <button type="button" class="btn-solid theme-secondary btn-sm" data-datepicker-action="today">Today</button>
+      <button type="button" class="btn-text theme-secondary btn-sm" data-datepicker-action="clear">Clear</button>
+    </div>
+  </template>`} />
+
+<JsDocs name="datepicker-actions" file="site/src/assets/partials/snippets.js" />
+
+### 方法
+
+<BsTable>
+| 方法 | 描述 |
+| --- | --- |
+| `show()` | 打开日历。返回在打开过渡后 resolve 的 promise。 |
+| `hide()` | 关闭日历。返回在关闭过渡后 resolve 的 promise。 |
+| `toggle()` | 打开或关闭日历。返回在过渡后 resolve 的 promise。 |
+| `getSelectedDates()` | 返回 `YYYY-MM-DD` 格式的所选日期数组 |
+| `setSelectedDates(dates)` | 设置所选日期并更新显示。接受 ISO 日期字符串数组。不触发 `change.bs.datepicker`。 |
+| `dispose()` | 销毁日期选择器实例 |
+| `getInstance(element)` | 静态方法，用于从 DOM 元素获取日期选择器实例 |
+| `getOrCreateInstance(element)` | 静态方法，用于获取或创建日期选择器实例 |
+</BsTable>
+
+### 事件
+
+<BsTable>
+| 事件 | 描述 |
+| --- | --- |
+| `show.bs.datepicker` | 当调用 `show` 方法时立即触发 |
+| `shown.bs.datepicker` | 在打开过渡后触发。 |
+| `hide.bs.datepicker` | 当调用 `hide` 方法时立即触发 |
+| `hidden.bs.datepicker` | 在关闭过渡后触发。 |
+| `change.bs.datepicker` | 日历选择变化后触发。包含 `dates`（ISO 日期数组）和 `event`（原始点击）。输入和 `setSelectedDates()` 不会触发它。 |
+</BsTable>
+
+```js
+const datepickerEl = document.getElementById('myDatepicker')
+datepickerEl.addEventListener('change.bs.datepicker', event => {
+  console.log('Selected dates:', event.dates)
+})
+```

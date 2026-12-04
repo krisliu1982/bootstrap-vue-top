@@ -1,0 +1,72 @@
+---
+title: 项目对齐
+description: 使用 align-items 工具类更改 Flex 项目在交叉轴上的对齐方式。
+toc: true
+mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/align-items
+utility:
+  - align-items
+---
+
+import { getData } from '@libs/data'
+
+## 概述
+
+在 Flex 布局容器上使用 `align-items` 工具类，更改 Flex 项目在交叉轴上的对齐方式（默认是 y 轴，如果 `flex-direction: column` 则为 x 轴）。可以从 `start`、`end`、`center`、`baseline` 或 `stretch`（浏览器默认值）中选择。
+
+## 基本用法
+
+<Example class="bd-example-flex" code={`<div class="d-flex align-items-start mb-3" style="height: 100px">
+    <div class="p-2 w-5">Align</div>
+    <div class="p-2 w-5">Items</div>
+    <div class="p-2 w-5">Start</div>
+  </div>
+  <div class="d-flex align-items-end mb-3" style="height: 100px">
+    <div class="p-2 w-5">Align</div>
+    <div class="p-2 w-5">Items</div>
+    <div class="p-2 w-5">End</div>
+  </div>
+  <div class="d-flex align-items-center mb-3" style="height: 100px">
+    <div class="p-2 w-5">Align</div>
+    <div class="p-2 w-5">Items</div>
+    <div class="p-2 w-5">Center</div>
+  </div>
+  <div class="d-flex align-items-baseline mb-3" style="height: 100px">
+    <div class="p-2 w-5">Align</div>
+    <div class="p-2 w-5">Items</div>
+    <div class="p-2 w-5">Baseline</div>
+  </div>
+  <div class="d-flex align-items-stretch" style="height: 100px">
+    <div class="p-2 w-5">Align</div>
+    <div class="p-2 w-5">Items</div>
+    <div class="p-2 w-5">Stretch</div>
+  </div>`} customMarkup={`<div class="d-flex align-items-start">...</div>
+  <div class="d-flex align-items-end">...</div>
+  <div class="d-flex align-items-center">...</div>
+  <div class="d-flex align-items-baseline">...</div>
+  <div class="d-flex align-items-stretch">...</div>`} />
+
+## 响应式
+
+`align-items` 也有响应式变体。
+
+<ul>
+{getData('breakpoints').map((breakpoint) => {
+  return (
+    <Fragment>
+      <li><code>.{breakpoint.abbr}align-items-start</code></li>
+      <li><code>.{breakpoint.abbr}align-items-end</code></li>
+      <li><code>.{breakpoint.abbr}align-items-center</code></li>
+      <li><code>.{breakpoint.abbr}align-items-baseline</code></li>
+      <li><code>.{breakpoint.abbr}align-items-stretch</code></li>
+    </Fragment>
+  )
+})}
+</ul>
+
+## CSS
+
+### Sass 工具类 API
+
+项目对齐工具类在我们的工具类 API 中声明，位于 `scss/_utilities.scss`。[了解如何使用工具类 API。]([[docsref:/utilities/api#using-the-api]])
+
+<ScssDocs name="utils-align-items" file="scss/_utilities.scss" />

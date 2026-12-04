@@ -1,0 +1,40 @@
+---
+title: 容器查询
+description: 使用 container-type 工具类将元素转变为查询容器，使后代元素能够响应其尺寸。
+utility:
+  - container
+---
+
+使用 `.contains-*` 工具类设置 `container-type` 属性，将元素建立为[查询容器](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries)。一旦元素成为查询容器，其后代元素就可以根据容器的尺寸而非视口来自适应其样式。
+
+应用 `.contains-inline` 以查询行内尺寸（水平书写模式下的宽度），或应用 `.contains-size` 以同时查询行内和块尺寸。
+
+```html
+<div class="contains-inline">
+  <div class="card">...</div>
+</div>
+```
+
+```scss
+// Classes
+.contains-inline {
+  container-type: inline-size;
+}
+.contains-size {
+  container-type: size;
+}
+```
+
+<Callout>
+`.contains-size` 还会查询容器的块尺寸，因此该元素必须具有明确的高度，`size` 包含才能解析。如有疑问，请使用 `.contains-inline`。
+</Callout>
+
+有几个组件依赖查询容器来实现其响应式布局。例如，将 `.card-group` 或水平的 `.list-group` 包裹在具有 `.contains-inline` 的元素中，以便其基于容器查询的布局生效。
+
+## CSS
+
+### Sass 工具类 API
+
+容器工具类在我们的工具类 API 中声明，位于 `scss/_utilities.scss`。[了解如何使用工具类 API。]([[docsref:/utilities/api#using-the-api]])
+
+<ScssDocs name="utils-container" file="scss/_utilities.scss" />

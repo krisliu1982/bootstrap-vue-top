@@ -1,0 +1,80 @@
+---
+title: 徽章
+description: 用于指示状态和计数或标注条目的小型组件。
+toc: true
+css_layer: components
+---
+
+import { getData } from '@libs/data'
+
+## 示例
+
+徽章是微小的静态展示组件，用于为其他元素添加上下文。它们可以作为导航、按钮等的一部分，用于提供计数器或标签。徽章通过使用相对字体大小和 `em` 单位来缩放以匹配直接父元素的大小。
+
+徽章有三种变体：实心（默认）、柔和和描边。
+
+<Example code={`<span class="badge theme-primary">New</span>
+  <span class="badge badge-subtle theme-primary">New</span>
+  <span class="badge badge-outline theme-primary">New</span>`} />
+
+### 标题
+
+徽章会适应父元素的 `font-size`。
+
+<Example code={`<h1>Example heading <span class="badge">New</span></h1>
+<h2>Example heading <span class="badge">New</span></h2>
+<h3>Example heading <span class="badge">New</span></h3>
+<h4>Example heading <span class="badge">New</span></h4>
+<h5>Example heading <span class="badge">New</span></h5>
+<h6>Example heading <span class="badge">New</span></h6>`} />
+
+### 按钮
+
+徽章可以作为链接或按钮的一部分，用于提供计数器。
+
+<Example code={`<button type="button" class="btn-solid theme-primary">
+    Notifications <span class="badge theme-danger">4</span>
+  </button>`} />
+
+请注意，根据使用方式的不同，徽章可能会让屏幕阅读器和类似辅助技术的用户感到困惑。虽然徽章的样式为其用途提供了视觉提示，但这些用户只会看到徽章的内容。根据具体情况，这些徽章可能看起来像是句子、链接或按钮末尾随机附加的单词或数字。
+
+除非上下文清晰（如“Notifications”示例中已理解“4”是通知数量），否则请考虑包含一段视觉上隐藏的额外文本以提供额外的上下文。
+
+### 定位
+
+使用工具类修改 `.badge` 并将其定位在链接或按钮的角落。
+
+<Example code={`<button type="button" class="btn-solid theme-primary position-relative">
+    Inbox
+    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill border border-bg theme-danger">
+      99+
+      <span class="visually-hidden">unread messages</span>
+    </span>
+  </button>`} />
+
+你也可以用一些更多的工具类替换 `.badge` 类，且不带计数，以获得更通用的指示器。
+
+<Example code={`<button type="button" class="btn-solid theme-primary position-relative">
+    Profile
+    <span class="position-absolute top-0 start-100 translate-middle p-2 bg-danger border border-bg rounded-circle">
+      <span class="visually-hidden">New alerts</span>
+    </span>
+  </button>`} />
+
+## 变体
+
+使用上下文 `.theme-{color}` 类为徽章应用语义主题颜色。
+
+<Example code={getData('theme-colors').map((themeColor) => `<span class="badge theme-${themeColor.name}">${themeColor.title}</span>`)} />
+<Example code={getData('theme-colors').map((themeColor) => `<span class="badge badge-subtle theme-${themeColor.name}">${themeColor.title}</span>`)} />
+<Example code={getData('theme-colors').map((themeColor) => `<span class="badge badge-outline theme-${themeColor.name}">${themeColor.title}</span>`)} />
+
+<Details name="warning-color-assistive-technologies" />
+
+## CSS
+
+### 变量
+
+<CSSVariables component="Badges" className="badge" />
+
+<ScssDocs name="badge-tokens" file="scss/_badge.scss" />

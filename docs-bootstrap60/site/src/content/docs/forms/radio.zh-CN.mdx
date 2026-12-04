@@ -1,0 +1,90 @@
+---
+title: 单选按钮
+description: 高度可定制的原生单选按钮 `<input>` 元素，用于从多个选项中选一个。
+toc: true
+css_layer: forms
+mdn: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio
+---
+
+import { getData } from '@libs/data'
+
+## 基本单选按钮
+
+与复选框类似，单选按钮使用 `.radio` 类设置样式。不过，我们没有使用自定义 SVG，因为我们使用纯 CSS 为输入框及其选中状态设置样式。
+
+没有可见标签的单选按钮仍然需要一个可供辅助技术使用的无障碍名称，例如使用 `aria-label`。该名称应说明该选项是什么，例如颜色选择器中的 `aria-label="Red"`，并替换下面示例中的 `...` 占位符。详情请参阅[表单概览无障碍]([[docsref:/forms/overview/#accessibility]])部分。
+
+<Example code={`<input type="radio" id="radio" class="radio" aria-label="..." />`} />
+
+## 配合表单字段
+
+将 `.radio` 包裹在 `.form-field` 布局包装器中，并添加你的标签。网格布局会将单选按钮和标签并排显示。
+
+<Example class="d-flex flex-column gap-2" code={`<div class="form-field">
+    <input class="radio" name="radios" type="radio" id="radioLabel" />
+    <label for="radioLabel">First example radio</label>
+  </div>
+  <div class="form-field">
+    <input class="radio" name="radios" type="radio" id="radioLabel2" />
+    <label for="radioLabel2">Second example radio</label>
+  </div>`} />
+
+## 描述
+
+在标签后添加描述或其他内容。我们建议将标签和描述包裹在 `.form-field-content` 中，以确保适当的间距和对齐。
+
+<Example code={`<div class="form-field">
+    <input type="radio" id="radioLabelDescription" class="radio" />
+    <div class="form-field-content">
+      <label for="radioLabelDescription" class="fw-medium">Example new radio</label>
+      <small class="form-text">Supporting description for the above label.</small>
+    </div>
+  </div>`} />
+
+## 主题颜色
+
+通过向 `.radio` 元素添加 `.theme-{color}` 类来修改选中单选按钮的外观。这会将选中的背景和边框颜色设置为对应的主题颜色。
+
+<Example class="d-flex flex-column gap-2" code={getData('theme-colors').map((themeColor) => `<div class="form-field">
+    <input type="radio" id="radio${themeColor.name}" class="radio theme-${themeColor.name}" checked />
+    <label for="radio${themeColor.name}">Example ${themeColor.name} radio</label>
+  </div>`)} />
+
+## 禁用
+
+添加 `disabled` 属性，关联的 `<label>` 会自动应用较浅的颜色样式以匹配，帮助指示输入框的状态。
+
+<Example class="vstack gap-2" code={`<div class="form-field">
+    <input type="radio" id="radioDisabled" class="radio" disabled />
+    <label for="radioDisabled">Example new radio</label>
+  </div>
+
+  <div class="form-field">
+    <input type="radio" id="radioCheckedDisabled" class="radio" disabled checked />
+    <label for="radioCheckedDisabled">Example checked disabled radio</label>
+  </div>`} />
+
+## 尺寸
+
+添加 `.radio-sm` 或 `.radio-lg` 使单选按钮显示得更小或更大。
+
+<Example class="d-flex flex-column gap-3" code={`<div class="form-field">
+    <input type="radio" id="radioSizeSm" class="radio radio-sm" checked />
+    <label for="radioSizeSm">Small radio</label>
+  </div>
+  <div class="form-field">
+    <input type="radio" id="radioSizeMd" class="radio" checked />
+    <label for="radioSizeMd">Default radio</label>
+  </div>
+  <div class="form-field">
+    <input type="radio" id="radioSizeLg" class="radio radio-lg" checked />
+    <label for="radioSizeLg">Large radio</label>
+  </div>`} />
+
+## CSS
+
+### 变量
+
+单选按钮组件的 CSS 变量基于 Sass 变量构建。
+
+<ScssDocs name="radio-tokens" file="scss/forms/_radio.scss" />

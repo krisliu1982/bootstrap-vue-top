@@ -1,0 +1,351 @@
+---
+title: 主题
+description: Bootstrap 主题是一组语义命名的 tokens，用于为我们的组件、工具类等设置样式。该主题可配置、会响应颜色模式，并可通过 Sass 或 CSS 使用。
+toc: true
+---
+
+import { getData } from '@libs/data'
+
+export const themeTokens = [
+  'base',
+  'fg',
+  'fg-emphasis',
+  'bg',
+  'bg-subtle',
+  'bg-muted',
+  'border',
+  'focus-ring',
+  'contrast'
+]
+
+## 工作原理
+
+主题颜色定义在 `$theme-colors` Sass map 中。这个 map 用于生成我们的主题颜色值。你可以在 `_theme.scss` 文件中找到这些值。这里是我们为 Bootstrap 定义设计 tokens 的地方，涵盖亮色和暗色两种颜色模式。
+
+主题颜色包括以下语义颜色：
+
+<BsTable>
+| 主题颜色 | 默认值 | 描述 |
+| --- | --- | --- |
+| `primary` | <Swatch size="inline" bg="blue-500" /> `var(--bs-blue-500)`| 用于主要操作的主品牌色 |
+| `accent` | <Swatch size="inline" bg="indigo-500" /> `var(--bs-indigo-500)` | 互补的品牌色选项 |
+| `success` | <Swatch size="inline" bg="green-500" /> `var(--bs-green-500)` | 积极的操作和成功状态 |
+| `danger` | <Swatch size="inline" bg="red-500" /> `var(--bs-red-500)` | 破坏性操作和错误状态 |
+| `warning` | <Swatch size="inline" bg="yellow-500" /> `var(--bs-yellow-500)` | 警告信息和状态 |
+| `info` | <Swatch size="inline" bg="cyan-500" /> `var(--bs-cyan-500)` | 信息类消息和中性状态 |
+| `inverse` | <Swatch size="inline" bg="gray-900" /> `var(--bs-gray-900)` | 通过反转前景和背景实现高对比度 |
+| `secondary` | <Swatch size="inline" bg="gray-300" /> `var(--bs-gray-300)` | 不太显眼的操作和状态 |
+</BsTable>
+
+在每种语义主题颜色中，你会找到以下键，其中大多数会随颜色模式自适应：
+
+<BsTable>
+| 主题 token | 描述 |
+| --- | --- |
+| `base` | 语义颜色的默认颜色值 |
+| `fg` | 可访问的文本颜色（相对于 body，以及 `subtle` 和 `muted` 颜色 tokens） |
+| `fg-emphasis` | 强调文本颜色，与 `muted` 背景 tokens 搭配使用 |
+| `bg` | 用于高对比度的纯色背景 |
+| `bg-subtle` | 对比度最低的背景，通常与 `fg` 键搭配用于文本颜色 |
+| `bg-muted` | 对比度较低的背景，常用于禁用状态 |
+| `border` | 边框和分隔线 |
+| `focus-ring` | 用于可见的焦点指示器和轮廓样式 |
+| `contrast` | 需要在 `base` 和 `bg` 颜色上保持可读的文本颜色 |
+</BsTable>
+
+## Token 演练场
+
+每个组件都读取相同的主题和布局 tokens，因此一处更改会影响到整个组。在下方更改圆角、间距或主色，观察按钮、输入框、警告框和卡片一起更新。
+
+<TokenPlayground />
+
+**Remint** 控件展示了主题目前的工作方式。将其设置为 **All（全部）** 时，每种颜色都会重新声明每个派生 token——`bg-subtle`、`fg`、`border` 等——因此整个预览都会随之改变。将其设置为 **Base（基础）** 时，只有 `--bs-primary-base` 和 `--bs-primary-bg` 会改变。实心按钮会重新着色，但警告框仍保留编译时蓝色的搭配，因为它的 `bg-subtle`、`fg` 和 `border` tokens 在 `:root` 上仍然指向蓝色调色板。
+
+## 主题颜色
+
+每个 token 都可作为 CSS 变量使用，其中大多数由我们的工具类和组件使用。因此对于 `primary` 颜色，你有以下颜色：
+
+<div class="grid bd-theme-colors-grid small">
+  {getData('theme-colors').map((color) => {
+    return (
+      <div class="d-contents grid-cols-fill">
+        <h6 class="d-block text-capitalize grid-cols-fill">{color.title}</h6>
+        {themeTokens.map((token) => (
+          <div class="mb-3 font-monospace">
+            <Swatch bg={`${color.name}-${token}`} size="medium" />
+            <div class="text-center small fg-3">{token}</div>
+          </div>
+        ))}
+      </div>
+    )
+  })}
+</div>
+
+### 搭配
+
+由于无障碍、颜色对比度和整体美学方面的考虑，并非所有颜色都可用于所有用途。以下是一些推荐的搭配。
+
+- `contrast` 与 `bg` 搭配效果最佳
+- `fg` 与 `subtle` 搭配效果最佳
+- `fg-emphasis` 与 `muted` 搭配效果最佳
+- `border` 与 `subtle` 搭配效果最佳，但也可与 `muted` 搭配使用
+
+<Example code={`<div class="theme-primary vstack gap-3">
+    <div style="color: var(--bs-theme-contrast); background: var(--bs-theme-bg);" class="p-3 rounded-5">
+      使用主题颜色的示例元素
+    </div>
+    <div style="color: var(--bs-theme-fg-emphasis); background: var(--bs-theme-bg-muted); border: 1px solid var(--bs-theme-border);" class="p-3 rounded-5">
+      使用主题颜色的示例元素
+    </div>
+    <div style="color: var(--bs-theme-fg); background: var(--bs-theme-bg-subtle); border: 1px solid var(--bs-theme-border);" class="p-3 rounded-5">
+      使用主题颜色的示例元素
+    </div>
+  </div>`} />
+
+## 层级颜色
+
+在 Bootstrap 中，用于前景、背景和边框颜色的颜色 tokens 被称为 **主题层级颜色**。这些层级颜色配置在 `$theme-colors` Sass map 之外，各自位于独立的 Sass map 中，因为它们有更细致的主题使用场景。
+
+这三个主题的 tokens 定义在 `$theme-fgs`、`$theme-bgs` 和 `$theme-borders` Sass maps 中。这些 maps 用于生成随颜色模式自适应的 `color`、`background-color` 和 `border-color` 值，供我们的工具类和组件使用。你可以在 `_theme.scss` 文件中找到这些值。
+
+### 背景
+
+主题背景包括若干实用和语义颜色选项。
+
+<BsTable>
+| 背景 | 默认值 | 描述 |
+| --- | --- | --- |
+| `body` | <Swatch bg="bg-body" size="inline" /> | 默认背景色 |
+| `secondary` | <Swatch bg="bg-1" size="inline" /> | 对比度最低的背景色 |
+| `subtle` | <Swatch bg="bg-2" size="inline" /> | 对比度较低的背景色 |
+| `muted` | <Swatch bg="bg-3" size="inline" /> | 中等对比度的背景色，通常用于禁用状态 |
+| `white` | <Swatch bg="bg-white" size="inline" /> | 纯白色背景 |
+| `black` | <Swatch bg="bg-black" size="inline" /> | 纯黑色背景 |
+| `transparent` | <Swatch bg="bg-transparent" size="inline" /> | 透明背景 |
+| `inherit` |`inherit` | 继承的背景色 |
+</BsTable>
+
+### 前景
+
+几乎所有选项也用于前景文本颜色。
+
+<BsTable>
+| 前景 | 默认值 | 描述 |
+| --- | --- | --- |
+| `body` | <Swatch bg="fg-body" size="inline" /> | 默认前景色 |
+| `secondary` | <Swatch bg="fg-1" size="inline" /> | 对比度最低的前景色 |
+| `subtle` | <Swatch bg="fg-2" size="inline" /> | 对比度较低的前景色 |
+| `muted` | <Swatch bg="fg-3" size="inline" /> | 中等对比度的前景色 |
+| `white` | <Swatch bg="fg-white" size="inline" /> | 纯白色前景 |
+| `black` | <Swatch bg="fg-black" size="inline" /> | 纯黑色前景 |
+| `inherit` | `inherit` | 继承的前景色 |
+</BsTable>
+
+### 边框
+
+边框颜色有类似的层级，但命名不同。
+
+<BsTable>
+| 边框 | 默认值 | 描述 |
+| --- | --- | --- |
+| `bg` | <Swatch bg="border-bg" size="inline" /> | 与 body 背景色匹配的边框 |
+| `body` | <Swatch bg="border-body" size="inline" /> | body 内容的默认边框颜色 |
+| `muted` | <Swatch bg="border-muted" size="inline" /> | 柔和、较低对比度的边框颜色，常用于禁用状态 |
+| `subtle` | <Swatch bg="border-subtle" size="inline" /> | 微妙、对比度最低的边框颜色 |
+| `emphasized` | <Swatch bg="border-emphasized" size="inline" /> | 强调、较高对比度的边框颜色 |
+| `white` | <Swatch bg="border-white" size="inline" /> | 纯白色边框 |
+| `black` | <Swatch bg="border-black" size="inline" /> | 纯黑色边框 |
+</BsTable>
+
+### 示例
+
+由于无障碍、颜色对比度和整体美学方面的考虑，并非所有颜色都可用于所有用途。以下是一些推荐的搭配。
+
+- `fg-body` 适用于所有 `bg` 颜色
+- `fg-1` 适用于 `bg-body`、`bg-1`、`bg-2` 和 `bg-3`
+- `fg-2` 适用于 `bg-body`、`bg-1` 和 `bg-2`
+- `fg-3` 适用于 `bg-body`、`bg-1`
+
+以下是一些将它们组合在一起的示例。请注意
+
+<Example code={`<div class="vstack gap-3">
+    <div class="p-3 rounded-5 bg-body fg-body border border-subtle">
+      fg-body 应用于带 border-subtle 的 bg-body
+    </div>
+    <div class="p-3 rounded-5 bg-body fg-body border">
+      bg-body 上的 fg-body
+    </div>
+    <div class="p-3 rounded-5 bg-1 fg-3 border">
+      fg-3 on bg-1
+    </div>
+    <div class="p-3 rounded-5 bg-2 fg-2 border">
+      fg-2 on bg-2
+    </div>
+    <div class="p-3 rounded-5 bg-3 fg-1 border">
+      fg-1 on bg-3
+    </div>
+  </div>`} />
+
+## 颜色模式
+
+由于我们使用了 CSS 的 `light-dark()` 函数，Bootstrap 的主题和层级颜色是**颜色模式自适应**的。这让我们可以为一个组件同时指定两种颜色，一种用于亮色模式，一种用于暗色模式。通过使用 `data-bs-theme` 属性将 `color-scheme` 属性设置为 `light` 或 `dark` 来切换这些颜色。
+
+默认情况下，`:root` 元素上设置了 `color-scheme: light dark`，这意味着 Bootstrap 会遵循用户系统的偏好设置。你可以通过在任何元素上设置 `data-bs-theme="light"` 或 `data-bs-theme="dark"` 来为该子树强制指定某个模式，从而在任何层级覆盖此设置。根据元素的不同，你可能需要包含 `.bg-body`、`.fg-body` 或类似的工具类，以确保颜色正确应用。
+
+以下是在亮色和暗色模式下并排渲染的同一组组件。请注意背景使用了 `.bg-body`。如果没有它，亮色模式演示就不会有白色背景——只会是暗色背景上的亮色模式组件。
+
+<Example class="p-0 overflow-hidden" code={`<div class="row g-0">
+    <div class="md:col-6 vstack gap-3 p-4 bg-body fg-body" data-bs-theme="light"><!-- [!code highlight] -->
+      <h6 class="fw-semibold">Light mode</h6>
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Card title</h5>
+          <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+        </div>
+      </div>
+      <div class="alert theme-primary"><p>This is a primary alert.</p></div>
+      <input type="text" class="form-control" placeholder="Form control">
+      <div class="form-field">
+        <input type="checkbox" id="checkLabel" class="check" />
+        <label for="checkLabel">Example new checkbox</label>
+      </div>
+      <div class="vstack gap-2">
+        <button type="button" class="btn-solid theme-primary">Primary</button>
+        <button type="button" class="btn-subtle theme-secondary">Secondary</button>
+      </div>
+    </div>
+    <div class="md:col-6 vstack gap-3 p-4 bg-body fg-body" data-bs-theme="dark"><!-- [!code highlight] -->
+      <h6 class="fw-semibold">Dark mode</h6>
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Card title</h5>
+          <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+        </div>
+      </div>
+      <div class="alert theme-primary"><p>This is a primary alert.</p></div>
+      <input type="text" class="form-control" placeholder="Form control">
+      <div class="form-field">
+        <input type="checkbox" id="checkDarkLabel" class="check" />
+        <label for="checkDarkLabel">Example new checkbox</label>
+      </div>
+      <div class="vstack gap-2">
+        <button type="button" class="btn-solid theme-primary">Primary</button>
+        <button type="button" class="btn-subtle theme-secondary">Secondary</button>
+      </div>
+    </div>
+  </div>`} />
+
+在底层，像 `--bs-primary-fg` 这样的 token 值会根据当前激活的颜色模式解析为不同的值。例如，在我们的 `_theme.scss` 中，主文本颜色定义为：
+
+```scss
+"fg": light-dark(var(--blue-600), var(--blue-400)),
+```
+
+当 `data-bs-theme="light"` 生效时（或用户系统偏好为亮色），这会解析为 `var(--blue-600)`。在暗色模式下，它会解析为 `var(--blue-400)`——一种在暗色背景上保持可读性的较浅色调。同样的模式适用于背景、边框以及所有其他自适应 tokens。
+
+有关全局切换颜色模式、构建自定义模式以及 JavaScript 切换器示例的更多详情，请参阅[颜色模式文档]([[docsref:/customize/color-modes/]])。
+
+## 主题工具类
+
+我们从 `$theme-colors` Sass map 生成主题工具类，使所有主题颜色 tokens 可作为 CSS 变量使用。我们在组件变体中使用这些工具类，以便通过单个全局类快速应用主题。这需要组件支持主题颜色，并非所有组件都支持。
+
+借助主题工具类，你可以用一个类为元素应用主题颜色。
+
+<Example class="vstack gap-3" code={`<div class="alert theme-primary"><p>Primary alert</p></div>
+  <div>
+    <button type="button" class="btn-solid theme-primary">Primary button</button>
+    <button type="button" class="btn-outline theme-primary">Primary outline button</button>
+    <button type="button" class="btn-subtle theme-primary">Primary subtle button</button>
+    <button type="button" class="btn-text theme-primary">Primary text button</button>
+  </div>
+  <div>
+    <span class="badge theme-primary">Primary badge</span>
+    <span class="badge badge-subtle theme-primary">Primary subtle badge</span>
+  </div>`} />
+
+你还可以将主题颜色工具类应用到容器上，任何感知主题的子元素都会继承该主题颜色。
+
+<Example code={`<div class="vstack gap-3 theme-primary"><!-- [!code highlight] -->
+    <div class="alert"><p>Primary alert</p></div>
+    <div>
+      <button type="button" class="btn-solid">Primary button</button>
+      <button type="button" class="btn-outline">Primary outline button</button>
+      <button type="button" class="btn-subtle">Primary subtle button</button>
+      <button type="button" class="btn-text">Primary text button</button>
+    </div>
+    <div>
+      <span class="badge">Primary badge</span>
+      <span class="badge badge-subtle">Primary subtle badge</span>
+    </div>
+  </div>`} />
+
+这也意味着你可以在特定组件上用另一个主题颜色覆盖容器的主题颜色。
+
+<Example code={`<div class="vstack gap-3 theme-primary">
+    <div class="alert"><p>Primary alert</p></div>
+    <div>
+      <button type="button" class="btn-solid theme-inverse">Inverse button</button><!-- [!code highlight] -->
+      <button type="button" class="btn-outline">Primary outline button</button>
+      <button type="button" class="btn-subtle theme-danger">Danger subtle button</button><!-- [!code highlight] -->
+      <button type="button" class="btn-text">Primary text button</button>
+    </div>
+    <div>
+      <span class="badge theme-success">Success badge</span><!-- [!code highlight] -->
+      <span class="badge badge-subtle">Primary subtle badge</span>
+    </div>
+  </div>`} />
+
+### 重置
+
+在嵌套容器上使用 `.theme-reset` 来停止继承这些 tokens。感知主题的子元素随后会再次使用其组件默认值。
+
+<Example code={`<div class="vstack gap-3 theme-primary"><!-- [!code highlight] -->
+    <div class="alert"><p>Primary alert</p></div>
+    <div>
+      <button type="button" class="btn-solid">Primary button</button>
+      <span class="badge">Primary badge</span>
+    </div>
+
+    <div class="vstack gap-3 theme-reset"><!-- [!code highlight] -->
+      <div class="alert"><p>Default alert</p></div>
+      <div>
+        <button type="button" class="btn-solid">Default button</button>
+        <span class="badge">Default badge</span>
+      </div>
+    </div>
+  </div>`} />
+
+该类将每个 `--theme-*` 自定义属性设置为 `initial`。这会使该属性无效，因此 `var(--theme-bg, fallback)` 会使用回退值。此处不要使用 `unset`——`unset` 会再次从父级继承。
+
+## 主题 Sass map
+
+我们使用一个大型的嵌套 Sass map 来生成主题颜色值。
+
+<ScssDocs name="theme-colors" file="scss/_theme.scss" />
+
+### 自定义 map
+
+通过主入口使用 `@use ... with ()` 配置 `$theme-colors`。我们的 `defaults()` 函数会将你的 map 合并到内置值之上，因此标准主题保持完整，你只需添加自己需要的内容。层级 maps（`$theme-bgs`、`$theme-fgs` 和 `$theme-borders`）的工作方式相同。
+
+```scss
+@use "../node_modules/bootstrap/scss/bootstrap" with (
+  $theme-colors: (
+    // Add a new theme color
+    "brand": (
+      "base": var(--indigo-500),
+      "bg": var(--indigo-500),
+      "contrast": var(--white)
+    ),
+    // Remove a built-in theme color
+    "info": null
+  )
+);
+```
+
+每个主题颜色都是一个嵌套 map，因此合并只会深入一层。要更改内置主题的某个子键，请为该主题传入完整的子 map。更多详情请参阅 [Sass 自定义文档]([[docsref:/customize/sass#theme-color-map]])。
+
+## CSS 变量
+
+CSS 变量通过 Sass 循环在 `_root.scss` 内的 `:root` 层级从 `$theme-colors` Sass map 生成。
+
+<ScssDocs name="root-theme-tokens" file="scss/_root.scss" />

@@ -1,0 +1,632 @@
+---
+title: 杞挱
+description: 鐢ㄤ簬寰幆鎾斁涓€绯诲垪鍐呭锛堜粠浜у搧鍒板浘鐗囩瓑锛夌殑婊戝潡鎴栧够鐏墖缁勪欢锛屼竴娆″睍绀轰竴涓€?
+toc: true
+css_layer: components
+js: required
+---
+
+## 宸ヤ綔鍘熺悊
+
+- 杞挱鍩轰簬 CSS 鐨?[scroll-snap](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap) 鏋勫缓锛屽洜姝ゆ粦鍔ㄣ€佽Е鎽告嫋鍔ㄣ€佹儻鎬у拰閿洏婊氬姩閮芥潵鑷祻瑙堝櫒銆侸avaScript 绠＄悊鑷姩鎾斁銆佷笂涓€寮?涓嬩竴寮犳帶浠躲€佹寚绀哄櫒浠ュ強娲诲姩骞荤伅鐗囧悓姝ャ€?
+- 鐢变簬骞荤伅鐗囦綅浜庣湡瀹炵殑婊氬姩瀹瑰櫒涓紝杞挱鍙互[涓€娆℃樉绀哄寮犲够鐏墖](#items)锛岄湶鍑虹浉閭诲够鐏墖鐨勨€滅瑙嗏€濋儴鍒嗭紝骞舵贩鍚堜笉鍚屽搴︾殑骞荤伅鐗団€斺€旀墍鏈夎繖浜涢兘閫氳繃 CSS 鎺у埗銆?
+- 杞挱鍙互鏈変换鎰忔暟閲忕殑骞荤伅鐗囷紝鍏朵腑鍙互鍖呭惈鍑犱箮浠讳綍鍐呭銆傛垜浠殑绀轰緥灞曠ず浜嗗浘鐗囧拰鏂囨湰锛屼絾浣犲彲浠ュ湪姣忎釜 `.carousel-item` 鍐呮斁缃换浣曚綘鍠滄鐨勫唴瀹广€傛垜浠笉鏀寔宓屽杞挱銆?
+- 杞挱椤规垨骞荤伅鐗囦笉浼氳鑼冨寲鍏跺昂瀵搞€傚洜姝わ紝浣犲彲鑳介渶瑕佷娇鐢ㄩ澶栫殑宸ュ叿绫绘垨鑷畾涔夋牱寮忔潵閫傚綋璋冩暣鍐呭澶у皬銆傝櫧鐒惰疆鎾敮鎸佷笂涓€寮?涓嬩竴寮犳帶浠跺拰鎸囩ず鍣紝浣嗗畠浠苟闈炴槑纭繀闇€銆傛牴鎹綘鐨勯渶瑕佹坊鍔犲拰鑷畾涔夈€?
+- 鏈変簺琛屼负闇€瑕佸湪浠讳綍浜や簰涔嬪墠鎵嬪姩鍒濆鍖栧疄渚嬶紝鍖呮嫭椤甸潰鍔犺浇鏃剁殑鑷姩鎾斁锛屼互鍙婄敤鎴锋粴鍔ㄦ垨婊戝姩鏃剁殑娲诲姩骞荤伅鐗囧悓姝ワ紙鍙湁鍦ㄥ疄渚嬪瓨鍦ㄥ悗锛屾寚绀哄櫒鎵嶅紑濮嬭窡韪彲瑙佺殑骞荤伅鐗囷級銆傚甫鏈?`data-bs-autoplay="true"` 灞炴€х殑[鑷姩鎾斁杞挱](#autoplay)浼氬湪椤甸潰鍔犺浇鏃惰嚜鍔ㄥ垵濮嬪寲锛涘惁鍒欙紝璇蜂娇鐢╗鏋勯€犲嚱鏁版柟娉昡(#methods)鍒濆鍖栥€傚鏋滀綘浣跨敤鏁版嵁灞炴€у疄鐜拌嚜鍔ㄦ挱鏀捐疆鎾紝**涓嶈鍐嶇敤鏋勯€犲嚱鏁版柟娉曟樉寮忓垵濮嬪寲鐩稿悓鐨勮疆鎾€?*
+
+- **灏嗕竴涓够鐏墖鏍囪涓?`.active` 浠ヨ缃捣濮嬪够鐏墖銆?* 瀹冨垵濮嬪寲椹卞姩鎸囩ず鍣ㄥ悓姝ョ殑娲诲姩鐘舵€侊紝骞跺湪 `.carousel-fade` 涓喅瀹氭樉绀哄摢寮犲够鐏墖锛涘鏋滄病鏈夊够鐏墖涓?`.active`锛岃疆鎾粠绗竴寮犲紑濮嬨€傝繕瑕佺‘淇濅负鍙€夌殑鎺т欢鍦?`.carousel` 涓婅缃敮涓€鐨?`id`锛屽挨鍏舵槸鍦ㄥ崟涓〉闈笂浣跨敤澶氫釜杞挱鏃躲€傛帶浠跺拰鎸囩ず鍣ㄥ厓绱犲繀椤诲叿鏈変笌 `.carousel` 鍏冪礌鐨?`id` 鍖归厤鐨?`data-bs-target` 灞炴€э紙鎴栭摼鎺ョ殑 `href`锛夈€?
+<Callout name="info-prefersreducedmotion" />
+
+## 绀轰緥
+
+### 椤堕儴鎺т欢
+
+榛樿杞挱鍏锋湁绠€鍗曡璁★紝浣犲彲浠ヨ嚜瀹氫箟瀹冦€傛帶浠跺彲浠ユ斁缃湪浠绘剰浣嶇疆锛屽寘鎷疆鎾唴閮ㄥ鍣ㄤ箣澶栥€傚畠浠彲浠ヤ綅浜庤疆鎾殑椤堕儴鎴栧簳閮紝鎺т欢椤哄簭浠绘剰锛岃繕鍙互鍖呭惈浣犲彲鑳介渶瑕佺殑浠讳綍棰濆鍐呭銆?
+<Example addStackblitzJs code={`<div id="carouselStacked" class="carousel slide">
+    <div class="d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Top controls</h5>
+      <div>
+        <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselStacked" data-bs-slide="prev">
+          <span class="carousel-icon-prev" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselStacked" data-bs-slide="next">
+          <span class="carousel-icon-next" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+    <div class="carousel-inner rounded-5">
+      <div class="carousel-item active">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100" color="#555" background="#777" text="First slide" />
+      </div>
+      <div class="carousel-item">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100" color="#444" background="#666" text="Second slide" />
+      </div>
+      <div class="carousel-item">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100" color="#333" background="#555" text="Third slide" />
+      </div>
+    </div>
+  </div>`} />
+
+### 搴曢儴鎺т欢
+
+涓庨《閮ㄦ帶浠剁被浼硷紝浣嗘帶浠朵綅浜庤疆鎾簳閮紝涓斿唴瀹逛笉鍚屻€?
+<Example addStackblitzJs code={`<div id="carouselStackedBottom" class="carousel slide">
+    <div class="carousel-inner rounded-5">
+      <div class="carousel-item active">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100" color="#555" background="#777" text="First slide" />
+      </div>
+      <div class="carousel-item">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100" color="#444" background="#666" text="Second slide" />
+      </div>
+      <div class="carousel-item">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100" color="#333" background="#555" text="Third slide" />
+      </div>
+    </div>
+    <div>
+      <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselStackedBottom" data-bs-slide="prev">
+        <span class="carousel-icon-prev" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselStackedBottom" data-bs-slide="next">
+        <span class="carousel-icon-next" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>`} />
+
+### 鎸囩ず鍣?
+灏嗘寚绀哄櫒鎸夐挳娣诲姞鍒颁綘甯屾湜瀹冧滑鎵€鍦ㄧ殑浠讳綍浣嶇疆銆傚浜嶽鍙犲姞杞挱](#overlay-controls)锛屽皢瀹冧滑鏀惧湪 `.carousel-overlay-controls` 鍐咃紝璇ュ厓绱犲畾浣嶅湪骞荤伅鐗囧簳閮ㄤ箣涓娾€斺€斿畠浠殑纭垏瀵归綈鏂瑰紡鍒欏彇鍐充簬浣犲浣曞竷灞€璇ヨ锛堜緥濡傦紝鍦ㄤ笂涓€寮?涓嬩竴寮犳帶浠朵箣闂村眳涓級銆?
+<Example addStackblitzJs code={`<div id="carouselStackedIndicators" class="carousel slide">
+    <div class="carousel-inner rounded-5">
+      <div class="carousel-item active">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100" color="#555" background="#777" text="First slide" />
+      </div>
+      <div class="carousel-item">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100" color="#444" background="#666" text="Second slide" />
+      </div>
+      <div class="carousel-item">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100" color="#333" background="#555" text="Third slide" />
+      </div>
+    </div>
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselStackedIndicators" data-bs-slide="prev">
+          <span class="carousel-icon-prev" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselStackedIndicators" data-bs-slide="next">
+          <span class="carousel-icon-next" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselStackedIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselStackedIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselStackedIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+    </div>
+  </div>`} />
+
+### 鑷畾涔夊唴瀹?
+浣犲彲浠ュ湪姣忎釜 `.carousel-item` 鍐呮斁缃换浣曚綘鍠滄鐨勬爣璁般€傛坊鍔犲唴瀹癸紝鐒跺悗鏍规嵁闇€瑕侊紝浣跨敤宸ュ叿绫绘垨鑷畾涔?CSS 璋冩暣鍏跺ぇ灏忓拰鏍峰紡銆?
+<Example addStackblitzJs code={`<div id="carouselExampleContent" class="carousel slide">
+    <div class="carousel-inner rounded-5">
+      <div class="carousel-item active">
+        <div class="d-flex flex-column justify-content-center bg-subtle-primary p-9 bg-1 rounded-5" style="min-height: 320px;">
+          <h3>Build anything</h3>
+          <p class="fg-emphasis-secondary mb-3">Compose slides from your own markup鈥攖ext, buttons, cards, or media.</p>
+          <div><a class="btn-solid theme-primary" href="#">Get started</a></div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="d-flex flex-column justify-content-center text-center bg-subtle-success p-9 bg-2 rounded-5" style="min-height: 320px;">
+          <h3>Style it your way</h3>
+          <p class="fg-emphasis-secondary mb-3">Use utilities or custom CSS to size and theme each slide however you need.</p>
+          <div><a class="btn-solid theme-success" href="#">Learn more</a></div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="d-flex flex-column justify-content-center text-end bg-subtle-warning p-9 bg-3 rounded-5" style="min-height: 320px;">
+          <h3>Mix and match</h3>
+          <p class="fg-emphasis-secondary mb-3">Combine custom content with controls, indicators, and the overlay layout.</p>
+          <div><a class="btn-solid theme-inverse" href="#">Browse examples</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex justify-content-center gap-2">
+      <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselExampleContent" data-bs-slide="prev" style="--bs-carousel-control-icon-width: 1rem;">
+        <span class="carousel-icon-prev" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselExampleContent" data-bs-slide="next" style="--bs-carousel-control-icon-width: 1rem;">
+        <span class="carousel-icon-next" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>`} />
+
+## 淇グ绗?
+浣跨敤鏇夸唬鐨勬帶浠朵綅缃拰鍔ㄧ敾鏇存敼榛樿杞挱澶栬銆?
+### 鍙犲姞鎺т欢
+
+娣诲姞 `.carousel-overlay` 浠ュ皢杞挱鎺т欢鍙犲姞鍦ㄥ够鐏墖涔嬩笂銆傚皢浣犲笇鏈涘彔鍔犵殑浠讳綍鎺т欢鍖呰９鍦?`.carousel-overlay-controls` 涓€?
+<Example addStackblitzJs code={`<div id="carouselExample" class="carousel carousel-overlay slide"><!--[!code highlight]-->
+    <div class="carousel-inner rounded-5">
+      <div class="carousel-item active">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100" color="#555" background="#777" text="First slide" />
+      </div>
+      <div class="carousel-item">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100" color="#444" background="#666" text="Second slide" />
+      </div>
+      <div class="carousel-item">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100" color="#333" background="#555" text="Third slide" />
+      </div>
+    </div>
+    <div class="carousel-overlay-controls"><!--[!code highlight]-->
+      <div>
+        <button class="btn-icon btn-sm btn-subtle theme-secondary" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+          <span class="carousel-icon-prev" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="btn-icon btn-sm btn-subtle theme-secondary" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+          <span class="carousel-icon-next" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+    </div><!--[!code highlight]-->
+  </div>`} />
+
+### 浜ゅ弶娣″叆娣″嚭
+
+涓鸿疆鎾坊鍔?`.carousel-fade`锛屼互浣跨敤娣″叆娣″嚭杩囨浮鑰屼笉鏄粦鍔ㄦ潵瀵瑰够鐏墖杩涜鍔ㄧ敾澶勭悊銆傛牴鎹綘鐨勮疆鎾唴瀹癸紙渚嬪绾枃鏈够鐏墖锛夛紝浣犲彲鑳介渶瑕佷负 `.carousel-item` 娣诲姞 `.bg-body` 鎴栦竴浜涜嚜瀹氫箟 CSS锛屼互瀹炵幇姝ｇ‘鐨勪氦鍙夋贰鍏ユ贰鍑恒€備氦鍙夋贰鍏ユ贰鍑烘槸 `--bs-carousel-fade-duration` 涓婄殑 CSS 涓嶉€忔槑搴﹁繃娓★紝瀵逛簬鍋忓ソ鍑忓皯鍔ㄦ€佹晥鏋滅殑鐢ㄦ埛浼氭姌鍙犱负绔嬪嵆鍒囨崲銆?
+<Example addStackblitzJs code={`<div id="carouselExampleFade" class="carousel carousel-fade"><!--[!code highlight]-->
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100 rounded-5" color="#555" background="#777" text="First slide" />
+      </div>
+      <div class="carousel-item">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100 rounded-5" color="#444" background="#666" text="Second slide" />
+      </div>
+      <div class="carousel-item">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100 rounded-5" color="#333" background="#555" text="Third slide" />
+      </div>
+    </div>
+    <div>
+      <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">
+        <span class="carousel-icon-prev" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="next">
+        <span class="carousel-icon-next" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>`} />
+## 项目
+
+由于轮播是真实的滚动容器，你可以在 `.carousel` 上使用几个 CSS 自定义属性来更改可见幻灯片数量及其尺寸，而无需编写任何 JavaScript。
+
+- `--bs-carousel-items` 设置每个视图中可见的完整幻灯片数量（默认 `1`）。
+- `--bs-carousel-items-gap` 设置幻灯片之间的间距（默认 `0`）。
+- `--bs-carousel-items-peek` 设置露出相邻幻灯片的部分（默认 `0`）。
+
+### 多个项目
+
+设置 `--bs-carousel-items` 以一次显示多张幻灯片。结合 `--bs-carousel-items-gap` 设置间距。
+
+<Example addStackblitzJs code={`<div id="carouselMultiple" class="carousel slide" data-bs-ends="stop" style="--bs-carousel-items: 3; --bs-carousel-items-gap: 1rem;"><!--[!code highlight]-->
+    <div class="d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Three at a time</h5>
+      <div>
+        <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselMultiple" data-bs-slide="prev" style="--bs-carousel-control-icon-width: 1rem;">
+          <span class="carousel-icon-prev" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselMultiple" data-bs-slide="next" style="--bs-carousel-control-icon-width: 1rem;">
+          <span class="carousel-icon-next" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active"><Placeholder width="260" height="200" class="bd-placeholder-img d-block w-100 rounded-5" color="#fff" background="#777" text="1" /></div>
+      <div class="carousel-item"><Placeholder width="260" height="200" class="bd-placeholder-img d-block w-100 rounded-5" color="#fff" background="#6c6c6c" text="2" /></div>
+      <div class="carousel-item"><Placeholder width="260" height="200" class="bd-placeholder-img d-block w-100 rounded-5" color="#fff" background="#666" text="3" /></div>
+      <div class="carousel-item"><Placeholder width="260" height="200" class="bd-placeholder-img d-block w-100 rounded-5" color="#fff" background="#5c5c5c" text="4" /></div>
+      <div class="carousel-item"><Placeholder width="260" height="200" class="bd-placeholder-img d-block w-100 rounded-5" color="#fff" background="#555" text="5" /></div>
+      <div class="carousel-item"><Placeholder width="260" height="200" class="bd-placeholder-img d-block w-100 rounded-5" color="#fff" background="#4c4c4c" text="6" /></div>
+      <div class="carousel-item"><Placeholder width="260" height="200" class="bd-placeholder-img d-block w-100 rounded-5" color="#fff" background="#444" text="7" /></div>
+    </div>
+  </div>`} />
+
+内联设置 `--bs-carousel-items` 以控制数量，例如 `style="--bs-carousel-items: 3;"`。
+
+### 窥视
+
+设置 `--bs-carousel-items-peek` 以露出上一张和下一张幻灯片的一小部分，提示还有更多内容可以滚动。
+
+<Example addStackblitzJs code={`<div id="carouselPeek" class="carousel slide" data-bs-ends="stop" style="--bs-carousel-items-peek: 3rem; --bs-carousel-items-gap: 1rem;"><!--[!code highlight]-->
+    <div class="d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Peek the neighbors</h5>
+      <div>
+        <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselPeek" data-bs-slide="prev" style="--bs-carousel-control-icon-width: 1rem;">
+          <span class="carousel-icon-prev" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselPeek" data-bs-slide="next" style="--bs-carousel-control-icon-width: 1rem;">
+          <span class="carousel-icon-next" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active"><Placeholder width="800" height="300" class="bd-placeholder-img-lg d-block w-100 rounded-5" color="#fff" background="#777" text="First slide" /></div>
+      <div class="carousel-item"><Placeholder width="800" height="300" class="bd-placeholder-img-lg d-block w-100 rounded-5" color="#fff" background="#666" text="Second slide" /></div>
+      <div class="carousel-item"><Placeholder width="800" height="300" class="bd-placeholder-img-lg d-block w-100 rounded-5" color="#fff" background="#555" text="Third slide" /></div>
+      <div class="carousel-item"><Placeholder width="800" height="300" class="bd-placeholder-img-lg d-block w-100 rounded-5" color="#fff" background="#444" text="Fourth slide" /></div>
+      <div class="carousel-item"><Placeholder width="800" height="300" class="bd-placeholder-img-lg d-block w-100 rounded-5" color="#fff" background="#333" text="Fifth slide" /></div>
+    </div>
+  </div>`} />
+
+### 可变宽度
+
+添加 `.carousel-auto` 并自行设置每个 `.carousel-item` 的尺寸（使用工具类或自定义 CSS）。吸附点仍然落在每张幻灯片上。
+
+<Example addStackblitzJs code={`<div id="carouselVariable" class="carousel carousel-auto slide" data-bs-ends="stop" style="--bs-carousel-items-gap: 1rem;"><!--[!code highlight]-->
+    <div class="d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Mixed widths</h5>
+      <div>
+        <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselVariable" data-bs-slide="prev" style="--bs-carousel-control-icon-width: 1rem;">
+          <span class="carousel-icon-prev" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselVariable" data-bs-slide="next" style="--bs-carousel-control-icon-width: 1rem;">
+          <span class="carousel-icon-next" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active" style="width: 160px;"><!--[!code highlight]-->
+        <Placeholder width="160" height="200" class="bd-placeholder-img d-block w-100 rounded-5" color="#fff" background="#777" text="A" />
+      </div>
+      <div class="carousel-item" style="width: 320px;"><!--[!code highlight]-->
+        <Placeholder width="320" height="200" class="bd-placeholder-img d-block w-100 rounded-5" color="#fff" background="#666" text="B" />
+      </div>
+      <div class="carousel-item" style="width: 220px;"><!--[!code highlight]-->
+        <Placeholder width="220" height="200" class="bd-placeholder-img d-block w-100 rounded-5" color="#fff" background="#555" text="C" />
+      </div>
+      <div class="carousel-item" style="width: 380px;"><!--[!code highlight]-->
+        <Placeholder width="380" height="200" class="bd-placeholder-img d-block w-100 rounded-5" color="#fff" background="#4c4c4c" text="D" />
+      </div>
+      <div class="carousel-item" style="width: 200px;"><!--[!code highlight]-->
+        <Placeholder width="200" height="200" class="bd-placeholder-img d-block w-100 rounded-5" color="#fff" background="#444" text="E" />
+      </div>
+      <div class="carousel-item" style="width: 300px;"><!--[!code highlight]-->
+        <Placeholder width="300" height="200" class="bd-placeholder-img d-block w-100 rounded-5" color="#fff" background="#333" text="F" />
+      </div>
+    </div>
+  </div>`} />
+
+添加 `.carousel-center` 以将活动幻灯片吸附到视口中心而不是其起始位置——与 `--bs-carousel-items-peek` 搭配效果很好。
+
+## 自动播放
+
+将 `autoplay` 选项设置为 `true`（或添加 `data-bs-autoplay="true"`）以在页面加载时自动循环轮播。自动播放在悬停时暂停——可通过 `pause` 选项配置——并且在支持 [Page Visibility API](https://www.w3.org/TR/page-visibility-2) 的情况下，页面不可见时也会暂停。一旦访问者取得控制权——点击控件或指示器、使用键盘或滑动——自动播放便会永久停止，这样内容就不会在他们眼皮底下被移走。
+
+<Callout>
+出于无障碍考虑，我们建议避免使用自动播放的轮播。如果你的页面确实包含一个，请提供一个可发现的控件来暂停和恢复它：添加 `.carousel-control-play-pause` 按钮（如下所示）。这满足 [WCAG 2.2 成功准则 2.2.2 暂停、停止、隐藏](https://www.w3.org/TR/WCAG/#pause-stop-hide)，而仅在悬停或聚焦时暂停则无法满足。
+</Callout>
+
+播放/暂停按钮切换自动播放并自动反映当前状态——播放时显示暂停图标，停止时显示播放图标。使用 `data-bs-play-label` 和 `data-bs-pause-label` 属性为每个状态提供无障碍名称。播放时，活动指示器会在当前幻灯片的[间隔](#individual-intervals)内像进度条一样填充，作为视觉倒计时；它随自动播放一起暂停，并在减少动态效果模式下禁用。使用 `--bs-carousel-indicator-progress-bg` CSS 变量设置其颜色。
+
+<Example code={`<div id="carouselExampleAutoplaying" class="carousel slide" data-bs-autoplay="true">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100 rounded-5" color="#555" background="#777" text="First slide" />
+      </div>
+      <div class="carousel-item">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100 rounded-5" color="#444" background="#666" text="Second slide" />
+      </div>
+      <div class="carousel-item">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100 rounded-5" color="#333" background="#555" text="Third slide" />
+      </div>
+    </div>
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+      <div>
+        <button class="btn-icon btn-sm carousel-control-play-pause" type="button" data-bs-target="#carouselExampleAutoplaying" aria-label="Pause" data-bs-pause-label="Pause" data-bs-play-label="Play">
+          <span class="carousel-icon-pause" aria-hidden="true"></span>
+          <span class="carousel-icon-play" aria-hidden="true"></span>
+        </button>
+        <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+          <span class="carousel-icon-prev" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+          <span class="carousel-icon-next" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+  </div>`} />
+
+### 单独的间隔
+
+为 `.carousel-item` 添加 `data-bs-interval=""`，以更改自动循环到下一个项目之间的延迟时间。指示器的进度填充与每张幻灯片自己的间隔匹配，因此倒计时会相应地加速或减慢（下面为 2 秒、4 秒和 6 秒）。
+
+<Example code={`<div id="carouselExampleInterval" class="carousel slide" data-bs-autoplay="true">
+    <div class="carousel-inner rounded-5">
+      <div class="carousel-item active" data-bs-interval="2000">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100" color="#555" background="#777" text="First: 2 seconds" />
+      </div>
+      <div class="carousel-item" data-bs-interval="4000">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100" color="#444" background="#666" text="Second: 4 seconds" />
+      </div>
+      <div class="carousel-item" data-bs-interval="6000">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100" color="#333" background="#555" text="Third: 6 seconds" />
+      </div>
+    </div>
+    <div class="d-flex justify-content-between align-items-center mt-3">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExampleInterval" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselExampleInterval" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselExampleInterval" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+      <button class="btn-icon btn-sm carousel-control-play-pause" type="button" data-bs-target="#carouselExampleInterval" aria-label="Pause" data-bs-pause-label="Pause" data-bs-play-label="Play">
+        <span class="carousel-icon-pause" aria-hidden="true"></span>
+        <span class="carousel-icon-play" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>`} />
+
+## 结束行为
+
+`ends` 选项控制第一张和最后一张幻灯片处的行为。使用 `data-bs-ends`（或 JavaScript 中的 `ends` 选项）进行设置，从 `loop`（默认）、`wrap` 或 `stop` 中选择。
+
+### 循环（默认）
+
+使用 `data-bs-ends="loop"` 时，轮播会无缝滚动越过两端：从最后一张幻灯片继续下一张（或从第一张继续上一张）时，会沿同一方向继续进入目标幻灯片，而不是跳回，从而实现无限传送带效果。这是默认值，因此无论是否带有该属性都会应用。无缝循环适用于由控件、键盘或自动播放驱动的单幻灯片轮播；多项目、窥视、居中和可变宽度布局——以及偏好减少动态效果的用户——会回退到 `wrap` 跳转。
+
+<Example addStackblitzJs code={`<div id="carouselEndsLoop" class="carousel slide" data-bs-ends="loop">
+    <div class="d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Loop</h5>
+      <div>
+        <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselEndsLoop" data-bs-slide="prev" style="--bs-carousel-control-icon-width: 1rem;">
+          <span class="carousel-icon-prev" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselEndsLoop" data-bs-slide="next" style="--bs-carousel-control-icon-width: 1rem;">
+          <span class="carousel-icon-next" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+    <div class="carousel-inner rounded-5">
+      <div class="carousel-item active">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100 rounded-5" color="#555" background="#777" text="First slide" />
+      </div>
+      <div class="carousel-item">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100 rounded-5" color="#444" background="#666" text="Second slide" />
+      </div>
+      <div class="carousel-item">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100 rounded-5" color="#333" background="#555" text="Third slide" />
+      </div>
+    </div>
+  </div>`} />
+
+### 环绕
+
+使用 `data-bs-ends="wrap"` 时，轮播会从最后一张幻灯片跳回第一张，反之亦然，因此控件永远不会到达死胡同。
+
+<Example addStackblitzJs code={`<div id="carouselEndsWrap" class="carousel slide" data-bs-ends="wrap">
+    <div class="d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Wrap around</h5>
+      <div>
+        <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselEndsWrap" data-bs-slide="prev" style="--bs-carousel-control-icon-width: 1rem;">
+          <span class="carousel-icon-prev" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselEndsWrap" data-bs-slide="next" style="--bs-carousel-control-icon-width: 1rem;">
+          <span class="carousel-icon-next" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+    <div class="carousel-inner rounded-5">
+      <div class="carousel-item active">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100" color="#555" background="#777" text="First slide" />
+      </div>
+      <div class="carousel-item">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100" color="#444" background="#666" text="Second slide" />
+      </div>
+      <div class="carousel-item">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100" color="#333" background="#555" text="Third slide" />
+      </div>
+    </div>
+  </div>`} />
+
+### 停止
+
+使用 `data-bs-ends="stop"` 时，轮播会在第一张和最后一张幻灯片处硬性停止。上一张控件在第一张幻灯片上自动禁用，下一张控件在最后一张幻灯片上禁用（通过 `<button>` 控件上的原生 `disabled` 属性）；当获得焦点的控件变为禁用时，焦点会转移到相反的控件，因此不会丢失。
+
+<Example addStackblitzJs code={`<div id="carouselEndsStop" class="carousel slide" data-bs-ends="stop">
+    <div class="d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Stop at the ends</h5>
+      <div>
+        <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselEndsStop" data-bs-slide="prev" style="--bs-carousel-control-icon-width: 1rem;">
+          <span class="carousel-icon-prev" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselEndsStop" data-bs-slide="next" style="--bs-carousel-control-icon-width: 1rem;">
+          <span class="carousel-icon-next" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+    <div class="carousel-inner rounded-5">
+      <div class="carousel-item active">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100" color="#555" background="#777" text="First slide" />
+      </div>
+      <div class="carousel-item">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100" color="#444" background="#666" text="Second slide" />
+      </div>
+      <div class="carousel-item">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100" color="#333" background="#555" text="Third slide" />
+      </div>
+    </div>
+  </div>`} />
+
+## 深色轮播
+
+为 `.carousel` 添加 `data-bs-theme="dark"` 以获得更深的控件和指示器。这通常在叠加轮播中最为有用，当你需要在幻灯片背景上形成反向对比时。
+
+<Example addStackblitzJs code={`<div id="carouselExampleDark" class="carousel carousel-overlay slide" data-bs-theme="dark">
+    <div class="carousel-inner">
+      <div class="carousel-item active" data-bs-interval="10000">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100 rounded-5" color="#aaa" background="#f5f5f5" text="First slide" />
+      </div>
+      <div class="carousel-item" data-bs-interval="2000">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100 rounded-5" color="#bbb" background="#eee" text="Second slide" />
+      </div>
+      <div class="carousel-item">
+        <Placeholder width="800" height="400" class="bd-placeholder-img-lg d-block w-100 rounded-5" color="#999" background="#e5e5e5" text="Third slide" />
+      </div>
+    </div>
+    <div class="carousel-overlay-controls">
+      <button class="btn-icon btn-sm btn-subtle theme-secondary" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="prev">
+        <span class="carousel-icon-prev" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+      <button class="btn-icon btn-sm btn-subtle theme-secondary" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="next">
+        <span class="carousel-icon-next" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>`} />
+
+## CSS
+
+### 变量
+
+适用于所有轮播的 tokens：
+
+<ScssDocs name="carousel-tokens" file="scss/_carousel.scss" />
+
+## 用法
+
+### 通过数据属性
+
+使用数据属性可以轻松控制轮播的位置。`data-bs-slide` 接受关键字 `prev` 或 `next`，它相对于当前位置更改幻灯片位置。或者，使用 `data-bs-slide-to` 向轮播传递原始幻灯片索引 `data-bs-slide-to="2"`，它会将幻灯片位置移动到以 `0` 开始的特定索引。
+
+<BsTable>
+| 属性 | 描述 |
+| --- | --- |
+| `data-bs-autoplay` | 设置为 `true` 以在加载时自动播放轮播。 |
+| `data-bs-slide` | `prev` 或 `next`，使轮播相对于当前幻灯片移动。 |
+| `data-bs-slide-to` | 要显示的幻灯片的从零开始的索引。 |
+| `data-bs-interval` | 幻灯片之间的自动播放间隔（毫秒）。 |
+| `data-bs-ends` | 轮播在两端时的行为：`stop`、`wrap` 或 `loop`。 |
+| `data-bs-play-label` | 在 `.carousel-control-play-pause` 按钮上，自动播放停止时要应用的 `aria-label`。 |
+| `data-bs-pause-label` | 在 `.carousel-control-play-pause` 按钮上，自动播放进行时要应用的 `aria-label`。 |
+</BsTable>
+
+### 通过 JavaScript
+
+通过以下方式手动调用轮播：
+
+```js
+const carousel = new bootstrap.Carousel('#myCarousel')
+```
+
+### 依赖
+
+<JsDependencies component="carousel" />
+
+### 选项
+
+<JsDataAttributes />
+
+<BsTable>
+| 名称 | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `autoplay` | boolean | `false` | 如果设置为 `true`，则在加载时自动播放轮播。否则轮播不会自动播放。 |
+| `ends` | string | `"loop"` | 轮播在两端时的行为。`"stop"` 在第一张/最后一张幻灯片处硬性停止——并在第一张幻灯片上禁用上一张控件、在最后一张幻灯片上禁用下一张控件（通过 `<button>` 控件上的原生 `disabled` 属性，因此 `<a>` 控件不受影响）。`"wrap"` 从最后一张幻灯片跳回第一张（反之亦然），而 `"loop"` 为单幻灯片轮播无缝滚动越过两端（对于多项目/窥视/居中/可变宽度布局以及减少动态效果模式下回退到 `"wrap"`）。 |
+| `interval` | number | `5000` | 自动循环项目之间的延迟时间。 |
+| `keyboard` | boolean | `true` | 轮播是否应响应键盘事件。 |
+| `pause` | string, boolean | `"hover"` | 如果设置为 `"hover"`，则在 `mouseenter` 时暂停轮播循环，并在 `mouseleave` 时恢复。如果设置为 `false`，悬停在轮播上不会暂停它。 |
+</BsTable>
+
+可见幻灯片数量、它们之间的间隙以及相邻幻灯片的窥视部分由 CSS 控制，而不是这些选项——请参阅[项目](#items)。
+
+### 方法
+
+<Callout name="danger-async-methods" type="danger" />
+
+你可以使用轮播构造函数创建轮播实例，并传递任何额外的选项。例如，要手动初始化一个具有特定间隔的自动播放轮播（假使你未在标记本身中使用 `data-bs-autoplay="true"` 属性），你可以使用：
+
+```js
+const myCarouselElement = document.querySelector('#myCarousel')
+
+const carousel = new bootstrap.Carousel(myCarouselElement, {
+  autoplay: true,
+  interval: 2000
+})
+```
+
+<BsTable>
+| 方法 | 描述 |
+| --- | --- |
+| `cycle` | 开始从左到右循环轮播项。 |
+| `dispose` | 销毁元素的轮播。（移除 DOM 元素上存储的数据） |
+| `getInstance` | 静态方法，允许你获取与 DOM 元素关联的轮播实例。你可以这样使用：`bootstrap.Carousel.getInstance(element)`。 |
+| `getOrCreateInstance` | 静态方法，返回与 DOM 元素关联的轮播实例，如果尚未初始化则创建一个新实例。你可以这样使用：`bootstrap.Carousel.getOrCreateInstance(element)`。 |
+| `next` | 循环到下一个项目。**在下一个项目显示之前返回给调用者**（例如，在 `slid.bs.carousel` 事件发生之前）。 |
+| `nextWhenVisible` | 当页面、轮播或轮播的父元素不可见时，不循环轮播到下一张。**在目标项目显示之前返回给调用者**。 |
+| `pause` | 阻止轮播循环项目。 |
+| `prev` | 循环到上一个项目。**在上一个项目显示之前返回给调用者**（例如，在 `slid.bs.carousel` 事件发生之前）。 |
+| `to` | 将轮播循环到特定帧（从 0 开始，类似于数组）。**在目标项目显示之前返回给调用者**（例如，在 `slid.bs.carousel` 事件发生之前）。 |
+</BsTable>
+
+### 事件
+
+Bootstrap 的轮播类公开了两个事件，用于挂钩轮播功能。两个事件都具有以下附加属性：
+
+- `direction`：轮播滑动的方向（`"left"` 或 `"right"`）。
+- `relatedTarget`：作为活动项目被滑动到位的 DOM 元素。
+- `from`：当前项目的索引
+- `to`：下一个项目的索引
+
+所有轮播事件都在轮播本身（即 `<div class="carousel">`）上触发。
+
+<BsTable>
+| 事件类型 | 描述 |
+| --- | --- |
+| `slid.bs.carousel` | 当新幻灯片滚动到位并稳定时触发（在 `.carousel-fade` 中，在应用交叉淡入淡出后）。多幻灯片 `to()` 跳转在滚动经过幻灯片时可能会发出中间 `slid` 事件。 |
+| `slide.bs.carousel` | 当调用 `slide` 实例方法时立即触发。 |
+</BsTable>
+
+```js
+const myCarousel = document.getElementById('myCarousel')
+
+myCarousel.addEventListener('slide.bs.carousel', event => {
+  // do something...
+})
+```
+

@@ -1,0 +1,151 @@
+---
+title: 间隙
+description: 使用间隙工具类控制 flexbox 或 grid 布局中元素之间的空间。包含对单独的行间隙和列间隙的支持。
+toc: true
+mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/gap
+utility:
+  - gap
+  - row-gap
+  - column-gap
+---
+
+## 概述
+
+使用间隙工具类控制 flexbox 和 grid 布局中子元素之间的空间。间隙工具类基于默认的 Sass map 构建，范围从 `0` 到 `3rem`（`.gap-0` 到 `.gap-12`）。使用 `.gap-3` 和 `.gap-5` 等工具类控制所有子元素之间的间隙：
+
+<Example class="d-flex align-items-center justify-content-center gap-4 text-center" showMarkup={false} code={`
+  <div class="d-flex gap-3 p-3 bd-pattern-diagonal rounded-3">
+    <div class="p-3 bg-subtle-accent fg-accent rounded-3">Item 1</div>
+    <div class="p-3 bg-subtle-accent fg-accent rounded-3">Item 2</div>
+  </div>
+  <div class="d-flex gap-5 p-3 bd-pattern-diagonal rounded-3">
+    <div class="p-3 bg-subtle-accent fg-accent rounded-3">Item 1</div>
+    <div class="p-3 bg-subtle-accent fg-accent rounded-3">Item 2</div>
+  </div>`} />
+
+```html
+<div class="d-flex gap-3">...</div>
+<div class="d-flex gap-5">...</div>
+```
+
+<Callout type="info">
+对于 flexbox 栅格的 `.row`，请改用 `.g-*`、`.gx-*` 和 `.gy-*`。这些类还会更新列宽所用的 gutter 变量。参见 [Gutters]([[docsref:/layout/gutters]])。
+
+**支持说明：** 间隙工具类适用于 CSS Grid 和 Flexbox 布局。它们是用于控制容器内子元素间距的、替代外边距工具类的现代方案。
+</Callout>
+
+## 表示法
+
+<SpacingNotation
+  noun="gap"
+  format="{property}-{size}"
+  properties={[
+    { class: 'gap', property: 'gap' },
+    { class: 'row-gap', property: 'row-gap' },
+    { class: 'column-gap', property: 'column-gap' }
+  ]}
+/>
+
+## 示例
+
+### Flexbox 间隙
+
+使用 `gap` 工具类控制 flexbox 容器中子元素之间的空间：
+
+<Example showMarkup={false} class="d-flex align-items-center justify-content-center text-center" code={`
+  <div class="d-flex gap-4 bd-pattern-diagonal rounded-3">
+    <div class="p-3 bg-subtle-accent fg-accent rounded-3">Item 1</div>
+    <div class="p-3 bg-subtle-accent fg-accent rounded-3">Item 2</div>
+    <div class="p-3 bg-subtle-accent fg-accent rounded-3">Item 3</div>
+  </div>`} />
+
+```html
+<div class="d-flex gap-4">
+  <div>Item 1</div>
+  <div>Item 2</div>
+  <div>Item 3</div>
+</div>
+```
+
+### Grid 间隙
+
+间隙工具类同样适用于 CSS Grid 布局：
+
+<Example showMarkup={false} class="d-flex align-items-center justify-content-center text-center" code={`
+  <div class="d-grid gap-3 bd-pattern-diagonal rounded-3" style="grid-template-columns: 1fr 1fr;">
+    <div class="p-3 bg-subtle-accent fg-accent rounded-3">Item 1</div>
+    <div class="p-3 bg-subtle-accent fg-accent rounded-3">Item 2</div>
+    <div class="p-3 bg-subtle-accent fg-accent rounded-3">Item 3</div>
+    <div class="p-3 bg-subtle-accent fg-accent rounded-3">Item 4</div>
+  </div>`} />
+
+```html
+<div class="d-grid gap-3" style="grid-template-columns: 1fr 1fr;">
+  <div>Item 1</div>
+  <div>Item 2</div>
+  <div>Item 3</div>
+  <div>Item 4</div>
+</div>
+```
+
+### 行间隙和列间隙
+
+使用 `row-gap` 和 `column-gap` 工具类分别控制行与行、列与列之间的空间：
+
+<Example showMarkup={false} class="d-flex align-items-center justify-content-center text-center" code={`
+  <div class="d-grid row-gap-4 column-gap-2 bd-pattern-diagonal rounded-3" style="grid-template-columns: 1fr 1fr 1fr;">
+    <div class="p-3 bg-subtle-accent fg-accent rounded-3">Item 1</div>
+    <div class="p-3 bg-subtle-accent fg-accent rounded-3">Item 2</div>
+    <div class="p-3 bg-subtle-accent fg-accent rounded-3">Item 3</div>
+    <div class="p-3 bg-subtle-accent fg-accent rounded-3">Item 4</div>
+    <div class="p-3 bg-subtle-accent fg-accent rounded-3">Item 5</div>
+    <div class="p-3 bg-subtle-accent fg-accent rounded-3">Item 6</div>
+  </div>`} />
+
+```html
+<div class="d-grid row-gap-4 column-gap-2" style="grid-template-columns: 1fr 1fr 1fr;">
+  <div>Item 1</div>
+  <div>Item 2</div>
+  <div>Item 3</div>
+  <div>Item 4</div>
+  <div>Item 5</div>
+  <div>Item 6</div>
+</div>
+```
+
+### 带换行的 Flexbox
+
+你还可以在可换行的 flexbox 布局中使用 `row-gap` 和 `column-gap` 工具类：
+
+<Example showMarkup={false} class="d-flex align-items-center justify-content-center text-center" code={`
+  <div class="d-flex flex-wrap row-gap-3 column-gap-2 p-3 bd-pattern-diagonal rounded-3">
+    <div class="p-3 bg-subtle-accent fg-accent rounded-3">Item 1</div>
+    <div class="p-3 bg-subtle-accent fg-accent rounded-3">Item 2</div>
+    <div class="p-3 bg-subtle-accent fg-accent rounded-3">Item 3</div>
+    <div class="p-3 bg-subtle-accent fg-accent rounded-3">Item 4</div>
+    <div class="p-3 bg-subtle-accent fg-accent rounded-3">Item 5</div>
+  </div>`} />
+
+```html
+<div class="d-flex flex-wrap row-gap-3 column-gap-2">
+  <div>Item 1</div>
+  <div>Item 2</div>
+  <div>Item 3</div>
+  <div>Item 4</div>
+  <div>Item 5</div>
+</div>
+```
+
+## 响应式
+
+所有间隙工具类都是响应式的，并包含所有断点。
+
+<SpacingResponsive classes={['gap', 'row-gap', 'column-gap']} />
+
+## CSS
+
+### Sass 工具类 API
+
+间隙工具类在我们的工具类 API 中于 `scss/_utilities.scss` 内声明。[了解如何使用工具类 API。]([[docsref:/utilities/api#using-the-api]])
+
+<ScssDocs name="utils-gap" file="scss/_utilities.scss" />

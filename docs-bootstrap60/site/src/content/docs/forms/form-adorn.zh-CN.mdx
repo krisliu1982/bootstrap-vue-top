@@ -1,0 +1,128 @@
+---
+title: 表单装饰
+description: 使用自定义包装器为输入框添加图标、文本等装饰，轻松处理样式和定位。
+toc: true
+css_layer: forms
+---
+
+## 工作原理
+
+将 `.form-control` 和 `.form-adorn` 同时应用到一个包装器元素上。`.form-control` 提供边框、背景、内边距和焦点状态；`.form-adorn` 使用 flexbox 将装饰物与“幽灵输入框”并排定位，幽灵输入框是一种几乎没有视觉样式的表单控件。内部的 `.form-ghost` 输入框是透明的，并从包装器继承样式。
+
+当装饰物只是装饰性内容时，请为包装器使用 `<label>`。包装器看起来像一个输入框，因此人们点击图标、文本或它们周围的内边距时，会期望字段获得焦点。`<label>` 可以自动为你实现这一点，因为点击标签会使它所标记的控件获得焦点。无需 JavaScript。
+
+用 `aria-hidden="true"` 标记装饰性装饰物。包裹的 `<label>` 会为输入框提供标签，因此如果没有它，像 `$` 这样的装饰物会加入无障碍名称，屏幕阅读器会朗读“Amount $”而不是“Amount”。装饰物是装饰性的，因此应将其排除在无障碍树之外，并将任何有意义的信息放在可见标签或 `.form-text` 描述中。
+
+<Callout>
+一个元素可以有多个标签，因此包裹的 `<label>` 和单独的 `<label for="…">` 可以一起使用。不要在 `<label>` 包装器内放置按钮或其他交互式控件。对于交互式装饰物，请使用 `<div>` 包装器和单独的 `<label for="…">`。示例请参阅[日期选择器日历按钮]([[docsref:/forms/datepicker#input-with-calendar-button]])。
+</Callout>
+
+有关 `.form-control` 和 `.form-ghost` 类的更多信息，请参阅[表单控件]([[docsref:/forms/form-control]])文档。
+
+## 示例
+
+将图标和 `.form-ghost` 输入框包裹在带有 `.form-control` 和 `.form-adorn` 的 `<label>` 中。在 DOM 中将装饰物放在输入框之前以实现起始位置（LTR 中为左侧）。
+
+<Example code={`<label class="form-control form-adorn">
+    <div class="form-adorn-icon" aria-hidden="true">
+      <svg class="bi" width="16" height="16"><use href="#search" /></svg>
+    </div>
+    <input type="search" class="form-ghost" placeholder="Search...">
+  </label>`} />
+
+使用 `.form-adorn-end` 将装饰物定位在尾部侧（保持 DOM 顺序，使用 CSS 在视觉上翻转）：
+
+<Example code={`<label class="form-control form-adorn form-adorn-end">
+    <div class="form-adorn-icon" aria-hidden="true">
+      <svg class="bi" width="16" height="16"><use href="#envelope" /></svg>
+    </div>
+    <input type="email" class="form-ghost" placeholder="you@example.com">
+  </label>`} />
+
+## 配合标签
+
+在 `.form-adorn` 包装器外添加第二个标签来为字段命名。使用 `for` 指向输入框，这样即使你更改包装器，输入框也能保留其名称：
+
+<Example class="vstack gap-3" code={`<div>
+    <label for="searchInput" class="form-label">Search</label>
+    <label class="form-control form-adorn">
+      <div class="form-adorn-icon" aria-hidden="true">
+        <svg class="bi" width="16" height="16"><use href="#search" /></svg>
+      </div>
+      <input type="search" class="form-ghost" id="searchInput" placeholder="Search...">
+    </label>
+  </div>
+  <div>
+    <label for="emailInput" class="form-label">Email address</label>
+    <label class="form-control form-adorn form-adorn-end">
+      <div class="form-adorn-icon" aria-hidden="true">
+        <svg class="bi" width="16" height="16"><use href="#envelope" /></svg>
+      </div>
+      <input type="email" class="form-ghost" id="emailInput" placeholder="you@example.com">
+    </label>
+  </div>`} />
+
+## 配合表单字段
+
+将 `.form-adorn` 包裹在 `.form-field` 中，将其与标签和描述文本搭配。
+
+<Example code={`<div class="form-field">
+    <label for="adornField" class="form-label">Search</label>
+    <label class="form-control form-adorn">
+      <div class="form-adorn-icon" aria-hidden="true">
+        <svg class="bi" width="16" height="16"><use href="#search" /></svg>
+      </div>
+      <input type="search" class="form-ghost" id="adornField" placeholder="Search...">
+    </label>
+    <small class="form-text">Search across all pages and posts.</small>
+  </div>`} />
+
+## 文本装饰
+
+使用 `.form-adorn-text` 表示货币符号、单位、域名后缀和其他基于文本的装饰物。文本装饰物会自动根据内容调整大小。
+
+<Example class="vstack gap-3" code={`<label class="form-control form-adorn">
+    <span class="form-adorn-text" aria-hidden="true">$</span>
+    <input type="text" class="form-ghost" placeholder="0.00">
+  </label>
+  <label class="form-control form-adorn form-adorn-end">
+    <span class="form-adorn-text" aria-hidden="true">USD</span>
+    <input type="text" class="form-ghost" placeholder="Amount">
+  </label>
+  <label class="form-control form-adorn">
+    <span class="form-adorn-text" aria-hidden="true">https://</span>
+    <input type="text" class="form-ghost" placeholder="example.com">
+  </label>
+  <label class="form-control form-adorn form-adorn-end">
+    <span class="form-adorn-text" aria-hidden="true">@example.com</span>
+    <input type="text" class="form-ghost" placeholder="username">
+  </label>`} />
+
+## 尺寸
+
+在包装器上使用 `.form-adorn-sm` 或 `.form-adorn-lg` 来调整尺寸。
+
+<Example class="vstack gap-3" code={`<label class="form-control form-control-sm form-adorn">
+    <div class="form-adorn-icon" aria-hidden="true">
+      <svg class="bi" width="16" height="16"><use href="#search" /></svg>
+    </div>
+    <input type="text" class="form-ghost" placeholder="Small input">
+  </label>
+  <label class="form-control form-adorn">
+    <div class="form-adorn-icon" aria-hidden="true">
+      <svg class="bi" width="16" height="16"><use href="#search" /></svg>
+    </div>
+    <input type="text" class="form-ghost" placeholder="Default input">
+  </label>
+  <label class="form-control form-control-lg form-adorn">
+    <div class="form-adorn-icon" aria-hidden="true">
+      <svg class="bi" width="16" height="16"><use href="#search" /></svg>
+    </div>
+    <input type="text" class="form-ghost" placeholder="Large input">
+  </label>`} />
+
+## CSS
+
+### 变量
+
+<ScssDocs name="form-adorn-tokens" file="scss/forms/_form-adorn.scss" />

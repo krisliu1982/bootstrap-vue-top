@@ -1,0 +1,315 @@
+---
+title: 按钮组
+description: 将一系列按钮组合在一行上，或将它们堆叠在垂直一列中。
+toc: true
+css_layer: components
+deps:
+  - title: Buttons
+---
+
+## 示例
+
+将一系列按钮包裹在 `.btn-group` 中。
+
+<Example code={`<div class="btn-group" role="group" aria-label="Basic example">
+    <button type="button" class="btn-solid theme-primary">Left</button>
+    <button type="button" class="btn-solid theme-primary">Middle</button>
+    <button type="button" class="btn-solid theme-primary">Right</button>
+  </div>`} />
+
+<Callout>
+按钮组需要适当的 `role` 属性和明确的标签，以确保屏幕阅读器等辅助技术将按钮识别为分组并进行朗读。对按钮组使用 `role="group"`，对按钮工具栏使用 `role="toolbar"`。然后使用 `aria-label` 或 `aria-labelledby` 为它们添加标签。
+</Callout>
+
+### 带链接
+
+这些类也可以添加到链接组中，作为 [`.nav` 导航组件]([[docsref:/components/nav]])的替代方案。
+
+<Example code={`<div class="btn-group">
+    <a href="#" class="btn-solid theme-primary active" aria-current="page">Active link</a>
+    <a href="#" class="btn-solid theme-primary">Link</a>
+    <a href="#" class="btn-solid theme-primary">Link</a>
+  </div>`} />
+
+### 分隔符
+
+通过为 `.btn-group` 添加 `.btn-group-divider` 类，在按钮之间添加分隔符。在与具有相同主题颜色和实心填充的按钮一起使用时最有用。
+
+<Example class="d-flex gap-2" code={`<div class="btn-group btn-group-divider" role="group" aria-label="Basic example">
+    <button type="button" class="btn-solid theme-primary">Left</button>
+    <button type="button" class="btn-solid theme-primary active">Active</button>
+    <button type="button" class="btn-solid theme-primary">Right</button>
+  </div>
+
+  <div class="btn-group btn-group-divider" role="group" aria-label="Basic example">
+    <button type="button" class="btn-solid theme-secondary">Left</button>
+    <button type="button" class="btn-solid theme-secondary">Right</button>
+  </div>`} />
+
+也适用于垂直按钮组。
+
+<Example class="d-flex align-items-start gap-2" code={`<div class="btn-group-vertical btn-group-divider" role="group" aria-label="Basic example">
+    <button type="button" class="btn-solid theme-primary">Left</button>
+    <button type="button" class="btn-solid theme-primary active">Active</button>
+    <button type="button" class="btn-solid theme-primary">Right</button>
+  </div>
+
+  <div class="btn-group-vertical btn-group-divider" role="group" aria-label="Basic example">
+    <button type="button" class="btn-solid theme-secondary">Left</button>
+    <button type="button" class="btn-solid theme-secondary">Right</button>
+  </div>`} />
+
+## 主题变体
+
+使用 `.theme-{color}` 类为一组按钮应用主题颜色。
+
+<Example code={`<div class="btn-group" role="group" aria-label="Accent theme example">
+    <button type="button" class="btn-solid theme-accent">Left</button>
+    <button type="button" class="btn-solid theme-accent">Middle</button>
+    <button type="button" class="btn-solid theme-accent">Right</button>
+  </div>`} />
+
+你可以在按钮组中混合搭配按钮变体。
+
+<Example code={`<div class="btn-group" role="group" aria-label="Basic mixed styles example">
+    <button type="button" class="btn-solid theme-danger">Left</button>
+    <button type="button" class="btn-solid theme-warning">Middle</button>
+    <button type="button" class="btn-solid theme-success">Right</button>
+  </div>`} />
+
+## 样式变体
+
+按钮组支持所有按钮样式。混合搭配使用 `.btn-group-divider` 类，可在某些样式之间添加分隔符，或者在另一些样式中只使用按钮边框。
+
+<Example code={`<div class="btn-group btn-group-divider" role="group" aria-label="Solid example">
+    <button type="button" class="btn-solid theme-primary">Left</button>
+    <button type="button" class="btn-solid theme-primary">Middle</button>
+    <button type="button" class="btn-solid theme-primary">Right</button>
+  </div>`} />
+
+<Example code={`<div class="btn-group" role="group" aria-label="Outlined example">
+    <button type="button" class="btn-outline theme-primary">Left</button>
+    <button type="button" class="btn-outline theme-primary">Middle</button>
+    <button type="button" class="btn-outline theme-primary">Right</button>
+  </div>`} />
+
+<Example code={`<div class="btn-group btn-group-divider" role="group" aria-label="Subtle example">
+    <button type="button" class="btn-subtle theme-primary">Left</button>
+    <button type="button" class="btn-subtle theme-primary">Middle</button>
+    <button type="button" class="btn-subtle theme-primary">Right</button>
+  </div>`} />
+
+## 切换按钮
+
+### 复选框
+
+复选框切换按钮可以分组在一起。任意或全部按钮都可以被选中。
+
+<Example code={`<div class="btn-group" role="group" aria-label="Basic checkbox toggle button group">
+    <label class="btn-check btn-outline theme-primary">
+      <input type="checkbox" autocomplete="off">
+      Check 1
+    </label>
+    <label class="btn-check btn-outline theme-primary">
+      <input type="checkbox" autocomplete="off">
+      Check 2
+    </label>
+    <label class="btn-check btn-outline theme-primary">
+      <input type="checkbox" autocomplete="off">
+      Check 3
+    </label>
+  </div>`} />
+
+### 单选按钮
+
+按设计，单选切换按钮组一次只能选中一个按钮。
+
+<Example code={`<div class="btn-group" role="group" aria-label="Basic radio toggle button group">
+    <label class="btn-check btn-outline theme-primary">
+      <input type="radio" name="btnradio" autocomplete="off" checked>
+      Radio 1
+    </label>
+    <label class="btn-check btn-outline theme-primary">
+      <input type="radio" name="btnradio" autocomplete="off">
+      Radio 2
+    </label>
+    <label class="btn-check btn-outline theme-primary">
+      <input type="radio" name="btnradio" autocomplete="off">
+      Radio 3
+    </label>
+  </div>`} />
+
+#### 禁用的单选按钮组
+
+禁用的单选按钮组仍显示选中的选项。
+
+<Example code={`<div class="btn-group" role="group" aria-label="Disabled radio toggle button group">
+    <label class="btn-check btn-outline theme-secondary">
+      <input type="radio" name="btnradio-disabled" autocomplete="off" disabled checked>
+      Radio 1
+    </label>
+    <label class="btn-check btn-outline theme-secondary">
+      <input type="radio" name="btnradio-disabled" autocomplete="off" disabled>
+      Radio 2
+    </label>
+  </div>`} />
+
+## 按钮工具栏
+
+将按钮组组合成按钮工具栏，以构建更复杂的组件。根据需要，使用工具类来为组、按钮等设置间距。
+
+<Example code={`<div class="btn-toolbar" role="toolbar" aria-label="Toolbar with button groups">
+    <div class="btn-group" role="group" aria-label="First group">
+      <button type="button" class="btn-solid theme-primary">1</button>
+      <button type="button" class="btn-solid theme-primary">2</button>
+      <button type="button" class="btn-solid theme-primary">3</button>
+      <button type="button" class="btn-solid theme-primary">4</button>
+    </div>
+    <div class="btn-group" role="group" aria-label="Second group">
+      <button type="button" class="btn-solid theme-secondary">5</button>
+      <button type="button" class="btn-solid theme-secondary">6</button>
+      <button type="button" class="btn-solid theme-secondary">7</button>
+    </div>
+    <div class="btn-group" role="group" aria-label="Third group">
+      <button type="button" class="btn-solid theme-info">8</button>
+    </div>
+  </div>`} />
+
+随意在工具栏中混合输入组和按钮组。与上面的示例类似，不过你可能需要一些工具类来正确地设置间距。
+
+<Example class="d-flex gap-3 flex-column" code={`<div class="btn-toolbar" role="toolbar" aria-label="Toolbar with button groups">
+    <div class="btn-group" role="group" aria-label="First group">
+      <button type="button" class="btn-outline theme-secondary">1</button>
+      <button type="button" class="btn-outline theme-secondary">2</button>
+      <button type="button" class="btn-outline theme-secondary">3</button>
+      <button type="button" class="btn-outline theme-secondary">4</button>
+    </div>
+    <div class="input-group">
+      <div class="input-group-text" id="btnGroupAddon">@</div>
+      <input type="text" class="form-control" placeholder="Input group example" aria-label="Input group example" aria-describedby="btnGroupAddon">
+    </div>
+  </div>
+
+  <div class="btn-toolbar justify-content-between" role="toolbar" aria-label="Toolbar with button groups">
+    <div class="btn-group" role="group" aria-label="First group">
+      <button type="button" class="btn-outline theme-secondary">1</button>
+      <button type="button" class="btn-outline theme-secondary">2</button>
+      <button type="button" class="btn-outline theme-secondary">3</button>
+      <button type="button" class="btn-outline theme-secondary">4</button>
+    </div>
+    <div class="input-group">
+      <div class="input-group-text" id="btnGroupAddon2">@</div>
+      <input type="text" class="form-control" placeholder="Input group example" aria-label="Input group example" aria-describedby="btnGroupAddon2">
+    </div>
+  </div>`} />
+
+## 尺寸
+
+无需为组内每个按钮应用按钮尺寸类，只需为每个 `.btn-group` 添加 `.btn-group-*`，包括嵌套多个组时的每一个。
+
+<Example class="d-flex gap-3 flex-column align-items-start" code={`<div class="btn-group btn-group-lg" role="group" aria-label="Large button group">
+    <button type="button" class="btn-outline theme-primary">Left</button>
+    <button type="button" class="btn-outline theme-primary">Middle</button>
+    <button type="button" class="btn-outline theme-primary">Right</button>
+  </div>
+  <div class="btn-group" role="group" aria-label="Default button group">
+    <button type="button" class="btn-outline theme-primary">Left</button>
+    <button type="button" class="btn-outline theme-primary">Middle</button>
+    <button type="button" class="btn-outline theme-primary">Right</button>
+  </div>
+  <div class="btn-group btn-group-sm" role="group" aria-label="Small button group">
+    <button type="button" class="btn-outline theme-primary">Left</button>
+    <button type="button" class="btn-outline theme-primary">Middle</button>
+    <button type="button" class="btn-outline theme-primary">Right</button>
+  </div>
+  <div class="btn-group btn-group-xs" role="group" aria-label="Extra small button group">
+    <button type="button" class="btn-outline theme-primary">Left</button>
+    <button type="button" class="btn-outline theme-primary">Middle</button>
+    <button type="button" class="btn-outline theme-primary">Right</button>
+  </div>`} />
+
+## 嵌套
+
+当你想将菜单与一系列按钮混合时，将一个 `.btn-group` 放置在另一个 `.btn-group` 内。
+
+<Example code={`<div class="btn-group" role="group" aria-label="Button group with nested menu">
+    <button type="button" class="btn-solid theme-primary">1</button>
+    <button type="button" class="btn-solid theme-primary">2</button>
+
+    <div class="btn-group" role="group">
+      <button type="button" class="btn-solid theme-primary" data-bs-toggle="menu" aria-expanded="false">
+        Menu
+      </button>
+      <div class="menu">
+        <a class="menu-item" href="#">Menu link</a>
+        <a class="menu-item" href="#">Menu link</a>
+      </div>
+    </div>
+  </div>`} />
+
+## 垂直变体
+
+使一组按钮呈现垂直堆叠而不是水平排列。**此处不支持拆分按钮菜单。**
+
+<Example code={`<div class="btn-group-vertical" role="group" aria-label="Vertical button group">
+    <button type="button" class="btn-solid theme-primary">Button</button>
+    <button type="button" class="btn-solid theme-primary">Button</button>
+    <button type="button" class="btn-solid theme-primary">Button</button>
+    <button type="button" class="btn-solid theme-primary">Button</button>
+  </div>`} />
+
+<Example code={`<div class="btn-group-vertical" role="group" aria-label="Vertical button group">
+    <div class="btn-group" role="group">
+      <button type="button" class="btn-solid theme-primary" data-bs-toggle="menu" aria-expanded="false">
+        Menu
+      </button>
+      <div class="menu">
+        <a class="menu-item" href="#">Menu link</a>
+        <a class="menu-item" href="#">Menu link</a>
+      </div>
+    </div>
+    <button type="button" class="btn-solid theme-primary">Button</button>
+    <button type="button" class="btn-solid theme-primary">Button</button>
+    <div class="btn-group" role="group">
+      <button type="button" class="btn-solid theme-primary" data-bs-toggle="menu" data-bs-placement="left-start" aria-expanded="false">
+        Menu
+      </button>
+      <div class="menu">
+        <a class="menu-item" href="#">Menu link</a>
+        <a class="menu-item" href="#">Menu link</a>
+      </div>
+    </div>
+    <div class="btn-group" role="group">
+      <button type="button" class="btn-solid theme-primary" data-bs-toggle="menu" data-bs-placement="right-start" aria-expanded="false">
+        Menu
+      </button>
+      <div class="menu">
+        <a class="menu-item" href="#">Menu link</a>
+        <a class="menu-item" href="#">Menu link</a>
+      </div>
+    </div>
+    <div class="btn-group" role="group">
+      <button type="button" class="btn-solid theme-primary" data-bs-toggle="menu" data-bs-placement="top-start" aria-expanded="false">
+        Menu
+      </button>
+      <div class="menu">
+        <a class="menu-item" href="#">Menu link</a>
+        <a class="menu-item" href="#">Menu link</a>
+      </div>
+    </div>
+  </div>`} />
+
+<Example code={`<div class="btn-group-vertical" role="group" aria-label="Vertical radio toggle button group">
+    <label class="btn-check btn-outline theme-danger">
+      <input type="radio" name="vbtn-radio" autocomplete="off" checked>
+      Radio 1
+    </label>
+    <label class="btn-check btn-outline theme-danger">
+      <input type="radio" name="vbtn-radio" autocomplete="off">
+      Radio 2
+    </label>
+    <label class="btn-check btn-outline theme-danger">
+      <input type="radio" name="vbtn-radio" autocomplete="off">
+      Radio 3
+    </label>
+  </div>`} />

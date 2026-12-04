@@ -1,0 +1,113 @@
+---
+title: 加载指示器
+description: 使用 Bootstrap 加载指示器表示组件或页面的加载状态，完全由 HTML、CSS 构建，无需 JavaScript。
+toc: true
+aliases:
+  - /docs/[[config:docs_version]]/components/spinners/
+css_layer: components
+---
+
+import { getData } from '@libs/data'
+
+Bootstrap “加载指示器”可用于在你的项目中显示加载状态。它们仅使用 HTML 和 CSS 构建，这意味着你无需任何 JavaScript 即可创建它们。不过，你可能需要一些自定义 JavaScript 来切换它们的可见性。借助我们的工具类，可以轻松自定义它们的外观、对齐方式和尺寸。
+
+出于可访问性目的，此处的每个加载器都包含 `role="status"` 和嵌套的 `<span class="visually-hidden">Loading…</span>`。
+
+<Callout name="info-prefersreducedmotion" />
+
+## 边框加载指示器
+
+使用边框加载指示器作为轻量级的加载指示。
+
+<Example class="d-flex align-items-center gap-3" code={`<div class="spinner-border" role="status">
+    <span class="visually-hidden">Loading…</span>
+  </div>
+
+  <span class="badge theme-primary">
+    <span class="spinner-border" aria-hidden="true"></span>
+    <span role="status">Loading</span>
+  </span>
+
+  <button class="btn-subtle theme-primary" type="button" disabled>
+    <span class="spinner-border" aria-hidden="true"></span>
+    <span role="status">Loading…</span>
+  </button>`} />
+
+## 增长加载指示器
+
+如果你不喜欢边框加载指示器，可以改用增长加载指示器。虽然它严格来说不会旋转，但确实会反复增长！
+
+<Example class="d-flex align-items-center gap-3" code={`<div class="spinner-grow" role="status">
+    <span class="visually-hidden">Loading…</span>
+  </div>`} />
+
+## 变体
+
+加载指示器使用 `currentColor` 作为其外观颜色，这意味着你可以使用[文本颜色工具类][color]自定义颜色。你可以在标准加载指示器上使用任何文本颜色工具类。
+
+<Example class="d-flex align-items-center gap-3" code={`<div class="spinner-border fg-primary" role="status"><!--[!code highlight]-->
+    <span class="visually-hidden">Loading…</span>
+  </div>
+
+  <div class="spinner-grow fg-accent" role="status"><!--[!code highlight]-->
+    <span class="visually-hidden">Loading…</span>
+  </div>`} />
+
+## 尺寸
+
+加载指示器默认是 `1em` 乘 `1em`，添加 `.spinner-sm` 可创建更小的加载指示器，以便快速在其他组件中使用。
+
+<Example class="d-flex align-items-center gap-3" code={`<div class="spinner-border spinner-sm" role="status">
+    <span class="visually-hidden">Loading…</span>
+  </div>
+  <div class="spinner-grow spinner-sm" role="status">
+    <span class="visually-hidden">Loading…</span>
+  </div>`} />
+
+或者，使用自定义 CSS 或内联样式根据需要更改尺寸。
+
+<Example class="d-flex align-items-center gap-3" code={`<div class="spinner-border" style="width: 3rem; height: 3rem;" role="status">
+    <span class="visually-hidden">Loading…</span>
+  </div>
+  <div class="spinner-grow" style="width: 3rem; height: 3rem;" role="status">
+    <span class="visually-hidden">Loading…</span>
+  </div>`} />
+
+## 自定义加载指示器
+
+你可以使用 `.spinner-rotate` 类旋转自定义 SVG 加载指示器。
+
+<Example code={`<svg class="bi spinner-rotate" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentcolor" stroke-width="2" stroke-linecap="round">
+    <path d="M8 1V4"/>
+    <path opacity="0.8" d="M3.05 3.05L5.17 5.17"/>
+    <path opacity="0.6" d="M4 8L1 8"/>
+    <path opacity="0.5" d="M5.17 10.83L3.05 12.95"/>
+    <path opacity="0.4" d="M8 12V15"/>
+    <path opacity="0.3" d="M10.83 10.83L12.95 12.95"/>
+    <path opacity="0.2" d="M15 8L12 8"/>
+    <path opacity="0.1" d="M12.95 3.05L10.83 5.17"/>
+  </svg>`} />
+
+## CSS
+
+### 变量
+
+<CSSVariables component="Spinners" className="spinner-{border|grow}" />
+
+边框加载指示器 tokens：
+
+<ScssDocs name="spinner-border-tokens" file="scss/_spinner.scss" />
+
+增长加载指示器 tokens：
+
+<ScssDocs name="spinner-grow-tokens" file="scss/_spinner.scss" />
+
+### 关键帧
+
+用于为我们的加载指示器创建 CSS 动画。包含在 `scss/_spinner.scss` 中。
+
+<ScssDocs name="spinner-border-keyframes" file="scss/_spinner.scss" />
+
+<ScssDocs name="spinner-grow-keyframes" file="scss/_spinner.scss" />
+
+[color]: [[docsref:/utilities/colors]]

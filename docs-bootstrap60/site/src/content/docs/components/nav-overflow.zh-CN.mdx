@@ -1,0 +1,448 @@
+---
+title: 导航溢出
+description: 使用 Priority+ 模式，在空间有限时自动将导航项折叠到“更多”菜单中。
+toc: true
+css_layer: components
+js: required
+---
+
+## 工作原理
+
+导航溢出组件（也称为“Priority+”模式）会自动检测导航项何时无法容纳在容器内，并将它们移入菜单。这提供了响应式导航体验，而无需为不同屏幕尺寸编写不同的标记。
+
+开始之前，你需要了解以下几点：
+
+- 将 `.nav` 包裹在 `.nav-overflow` 元素中，并为该包裹元素添加 `data-bs-toggle="nav-overflow"`。
+- **响应容器尺寸**，而不是视口尺寸。组件使用 ResizeObserver 监听包裹元素，因此可在嵌入式场景、文档示例和响应式容器中正常工作。
+- 包裹元素是可靠工作的关键。折叠项目会改变导航的宽度，因此组件改为测量包裹元素。测量导航本身会将结果作为输入反馈回来。
+- 溢出项目会被克隆到“更多”菜单中，同时原始项目被隐藏。承载菜单的导航项是例外：它的 `.menu` 会移动为溢出菜单的子菜单。
+- 适用于所有导航样式：默认、胶囊、标签页和下划线。
+- 激活和禁用状态在溢出菜单中会被保留。
+
+<Callout name="info-prefersreducedmotion" />
+
+## 示例
+
+将导航包裹在 `<div class="nav-overflow" data-bs-toggle="nav-overflow">` 中。当项目无法容纳时，它们会自动移到“更多”菜单。拖动下方容器的右边缘，查看导航项如何随着空间变小而自动移入“更多”菜单。
+
+<ResizableExample code={`<div class="nav-overflow" data-bs-toggle="nav-overflow">
+    <ul class="nav nav-pills">
+      <li class="nav-item">
+        <a class="nav-link active" aria-current="page" href="#">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Dashboard</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Products</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Services</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Analytics</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Reports</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Settings</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Help</a>
+      </li>
+    </ul>
+  </div>`} />
+
+### 使用标签页
+
+溢出模式可与标签页导航无缝配合：
+
+<ResizableExample code={`<div class="nav-overflow" data-bs-toggle="nav-overflow">
+    <ul class="nav nav-tabs">
+      <li class="nav-item">
+        <a class="nav-link active" aria-current="page" href="#">Overview</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Details</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">History</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Activity</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Comments</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Attachments</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Related</a>
+      </li>
+    </ul>
+  </div>`} />
+
+### 使用下划线
+
+<ResizableExample code={`<div class="nav-overflow" data-bs-toggle="nav-overflow">
+    <ul class="nav nav-underline">
+      <li class="nav-item">
+        <a class="nav-link active" aria-current="page" href="#">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Features</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Pricing</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">FAQs</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">About</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Contact</a>
+      </li>
+    </ul>
+  </div>`} />
+
+### 保持项目可见
+
+在不应移入溢出菜单的项目上使用 `.nav-overflow-keep` 类。无论可用空间如何，这些项目都会保持可见——这适用于“首页”或操作按钮等高优先级项目。
+
+<ResizableExample code={`<div class="nav-overflow" data-bs-toggle="nav-overflow">
+    <ul class="nav nav-pills">
+      <li class="nav-item nav-overflow-keep">
+        <a class="nav-link active" aria-current="page" href="#">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Products</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Services</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">About</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Blog</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Careers</a>
+      </li>
+      <li class="nav-item nav-overflow-keep">
+        <a class="nav-link" href="#">Contact</a>
+      </li>
+    </ul>
+  </div>`} />
+
+### 使用禁用项目
+
+当项目移入溢出菜单时，禁用状态会被保留：
+
+<ResizableExample code={`<div class="nav-overflow" data-bs-toggle="nav-overflow">
+    <ul class="nav nav-pills">
+      <li class="nav-item">
+        <a class="nav-link active" aria-current="page" href="#">Active</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Link</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Another link</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">More content</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Even more</a>
+      </li>
+    </ul>
+  </div>`} />
+
+### 在导航栏中
+
+导航溢出模式还可以在[导航栏]([[docsref:/components/navbar]])中使用，以实现适应可用空间的水平导航：
+
+<ResizableExample code={`<nav class="navbar navbar-expand bg-1">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Brand</a>
+      <div class="nav-overflow" data-bs-toggle="nav-overflow">
+        <ul class="nav navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Features</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Pricing</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>`} />
+
+### 使用菜单
+
+已经承载[菜单]([[docsref:/components/menu]])的导航项会成为溢出菜单的子菜单。插件会移动原始的 `.menu` 而不是克隆它，因此嵌套子菜单保持完整。
+
+<ResizableExample code={`<div class="nav-overflow" data-bs-toggle="nav-overflow">
+    <ul class="nav nav-pills">
+      <li class="nav-item">
+        <a class="nav-link active" aria-current="page" href="#">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Dashboard</a>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+          Products
+        </button>
+        <div class="menu">
+          <a class="menu-item" href="#">Laptops</a>
+          <div class="submenu">
+            <button class="menu-item" type="button">Phones</button>
+            <div class="menu">
+              <a class="menu-item" href="#">iPhone</a>
+              <a class="menu-item" href="#">Android</a>
+            </div>
+          </div>
+          <a class="menu-item" href="#">Tablets</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Services</a>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+          Company
+        </button>
+        <div class="menu">
+          <a class="menu-item" href="#">About</a>
+          <a class="menu-item" href="#">Careers</a>
+          <a class="menu-item" href="#">Press</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Analytics</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Reports</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Help</a>
+      </li>
+    </ul>
+  </div>`} />
+
+## 自定义切换按钮
+
+### 自定义文本
+
+使用 `moreText` 选项自定义溢出切换按钮中显示的文字：
+
+```js
+const wrapper = document.querySelector('.nav-overflow')
+new bootstrap.NavOverflow(wrapper, {
+  moreText: 'See all'
+})
+```
+
+### 自定义图标
+
+通过 `moreIcon` 选项提供自定义图标。任何 HTML 字符串都可用，包括内联 SVG：
+
+```js
+const wrapper = document.querySelector('.nav-overflow')
+new bootstrap.NavOverflow(wrapper, {
+  moreIcon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/></svg>',
+  moreText: false // Icon only
+})
+```
+
+将 `moreText` 设为 `false` 可获得仅显示图标的切换按钮。此时组件不会写入 `.nav-overflow-text` 元素，并为按钮添加 `aria-label="More"` 标签，使其仍有名称。空字符串效果相同。若想为按钮使用其他名称，请自行编写切换按钮：
+
+```html
+<div class="nav-overflow" data-bs-toggle="nav-overflow">
+  <ul class="nav nav-pills">
+    <li class="nav-item"><a class="nav-link" href="#">Link 1</a></li>
+    <li class="nav-item nav-overflow-item">
+      <button class="nav-link nav-overflow-toggle" type="button" data-bs-toggle="menu" aria-label="Show more links">
+        <span class="nav-overflow-icon">…</span>
+      </button>
+      <div class="nav-overflow-menu menu"></div>
+    </li>
+  </ul>
+</div>
+```
+
+或者，在包裹元素内部的导航旁边放置一个带有 `data-bs-overflow-icon` 的元素。组件会识别它，将其用作切换图标，并从 DOM 中移除原始元素。此方式优先于 `moreIcon` 选项。
+
+```html
+<div class="nav-overflow" data-bs-toggle="nav-overflow">
+  <ul class="nav nav-pills">
+    <li class="nav-item"><a class="nav-link" href="#">Link 1</a></li>
+    <li class="nav-item"><a class="nav-link" href="#">Link 2</a></li>
+  </ul>
+  <svg data-bs-overflow-icon xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+    <path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492"/>
+  </svg>
+</div>
+```
+
+### 图标位置
+
+使用 `iconPlacement` 选项将图标放置在文字之前（`'start'`，默认值）或之后（`'end'`）：
+
+```js
+const wrapper = document.querySelector('.nav-overflow')
+new bootstrap.NavOverflow(wrapper, {
+  moreText: 'Menu',
+  iconPlacement: 'end'
+})
+```
+
+### 最少可见项目数
+
+使用 `threshold` 选项确保在触发溢出之前至少保留指定数量的可见项目：
+
+```js
+const wrapper = document.querySelector('.nav-overflow')
+new bootstrap.NavOverflow(wrapper, {
+  threshold: 3 // Always keep at least 3 items visible
+})
+```
+
+### 全部折叠
+
+使用 `collapseBelow` 选项，在包裹元素宽度低于阈值时强制将所有项目放入溢出下拉菜单。传入断点名称可从 `--bs-breakpoint-{name}` 解析出值，或传入数字作为直接的像素值。
+
+```html
+<div class="nav-overflow" data-bs-toggle="nav-overflow" data-bs-collapse-below="md">
+  <ul class="nav nav-pills">
+    <li class="nav-item"><a class="nav-link" href="#">Link 1</a></li>
+    <li class="nav-item"><a class="nav-link" href="#">Link 2</a></li>
+    <li class="nav-item"><a class="nav-link" href="#">Link 3</a></li>
+  </ul>
+</div>
+```
+
+或者通过 JavaScript 使用原始像素值：
+
+```js
+const wrapper = document.querySelector('.nav-overflow')
+new bootstrap.NavOverflow(wrapper, {
+  collapseBelow: 768
+})
+```
+
+高于阈值时，正常的渐进式折叠会恢复。带有 `.nav-overflow-keep` 的项目永远不会被折叠。
+
+## 用法
+
+### 通过 data 属性
+
+为 `.nav-overflow` 包裹元素添加 `data-bs-toggle="nav-overflow"`，即可自动启用溢出行为。
+
+<BsTable>
+| 属性 | 描述 |
+| --- | --- |
+| `data-bs-toggle="nav-overflow"` | 为包裹元素内的 `.nav` 启用响应式溢出处理。 |
+</BsTable>
+
+```html
+<div class="nav-overflow" data-bs-toggle="nav-overflow">
+  <ul class="nav nav-pills">
+    <li class="nav-item"><a class="nav-link" href="#">Link 1</a></li>
+    <li class="nav-item"><a class="nav-link" href="#">Link 2</a></li>
+    <li class="nav-item"><a class="nav-link" href="#">Link 3</a></li>
+    <!-- More items... -->
+  </ul>
+</div>
+```
+
+### 通过 JavaScript
+
+手动初始化导航溢出组件。传入包裹元素，而不是导航：
+
+```js
+const wrapperElement = document.querySelector('.nav-overflow')
+const navOverflow = new bootstrap.NavOverflow(wrapperElement, {
+  moreText: 'More',
+  threshold: 2
+})
+```
+
+### 依赖
+
+<JsDependencies component="nav-overflow" />
+
+### 选项
+
+<JsDataAttributes />
+
+<BsTable>
+| 名称 | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `collapseBelow` | number\|string | `0` | 包裹元素宽度低于该值时，所有项目折叠到溢出下拉菜单。传入断点名称（如 `'md'`）以从 `--bs-breakpoint-{name}` 解析，或传入数字作为直接的像素值。`0` 表示禁用。 |
+| `iconPlacement` | string | `'start'` | 切换按钮中图标相对于文字的位置。使用 `'start'` 表示在文字之前，或 `'end'` 表示在文字之后。 |
+| `menuPlacement` | string | `'bottom-end'` | 溢出下拉菜单的位置，作为 `data-bs-placement` 传递给菜单切换按钮。 |
+| `menuStrategy` | string | `'absolute'` | 溢出菜单的定位策略，作为 `data-bs-strategy` 传递给菜单切换按钮。当溢出祖先元素会裁剪菜单时，使用 `'fixed'`。 |
+| `moreText` | string\|boolean | `'More'` | 溢出切换按钮的文字标签。以纯文本插入。使用 `false`（或空字符串）获得仅显示图标的切换按钮，此时会使用 `aria-label="More"` 作为标签。 |
+| `moreIcon` | string | `'<svg>...</svg>'` | 溢出切换按钮的 SVG 或 HTML 图标。插入前会经过[图标内容清理器]([[docsref:/getting-started/javascript#sanitizer]])处理。如果存在带有 `data-bs-overflow-icon` 的子元素，则由其覆盖（同样会经过清理）。 |
+| `threshold` | number | `0` | 显示溢出之前需要保持可见的最少项目数。 |
+</BsTable>
+
+### 方法
+
+<Callout name="danger-async-methods" type="danger" />
+
+你可以使用构造函数创建导航溢出实例：
+
+```js
+const navOverflow = new bootstrap.NavOverflow('#myNav', {
+  threshold: 2
+})
+```
+
+<BsTable>
+| 方法 | 描述 |
+| --- | --- |
+| `dispose` | 销毁导航溢出实例，并将项目恢复到原始位置。 |
+| `getInstance` | *静态* 方法，用于获取与 DOM 元素关联的导航溢出实例。 |
+| `getOrCreateInstance` | *静态* 方法，用于获取导航溢出实例，如果尚未初始化则创建一个新实例。 |
+| `update` | 手动重新计算哪些项目应溢出。在调整大小时会自动调用。 |
+</BsTable>
+
+### 事件
+
+Bootstrap 的导航溢出组件公开了用于接入溢出功能的事件。两个事件都在 `.nav-overflow` 包裹元素上触发。
+
+<BsTable>
+| 事件类型 | 描述 |
+| --- | --- |
+| `update.bs.navoverflow` | 当溢出计算更新时触发（调整大小或手动更新）。 |
+| `overflow.bs.navoverflow` | 当项目被移入溢出菜单时触发。事件包含 `overflowCount` 和 `visibleCount` 属性。 |
+</BsTable>
+
+```js
+const myNav = document.getElementById('myNav') // the .nav-overflow wrapper
+
+myNav.addEventListener('overflow.bs.navoverflow', event => {
+  console.log(`${event.overflowCount} items moved to overflow`)
+  console.log(`${event.visibleCount} items still visible`)
+})
+```

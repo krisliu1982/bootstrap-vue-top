@@ -1,0 +1,197 @@
+---
+title: 步骤条
+description: 创建时间线、向导或分步进度条。非常适合购物车、注册表单等场景。
+toc: true
+css_layer: components
+css_media: container
+---
+
+## 示例
+
+步骤条使用 CSS 网格和 `<ol>` 元素构建。默认情况下，步骤垂直显示。你可以使用响应式修饰类将其转换为水平列表。
+
+### 基础
+
+这是一个简单的垂直步骤条示例。
+
+<Example code={`<ol class="stepper">
+    <li class="stepper-item active">Create account</li>
+    <li class="stepper-item active">Confirm email</li>
+    <li class="stepper-item">Update profile</li>
+    <li class="stepper-item">Finish</li>
+  </ol>`} />
+
+### 响应式
+
+通过父元素上的 `contains-inline` 工具类，以及在步骤条上添加 `.sm:stepper-horizontal` 等响应式修饰类，可以在特定断点使步骤条水平显示。使用容器查询时，需要额外的父元素。
+
+<ResizableExample code={`<div class="contains-inline"><!-- [!code highlight] -->
+    <ol class="stepper sm:stepper-horizontal"><!-- [!code highlight] -->
+      <li class="stepper-item active">Create account</li>
+      <li class="stepper-item active">Confirm email</li>
+      <li class="stepper-item">Update profile</li>
+      <li class="stepper-item">Finish</li>
+    </ol>
+  </div>`} />
+
+### 间距
+
+使用覆盖 `--bs-stepper-gap` CSS 变量的样式自定义间距。
+
+<Example code={`<ol class="stepper" style="--bs-stepper-gap: 3rem"><!-- [!code highlight] -->
+    <li class="stepper-item active">Create account</li>
+    <li class="stepper-item active">Confirm email</li>
+    <li class="stepper-item">Update profile</li>
+    <li class="stepper-item">Finish</li>
+  </ol>`} />
+
+## 变体
+
+<Example code={`<ol class="stepper stepper-horizontal">
+    <li class="stepper-item active theme-accent">Create account</li>
+    <li class="stepper-item">Confirm email</li>
+    <li class="stepper-item active theme-success">Update profile</li>
+    <li class="stepper-item active theme-danger">Finish</li>
+  </ol>`} />
+
+## 溢出
+
+将水平步骤条包裹在 `.stepper-overflow` 容器中，以便在步骤条溢出其父元素时启用水平滚动。使用 `container-type: inline-size` 以支持容器查询，而不是基于视口的媒体查询。
+
+<Example code={`<div class="stepper-overflow"><!-- [!code highlight] -->
+    <ol class="stepper stepper-horizontal">
+      <li class="stepper-item active">Create account</li>
+      <li class="stepper-item active">Verify email address</li>
+      <li class="stepper-item">Complete profile setup</li>
+      <li class="stepper-item">Add payment method</li>
+      <li class="stepper-item">Review and confirm</li>
+      <li class="stepper-item">Finish onboarding</li>
+    </ol>
+  </div>`} />
+
+## 复杂
+
+在标签之外添加额外内容，以在每个步骤中提供更多上下文，例如描述、辅助消息、状态指示器或其他装饰元素。
+
+<Example code={`<ol class="stepper stepper-vertical">
+    <li class="stepper-item align-items-start active">
+      <div class="pt-1">
+        <div class="fw-semibold">Create</div>
+        <small class="fg-3">Create an account.</small>
+      </div>
+    </li>
+    <li class="stepper-item align-items-start active">
+      <div class="pt-1">
+        <div class="fw-semibold">Confirm</div>
+        <small class="fg-3">Confirm your email.</small>
+      </div>
+    </li>
+    <li class="stepper-item align-items-start">
+      <div class="pt-1">
+        <div class="fw-semibold">Set-up</div>
+        <small class="fg-3">Configure your profile.</small>
+      </div>
+    </li>
+    <li class="stepper-item align-items-start">
+      <div class="pt-1">
+        <div class="fw-semibold">Finish</div>
+        <small class="fg-3">Welcome aboard!</small>
+      </div>
+    </li>
+  </ol>`} />
+
+与其他组件（如徽章）以及我们的主题辅助类混合使用，创建更独特的步骤条。
+
+<Example code={`<ol class="stepper stepper-horizontal w-100">
+    <li class="stepper-item theme-success active">
+      <div>
+        <div>Create account</div>
+        <div class="badge badge-subtle">Complete</div>
+      </div>
+    </li>
+    <li class="stepper-item theme-success active">
+      <div>
+        <div>Confirm email</div>
+        <div class="badge badge-subtle">Complete</div>
+      </div>
+    </li>
+    <li class="stepper-item theme-primary active">
+      <div>
+        <div>Update profile</div>
+        <div class="badge badge-subtle">In-progress</div>
+      </div>
+    </li>
+    <li class="stepper-item theme-secondary">
+      <div>
+        <div>Finish</div>
+        <div class="badge badge-subtle">Pending</div>
+      </div>
+    </li>
+  </ol>`} />
+
+## 对齐
+
+在父元素上使用[文本对齐工具类]([[docsref:/utilities/text-alignment]])来对齐水平步骤条。步骤条使用行内网格使其步骤宽度相等。
+
+<Example code={`<ol class="stepper stepper-horizontal">
+    <li class="stepper-item active">Default stepper</li>
+    <li class="stepper-item active">Confirm email</li>
+    <li class="stepper-item">Update profile</li>
+    <li class="stepper-item">Finish</li>
+  </ol>`} />
+
+<Example code={`<div class="text-center"><!-- [!code highlight] -->
+    <ol class="stepper stepper-horizontal">
+      <li class="stepper-item active">Center stepper</li>
+      <li class="stepper-item active">Confirm email</li>
+      <li class="stepper-item">Update profile</li>
+      <li class="stepper-item">Finish</li>
+    </ol>
+  </div>`} />
+
+<Example code={`<div class="text-end"><!-- [!code highlight] -->
+    <ol class="stepper stepper-horizontal">
+      <li class="stepper-item active">End stepper</li>
+      <li class="stepper-item active">Confirm email</li>
+      <li class="stepper-item">Update profile</li>
+      <li class="stepper-item">Finish</li>
+    </ol>
+  </div>`} />
+
+为步骤条应用 `.w-100` 使其全宽。步骤条项目将被拉伸以填满可用空间。对齐方式不影响全宽步骤条。
+
+<Example code={`<ol class="stepper stepper-horizontal w-100"><!-- [!code highlight] -->
+    <li class="stepper-item active">Create account</li>
+    <li class="stepper-item active">Confirm email</li>
+    <li class="stepper-item">Update profile</li>
+    <li class="stepper-item">Finish</li>
+  </ol>`} />
+
+## 使用锚点
+
+如果你的步骤条链接跨多个页面，请使用锚点元素构建步骤条。如果是在同一文档的各个区块之间链接，请添加 `role="button"` 或使用 `<button>` 元素。
+
+考虑使用我们的[链接工具类]([[docsref:/utilities/link]])进行快速颜色控制。
+
+<Example code={`<div class="stepper">
+    <a href="#" role="button" class="stepper-item active">Create account</a>
+    <a href="#" role="button" class="stepper-item active">Confirm email</a>
+    <a href="#" role="button" class="stepper-item theme-secondary">Update profile</a>
+    <a href="#" role="button" class="stepper-item theme-secondary">Finish</a>
+  </div>`} />
+
+## CSS
+
+### 变量
+
+<CSSVariables component="Steppers" className="stepper" />
+
+<ScssDocs name="stepper-tokens" file="scss/_stepper.scss" />
+
+### Sass 混入
+
+<ScssDocs name="stepper-horizontal-mixin" file="scss/_stepper.scss" />
+
+### 溢出包裹元素
+
+<ScssDocs name="stepper-overflow" file="scss/_stepper.scss" />

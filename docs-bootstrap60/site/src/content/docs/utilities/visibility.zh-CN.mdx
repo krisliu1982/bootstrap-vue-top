@@ -1,0 +1,37 @@
+---
+title: 可见性
+description: 使用可见性工具类控制元素的可见性，而不修改其 display。
+utility:
+  - visibility
+---
+
+使用我们的可见性工具类设置元素的 `visibility`。这些工具类完全不修改 `display` 值，也不影响布局——`.invisible` 元素在页面中仍然占据空间。
+
+<Callout type="warning">
+带有 `.invisible` 类的元素将在视觉上*和*对辅助技术/屏幕阅读器用户都隐藏。
+</Callout>
+
+根据需要应用 `.visible` 或 `.invisible`。
+
+```html
+<div class="visible">...</div>
+<div class="invisible">...</div>
+```
+
+```scss
+// Class
+.visible {
+  visibility: visible;
+}
+.invisible {
+  visibility: hidden;
+}
+```
+
+## CSS
+
+### Sass 工具类 API
+
+可见性工具类在我们的工具类 API 中于 `scss/_utilities.scss` 内声明。[了解如何使用工具类 API。]([[docsref:/utilities/api#using-the-api]])
+
+<ScssDocs name="utils-visibility" file="scss/_utilities.scss" />

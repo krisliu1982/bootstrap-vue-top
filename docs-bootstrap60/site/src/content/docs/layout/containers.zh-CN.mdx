@@ -1,0 +1,91 @@
+---
+title: 容器
+description: 容器是 Bootstrap 的基本构建块，用于在给定设备或视口中容纳、填充和对齐内容。
+toc: true
+---
+
+## 工作原理
+
+容器是 Bootstrap 中最基本的布局元素，并且**使用我们默认的网格系统时是必需的**。容器用于在其中容纳、填充以及（有时）居中对齐内容。虽然容器*可以*嵌套，但大多数布局并不需要嵌套容器。
+
+Bootstrap 附带三种不同的容器：
+
+- `.container`，在每个响应式断点处设置 `max-width`
+- `.{breakpoint}:container`，在指定断点之前保持 `width: 100%`
+- `.container-fluid`，在所有断点处均为 `width: 100%`
+
+下表说明了每个容器的 `max-width` 在各断点下与原始 `.container` 和 `.container-fluid` 的对比情况。
+
+在我们的[网格示例]([[docsref:/examples/grid/#containers]])中查看它们的实际效果并进行比较。
+
+<BsTable>
+|  | 超小<div class="fw-normal">&lt;576px</div> | 小<div class="fw-normal">&ge;576px</div> | 中<div class="fw-normal">&ge;768px</div> | 大<div class="fw-normal">&ge;1024px</div> | 超大<div class="fw-normal">&ge;1280px</div> | 极大<div class="fw-normal">&ge;1536px</div> |
+| --- | --- | --- | --- | --- | --- | --- |
+| `.container` | <span class="fg-2">100%</span> | 540px | 720px | 960px | 1200px | 1440px |
+| `.sm:container` | <span class="fg-2">100%</span> | 540px | 720px | 960px | 1200px | 1440px |
+| `.md:container` | <span class="fg-2">100%</span> | <span class="fg-2">100%</span> | 720px | 960px | 1200px | 1440px |
+| `.lg:container` | <span class="fg-2">100%</span> | <span class="fg-2">100%</span> | <span class="fg-2">100%</span> | 960px | 1200px | 1440px |
+| `.xl:container` | <span class="fg-2">100%</span> | <span class="fg-2">100%</span> | <span class="fg-2">100%</span> | <span class="fg-2">100%</span> | 1200px | 1440px |
+| `.2xl:container` | <span class="fg-2">100%</span> | <span class="fg-2">100%</span> | <span class="fg-2">100%</span> | <span class="fg-2">100%</span> | <span class="fg-2">100%</span> | 1440px |
+| `.container-fluid` | <span class="fg-2">100%</span> | <span class="fg-2">100%</span> | <span class="fg-2">100%</span> | <span class="fg-2">100%</span> | <span class="fg-2">100%</span> | <span class="fg-2">100%</span> |
+</BsTable>
+
+## 默认容器
+
+我们默认的 `.container` 类是一个响应式的定宽容器，意味着它的 `max-width` 会在每个断点处变化。
+
+```html
+<div class="container">
+  <!-- Content here -->
+</div>
+```
+
+## 响应式容器
+
+响应式容器允许你指定一个类，使其在达到指定断点之前保持 100% 宽度，之后我们会为每个更高的断点应用 `max-width`。例如，`.sm:container` 一开始是 100% 宽度，直到达到 `sm` 断点，之后它会随着 `md`、`lg`、`xl` 和 `2xl` 逐级放大。
+
+```html
+<div class="sm:container">100% wide until small breakpoint</div>
+<div class="md:container">100% wide until medium breakpoint</div>
+<div class="lg:container">100% wide until large breakpoint</div>
+<div class="xl:container">100% wide until extra large breakpoint</div>
+<div class="2xl:container">100% wide until extra extra large breakpoint</div>
+```
+
+## 流式容器
+
+使用 `.container-fluid` 创建全宽容器，横跨整个视口宽度。
+
+```html
+<div class="container-fluid">
+  ...
+</div>
+```
+
+## CSS
+
+### Sass 变量
+
+如上所示，Bootstrap 生成了一系列预定义的容器类，帮助你构建所需的布局。你可以通过修改为其提供支持的 Sass map（位于 `_config.scss` 中）来自定义这些预定义的容器类：
+
+<ScssDocs name="container-max-widths" file="scss/_config.scss" />
+
+有关如何修改我们的 Sass map 和变量的更多信息与示例，请参阅[网格文档的 Sass 部分]([[docsref:/layout/grid#css]])。
+
+### Sass mixin
+
+除了自定义 Sass 之外，你还可以使用我们的 Sass mixin 创建自己的容器。
+
+```scss
+// Source mixin
+@mixin make-container($padding-x: $container-padding-x) {
+  width: 100%;
+  padding-inline: $padding-x;
+  margin-inline: auto;
+}
+
+// Usage
+.custom-container {
+  @include make-container();
+}
+```

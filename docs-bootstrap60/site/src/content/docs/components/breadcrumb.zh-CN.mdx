@@ -1,0 +1,147 @@
+---
+title: 面包屑
+description: 使用显式分隔元素在导航层级中指示当前页面的位置。
+toc: true
+css_layer: components
+---
+
+## 示例
+
+使用有序列表，每个页面使用 `.breadcrumb-item`，并在它们之间使用 `.breadcrumb-divider` 元素。留空分隔符即可使用默认的尖括号图标，或添加你自己的分隔内容。为当前页面的 `.breadcrumb-link` 添加 `.active`。
+
+<Example code={`<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a class="breadcrumb-link" href="#">Home</a>
+      </li>
+      <li class="breadcrumb-divider"></li>
+      <li class="breadcrumb-item">
+        <a class="breadcrumb-link" href="#">Library</a>
+      </li>
+      <li class="breadcrumb-divider"></li>
+      <li class="breadcrumb-item" aria-current="page">
+        <a class="breadcrumb-link active" href="#">Data</a>
+      </li>
+    </ol>
+  </nav>
+
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a class="breadcrumb-link" href="#">Home</a>
+      </li>
+      <li class="breadcrumb-divider"></li>
+      <li class="breadcrumb-item">
+        <a class="breadcrumb-link" href="#">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="currentcolor"><circle cx="2" cy="8" r="2"/><circle cx="8" cy="8" r="2"/><circle cx="14" cy="8" r="2"/></svg>
+        </a>
+      </li>
+      <li class="breadcrumb-divider"></li>
+      <li class="breadcrumb-item">
+        <a class="breadcrumb-link" href="#">Documents</a>
+      </li>
+      <li class="breadcrumb-divider"></li>
+      <li class="breadcrumb-item" aria-current="page">
+        <a class="breadcrumb-link active" href="#">2026</a>
+      </li>
+    </ol>
+  </nav>`} />
+
+## 分隔符
+
+分隔符使用 `.breadcrumb-divider` 元素显式添加。空分隔符会渲染一个默认的尖括号，通过 CSS [`mask`]([[docsref:/customize/sass/#mask-icons]]) 绘制，因此它会继承分隔符的颜色（包括在深色模式下）。要使用不同的分隔符，添加你自己的内容——任何 SVG 图标、文本字符或自定义标记——它会覆盖默认值。
+
+### 默认分隔符
+
+将 `.breadcrumb-divider` 留空即可获得内置的尖括号。通过覆盖 `--bs-breadcrumb-divider-icon`、`--bs-breadcrumb-divider-width` 和 `--bs-breadcrumb-divider-height` 变量可以全局自定义它。
+
+<Example code={`<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a class="breadcrumb-link" href="#">Home</a>
+      </li>
+      <li class="breadcrumb-divider"></li>
+      <li class="breadcrumb-item" aria-current="page">
+        <a class="breadcrumb-link active" href="#">Library</a>
+      </li>
+    </ol>
+  </nav>`} />
+
+### SVG 分隔符
+
+在分隔符内添加内联 SVG，用你自己的清晰、可缩放的图标覆盖默认值。为描边或填充使用 `currentColor`，以便它继承分隔符颜色，便于设置主题。
+
+<Example code={`<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a class="breadcrumb-link" href="#">Home</a>
+      </li>
+      <li class="breadcrumb-divider">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M3.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L9.293 8 3.646 2.354a.5.5 0 0 1 0-.708"/>
+          <path fill-rule="evenodd" d="M7.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L13.293 8 7.646 2.354a.5.5 0 0 1 0-.708"/>
+        </svg>
+      </li>
+      <li class="breadcrumb-item" aria-current="page">
+        <a class="breadcrumb-link active" href="#">Library</a>
+      </li>
+    </ol>
+  </nav>`} />
+
+### 文本分隔符
+
+对于简单的基于文本的分隔符，直接添加字符即可。
+
+<Example code={`<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a class="breadcrumb-link" href="#">Home</a>
+      </li>
+      <li class="breadcrumb-divider">/</li>
+      <li class="breadcrumb-item">
+        <a class="breadcrumb-link" href="#">Library</a>
+      </li>
+      <li class="breadcrumb-divider">/</li>
+      <li class="breadcrumb-item" aria-current="page">
+        <a class="breadcrumb-link active" href="#">Data</a>
+      </li>
+    </ol>
+  </nav>`} />
+
+### 自定义分隔符
+
+使用你喜欢的任何内容——不同的图标、装饰元素或主题化分隔符。
+
+<Example code={`<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a class="breadcrumb-link" href="#">Home</a>
+      </li>
+      <li class="breadcrumb-divider">›</li>
+      <li class="breadcrumb-item">
+        <a class="breadcrumb-link" href="#">Library</a>
+      </li>
+      <li class="breadcrumb-divider">›</li>
+      <li class="breadcrumb-item" aria-current="page">
+        <a class="breadcrumb-link active" href="#">Data</a>
+      </li>
+    </ol>
+  </nav>`} />
+
+## 无障碍
+
+由于面包屑提供导航，因此遵循以下实践很重要：
+
+- 为 `<nav>` 元素添加 `aria-label="breadcrumb"` 以描述导航类型
+- 为包含当前页面的 `.breadcrumb-item` 添加 `aria-current="page"`
+- 分隔符元素通过 CSS 自动对辅助技术隐藏
+
+有关更多信息，请参阅 [ARIA Authoring Practices Guide breadcrumb pattern](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/)。
+
+## CSS
+
+### 变量
+
+<CSSVariables component="Breadcrumbs" className="breadcrumb" />
+
+<ScssDocs name="breadcrumb-tokens" file="scss/_breadcrumb.scss" />

@@ -1,0 +1,133 @@
+---
+title: 间距槽
+description: 间距槽是列之间的间隙，用于在 Bootstrap 网格系统中响应式地间隔和对齐内容。
+toc: true
+---
+
+## 工作原理
+
+- **间距槽在行上使用原生 CSS `gap`。** 带数字的列宽和偏移会考虑水平间隙。列不会添加间距槽 padding，行也不使用负外边距。当内容需要 padding 时，请为内部包装器添加 padding。
+
+- **间距槽的起始宽度为 `1.5rem`（`24px`）。** 这使我们能够将网格与 [margin]([[docsref:/utilities/margin]]) 和 [padding]([[docsref:/utilities/padding]]) 工具类的刻度相匹配。
+
+- **间距槽可以响应式调整。** 使用特定断点的间距槽类来修改水平间距槽、垂直间距槽以及所有间距槽。
+
+## 水平间距槽
+
+使用 `.gx-*` 控制水平间隙。行会保持在父元素内部，因此你无需额外的容器 padding 或 overflow 包装器来容纳间距槽：
+
+<Example class="bd-example-cols" code={`<div class="row gx-5">
+    <div class="col">
+      <div class="p-3">Custom column padding</div>
+    </div>
+    <div class="col">
+      <div class="p-3">Custom column padding</div>
+    </div>
+  </div>`} />
+
+## 垂直间距槽
+
+使用 `.gy-*` 控制换行之间的间隙。垂直间隙只出现在行之间，不会在第一行之前或最后一行之后添加空间：
+
+<Example class="bd-example-cols" code={`<div class="row gy-5">
+    <div class="col-6">
+      <div class="p-3">Custom column padding</div>
+    </div>
+    <div class="col-6">
+      <div class="p-3">Custom column padding</div>
+    </div>
+    <div class="col-6">
+      <div class="p-3">Custom column padding</div>
+    </div>
+    <div class="col-6">
+      <div class="p-3">Custom column padding</div>
+    </div>
+  </div>`} />
+
+## 水平与垂直间距槽
+
+使用 `.g-*` 类同时控制水平和垂直间隙。
+
+<Example class="bd-example-cols" code={`<div class="row g-2">
+    <div class="col-6">
+      <div class="p-3">Custom column padding</div>
+    </div>
+    <div class="col-6">
+      <div class="p-3">Custom column padding</div>
+    </div>
+    <div class="col-6">
+      <div class="p-3">Custom column padding</div>
+    </div>
+    <div class="col-6">
+      <div class="p-3">Custom column padding</div>
+    </div>
+  </div>`} />
+
+## 行列间距槽
+
+间距槽类也可以添加到[行内列]([[docsref:/layout/grid#row-columns]])。在下面的示例中，我们使用了响应式行内列和响应式间距槽类。
+
+<Example class="bd-example-cols" code={`<div class="row row-cols-2 lg:row-cols-5 g-2 lg:g-3">
+    <div class="col">
+      <div class="p-3">Row column</div>
+    </div>
+    <div class="col">
+      <div class="p-3">Row column</div>
+    </div>
+    <div class="col">
+      <div class="p-3">Row column</div>
+    </div>
+    <div class="col">
+      <div class="p-3">Row column</div>
+    </div>
+    <div class="col">
+      <div class="p-3">Row column</div>
+    </div>
+    <div class="col">
+      <div class="p-3">Row column</div>
+    </div>
+    <div class="col">
+      <div class="p-3">Row column</div>
+    </div>
+    <div class="col">
+      <div class="p-3">Row column</div>
+    </div>
+    <div class="col">
+      <div class="p-3">Row column</div>
+    </div>
+    <div class="col">
+      <div class="p-3">Row column</div>
+    </div>
+  </div>`} />
+
+## 无间距槽
+
+使用 `.g-0` 移除水平和垂直间隙。列宽和偏移会随之更新以匹配零间隙。
+
+**需要边缘到边缘的设计？** 去掉父级 `.container` 或 `.container-fluid`。行不再需要 `.mx-0` 来防止间距槽溢出。
+
+实际效果如下。请注意，你可以继续将其与所有其他预定义的网格类一起使用（包括列宽、响应式层级、重新排序等）。
+
+<Example class="bd-example-row" code={`<div class="row g-0">
+    <div class="sm:col-6 md:col-8">.sm:col-6 .md:col-8</div>
+    <div class="col-6 md:col-4">.col-6 .md:col-4</div>
+  </div>`} />
+
+## 列宽与偏移
+
+在 `N` 列的网格中，跨度为 `s` 列的宽度为 `(row width + horizontal gap) × s / N − horizontal gap`。跨度为 `s` 列的偏移使用 `(row width + horizontal gap) × s / N`。这些计算支持混合的带数字跨度，而无需计算每行上的项目数。
+
+`.col` 在间隙之后共享剩余空间，而 `.col-auto` 保持其内容宽度。位于 `.row` 之外的带数字列类会保持其百分比宽度。
+
+使用 `.g-*`、`.gx-*` 和 `.gy-*` 来更改 Flex 网格间隙。通用的 `.gap-*` 工具类会更改 `gap`，但不会更新宽度计算所使用的间距槽变量。对于自定义 CSS，请在行上设置 `--bs-gutter-x` 和 `--bs-gutter-y`；若水平间隙为零，请包含长度单位，例如 `0px`。
+
+## 更改间距槽
+
+这些类由 `$gutters` Sass map 构建，而该 map 继承自 `$spacers` Sass map。
+
+间距槽类使用 Sass map 中的值。在运行时覆盖 `--bs-spacer-*` 不会更改这些类。要在运行时更改间隙，请在行上设置 `--bs-gutter-x` 和 `--bs-gutter-y`。
+
+```scss
+$grid-gutter-x: 1.5rem;
+$gutters: $spacers;
+```

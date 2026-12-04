@@ -1,0 +1,30 @@
+---
+title: 数字字体变体
+description: 用于控制数字字形的工具类，包括按列对齐的等宽数字。
+toc: true
+utility:
+  - font-variant-numeric
+---
+
+import { getData } from '@libs/data'
+
+## 等宽数字
+
+使用 `.font-tabular-nums` 让每个数字具有相同的宽度，使数字垂直对齐，而无需切换到等宽字体。这对于价格、电话号码、营业时间、计时器或任何堆叠在列表或表格中的数字都很有用。它会设置 `font-variant-numeric: tabular-nums` 并保持当前的字体族。
+
+<Example code={`<p class="mb-0">11,111.11</p>
+<p class="mb-0">99,999.99</p>
+<p class="font-tabular-nums mb-0">11,111.11</p>
+<p class="font-tabular-nums mb-0">99,999.99</p>`} />
+
+<Callout type="info">
+效果取决于字体。大多数系统 UI 字体都包含等宽数字，但如果你的字体不提供它们，浏览器会回退到其默认数字。
+</Callout>
+
+## CSS
+
+### Sass 工具类 API
+
+数字字体变体工具类在我们的工具类 API 中声明，位于 `scss/_utilities.scss`。[了解如何使用工具类 API。]([[docsref:/utilities/api#using-the-api]])
+
+<ScssDocs name="utils-font-variant-numeric" file="scss/_utilities.scss" />

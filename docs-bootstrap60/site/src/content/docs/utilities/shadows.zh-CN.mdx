@@ -1,0 +1,79 @@
+---
+title: 阴影
+description: 使用 box-shadow 工具类为元素添加或移除阴影。
+toc: true
+utility:
+  - shadow
+---
+
+## 示例
+
+虽然组件上的阴影默认通过 `$enable-shadows` 启用，但你始终可以使用我们的 `box-shadow` 工具类来管理阴影。包含对 `.shadow-none` 和多个尺寸的支持（它们配有对应的变量）。
+
+为了获得更现代、更平滑的外观，阴影采用“分层”的 box-shadow 声明。具体来说：
+
+- 每个阴影尺寸令牌包含多个 `box-shadow` 值，从而提供更自然的衰减效果。
+- 默认情况下，每一层都从全局 `--shadow-color` 令牌获取颜色，`.shadow-{color}` 工具类可在单个元素上覆盖它——而不会给任何嵌套阴影重新着色——用于快速的一次性点缀。
+- 类似地，全局 `--shadow-strength` 令牌（浅色模式为 `1`，深色模式为 `2.4`）会加深每个阴影，同时也可作为一次性缩放所有阴影的调节项。
+
+<Example class="overflow-hidden vstack gap-7 lg:gap-9 p-7 lg:p-9 bg-1" code={`<div class="shadow-none p-3 bg-body rounded">No shadow</div>
+<div class="shadow-sm p-3 bg-body rounded">Small shadow</div>
+<div class="shadow p-3 bg-body rounded">Regular shadow</div>
+<div class="shadow-lg p-3 bg-body rounded">Larger shadow</div>
+<div class="shadow-xl p-3 bg-body rounded">Extra large shadow</div>`} />
+
+### 阴影颜色
+
+使用 `.shadow-{color}` 工具类为任何主题颜色更改阴影颜色，此外还有 `.shadow-current`（与元素的 `color` 匹配）、`.shadow-black` 和 `.shadow-white`。将颜色工具类与尺寸工具类搭配使用。彩色阴影是刻意做得比较微妙的——请使用更大的尺寸（如 `.shadow-xl`）以获得更明显的色调。
+
+<Callout>
+`--bs-sc` 变量通过 `@property` 注册为不继承（`inherits: false`），因此阴影颜色工具类的作用域限于它们所应用的元素，绝不会级联到嵌套元素或组件中。这就是为什么 `--bs-sc` 被刻意与可继承的 `--bs-shadow-color` 设计令牌分开，后者是阴影解析其默认颜色所用的令牌。
+</Callout>
+
+<Example class="overflow-hidden hstack flex-wrap gap-7 lg:gap-9 p-7 lg:p-9 bg-1" code={`<div class="shadow-xl shadow-primary p-3 bg-body rounded">Primary</div>
+<div class="shadow-xl shadow-success p-3 bg-body rounded">Success</div>
+<div class="shadow-xl shadow-danger p-3 bg-body rounded">Danger</div>
+<div class="shadow-xl shadow-black p-3 bg-body rounded">Black</div>`} />
+
+### 嵌套元素
+
+由于阴影颜色和不透明度工具类设置的是不继承的 `--bs-sc` 和 `--bs-so` 变量，父元素的 `.shadow-{color}` 或 `.shadow-opacity-*` 不会影响嵌套元素的阴影。在下面，父元素使用 `.shadow-primary`，而嵌套的 `.shadow-xl` 保留默认阴影颜色。
+
+<Example class="overflow-hidden p-7 lg:p-9 bg-1" code={`<div class="shadow-xl shadow-primary p-4 bg-body rounded-7">
+    使用 .shadow-primary 的父元素
+    <div class="shadow-xl p-3 mt-3 bg-body rounded-3">
+      嵌套的 .shadow-xl 保留默认颜色。
+    </div>
+  </div>`} />
+
+### 阴影不透明度
+
+使用 `.shadow-opacity-{10-100}` 工具类缩放阴影的强度。不透明度被视为中点而非上限：默认阴影等同于 `.shadow-opacity-50`，因此较低的值会使其变浅，而较高的值——最高至 `.shadow-opacity-100`——会使其加深。这适用于任何尺寸或颜色工具类。与 `--bs-sc` 一样，`--bs-so` 的作用域限于该元素，因此请将其与同一元素上的尺寸或颜色工具类搭配使用，而不要期望它会继承。
+
+<Example class="overflow-hidden hstack flex-wrap gap-7 lg:gap-9 p-7 lg:p-9 bg-1" code={`<div class="shadow-xl shadow-opacity-20 p-3 bg-1 rounded">20%</div>
+<div class="shadow-xl shadow-opacity-50 p-3 bg-body rounded">50% (default)</div>
+<div class="shadow-xl shadow-opacity-100 p-3 bg-body rounded">100%</div>`} />
+
+甚至可以与自定义阴影颜色配合使用：
+
+<Example class="overflow-hidden hstack flex-wrap gap-7 lg:gap-9 p-7 lg:p-9 bg-1" code={`<div class="shadow-xl shadow-opacity-20 shadow-primary p-3 bg-body rounded">20%</div>
+<div class="shadow-xl shadow-opacity-50 shadow-primary p-3 bg-body rounded">50% (default)</div>
+<div class="shadow-xl shadow-opacity-100 shadow-primary p-3 bg-body rounded">100%</div>`} />
+
+## CSS
+
+### Sass 变量
+
+<ScssDocs name="root-box-shadow-variables" file="scss/_root.scss" />
+
+<ScssDocs name="box-shadow-variables" file="scss/_config.scss" />
+
+### Sass 工具类 API
+
+阴影工具类在我们的工具类 API 中于 `scss/_utilities.scss` 内声明。[了解如何使用工具类 API。]([[docsref:/utilities/api#using-the-api]])
+
+<ScssDocs name="utils-shadow" file="scss/_utilities.scss" />
+
+<ScssDocs name="utils-shadow-color" file="scss/_utilities.scss" />
+
+<ScssDocs name="utils-shadow-opacity" file="scss/_utilities.scss" />

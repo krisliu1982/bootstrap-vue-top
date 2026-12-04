@@ -1,0 +1,752 @@
+---
+title: 导航栏
+description: 创建灵活、响应式的导航栏。包括对品牌、导航以及移动端内置抽屉的支持。
+toc: true
+css_layer: components
+css_media: container
+js: required
+deps:
+  - title: Drawer
+  - title: Collapse
+  - title: Menu
+---
+
+import { getConfig } from '@libs/config'
+
+## 示例
+
+这里是一个包含大多数受支持子组件的导航栏，带有使用[我们的抽屉插件]([[docsref:/components/drawer]])的响应式右侧抽屉。使用右下角的手柄调整大小以预览响应式行为。
+
+<ResizableExample code={`<nav class="navbar md:navbar-expand bg-1">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Navbar</a>
+      <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <dialog class="drawer drawer-end" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
+        <div class="drawer-header">
+          <h5 class="drawer-title" id="navbarDrawerLabel">Menu</h5>
+          <CloseButton dismiss="drawer" />
+        </div>
+        <div class="drawer-body mb-2 md:mb-0">
+          <ul class="nav navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Link</a>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+                Menu
+              </button>
+              <div class="menu">
+                <a class="menu-item" href="#">Action</a>
+                <a class="menu-item" href="#">Another action</a>
+                <hr class="menu-divider">
+                <a class="menu-item" href="#">Something else here</a>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+            </li>
+          </ul>
+          <form class="hstack gap-2" role="search">
+            <input class="form-control" type="search" placeholder="Search" aria-label="Search"/>
+            <button class="btn-solid btn-icon theme-secondary" type="submit">
+              <svg class="bi" width="16" height="16"><use href="#search" /></svg>
+            </button>
+          </form>
+        </div>
+      </dialog>
+    </div>
+  </nav>`} />
+
+## 工作原理
+
+在开始使用导航栏之前，你需要了解以下内容：
+
+- 导航栏需要一个包裹的 `.navbar`，带有 `.{breakpoint}:navbar-expand`（例如 `.md:navbar-expand`）以实现响应式折叠，以及[配色方案](#color-schemes)类。
+- 导航栏及其内容默认是流式的。更改[容器](#containers)以不同方式限制其水平宽度。
+- 使用我们的 [margin]([[docsref:/utilities/margin]])、[padding]([[docsref:/utilities/padding]]) 和 [flex]([[docsref:/utilities/flex]])工具类来控制导航栏内的间距和对齐。
+- 导航栏默认使用我们的**抽屉组件**实现响应式。在移动端，导航链接会作为抽屉从侧面滑入。
+- 通过使用 `<nav>` 元素确保无障碍，或者如果使用更通用的元素（如 `<div>`），请为每个导航栏添加 `role="navigation"`，以明确将其标识为辅助技术用户的地标区域。
+- 使用 `aria-current="page"` 表示当前页面，或使用 `aria-current="true"` 表示一组中的当前项，来指示当前项。
+
+<Callout name="info-prefersreducedmotion" />
+
+## 支持的内容
+
+导航栏内置了对少量子组件的支持。根据需要从以下内容中选择：
+
+- `.navbar-brand` 用于你的公司、产品或项目名称。
+- `.navbar-nav` 用于全高度且轻量的导航（包括对菜单的支持）。
+- `.navbar-toggler` 用于我们的抽屉插件和其他[导航切换](#responsive-behaviors)行为。
+- 用于任何表单控件和操作的 Flex 和间距工具类。
+- `.navbar-text` 用于添加垂直居中的文本字符串。
+
+### 品牌
+
+`.navbar-brand` 可以应用于大多数元素，但锚点效果最好，因为某些元素可能需要工具类或自定义样式。
+
+#### 文本
+
+在带有 `.navbar-brand` 类的元素中添加你的文本。
+
+<Example code={`<!-- As a link -->
+  <nav class="navbar bg-1 fg-2">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Navbar</a>
+    </div>
+  </nav>
+
+  <!-- As a heading -->
+  <nav class="navbar bg-1 fg-2">
+    <div class="container-fluid">
+      <span class="navbar-brand mb-0 h1">Navbar</span>
+    </div>
+  </nav>`} />
+
+#### 图片
+
+你可以用 `<img>` 替换 `.navbar-brand` 中的文本。
+
+<Example code={`<nav class="navbar bg-1 fg-2">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <img src="/docs/${getConfig().docs_version}/assets/brand/bootstrap-logo.svg" alt="Bootstrap" width="30" height="24">
+      </a>
+    </div>
+  </nav>`} />
+
+#### 图片和文本
+
+你还可以利用一些额外的工具类同时添加图片和文本。注意在 `<img>` 上添加了 `.d-inline-block` 和 `.align-text-top`。
+
+<Example code={`<nav class="navbar bg-1 fg-2">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <img src="/docs/${getConfig().docs_version}/assets/brand/bootstrap-logo.svg" alt="Logo" width="30" height="24" class="d-inline-block align-text-top">
+        Bootstrap
+      </a>
+    </div>
+  </nav>`} />
+
+### 导航
+
+导航栏导航链接基于我们的 `.nav` 选项构建，具有自己的修饰符类，并使用[切换器类](#toggler)以实现正确的响应式样式。**导航栏中的导航也会增长以占据尽可能多的水平空间**，使导航栏内容牢固对齐。
+
+在 `.nav-link` 上添加 `.active` 类以指示当前页面。
+
+请注意，你还应该在激活的 `.nav-link` 上添加 `aria-current` 属性。
+
+<ResizableExample code={`<nav class="navbar sm:navbar-expand bg-1 fg-2">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Navbar</a>
+      <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <dialog class="drawer drawer-end" id="navbarNav" aria-labelledby="navbarNavLabel">
+        <div class="drawer-header">
+          <h5 class="drawer-title" id="navbarNavLabel">Menu</h5>
+          <CloseButton dismiss="drawer" />
+        </div>
+        <div class="drawer-body">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Features</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Pricing</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+            </li>
+          </ul>
+        </div>
+      </dialog>
+    </div>
+  </nav>`} />
+
+由于我们为导航使用类，如果你愿意，可以完全避免基于列表的方法。
+
+<ResizableExample code={`<nav class="navbar sm:navbar-expand bg-1 fg-2">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Navbar</a>
+      <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <dialog class="drawer drawer-end" id="navbarNavAltMarkup" aria-labelledby="navbarNavAltMarkupLabel">
+        <div class="drawer-header">
+          <h5 class="drawer-title" id="navbarNavAltMarkupLabel">Menu</h5>
+          <CloseButton dismiss="drawer" />
+        </div>
+        <div class="drawer-body">
+          <div class="nav nav-pills navbar-nav">
+            <a class="nav-link active" aria-current="page" href="#">Home</a>
+            <a class="nav-link" href="#">Features</a>
+            <a class="nav-link" href="#">Pricing</a>
+            <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+          </div>
+        </div>
+      </dialog>
+    </div>
+  </nav>`} />
+
+你还可以在导航栏中使用菜单。菜单需要一个用于定位的包裹元素，因此请确保为 `.nav-item` 和 `.nav-link` 使用单独的嵌套元素，如下所示。
+
+<ResizableExample code={`<nav class="navbar lg:navbar-expand bg-1 fg-2">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Navbar</a>
+      <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNavMenu" aria-controls="navbarNavMenu" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <dialog class="drawer drawer-end" id="navbarNavMenu" aria-labelledby="navbarNavMenuLabel">
+        <div class="drawer-header">
+          <h5 class="drawer-title" id="navbarNavMenuLabel">Menu</h5>
+          <CloseButton dismiss="drawer" />
+        </div>
+        <div class="drawer-body">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Features</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Pricing</a>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+                Menu link
+              </button>
+              <div class="menu">
+                <a class="menu-item" href="#">Action</a>
+                <a class="menu-item" href="#">Another action</a>
+                <a class="menu-item" href="#">Something else here</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </dialog>
+    </div>
+  </nav>`} />
+
+### 表单
+
+在导航栏中放置各种表单控件和组件：
+
+<Example code={`<nav class="navbar bg-1 fg-2">
+    <div class="container-fluid">
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+        <button class="btn-outline theme-success" type="submit">Search</button>
+      </form>
+    </div>
+  </nav>`} />
+
+`.navbar` 的直接子元素使用 Flex 布局，并默认为 `justify-content: space-between`。根据需要，使用额外的 [Flex 布局工具类]([[docsref:/utilities/flex]])调整此行为。
+
+<Example code={`<nav class="navbar bg-1 fg-2">
+    <div class="container-fluid">
+      <a class="navbar-brand">Navbar</a>
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+        <button class="btn-outline theme-success" type="submit">Search</button>
+      </form>
+    </div>
+  </nav>`} />
+
+输入组也可以使用。如果你的导航栏是一个完整的表单，或者主要是表单，你可以将 `<form>` 元素用作容器并节省一些 HTML。
+
+<Example code={`<nav class="navbar bg-1 fg-2">
+    <form class="container-fluid">
+      <div class="input-group">
+        <span class="input-group-text" id="basic-addon1">@</span>
+        <input type="text" class="form-control" placeholder="Username" aria-label="Username" aria-describedby="basic-addon1"/>
+      </div>
+    </form>
+  </nav>`} />
+
+这些导航栏表单也支持各种按钮。这也是一个很好的提醒：垂直对齐工具类可用于对齐不同尺寸的元素。
+
+<Example code={`<nav class="navbar bg-1 fg-2">
+    <form class="container-fluid justify-content-start">
+      <button class="btn-outline theme-success me-2" type="button">Main button</button>
+      <button class="btn-outline theme-secondary btn-sm" type="button">Smaller button</button>
+    </form>
+  </nav>`} />
+
+### 文本
+
+借助 `.navbar-text`，导航栏可以包含少量的文本。该类调整文本字符串的垂直对齐和水平间距。
+
+<Example code={`<nav class="navbar bg-1 fg-2">
+    <div class="container-fluid">
+      <span class="navbar-text">
+        带有行内元素的导航栏文本
+      </span>
+    </div>
+  </nav>`} />
+
+根据需要与其他组件和工具类混合搭配。
+
+<ResizableExample code={`<nav class="navbar md:navbar-expand bg-1 fg-2">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Navbar w/ text</a>
+      <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarText" aria-controls="navbarText" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <dialog class="drawer drawer-end" id="navbarText" aria-labelledby="navbarTextLabel">
+        <div class="drawer-header">
+          <h5 class="drawer-title" id="navbarTextLabel">Menu</h5>
+          <CloseButton dismiss="drawer" />
+        </div>
+        <div class="drawer-body">
+          <ul class="navbar-nav me-auto mb-2 md:mb-0">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Features</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Pricing</a>
+            </li>
+          </ul>
+          <span class="navbar-text">
+            带有行内元素的导航栏文本
+          </span>
+        </div>
+      </dialog>
+    </div>
+  </nav>`} />
+
+## 深色导航栏
+
+要使导航栏变为深色，请为 `.navbar` 元素添加 `data-bs-theme="dark"`。
+
+<ResizableExample code={`<nav class="navbar md:navbar-expand bg-1" data-bs-theme="dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Dark navbar</a>
+      <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDarkDrawer" aria-controls="navbarDarkDrawer" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <dialog class="drawer drawer-end" id="navbarDarkDrawer" aria-labelledby="navbarDarkDrawerLabel">
+        <div class="drawer-header">
+          <h5 class="drawer-title" id="navbarDarkDrawerLabel">Menu</h5>
+          <CloseButton dismiss="drawer" />
+        </div>
+        <div class="drawer-body mb-2 md:mb-0">
+          <ul class="nav navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Link</a>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+                Menu
+              </button>
+              <div class="menu">
+                <a class="menu-item" href="#">Action</a>
+                <a class="menu-item" href="#">Another action</a>
+                <hr class="menu-divider">
+                <a class="menu-item" href="#">Something else here</a>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+            </li>
+          </ul>
+          <form class="hstack gap-2" role="search">
+            <input class="form-control" type="search" placeholder="Search" aria-label="Search"/>
+            <button class="btn-solid btn-icon theme-secondary" type="submit">
+              <svg class="bi" width="16" height="16"><use href="#search" /></svg>
+            </button>
+          </form>
+        </div>
+      </dialog>
+    </div>
+  </nav>`} />
+
+## 半透明导航栏
+
+向导航栏添加 `.navbar-translucent` 以模糊并饱和其背景。这非常适合定位在内容之上的导航栏，例如固定或粘性导航栏。
+
+<Example code={`<nav class="navbar navbar-translucent md:navbar-expand" data-bs-theme="dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Navbar</a>
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Features</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Pricing</a>
+        </li>
+      </ul>
+    </div>
+  </nav>`} />
+
+## 配色方案
+
+得益于 Bootstrap 对 Sass 和 CSS 变量的组合，导航栏主题比以往任何时候都更简单。默认是用于浅色背景色的“浅色导航栏”，但你也可以将 `data-bs-theme="dark"` 应用于 `.navbar` 父元素以获得深色背景色。然后，使用 `.bg-*` 和额外的工具类进行自定义。
+
+<ResizableExample className="d-flex flex-column gap-2" showMarkup={false} code={`
+<nav class="navbar md:navbar-expand" data-bs-theme="dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Navbar</a>
+    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarColor01" aria-controls="navbarColor01" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+    <dialog class="drawer drawer-end" id="navbarColor01" aria-labelledby="navbarColor01Label">
+      <div class="drawer-header">
+        <h5 class="drawer-title" id="navbarColor01Label">Menu</h5>
+        <CloseButton dismiss="drawer" />
+      </div>
+      <div class="drawer-body">
+        <ul class="navbar-nav me-auto mb-2 md:mb-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Features</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Pricing</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">About</a>
+          </li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+          <button class="btn-outline theme-secondary" type="submit">Search</button>
+        </form>
+      </div>
+    </dialog>
+  </div>
+</nav>
+
+<nav class="navbar md:navbar-expand bg-primary" data-bs-theme="dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Navbar</a>
+    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarColor02" aria-controls="navbarColor02" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+    <dialog class="drawer drawer-end" id="navbarColor02" aria-labelledby="navbarColor02Label">
+      <div class="drawer-header">
+        <h5 class="drawer-title" id="navbarColor02Label">Menu</h5>
+        <CloseButton dismiss="drawer" />
+      </div>
+      <div class="drawer-body">
+        <ul class="navbar-nav me-auto mb-2 md:mb-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Features</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Pricing</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">About</a>
+          </li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" data-bs-theme="light" type="search" placeholder="Search" aria-label="Search"/>
+          <button class="btn-solid theme-inverse" type="submit">Search</button>
+        </form>
+      </div>
+    </dialog>
+  </div>
+</nav>
+
+<nav class="navbar md:navbar-expand bg-1" data-bs-theme="light">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Navbar</a>
+    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarColor03" aria-controls="navbarColor03" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+    <dialog class="drawer drawer-end" id="navbarColor03" aria-labelledby="navbarColor03Label">
+      <div class="drawer-header">
+        <h5 class="drawer-title" id="navbarColor03Label">Menu</h5>
+        <CloseButton dismiss="drawer" />
+      </div>
+      <div class="drawer-body">
+        <ul class="navbar-nav me-auto mb-2 md:mb-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Features</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Pricing</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">About</a>
+          </li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+          <button class="btn-outline theme-primary" type="submit">Search</button>
+        </form>
+      </div>
+    </dialog>
+  </div>
+</nav>
+`} />
+
+```html
+<nav class="navbar" data-bs-theme="dark">
+  <!-- Navbar content -->
+</nav>
+
+<nav class="navbar bg-primary" data-bs-theme="dark">
+  <!-- Navbar content -->
+</nav>
+
+<nav class="navbar bg-1" data-bs-theme="light">
+  <!-- Navbar content -->
+</nav>
+```
+
+## 容器
+
+虽然不是必需的，但你可以将导航栏包裹在 `.container` 中使其在页面上居中——不过请注意，仍然需要内部容器。或者你可以在 `.navbar` 内添加容器，仅使[固定或静态顶部导航栏](#placement)的内容居中。
+
+<Example code={`<div class="container">
+    <nav class="navbar lg:navbar-expand bg-1 fg-2">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Navbar</a>
+      </div>
+    </nav>
+  </div>`} />
+
+使用任何响应式容器来更改导航栏内容的呈现宽度。
+
+<Example code={`<nav class="navbar lg:navbar-expand bg-1 fg-2">
+    <div class="md:container">
+      <a class="navbar-brand" href="#">Navbar</a>
+    </div>
+  </nav>`} />
+
+## 位置
+
+使用我们的[定位工具类]([[docsref:/utilities/position]])将导航栏放置在非静态位置。可选择固定在顶部、固定在底部、粘性顶部（随页面滚动直到到达顶部，然后停留在那里）或粘性底部（随页面滚动直到到达底部，然后停留在那里）。
+
+固定导航栏使用 `position: fixed`，意味着它们从 DOM 的正常流中被拉出，可能需要自定义 CSS（例如 `<body>` 上的 `padding-top`）以防止与其他元素重叠。
+
+<NavbarPlacementPlayground />
+
+## 响应式行为
+
+导航栏可以使用 `.navbar-toggler` 和 `.lg:navbar-expand{-sm|-md|-lg|-xl|-2xl}` 类来确定其内容何时出现在抽屉中或内联显示。结合其他工具类，你可以轻松选择何时显示或隐藏特定元素。
+
+对于从不折叠的导航栏，请在导航栏上添加 `.lg:navbar-expand` 类。对于始终显示抽屉的导航栏，不要添加任何 `.lg:navbar-expand` 类。
+
+### 抽屉
+
+默认情况下，导航栏使用[抽屉组件]([[docsref:/components/drawer]])实现其响应式行为。这提供了一个现代的抽屉式菜单，可以从屏幕的任一侧滑入。
+
+#### 抽屉位置
+
+你可以使用抽屉位置类自定义抽屉从哪一侧出现：
+
+- `.drawer-start` - 从左侧滑入（在 RTL 中从右侧）
+- `.drawer-end` - 从右侧滑入（在 RTL 中从左侧）
+- `.drawer-top` - 从顶部滑入
+- `.drawer-bottom` - 从底部滑入
+
+这些示例省略了 `.lg:navbar-expand` 类，以始终显示抽屉行为。点击切换器以查看抽屉从不同方向滑入。
+
+<ResizableExample code={`<nav class="navbar md:navbar-expand bg-1 fg-2">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Left Drawer</a>
+      <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarLeftDrawer" aria-controls="navbarLeftDrawer" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <dialog class="drawer drawer-start" id="navbarLeftDrawer" aria-labelledby="navbarLeftDrawerLabel">
+        <div class="drawer-header">
+          <h5 class="drawer-title" id="navbarLeftDrawerLabel">Menu</h5>
+          <CloseButton dismiss="drawer" />
+        </div>
+        <div class="drawer-body">
+          <ul class="navbar-nav me-auto mb-2 md:mb-0">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Link</a></li>
+            <li class="nav-item"><a class="nav-link disabled" aria-disabled="true">Disabled</a></li>
+          </ul>
+        </div>
+      </dialog>
+    </div>
+  </nav>`} />
+
+<ResizableExample code={`<nav class="navbar md:navbar-expand bg-1 fg-2">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Top Drawer</a>
+      <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarTopDrawer" aria-controls="navbarTopDrawer" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <dialog class="drawer drawer-top" id="navbarTopDrawer" aria-labelledby="navbarTopDrawerLabel">
+        <div class="drawer-header">
+          <h5 class="drawer-title" id="navbarTopDrawerLabel">Menu</h5>
+          <CloseButton dismiss="drawer" />
+        </div>
+        <div class="drawer-body">
+          <ul class="navbar-nav me-auto mb-2 md:mb-0">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Link</a></li>
+            <li class="nav-item"><a class="nav-link disabled" aria-disabled="true">Disabled</a></li>
+          </ul>
+        </div>
+      </dialog>
+    </div>
+  </nav>`} />
+
+### 切换器
+
+导航栏切换器默认左对齐，但如果它们跟在同级的 `.navbar-brand` 元素之后，将自动对齐到最右侧。反转你的标记将反转切换器的位置。
+
+这些示例省略了 `.lg:navbar-expand` 类，以始终显示切换器可见的折叠状态。点击切换器以打开抽屉。
+
+不显示 `.navbar-brand`（隐藏在抽屉内）：
+
+<ResizableExample code={`<nav class="navbar md:navbar-expand bg-1 fg-2">
+    <div class="container-fluid">
+      <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <dialog class="drawer drawer-end" id="navbarTogglerDemo01" aria-labelledby="navbarTogglerDemo01Label">
+        <div class="drawer-header">
+          <h5 class="drawer-title" id="navbarTogglerDemo01Label">Hidden brand</h5>
+          <CloseButton dismiss="drawer" />
+        </div>
+        <div class="drawer-body">
+          <a class="navbar-brand" href="#">Hidden brand</a>
+          <ul class="navbar-nav me-auto mb-2 md:mb-0">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Link</a></li>
+            <li class="nav-item"><a class="nav-link disabled" aria-disabled="true">Disabled</a></li>
+          </ul>
+          <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+            <button class="btn-outline theme-success" type="submit">Search</button>
+          </form>
+        </div>
+      </dialog>
+    </div>
+  </nav>`} />
+
+品牌名称显示在左侧，切换器在右侧：
+
+<ResizableExample code={`<nav class="navbar bg-1 fg-2">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Navbar</a>
+      <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <dialog class="drawer drawer-end" id="navbarTogglerDemo02" aria-labelledby="navbarTogglerDemo02Label">
+        <div class="drawer-header">
+          <h5 class="drawer-title" id="navbarTogglerDemo02Label">Menu</h5>
+          <CloseButton dismiss="drawer" />
+        </div>
+        <div class="drawer-body">
+          <ul class="navbar-nav me-auto mb-2">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Link</a></li>
+            <li class="nav-item"><a class="nav-link disabled" aria-disabled="true">Disabled</a></li>
+          </ul>
+          <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+            <button class="btn-outline theme-success" type="submit">Search</button>
+          </form>
+        </div>
+      </dialog>
+    </div>
+  </nav>`} />
+
+切换器在左侧，品牌名称在右侧：
+
+<ResizableExample code={`<nav class="navbar bg-1 fg-2">
+    <div class="container-fluid">
+      <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarTogglerDemo03" aria-controls="navbarTogglerDemo03" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <a class="navbar-brand" href="#">Navbar</a>
+      <dialog class="drawer drawer-end" id="navbarTogglerDemo03" aria-labelledby="navbarTogglerDemo03Label">
+        <div class="drawer-header">
+          <h5 class="drawer-title" id="navbarTogglerDemo03Label">Menu</h5>
+          <CloseButton dismiss="drawer" />
+        </div>
+        <div class="drawer-body">
+          <ul class="navbar-nav me-auto mb-2">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Link</a></li>
+            <li class="nav-item"><a class="nav-link disabled" aria-disabled="true">Disabled</a></li>
+          </ul>
+          <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+            <button class="btn-outline theme-success" type="submit">Search</button>
+          </form>
+        </div>
+      </dialog>
+    </div>
+  </nav>`} />
+
+### 外部内容
+
+有时你想使用抽屉插件触发一个结构上位于 `.navbar` 之外的容器元素来显示内容。由于我们的插件基于 `id` 和 `data-bs-target` 匹配工作，这很容易做到！
+
+<ResizableExample code={`<dialog class="drawer drawer-top" id="navbarToggleExternalContent" data-bs-theme="dark" aria-labelledby="navbarToggleExternalContentLabel">
+    <div class="drawer-header">
+      <h5 class="drawer-title" id="navbarToggleExternalContentLabel">Collapsed content</h5>
+      <CloseButton dismiss="drawer" />
+    </div>
+    <div class="drawer-body">
+      <span class="fg-2">Toggleable via the navbar toggler.</span>
+    </div>
+  </dialog>
+  <nav class="navbar bg-body" data-bs-theme="dark">
+    <div class="container-fluid">
+      <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarToggleExternalContent" aria-controls="navbarToggleExternalContent" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </nav>`} />
+
+当你这样做时，我们建议包含额外的 JavaScript，在容器打开时以编程方式将焦点移动到该容器。否则，键盘用户和辅助技术用户可能很难找到新显示的内容——特别是如果打开的容器在文档结构中位于切换器*之前*。我们还建议确保切换器具有 `aria-controls` 属性，指向内容容器的 `id`。理论上，这允许辅助技术用户直接从切换器跳转到它控制的容器——但目前对这方面的支持还很不完善。
+
+## CSS
+
+### 变量
+
+<CSSVariables component="Navbars" className="navbar" />
+
+<ScssDocs name="navbar-tokens" file="scss/_navbar.scss" />
+
+<ScssDocs name="navbar-dark-tokens" file="scss/_navbar.scss" />
+
+<ScssDocs name="navbar-nav-tokens" file="scss/_navbar.scss" />
+
+### Sass 映射
+
+我们在 `scss/_navbar.scss` 中将全局 `$breakpoints` 映射重新赋值为 `$navbar-breakpoints`，并在循环中使用它来生成响应式导航栏展开/折叠类。这使你可以独立于全局断点自定义导航栏的断点。
+
+<ScssDocs name="navbar-breakpoints" file="scss/_navbar.scss" />
+
+### Sass 循环
+
+[响应式导航栏展开/折叠类](#responsive-behaviors)（例如 `.lg:navbar-expand`）与 `$navbar-breakpoints` 映射结合，并通过 `scss/_navbar.scss` 中的循环生成。
+
+<ScssDocs name="navbar-expand-loop" file="scss/_navbar.scss" />

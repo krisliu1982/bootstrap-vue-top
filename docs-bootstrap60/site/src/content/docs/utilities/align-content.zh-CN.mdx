@@ -1,0 +1,165 @@
+---
+title: 内容对齐
+description: 使用 align-content 工具类在交叉轴上将 Flex 项目整体对齐。
+toc: true
+mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/align-content
+utility:
+  - align-content
+---
+
+import { getData } from '@libs/data'
+
+## 概述
+
+在 Flex 布局容器上使用 `align-content` 工具类，在交叉轴上将所有 Flex 项目*整体*对齐。可以从 `start`（浏览器默认值）、`end`、`center`、`between`、`around` 或 `stretch` 中选择。为了演示这些工具类，我们强制设置了 `flex-wrap: wrap` 并增加了 Flex 项目的数量。
+
+**注意！** 此属性对单行 Flex 项目没有效果。
+
+## 基本用法
+
+### 起始
+
+<Example class="bd-example-flex" code={`<div class="d-flex align-content-start flex-wrap" style="height: 200px">
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+  </div>`} customMarkup={`<div class="d-flex align-content-start flex-wrap">...</div>`} />
+
+### 末尾
+
+<Example class="bd-example-flex" code={`<div class="d-flex align-content-end flex-wrap" style="height: 200px">
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+  </div>`} customMarkup={`<div class="d-flex align-content-end flex-wrap">...</div>`} />
+
+### 居中
+
+<Example class="bd-example-flex" code={`<div class="d-flex align-content-center flex-wrap" style="height: 200px">
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+  </div>`} customMarkup={`<div class="d-flex align-content-center flex-wrap">...</div>`} />
+
+### 两端对齐
+
+<Example class="bd-example-flex" code={`<div class="d-flex align-content-between flex-wrap" style="height: 200px">
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+  </div>`} customMarkup={`<div class="d-flex align-content-between flex-wrap">...</div>`} />
+
+### 环绕
+
+<Example class="bd-example-flex" code={`<div class="d-flex align-content-around flex-wrap" style="height: 200px">
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+  </div>`} customMarkup={`<div class="d-flex align-content-around flex-wrap">...</div>`} />
+
+### 拉伸
+
+<Example class="bd-example-flex" code={`<div class="d-flex align-content-stretch flex-wrap" style="height: 200px">
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+    <div class="p-2">Flex item</div>
+  </div>`} customMarkup={`<div class="d-flex align-content-stretch flex-wrap">...</div>`} />
+
+## 响应式
+
+`align-content` 也有响应式变体。
+
+<ul>
+{getData('breakpoints').map((breakpoint) => {
+  return (
+    <Fragment>
+      <li><code>.{breakpoint.abbr}align-content-start</code></li>
+      <li><code>.{breakpoint.abbr}align-content-end</code></li>
+      <li><code>.{breakpoint.abbr}align-content-center</code></li>
+      <li><code>.{breakpoint.abbr}align-content-between</code></li>
+      <li><code>.{breakpoint.abbr}align-content-around</code></li>
+      <li><code>.{breakpoint.abbr}align-content-stretch</code></li>
+    </Fragment>
+  )
+})}
+</ul>
+
+## CSS
+
+### Sass 工具类 API
+
+内容对齐工具类在我们的工具类 API 中声明，位于 `scss/_utilities.scss`。[了解如何使用工具类 API。]([[docsref:/utilities/api#using-the-api]])
+
+<ScssDocs name="utils-align-content" file="scss/_utilities.scss" />

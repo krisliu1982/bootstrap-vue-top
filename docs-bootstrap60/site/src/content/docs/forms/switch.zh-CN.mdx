@@ -1,0 +1,98 @@
+---
+title: 开关
+description: 构建在原生 `<input>` 复选框元素之上的自定义开关组件。
+toc: true
+css_layer: forms
+---
+
+import { getData } from '@libs/data'
+
+## 基本开关
+
+开关的工作原理是将一个不可见的复选框层叠在自定义开关指示器之上。这在保留交互性的同时，为你提供了一个完全可自定义的底层。开关还包含 `switch` 属性，以便在支持它的浏览器中切换时提供触觉反馈。
+
+没有可见标签的开关仍然需要一个可供辅助技术使用的无障碍名称，例如使用 `aria-label`。该名称应说明开关打开或关闭的内容，例如 `aria-label="Email notifications"`，并替换下面示例中的 `...` 占位符。详情请参阅[表单概览无障碍]([[docsref:/forms/overview/#accessibility]])部分。
+
+<Example code={`<div class="switch">
+    <input type="checkbox" value="" id="switch" role="switch" switch aria-label="...">
+  </div>`} />
+
+## 配合表单字段
+
+将 `.switch` 包裹在 `.form-field` 布局包装器中，并添加你的标签。网格布局会将开关和标签并排显示。
+
+<Example class="d-flex flex-column gap-3" code={`<div class="form-field">
+    <div class="switch">
+      <input type="checkbox" value="" id="switchMdLabel" role="switch" switch>
+    </div>
+    <label for="switchMdLabel">Default switch</label>
+  </div>`} />
+
+## 主题颜色
+
+通过向 `.switch` 元素添加 `.theme-{color}` 类来修改开关的外观。这会将选中的背景和边框颜色设置为对应的主题颜色。
+
+<Example class="d-flex flex-column gap-2" code={getData('theme-colors').map((themeColor) => ` <div class="form-field">
+    <div class="switch theme-${themeColor.name}">
+      <input type="checkbox" value="" id="switch${themeColor.name}" role="switch" switch checked>
+    </div>
+    <label for="switch${themeColor.name}">Example ${themeColor.name} switch</label>
+  </div>`)} />
+
+## 禁用
+
+添加 `disabled` 属性，关联的 `<label>` 会自动应用较浅的颜色样式以匹配，帮助指示输入框的状态。
+
+<Example class="vstack gap-2" code={`<div class="form-field">
+    <div class="switch">
+      <input type="checkbox" value="" id="switchDisabledLabel" role="switch" switch disabled>
+    </div>
+    <label for="switchDisabledLabel">Disabled switch</label>
+  </div>
+
+  <div class="form-field">
+    <div class="switch">
+      <input type="checkbox" value="" id="switchCheckedDisabledLabel" role="switch" switch disabled checked>
+    </div>
+    <label for="switchCheckedDisabledLabel">Disabled checked switch</label>
+  </div>`} />
+
+## 尺寸
+
+添加尺寸修饰符类使开关显示得更小或更大。
+
+<Example class="d-flex flex-column gap-3" code={`<div class="form-field">
+    <div class="switch switch-sm">
+      <input type="checkbox" value="" id="switchSizeSm" role="switch" switch>
+    </div>
+    <label for="switchSizeSm">Small switch</label>
+  </div>
+  <div class="form-field">
+    <div class="switch">
+      <input type="checkbox" value="" id="switchSizeMd" role="switch" switch>
+    </div>
+    <label for="switchSizeMd">Default switch</label>
+  </div>
+  <div class="form-field">
+    <div class="switch switch-lg">
+      <input type="checkbox" value="" id="switchSizeLg" role="switch" switch>
+    </div>
+    <label for="switchSizeLg">Large switch</label>
+  </div>`} />
+
+## 自定义宽度
+
+通过覆盖 CSS 变量，为任何宽度和指示器尺寸自定义开关。例如，要获得更现代的外观，你可以加宽开关和指示器。
+
+<Example class="d-flex flex-column gap-3" code={`<div class="form-field">
+    <div class="switch" style="--bs-switch-width: 2.75rem; --bs-switch-indicator-width: 1.5rem;"><!--[!code highlight]-->
+      <input type="checkbox" value="" id="switchCustomWidth" role="switch" switch>
+    </div>
+    <label for="switchCustomWidth">Custom width switch</label>
+  </div>`} />
+
+## CSS
+
+### 变量
+
+<ScssDocs name="switch-tokens" file="scss/forms/_switch.scss" />

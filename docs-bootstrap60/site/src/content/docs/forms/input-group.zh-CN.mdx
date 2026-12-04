@@ -1,0 +1,330 @@
+---
+title: 输入组
+description: 通过在文本输入框、自定义选择框和自定义文件输入框的任意一侧添加文本、按钮或按钮组，轻松扩展表单控件。
+toc: true
+css_layer: components
+---
+
+输入组将附加元素附加到文本输入字段上。附加元素可以是文本、按钮或按钮组。使用[表单字段]([[docsref:/forms/field]])添加标签、帮助文本和验证样式。
+
+<Example class="vstack gap-3" code={`<div class="input-group">
+    <span class="input-group-text" id="basic-addon1">@</span>
+    <input type="text" class="form-control" placeholder="Username" aria-label="Username" aria-describedby="basic-addon1">
+  </div>
+
+  <div class="input-group">
+    <input type="text" class="form-control" placeholder="Recipient’s username" aria-label="Recipient’s username" aria-describedby="basic-addon2">
+    <span class="input-group-text" id="basic-addon2">@example.com</span>
+  </div>`} />
+
+## 示例
+
+在输入框的任意一侧放置一个附加元素或按钮。你也可以在输入框的两侧各放置一个。请记住将 `<label>` 放在输入组之外。
+
+## 配合表单字段
+
+将 `.input-group` 包裹在 `.form-field` 中，将其与标签和描述文本搭配。
+
+<Example code={`<div class="form-field">
+    <label for="inputGroupField" class="form-label">Your vanity URL</label>
+    <div class="input-group">
+      <span class="input-group-text">https://example.com/</span>
+      <input type="text" class="form-control" id="inputGroupField" placeholder="username">
+    </div>
+    <small class="form-text">Choose a unique URL for your profile.</small>
+  </div>`} />
+
+### 按钮
+
+使用[按钮]([[docsref:/components/buttons]])代替附加文本，以支持交互式选项。
+
+<Example code={`<div class="input-group">
+    <button class="btn-outline theme-secondary input-group-btn" type="button" id="button-addon">Button</button>
+    <input type="text" class="form-control" placeholder="" aria-label="Example text with button addon" aria-describedby="button-addon">
+  </div>`} />
+
+### 文本域
+
+输入组会适应 textarea 元素的高度。
+
+<Example code={`<div class="input-group">
+    <span class="input-group-text">With textarea</span>
+    <textarea class="form-control" aria-label="With textarea"></textarea>
+  </div>`} />
+
+### 选择框
+
+<Example code={`<div class="input-group mb-3">
+    <label class="input-group-text" for="inputGroupSelect01">Options</label>
+    <select class="form-control" id="inputGroupSelect01">
+      <option selected>Choose...</option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
+  </div>
+
+  <div class="input-group mb-3">
+    <select class="form-control" id="inputGroupSelect02">
+      <option selected>Choose...</option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
+    <label class="input-group-text" for="inputGroupSelect02">Options</label>
+  </div>
+
+  <div class="input-group mb-3">
+    <button class="btn-outline theme-secondary input-group-btn" type="button">Button</button>
+    <select class="form-control" id="inputGroupSelect03" aria-label="Example select with button addon">
+      <option selected>Choose...</option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
+  </div>
+
+  <div class="input-group">
+    <select class="form-control" id="inputGroupSelect04" aria-label="Example select with button addon">
+      <option selected>Choose...</option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
+    <button class="btn-outline theme-secondary input-group-btn" type="button">Button</button>
+  </div>`} />
+
+### 文件输入框
+
+<Example code={`<div class="input-group mb-3">
+    <label class="input-group-text" for="inputGroupFile01">Upload</label>
+    <input type="file" class="form-control" id="inputGroupFile01">
+  </div>
+
+  <div class="input-group mb-3">
+    <input type="file" class="form-control" id="inputGroupFile02">
+    <label class="input-group-text" for="inputGroupFile02">Upload</label>
+  </div>
+
+  <div class="input-group mb-3">
+    <button class="btn-outline theme-secondary input-group-btn" type="button" id="inputGroupFileAddon03">Button</button>
+    <input type="file" class="form-control" id="inputGroupFile03" aria-describedby="inputGroupFileAddon03" aria-label="Upload">
+  </div>
+
+  <div class="input-group">
+    <input type="file" class="form-control" id="inputGroupFile04" aria-describedby="inputGroupFileAddon04" aria-label="Upload">
+    <button class="btn-outline theme-secondary input-group-btn" type="button" id="inputGroupFileAddon04">Button</button>
+  </div>`} />
+
+### 复选框和单选按钮
+
+在输入组的附加元素中放置任何复选框或单选按钮，而不是文本。
+
+<Example code={`<div class="input-group mb-3">
+    <div class="input-group-text">
+      <input type="checkbox" class="check" aria-label="Checkbox for following text input">
+    </div>
+    <input type="text" class="form-control" aria-label="Text input with checkbox">
+  </div>
+
+  <div class="input-group">
+    <div class="input-group-text">
+      <input type="radio" class="radio" aria-label="Radio button for following text input">
+    </div>
+    <input type="text" class="form-control" aria-label="Text input with radio button">
+  </div>`} />
+
+### 多个输入框
+
+虽然视觉上支持多个 `<input>`，但验证样式仅适用于只包含单个 `<input>` 的输入组。
+
+<Example class="vstack gap-3" code={`<div class="input-group">
+    <input type="text" aria-label="First name" class="form-control">
+    <input type="text" aria-label="Middle name" class="form-control">
+    <input type="text" aria-label="Last name" class="form-control">
+  </div>
+
+  <div class="input-group">
+    <span class="input-group-text">First and last name</span>
+    <input type="text" aria-label="First name" class="form-control">
+    <input type="text" aria-label="Last name" class="form-control">
+  </div>
+
+  <div class="input-group">
+      <input type="text" class="form-control" placeholder="Username" aria-label="Username">
+    <span class="input-group-text">@</span>
+    <input type="text" class="form-control" placeholder="Server" aria-label="Server">
+  </div>`} />
+
+### 多个附加元素
+
+支持多个附加元素，并且可以与复选框和单选按钮输入版本混合使用。
+
+<Example class="vstack gap-3" code={`<div class="input-group">
+    <span class="input-group-text">$</span>
+    <span class="input-group-text">0.00</span>
+    <input type="text" class="form-control" aria-label="Dollar amount (with dot and two decimal places)">
+  </div>
+
+  <div class="input-group">
+    <input type="text" class="form-control" aria-label="Dollar amount (with dot and two decimal places)">
+    <span class="input-group-text">$</span>
+    <span class="input-group-text">0.00</span>
+  </div>
+
+  <div class="input-group">
+    <span class="input-group-text">$</span>
+    <input type="text" class="form-control" aria-label="Amount (to the nearest dollar)">
+    <span class="input-group-text">.00</span>
+  </div>`} />
+
+### 按钮附加元素
+
+<Example class="vstack gap-3" code={`<div class="input-group">
+    <button class="btn-outline theme-secondary input-group-btn" type="button" id="button-addon1">Button</button>
+    <input type="text" class="form-control" placeholder="" aria-label="Example text with button addon" aria-describedby="button-addon1">
+  </div>
+
+  <div class="input-group mb-3">
+    <input type="text" class="form-control" placeholder="Recipient’s username" aria-label="Recipient’s username" aria-describedby="button-addon2">
+    <button class="btn-outline theme-secondary input-group-btn" type="button" id="button-addon2">Button</button>
+  </div>
+
+  <div class="input-group mb-3">
+    <button class="btn-outline theme-secondary input-group-btn" type="button">Button</button>
+    <button class="btn-outline theme-secondary input-group-btn" type="button">Button</button>
+    <input type="text" class="form-control" placeholder="" aria-label="Example text with two button addons">
+  </div>
+
+  <div class="input-group">
+    <input type="text" class="form-control" placeholder="Recipient’s username" aria-label="Recipient’s username with two button addons">
+    <button class="btn-outline theme-secondary input-group-btn" type="button">Button</button>
+    <button class="btn-outline theme-secondary input-group-btn" type="button">Button</button>
+  </div>`} />
+
+### 带菜单的按钮
+
+<Example class="vstack gap-3" code={`<div class="input-group">
+    <button class="btn-outline theme-secondary input-group-btn" type="button" data-bs-toggle="menu" aria-expanded="false">Menu</button>
+    <div class="menu">
+      <a class="menu-item" href="#">Action</a>
+      <a class="menu-item" href="#">Another action</a>
+      <a class="menu-item" href="#">Something else here</a>
+      <hr class="menu-divider">
+      <a class="menu-item" href="#">Separated link</a>
+    </div>
+    <input type="text" class="form-control" aria-label="Text input with menu button">
+  </div>
+
+  <div class="input-group">
+    <input type="text" class="form-control" aria-label="Text input with menu button">
+    <button class="btn-outline theme-secondary input-group-btn" type="button" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false">Menu</button>
+    <div class="menu">
+      <a class="menu-item" href="#">Action</a>
+      <a class="menu-item" href="#">Another action</a>
+      <a class="menu-item" href="#">Something else here</a>
+      <hr class="menu-divider">
+      <a class="menu-item" href="#">Separated link</a>
+    </div>
+  </div>
+
+  <div class="input-group">
+    <button class="btn-outline theme-secondary input-group-btn" type="button" data-bs-toggle="menu" aria-expanded="false">Menu</button>
+    <div class="menu">
+      <a class="menu-item" href="#">Action before</a>
+      <a class="menu-item" href="#">Another action before</a>
+      <a class="menu-item" href="#">Something else here</a>
+      <hr class="menu-divider">
+      <a class="menu-item" href="#">Separated link</a>
+    </div>
+    <input type="text" class="form-control" aria-label="Text input with 2 menu buttons">
+    <button class="btn-outline theme-secondary input-group-btn" type="button" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false">Menu</button>
+    <div class="menu">
+      <a class="menu-item" href="#">Action</a>
+      <a class="menu-item" href="#">Another action</a>
+      <a class="menu-item" href="#">Something else here</a>
+      <hr class="menu-divider">
+      <a class="menu-item" href="#">Separated link</a>
+    </div>
+  </div>`} />
+
+### 分段按钮
+
+<Example code={`<div class="input-group mb-3">
+    <button type="button" class="btn-outline theme-secondary input-group-btn">Action</button>
+    <button type="button" class="btn-outline theme-secondary input-group-btn menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+      <span class="visually-hidden">Toggle Menu</span>
+      <svg class="bi"><use href="#chevron-expand"></use></svg>
+    </button>
+    <div class="menu">
+      <a class="menu-item" href="#">Action</a>
+      <a class="menu-item" href="#">Another action</a>
+      <a class="menu-item" href="#">Something else here</a>
+      <hr class="menu-divider">
+      <a class="menu-item" href="#">Separated link</a>
+    </div>
+    <input type="text" class="form-control" aria-label="Text input with segmented menu button">
+  </div>
+
+  <div class="input-group">
+    <input type="text" class="form-control" aria-label="Text input with segmented menu button">
+    <button type="button" class="btn-outline theme-secondary input-group-btn">Action</button>
+    <button type="button" class="btn-outline theme-secondary input-group-btn menu-toggle-split" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false">
+      <span class="visually-hidden">Toggle Menu</span>
+      <svg class="bi"><use href="#chevron-expand"></use></svg>
+    </button>
+    <div class="menu">
+      <a class="menu-item" href="#">Action</a>
+      <a class="menu-item" href="#">Another action</a>
+      <a class="menu-item" href="#">Something else here</a>
+      <hr class="menu-divider">
+      <a class="menu-item" href="#">Separated link</a>
+    </div>
+  </div>`} />
+
+## 圆角
+
+有时构建这些组件会变得复杂，CSS 选择器能做的也有限。我们已经考虑了大多数常见的使用场景，但如果你需要提供额外的元素并跳过圆角逻辑，请为该元素添加 `.input-group-ignore` 类。
+
+考虑下面这个额外隐藏输入框的示例：
+
+<Example code={`<div class="input-group">
+    <span class="input-group-text" id="visible-addon">@</span>
+    <input type="text" class="form-control" placeholder="Username" aria-label="Username" aria-describedby="visible-addon">
+    <input type="text" class="form-control input-group-ignore d-none" placeholder="Hidden input" aria-label="Hidden input" aria-describedby="visible-addon"><!-- [!code highlight] -->
+  </div>`} />
+
+## 尺寸
+
+将相关的表单尺寸类添加到 `.input-group` 本身，其中的内容会自动调整大小——无需在每个元素上重复表单控件尺寸类。
+
+**不支持在单个输入组元素上设置尺寸。**
+
+<Example class="vstack gap-3" code={`<div class="input-group input-group-sm">
+    <span class="input-group-text" id="inputGroup-sizing-sm">Small</span>
+    <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm">
+  </div>
+
+  <div class="input-group">
+    <span class="input-group-text" id="inputGroup-sizing-default">Default</span>
+    <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+  </div>
+
+  <div class="input-group input-group-lg">
+    <span class="input-group-text" id="inputGroup-sizing-lg">Large</span>
+    <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-lg">
+  </div>`} />
+
+## CSS
+
+### 变量
+
+<CSSVariables component="Input group addons" className="input-group-text" />
+
+<ScssDocs name="input-group-addon-tokens" file="scss/forms/_input-group.scss" />
+
+### Sass 列表
+
+我们使用 Sass 列表定义输入组的尺寸，因此你可以通过获取每个尺寸关联的根变量轻松添加或修改尺寸。此列表通常应与 `_form-control.scss` 中的 `$form-control-sizes` Sass map 中定义的尺寸保持一致。
+
+<ScssDocs name="input-group-sizes" file="scss/forms/_input-group.scss" />

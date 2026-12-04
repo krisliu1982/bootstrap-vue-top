@@ -1,0 +1,203 @@
+---
+title: 浮动标签
+description: 创建简洁美观、浮动在输入框之上的表单标签。
+toc: true
+css_layer: forms
+---
+
+## 示例
+
+将 `<input class="form-control">` 和 `<label>` 元素对包裹在 `.form-floating` 中，即可为 Bootstrap 的文本表单字段启用浮动标签。
+
+每个 `<input>` 上都需要一个非空的 `placeholder` 属性，因为我们仅用 CSS 实现的浮动标签依赖 `:placeholder-shown` 伪元素来检测输入框是否为空。占位符在控件获得焦点前保持透明，之后使用正常的占位符颜色。当字段为空且未聚焦时，只显示 `<label>`。
+
+另外请注意，`<label>` 必须放在前面，以便屏幕阅读器在朗读字段值之前先朗读它；我们的 CSS 通过 `:has()` 选择器响应控件的状态。
+
+<Example class="vstack gap-3" code={`<div class="form-floating">
+    <label for="floatingInput">Email address</label>
+    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+  </div>
+  <div class="form-floating">
+    <label for="floatingPassword">Password</label>
+    <input type="password" class="form-control" id="floatingPassword" placeholder="Password">
+  </div>`} />
+
+当已定义 `value` 时，`<label>` 会自动调整到其浮动位置。
+
+<Example code={`<form class="form-floating">
+    <label for="floatingInputValue">Input with value</label>
+    <input type="email" class="form-control" id="floatingInputValue" placeholder="name@example.com" value="test@example.com">
+  </form>`} />
+
+表单验证样式也按预期工作。
+
+<Example code={`<form class="form-floating">
+    <label for="floatingInputInvalid">Invalid input</label>
+    <input type="email" class="form-control is-invalid" id="floatingInputInvalid" placeholder="name@example.com" value="test@example.com">
+  </form>`} />
+
+将验证反馈放在 `.form-floating` 包装器之后。
+
+<Example code={`<div class="form-field">
+    <div class="form-floating">
+      <label for="floatingInputInvalidFeedback">Email address</label>
+      <input type="email" class="form-control is-invalid" id="floatingInputInvalidFeedback" placeholder="name@example.com" value="test@" aria-invalid="true" aria-describedby="floatingInputInvalidFeedbackText">
+    </div>
+    <div id="floatingInputInvalidFeedbackText" class="invalid-feedback">Enter a valid email address.</div>
+  </div>`} />
+
+## 文本域
+
+默认情况下，带有 `.form-control` 的 `<textarea>` 与 `<input>` 高度相同。
+
+<Example code={`<div class="form-floating">
+    <label for="floatingTextarea">Comments</label>
+    <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea"></textarea>
+  </div>`} />
+
+要为 `<textarea>` 设置自定义高度，请不要使用 `rows` 属性。而是覆盖 `.form-floating` 包装器上的 `--bs-form-floating-height` CSS 变量（内联或通过自定义 CSS），以便标签在任何高度下都能正确浮动。
+
+<Example code={`<div class="form-floating" style="--bs-form-floating-height: 100px">
+    <label for="floatingTextarea2">Comments</label>
+    <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2"></textarea>
+  </div>`} />
+
+## 选择框
+
+选择框元素的工作方式相同，但与 `<input>` 不同，它们始终以浮动状态显示 `<label>`。**不支持带有 `size` 和 `multiple` 的选择框。**
+
+<Example code={`<div class="form-floating">
+    <label for="floatingSelect">Works with selects</label>
+    <select class="form-control" id="floatingSelect" aria-label="Floating label select example">
+      <option selected>Open this select menu</option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
+  </div>`} />
+
+## 日期和时间
+
+date、time、datetime-local、month 和 week 输入框也始终以浮动状态显示 `<label>`。这些控件不像文本输入框那样支持占位符，因此不需要 `placeholder` 属性（而且大多数浏览器在这些类型上会忽略它）。
+
+<Example class="vstack gap-3" code={`<div class="form-floating">
+    <label for="floatingDate">Date</label>
+    <input type="date" class="form-control" id="floatingDate">
+  </div>
+  <div class="form-floating">
+    <label for="floatingTime">Time</label>
+    <input type="time" class="form-control" id="floatingTime">
+  </div>`} />
+
+## 禁用
+
+在 input、textarea 或 select 上添加 `disabled` 布尔属性，使其呈现灰色外观、移除指针事件并阻止聚焦。
+
+<Example class="vstack gap-3" code={`<div class="form-floating">
+    <label for="floatingInputDisabled">Email address</label>
+    <input type="email" class="form-control" id="floatingInputDisabled" placeholder="name@example.com" disabled>
+  </div>
+  <div class="form-floating">
+    <label for="floatingTextareaDisabled">Comments</label>
+    <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextareaDisabled" disabled></textarea>
+  </div>
+  <div class="form-floating" style="--bs-form-floating-height: 100px">
+    <label for="floatingTextarea2Disabled">Comments</label>
+    <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2Disabled" disabled>Disabled textarea with some text inside</textarea>
+  </div>
+  <div class="form-floating">
+    <label for="floatingSelectDisabled">Works with selects</label>
+    <select class="form-control" id="floatingSelectDisabled" aria-label="Floating label disabled select example" disabled>
+      <option selected>Open this select menu</option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
+  </div>`} />
+
+## 只读纯文本
+
+浮动标签也支持 `.form-control-plaintext`，这对于在可编辑的 `<input>` 和纯文本值之间切换而不影响页面布局很有帮助。
+
+<Example class="vstack gap-3" code={`<div class="form-floating">
+    <label for="floatingEmptyPlaintextInput">Empty input</label>
+    <input type="email" readonly class="form-control-plaintext" id="floatingEmptyPlaintextInput" placeholder="name@example.com">
+  </div>
+  <div class="form-floating">
+    <label for="floatingPlaintextInput">Input with value</label>
+    <input type="email" readonly class="form-control-plaintext" id="floatingPlaintextInput" placeholder="name@example.com" value="name@example.com">
+  </div>`} />
+
+## 输入组
+
+浮动标签也支持 `.input-group`。
+
+<Example code={`<div class="input-group">
+    <span class="input-group-text">@</span>
+    <div class="form-floating">
+      <label for="floatingInputGroup1">Username</label>
+      <input type="text" class="form-control" id="floatingInputGroup1" placeholder="Username">
+    </div>
+  </div>`} />
+
+当同时使用 `.input-group` 和 `.form-floating` 以及表单验证时，请将 `-feedback` 放在 `.input-group` 之外的 `.form-field` 包装器中。
+
+<Example code={`<div class="form-field">
+    <div class="input-group">
+      <span class="input-group-text">@</span>
+      <div class="form-floating is-invalid">
+        <label for="floatingInputGroup2">Username</label>
+        <input type="text" class="form-control is-invalid" id="floatingInputGroup2" placeholder="Username" required>
+      </div>
+    </div>
+    <div class="invalid-feedback">
+      请选择一个用户名。
+    </div>
+  </div>`} />
+
+## 始终浮动
+
+添加 `.form-floating-always` 可让标签保持浮动状态并显示占位符。可以将其用在 `.form-floating` 本身，或作为它的包装器。
+
+<Example class="vstack gap-3" code={`<div class="form-floating form-floating-always">
+    <label for="alwaysFloatingInput">Email address</label>
+    <input type="email" class="form-control" id="alwaysFloatingInput" placeholder="name@example.com">
+  </div>
+  <div class="form-floating form-floating-always">
+    <label for="alwaysFloatingPassword">Password</label>
+    <input type="password" class="form-control" id="alwaysFloatingPassword" placeholder="••••••••">
+  </div>`} />
+
+默认情况下，占位符在控件获得焦点前保持透明。使用 `.form-floating-always` 时，占位符在两种状态下都保持可见。
+
+## 布局
+
+使用 Bootstrap 网格系统时，请确保将表单元素放在列类中。
+
+<Example code={`<div class="row g-2">
+    <div class="md:col">
+      <div class="form-floating">
+        <label for="floatingInputGrid">Email address</label>
+        <input type="email" class="form-control" id="floatingInputGrid" placeholder="name@example.com" value="mdo@example.com">
+      </div>
+    </div>
+    <div class="md:col">
+      <div class="form-floating">
+        <label for="floatingSelectGrid">Works with selects</label>
+        <select class="form-control" id="floatingSelectGrid">
+          <option selected>Open this select menu</option>
+          <option value="1">One</option>
+          <option value="2">Two</option>
+          <option value="3">Three</option>
+        </select>
+      </div>
+    </div>
+  </div>`} />
+
+## CSS
+
+### 变量
+
+<CSSVariables component="Floating labels" className="form-floating" />
+
+<ScssDocs name="form-floating-tokens" file="scss/forms/_floating-labels.scss" />

@@ -1,0 +1,72 @@
+---
+title: 自身对齐
+description: 使用 align-self 工具类单独更改 Flex 项目在交叉轴上的对齐方式。
+toc: true
+mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/align-self
+utility:
+  - align-self
+---
+
+import { getData } from '@libs/data'
+
+## 概述
+
+在 Flex 项目上使用 `align-self` 工具类，单独更改它们在交叉轴上的对齐方式（默认是 y 轴，如果 `flex-direction: column` 则为 x 轴）。可选值与 `align-items` 相同：`start`、`end`、`center`、`baseline` 或 `stretch`（浏览器默认值）。
+
+## 基本用法
+
+<Example class="bd-example-flex" code={`<div class="d-flex mb-3" style="height: 100px">
+    <div class="p-2">Flex item</div>
+    <div class="align-self-start p-2">Aligned flex item</div>
+    <div class="p-2">Flex item</div>
+  </div>
+  <div class="d-flex mb-3" style="height: 100px">
+    <div class="p-2">Flex item</div>
+    <div class="align-self-end p-2">Aligned flex item</div>
+    <div class="p-2">Flex item</div>
+  </div>
+  <div class="d-flex mb-3" style="height: 100px">
+    <div class="p-2">Flex item</div>
+    <div class="align-self-center p-2">Aligned flex item</div>
+    <div class="p-2">Flex item</div>
+  </div>
+  <div class="d-flex mb-3" style="height: 100px">
+    <div class="p-2">Flex item</div>
+    <div class="align-self-baseline p-2">Aligned flex item</div>
+    <div class="p-2">Flex item</div>
+  </div>
+  <div class="d-flex" style="height: 100px">
+    <div class="p-2">Flex item</div>
+    <div class="align-self-stretch p-2">Aligned flex item</div>
+    <div class="p-2">Flex item</div>
+  </div>`} customMarkup={`<div class="align-self-start">Aligned flex item</div>
+  <div class="align-self-end">Aligned flex item</div>
+  <div class="align-self-center">Aligned flex item</div>
+  <div class="align-self-baseline">Aligned flex item</div>
+  <div class="align-self-stretch">Aligned flex item</div>`} />
+
+## 响应式
+
+`align-self` 也有响应式变体。
+
+<ul>
+{getData('breakpoints').map((breakpoint) => {
+  return (
+    <Fragment>
+      <li><code>.{breakpoint.abbr}align-self-start</code></li>
+      <li><code>.{breakpoint.abbr}align-self-end</code></li>
+      <li><code>.{breakpoint.abbr}align-self-center</code></li>
+      <li><code>.{breakpoint.abbr}align-self-baseline</code></li>
+      <li><code>.{breakpoint.abbr}align-self-stretch</code></li>
+    </Fragment>
+  )
+})}
+</ul>
+
+## CSS
+
+### Sass 工具类 API
+
+自身对齐工具类在我们的工具类 API 中声明，位于 `scss/_utilities.scss`。[了解如何使用工具类 API。]([[docsref:/utilities/api#using-the-api]])
+
+<ScssDocs name="utils-align-self" file="scss/_utilities.scss" />
