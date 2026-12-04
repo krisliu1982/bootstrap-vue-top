@@ -12,7 +12,7 @@ export default defineConfig({
     Icons({
       compiler: 'vue3',
       scale: 1, // SVG缩放比例
-      defaultClass: 'bi' // 默认 class
+      defaultClass: 'bv-bi' // 默认 class
     }),
     Components({
       resolvers: [IconsResolver({ prefix: false, enabledCollections: ['bi'] })]
@@ -20,22 +20,25 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url))
+      '@lib': fileURLToPath(new URL('./src', import.meta.url))
     },
   },
   build: {
+    target: 'chrome130',
     lib: {
-      entry: {
-        'bootstrap-vue-top': resolve(import.meta.dirname, 'src/index.js')
-      },
+      entry: resolve(import.meta.dirname, 'src/index.js'),
       name: 'BootstrapVueTop',
-      fileName: 'bootstrap-vue-top',
+      fileName: (format) => format === 'umd' ? 'bootstrap-vue-top.umd.js' : 'bootstrap-vue-top.js',
+      formats: ['es', 'umd'],
+
     },
     rolldownOptions: {
-      external: ['vue'],
+      external: ['vue', 'bootstrap'],
       output: {
+        name: 'BootstrapVueTop',
         globals: {
-          vue: 'Vue'
+          vue: 'Vue',
+          bootstrap: 'bootstrap'
         },
         exports: 'named'
       }

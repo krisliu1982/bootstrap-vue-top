@@ -1,9 +1,13 @@
-# bootstrap-vue-top
-A frontend framework based on Bootstrap 6.0.x & Vue 3.5.x
+# BootstrapVueTop
 
-## 简介
-This is a modern frontend framework solution that combines Bootstrap 6.0.x and Vue 3.5.x, fully leveraging the strengths of both: Bootstrap 6 provides a powerful UI component library and responsive layout system, while Vue 3 brings efficient reactive data-driven rendering and the Composition API.
+BootstrapVueTop 是一个针对 Bootstrap 的 Vue 扩展。
 
-It strictly follows the architectural paradigm of "styling by Bootstrap, behavior by Vue." It fully inherits Bootstrap's atomic utility classes (spacing, typography, colors, Flex/Grid), so developers do not need to learn new CSS class names — they can directly use native classes such as d-flex, text-primary, and mb-3 to control appearance.
+## 主要特点
 
-All descriptions of style classes in the official Bootstrap documentation (such as table striping, card grouping, and grid offsets) apply directly in Vue projects, reducing the learning and migration costs for teams.
+- **只扩展、不改变**：对 Bootstrap 做 Vue 扩展，不改动 Bootstrap 本身。你既能继续用 Bootstrap 快速设计、定制移动优先的响应式网站，又能借助扩展提升开发效率。
+- **样式自定义系统保持不变**：可通过 Sass 和 CSS 变量设计自己喜欢的主题。
+- **按需封装**：只把交互性强、原生书写繁琐的 HTML 组件和元素声明为 Vue 组件和指令，避免组件臃肿、过度封装和通信混乱。
+
+## 协议
+
+MIT License

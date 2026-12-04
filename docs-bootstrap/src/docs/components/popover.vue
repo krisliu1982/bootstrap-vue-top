@@ -1,1 +1,0 @@
-<template><article class="docs-content prose"></article></template>
