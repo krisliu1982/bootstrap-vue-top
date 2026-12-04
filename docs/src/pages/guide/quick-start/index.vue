@@ -25,23 +25,20 @@
       <li>
         <p><strong>安装前置依赖</strong></p>
         <p>
-          <strong><code>vue</code></strong> 支持 3.5.x 版本。上一步已经将 Vue 安装好了，所以这里不需要再安装 Vue。
+          <strong><code>vue</code></strong> 支持 <span class="badge text-bg-primary">3.5.x</span> 版本。上一步已经将 Vue 安装好了，所以这里不需要再安装 Vue。
         </p>
         <p>
-          <strong><code>bootstrap</code></strong> Bootstrap 5.3.x 版本。
+          <strong><code>bootstrap</code></strong> 支持 <span class="badge text-bg-primary">5.3.x</span> 版本。
         </p>
         <CodeWrapper code="npm i bootstrap@~5.3.9" lang="shell" />
       </li>
       <li>
         <p><strong>安装 BootstrapVueTop</strong></p>
-        <CodeWrapper code="npm i bootstrap-vue-top" lang="shell" />
+        <CodeWrapper code="npm i bootstrap-vue-top@~1.2.7" lang="shell" />
       </li>
       <li>
         <p><strong>安装 Sass</strong>。以便正确导入和打包 Bootstrap 的 CSS。<strong>注意。</strong>如果不需要定制主题，这个步骤可以忽略。</p>
-        <CodeWrapper code="npm i sass -D" lang="shell" />
-        <p><strong>注意：</strong>使用最新版本的 Dart Sass 编译源 Sass 文件时会显示弃用警告。这不会妨碍编译或使用 BootstrapVueTop。可以忽略这些提示。</p>
-        <p>您也可以在 <code>vite.config.js</code> 中配置 Sass 选项：</p>
-        <CodeWrapper :code="ViteConfigJSCode" lang="javascript" />
+        <CodeWrapper code="npm i sass@~1.78.0 -D" lang="shell" />
       </li>
       <li>
         <p><strong>编辑 main.js</strong>。导入 Bootstrap CSS 和 BootstrapVueTop。我们提供的 CSS 和 JS 压缩后共不到 30KB，使用完整导入开发体验更好。</p>
@@ -70,8 +67,8 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- 导入 BootstrapVueTop -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap-vue-top@1.2.6/dist/bootstrap-vue-top.umd.js"></script>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-vue-top@1.2.6/dist/bootstrap-vue-top.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap-vue-top@1.2.7/dist/bootstrap-vue-top.umd.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-vue-top@1.2.7/dist/bootstrap-vue-top.css" rel="stylesheet">
 </head>'
       lang="html"
     />
