@@ -25,10 +25,10 @@
       <li>
         <p><strong>安装前置依赖</strong></p>
         <p>
-          <strong><code>vue</code></strong> 支持 <span class="badge text-bg-primary">3.5.x</span> 版本。上一步已经将 Vue 安装好了，所以这里不需要再安装 Vue。
+          支持 <strong>Vue</strong> 的 <span class="badge text-bg-primary">3.5.x</span> 版本。上一步已经将 Vue 安装好了，所以这里不需要再安装 Vue。
         </p>
         <p>
-          <strong><code>bootstrap</code></strong> 支持 <span class="badge text-bg-primary">5.3.x</span> 版本。
+          支持 <strong>Bootstrap</strong> 的 <span class="badge text-bg-primary">5.3.x</span> 版本。
         </p>
         <CodeWrapper code="npm i bootstrap@~5.3.9" lang="shell" />
       </li>
