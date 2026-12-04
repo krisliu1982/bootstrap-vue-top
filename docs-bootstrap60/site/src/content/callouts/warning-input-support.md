@@ -1,1 +1,1 @@
-Some date inputs types are [not fully supported](https://caniuse.com/input-datetime) by the latest versions of Safari and Firefox.
+某些日期输入类型在最新版本的 Safari 和 Firefox 中[尚未得到完全支持](https://caniuse.com/input-datetime)。

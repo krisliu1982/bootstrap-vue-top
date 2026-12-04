@@ -1,1 +1,1 @@
-The animation effect of this component is dependent on the `prefers-reduced-motion` media query. See the [reduced motion section of our accessibility documentation](/docs/[[config:docs_version]]/getting-started/accessibility/#reduced-motion).
+此组件的动画效果取决于 prefers-reduced-motion 媒体查询。请参阅[无障碍文档中的减少动态效果章节](/docs/[[config:docs_version]]/getting-started/accessibility/#reduced-motion)。

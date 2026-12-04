@@ -1,1 +1,1 @@
-**Use the Bootstrap npm starter project!** Head to the [Sass & JS example](https://github.com/twbs/examples/tree/main/sass-js) template repository to see how to build and customize Bootstrap in your own npm project. Includes Sass compiler, Autoprefixer, Stylelint, PurgeCSS, and Bootstrap Icons.
+**使用 Bootstrap npm 入门项目吧！** 前往 [Sass & JS 示例](https://github.com/twbs/examples/tree/main/sass-js) 模板仓库，了解如何在您自己的 npm 项目中构建并自定义 Bootstrap。其中包含 Sass 编译器、Autoprefixer、Stylelint、PurgeCSS 和 Bootstrap Icons。
