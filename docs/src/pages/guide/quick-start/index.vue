@@ -25,12 +25,12 @@
       <li>
         <p><strong>安装前置依赖</strong></p>
         <p>
-          <strong><code>vue: ^3.5.0</code></strong> Vue 3.5.0 及以上版本。上一步已经将 Vue 安装好了，所以这里不需要再安装 Vue。
+          <strong><code>vue</code></strong> 支持 3.5.x 版本。上一步已经将 Vue 安装好了，所以这里不需要再安装 Vue。
         </p>
         <p>
-          <strong><code>bootstrap: ^5.3.0</code></strong> Bootstrap 5.3.0 及以上版本（不含 Bootstrap 6）。
+          <strong><code>bootstrap</code></strong> Bootstrap 5.3.x 版本。
         </p>
-        <CodeWrapper code="npm i bootstrap" lang="shell" />
+        <CodeWrapper code="npm i bootstrap@~5.3.9" lang="shell" />
       </li>
       <li>
         <p><strong>安装 BootstrapVueTop</strong></p>
