@@ -4,7 +4,7 @@
 @layer custom {
   .bd-toc {
     container-type: inline-size;
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-xs);
 
     @include media-breakpoint-up(lg) {
       position: sticky;
@@ -61,7 +61,7 @@
 
     .nav-link {
       align-items: flex-start;
-      line-height: 1.35;
+      line-height: 1.5;
       text-wrap: pretty;
       white-space: normal;
       border-inline-start: .125rem solid transparent;

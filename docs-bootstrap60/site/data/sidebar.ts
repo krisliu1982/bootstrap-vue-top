@@ -108,7 +108,7 @@ const sidebarData =[
       "icon": "menu-button-wide-fill",
       "icon_color": "cyan",
       "pages": [
-        { "title": "Accordion", "slug": "accordion", "zh-CN": "折叠面板", "meta": [{ "added": "6.0.0" }] },
+        { "title": "Accordion", "slug": "accordion", "zh-CN": "手风琴", "meta": [{ "added": "6.0.0" }] },
         { "title": "Alert", "slug": "alert", "zh-CN": "警告框" },
         { "title": "Avatar", "slug": "avatar", "zh-CN": "头像", "meta": [{ "added": "6.0.0" }] },
         { "title": "Badge", "slug": "badge", "zh-CN": "徽章" },
