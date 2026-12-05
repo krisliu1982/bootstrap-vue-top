@@ -53,24 +53,24 @@ const claudeHref = `https://claude.ai/new?q=${encodeURIComponent(agentPrompt)}`
   aria-expanded="false"
 >
   <svg class="bi" aria-hidden="true"><use href="#rocket-takeoff-fill"></use></svg>
-  For Agents
+  面向智能体
   <svg class="bi me--1" aria-hidden="true"><use href="#chevron-expand"></use></svg>
 </button>
 <div class="menu border-keyline" style="--bs-menu-min-width: 14rem;">
   <button class="menu-item" type="button" data-bd-agents-copy data-clipboard-text={skillsInstall}>
-    Install v6 migration skill
+    安装 v6 迁移技能
     <svg class="bi bi-sm ms-auto" aria-hidden="true"><use href="#copy"></use></svg>
   </button>
   <hr class="menu-divider border-keyline" />
-  <a class="menu-item" href={getVersionedDocsPath('getting-started/ai')}> Bootstrap & AI docs </a>
-  <a class="menu-item" href={getVersionedDocsPath('getting-started/ai#skills')}> Explore all skills </a>
+  <a class="menu-item" href={getVersionedDocsPath('getting-started/ai')}> Bootstrap 与 AI 文档 </a>
+  <a class="menu-item" href={getVersionedDocsPath('getting-started/ai#skills')}> 浏览所有技能 </a>
   <hr class="menu-divider border-keyline" />
   <a class="menu-item" href={chatgptHref} rel="noopener" target="_blank">
-    Ask ChatGPT
+    询问 ChatGPT
     <svg class="bi bi-sm ms-auto fg-3" aria-hidden="true"><use href="#box-arrow-up-right"></use></svg>
   </a>
   <a class="menu-item" href={claudeHref} rel="noopener" target="_blank">
-    Ask Claude
+    询问 Claude
     <svg class="bi bi-sm ms-auto fg-3" aria-hidden="true"><use href="#box-arrow-up-right"></use></svg>
   </a>
 </div>

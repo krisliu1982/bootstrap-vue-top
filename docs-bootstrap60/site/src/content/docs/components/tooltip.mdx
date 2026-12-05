@@ -1,6 +1,6 @@
 ---
-title: 工具提示
-description: 浏览器工具提示的自定义替代品——使用 CSS 变量进行主题化，并由 [Floating UI](https://floating-ui.com/) 驱动。
+title: 文字提示
+description: 浏览器文字提示的自定义替代品——使用 CSS 变量进行主题化，并由 [Floating UI](https://floating-ui.com/) 驱动。
 aliases:
   - "/docs/[[config:docs_version]]/components/tooltips/"
 css_layer: components
@@ -13,25 +13,25 @@ toc: true
 
 ## 概述
 
-将鼠标悬停在下面的按钮上可看到工具提示。默认情况下，工具提示会出现在其触发元素（任何带有 `data-bs-toggle="tooltip"` 属性的元素）的上方。
+将鼠标悬停在下面的按钮上可看到文字提示。默认情况下，文字提示会出现在其触发元素（任何带有 `data-bs-toggle="tooltip"` 属性的元素）的上方。
 
 <Example addStackblitzJs class="tooltip-demo" code={`<button type="button" class="btn-solid theme-primary"
           data-bs-toggle="tooltip"
-          data-bs-title="顶部工具提示">
+          data-bs-title="顶部文字提示">
     Example tooltip
   </button>`} />
 
-使用工具提示插件时需要注意的事项：
+使用文字提示插件时需要注意的事项：
 
-- 工具提示依赖第三方库 [Floating UI](https://floating-ui.com/) 进行定位。请使用包含 Floating UI 的 `bootstrap.bundle.min.js`，或通过[导入映射]([[docsref:/getting-started/javascript#using-bootstrap-as-a-module]])单独引入 Floating UI。
-- 使用 `data-bs-toggle="tooltip"` 时，工具提示会自动初始化。
-- 标题为零长度的工具提示永远不会显示。
+- 文字提示依赖第三方库 [Floating UI](https://floating-ui.com/) 进行定位。请使用包含 Floating UI 的 `bootstrap.bundle.min.js`，或通过[导入映射]([[docsref:/getting-started/javascript#using-bootstrap-as-a-module]])单独引入 Floating UI。
+- 使用 `data-bs-toggle="tooltip"` 时，文字提示会自动初始化。
+- 标题为零长度的文字提示永远不会显示。
 - 指定 `container: 'body'` 以避免在更复杂的组件（如输入组、按钮组等）中出现渲染问题。
-- 在隐藏元素上触发工具提示不会生效。
-- 对于 `.disabled` 或 `disabled` 元素，必须在包裹元素上触发工具提示。
-- 当从跨多行的超链接触发时，工具提示会居中。可在 `<a>` 上使用 `white-space: nowrap;` 避免此行为。
-- 工具提示必须在对应元素从 DOM 中移除之前隐藏。
-- 工具提示可以由 shadow DOM 内的元素触发。
+- 在隐藏元素上触发文字提示不会生效。
+- 对于 `.disabled` 或 `disabled` 元素，必须在包裹元素上触发文字提示。
+- 当从跨多行的超链接触发时，文字提示会居中。可在 `<a>` 上使用 `white-space: nowrap;` 避免此行为。
+- 文字提示必须在对应元素从 DOM 中移除之前隐藏。
+- 文字提示可以由 shadow DOM 内的元素触发。
 
 都了解了吗？很好，让我们通过一些示例看看它们如何工作。
 
@@ -41,17 +41,17 @@ toc: true
 
 ## 示例
 
-### 链接上的工具提示
+### 链接上的文字提示
 
-将鼠标悬停在下面的链接上可看到工具提示：
+将鼠标悬停在下面的链接上可看到文字提示：
 
 <Example addStackblitzJs class="tooltip-demo" code={`<p class="fg-3">Placeholder text to demonstrate some <a href="#" data-bs-toggle="tooltip" data-bs-title="Default tooltip">inline links</a> with tooltips. This is now just filler, no killer. Content placed here just to mimic the presence of <a href="#" data-bs-toggle="tooltip" data-bs-title="Another tooltip">real text</a>. And all that just to give you an idea of how tooltips would look when used in real-world situations. So hopefully you’ve now seen how <a href="#" data-bs-toggle="tooltip" data-bs-title="Another one here too">these tooltips on links</a> can work in practice, once you use them on <a href="#" data-bs-toggle="tooltip" data-bs-title="The last tip!">your own</a> site or project.</p>`} />
 
 <Callout name="warning-data-bs-title-vs-title" type="warning" />
 
-### 自定义工具提示
+### 自定义文字提示
 
-你可以使用 [CSS 变量](#variables)自定义工具提示的外观。我们通过 `data-bs-custom-class="custom-tooltip"` 设置自定义类，以限定自定义外观的作用域，并用它覆盖局部 CSS 变量。
+你可以使用 [CSS 变量](#variables)自定义文字提示的外观。我们通过 `data-bs-custom-class="custom-tooltip"` 设置自定义类，以限定自定义外观的作用域，并用它覆盖局部 CSS 变量。
 
 <ScssDocs name="custom-tooltip" file="node_modules/@twbs/bui/src/scss/_component-examples.scss" />
 
@@ -64,31 +64,31 @@ toc: true
 
 ### 位置
 
-设置 `data-bs-placement` 以更改方向。将鼠标悬停在下面的按钮上，查看四个工具提示方向：top、right、bottom 和 left。在 RTL 中使用 Bootstrap 时方向会镜像。
+设置 `data-bs-placement` 以更改方向。将鼠标悬停在下面的按钮上，查看四个文字提示方向：top、right、bottom 和 left。在 RTL 中使用 Bootstrap 时方向会镜像。
 
 <Example addStackblitzJs class="tooltip-demo" code={`<button type="button" class="btn-solid theme-secondary"
           data-bs-toggle="tooltip"
           data-bs-placement="left"
-          data-bs-title="左侧工具提示">
-    左侧工具提示
+          data-bs-title="左侧文字提示">
+    左侧文字提示
   </button>
   <button type="button" class="btn-solid theme-secondary"
           data-bs-toggle="tooltip"
           data-bs-placement="top"
-          data-bs-title="顶部工具提示">
-    顶部工具提示
+          data-bs-title="顶部文字提示">
+    顶部文字提示
   </button>
   <button type="button" class="btn-solid theme-secondary"
           data-bs-toggle="tooltip"
           data-bs-placement="bottom"
-          data-bs-title="底部工具提示">
-    底部工具提示
+          data-bs-title="底部文字提示">
+    底部文字提示
   </button>
   <button type="button" class="btn-solid theme-secondary"
           data-bs-toggle="tooltip"
           data-bs-placement="right"
-          data-bs-title="右侧工具提示">
-    右侧工具提示
+          data-bs-title="右侧文字提示">
+    右侧文字提示
   </button>`} />
 
 ### 响应式位置
@@ -108,7 +108,7 @@ toc: true
     Left → lg:top
   </button>`} />
 
-调整浏览器大小，查看工具提示位置在不同断点处的变化。
+调整浏览器大小，查看文字提示位置在不同断点处的变化。
 
 ### 自定义 HTML
 
@@ -118,7 +118,7 @@ toc: true
           data-bs-toggle="tooltip"
           data-bs-html="true"
           data-bs-title="<em>Tooltip</em> <u>with</u> <b>HTML</b>">
-    HTML 工具提示
+    HTML 文字提示
   </button>`} />
 
 使用 SVG：
@@ -133,9 +133,9 @@ toc: true
     </svg>
   </a>`} />
 
-### 交互式工具提示
+### 交互式文字提示
 
-将指针移到提示上方，即可到达其中的交互内容（如链接）。当指针位于触发器或提示上方时，工具提示会保持打开。当指针离开两者，或你按下 <kbd>Escape</kbd> 键时，它会隐藏。这有助于满足 [WCAG 1.4.13 “悬停或聚焦时的内容”](https://www.w3.org/WAI/WCAG21/Understanding/content-on-hover-or-focus.html)成功标准。
+将指针移到提示上方，即可到达其中的交互内容（如链接）。当指针位于触发器或提示上方时，文字提示会保持打开。当指针离开两者，或你按下 <kbd>Escape</kbd> 键时，它会隐藏。这有助于满足 [WCAG 1.4.13 “悬停或聚焦时的内容”](https://www.w3.org/WAI/WCAG21/Understanding/content-on-hover-or-focus.html)成功标准。
 
 <Example class="tooltip-demo" addStackblitzJs code={`<button type="button" class="btn-solid theme-primary"
           data-bs-toggle="tooltip"
@@ -146,7 +146,7 @@ toc: true
 
 ### 禁用元素
 
-具有 `disabled` 属性的元素不可交互，这意味着用户无法聚焦、悬停或点击它们来触发工具提示（或弹出框）。作为一种变通方法，你应从包裹的 `<div>` 或 `<span>` 触发工具提示，最好使用 `tabindex="0"` 使其可通过键盘聚焦。
+具有 `disabled` 属性的元素不可交互，这意味着用户无法聚焦、悬停或点击它们来触发文字提示（或弹出框）。作为一种变通方法，你应从包裹的 `<div>` 或 `<span>` 触发文字提示，最好使用 `tabindex="0"` 使其可通过键盘聚焦。
 
 <Example class="tooltip-demo" addStackblitzJs code={`<span class="d-inline-block" tabindex="0"
           data-bs-toggle="tooltip"
@@ -164,7 +164,7 @@ toc: true
 
 ## 用法
 
-工具提示插件按需生成内容和标记，并默认将工具提示放在其触发元素之后。通过 JavaScript 触发工具提示：
+文字提示插件按需生成内容和标记，并默认将文字提示放在其触发元素之后。通过 JavaScript 触发文字提示：
 
 ```js
 const exampleEl = document.getElementById('example')
@@ -172,7 +172,7 @@ const tooltip = new bootstrap.Tooltip(exampleEl, options)
 ```
 
 <Callout type="warning">
-当父容器具有 `overflow: auto` 或 `overflow: scroll` 时，工具提示会自动尝试更改位置，但仍保持原位置的定位。将 [`boundary` 选项](https://floating-ui.com/docs/shift#boundary)（用于使用 `floatingConfig` 选项的 shift 中间件）设置为任何 HTMLElement 以覆盖默认值 `'clippingParents'`，例如 `document.body`：
+当父容器具有 `overflow: auto` 或 `overflow: scroll` 时，文字提示会自动尝试更改位置，但仍保持原位置的定位。将 [`boundary` 选项](https://floating-ui.com/docs/shift#boundary)（用于使用 `floatingConfig` 选项的 shift 中间件）设置为任何 HTMLElement 以覆盖默认值 `'clippingParents'`，例如 `document.body`：
 
 ```js
 const tooltip = new bootstrap.Tooltip('#example', {
@@ -182,9 +182,9 @@ const tooltip = new bootstrap.Tooltip('#example', {
 
 </Callout>
 
-### 委托工具提示
+### 委托文字提示
 
-要同时为许多触发器（包括稍后添加到 DOM 的元素）启用工具提示，请在父元素上初始化单个实例并传入 [`selector` 选项](#options)。任何匹配的后代都会获得工具提示，而无需重新初始化：
+要同时为许多触发器（包括稍后添加到 DOM 的元素）启用文字提示，请在父元素上初始化单个实例并传入 [`selector` 选项](#options)。任何匹配的后代都会获得文字提示，而无需重新初始化：
 
 ```js
 const tooltip = new bootstrap.Tooltip(document.body, {
@@ -197,22 +197,22 @@ const tooltip = new bootstrap.Tooltip(document.body, {
 <BsTable>
 | 属性 | 描述 |
 | --- | --- |
-| `data-bs-toggle="tooltip"` | 在触发元素上初始化工具提示。 |
-| `data-bs-title` | 显示在工具提示主体中的文本（或允许时的 HTML）。 |
-| `data-bs-placement` | 工具提示的放置位置（`top`、`right`、`bottom`、`left` 或响应式变体）。 |
-| `data-bs-custom-class` | 添加到工具提示用于主题化的额外类名。 |
+| `data-bs-toggle="tooltip"` | 在触发元素上初始化文字提示。 |
+| `data-bs-title` | 显示在文字提示主体中的文本（或允许时的 HTML）。 |
+| `data-bs-placement` | 文字提示的放置位置（`top`、`right`、`bottom`、`left` 或响应式变体）。 |
+| `data-bs-custom-class` | 添加到文字提示用于主题化的额外类名。 |
 | `data-bs-html` | 为 `true` 时，允许标题中使用 HTML（请谨慎使用；对用户内容优先使用纯文本）。 |
 </BsTable>
 
 ### 标记
 
-工具提示所需的标记仅是希望显示工具提示的 HTML 元素上的 `data` 属性和 `title`。工具提示生成的标记相当简单，尽管它确实需要一个位置（默认情况下，插件将其设置为 `top`）。
+文字提示所需的标记仅是希望显示文字提示的 HTML 元素上的 `data` 属性和 `title`。文字提示生成的标记相当简单，尽管它确实需要一个位置（默认情况下，插件将其设置为 `top`）。
 
 <Callout type="warning">
-**确保键盘和辅助技术用户可以访问工具提示**，只将它们添加到传统上可通过键盘聚焦且可交互的 HTML 元素（如链接或表单控件）上。虽然其他 HTML 元素可以通过添加 `tabindex="0"` 变为可聚焦，但这会在非交互元素上为键盘用户创建烦人且令人困惑的制表位，并且目前大多数辅助技术在此情况下不会播报工具提示。此外，不要仅依赖 `hover` 作为工具提示的触发器，因为这会导致键盘用户无法触发它们。
+**确保键盘和辅助技术用户可以访问文字提示**，只将它们添加到传统上可通过键盘聚焦且可交互的 HTML 元素（如链接或表单控件）上。虽然其他 HTML 元素可以通过添加 `tabindex="0"` 变为可聚焦，但这会在非交互元素上为键盘用户创建烦人且令人困惑的制表位，并且目前大多数辅助技术在此情况下不会播报文字提示。此外，不要仅依赖 `hover` 作为文字提示的触发器，因为这会导致键盘用户无法触发它们。
 </Callout>
 
-已显示的工具提示可以通过按 <kbd>Escape</kbd> 键关闭，有助于满足 [WCAG 1.4.13 “悬停或聚焦时的内容”](https://www.w3.org/WAI/WCAG21/Understanding/content-on-hover-or-focus.html)成功标准。当指针移到提示上方时，工具提示也会保持打开，因此用户可以到达其中的交互内容。与下拉菜单一样，对话框内显示的工具提示会自行关闭：第一次按 <kbd>Escape</kbd> 关闭工具提示，再按一次则关闭对话框。
+已显示的文字提示可以通过按 <kbd>Escape</kbd> 键关闭，有助于满足 [WCAG 1.4.13 “悬停或聚焦时的内容”](https://www.w3.org/WAI/WCAG21/Understanding/content-on-hover-or-focus.html)成功标准。当指针移到提示上方时，文字提示也会保持打开，因此用户可以到达其中的交互内容。与下拉菜单一样，对话框内显示的文字提示会自行关闭：第一次按 <kbd>Escape</kbd> 关闭文字提示，再按一次则关闭对话框。
 
 ```html
 <!-- HTML to write -->
@@ -243,28 +243,28 @@ const tooltip = new bootstrap.Tooltip(document.body, {
 | 名称 | 类型 | 默认值 | 描述 |
 | --- | --- | --- | --- |
 | `allowList` | object | [默认值]([[docsref:/getting-started/javascript#sanitizer]]) | 包含允许的标签和属性的对象。未明确允许的标签和属性将被[内容清理器]([[docsref:/getting-started/javascript#sanitizer]])移除。<Callout type="warning">**向此列表中添加内容时请务必谨慎。** 更多信息请参阅 [OWASP 的跨站脚本防护速查表](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)。</Callout> |
-| `animation` | boolean | `true` | 为工具提示应用 CSS 淡入过渡。设为 `false` 会为提示添加 `.tooltip-instant`，从而关闭淡入效果。 |
-| `boundary` | string, element | `'clippingParents'` | 工具提示的溢出约束边界（仅适用于 Floating UI 的 shift 中间件）。默认为 `'clippingParents'`，可接受 HTMLElement 引用（仅通过 JavaScript）。更多信息请参阅 Floating UI 的 [shift 文档](https://floating-ui.com/docs/shift#boundary)。 |
-| `container` | string, element, false | `false` | 将工具提示附加到特定元素。示例：`container: 'body'`。此选项特别有用，因为它允许你将工具提示定位在文档流中靠近触发元素的位置——这将防止在窗口调整大小时工具提示从触发元素处飘走。 |
-| `customClass` | string, function | `''` | 在工具提示显示时为其添加类。请注意，这些类将添加到模板中指定的任何类之上。要添加多个类，请用空格分隔：`'class-1 class-2'`。你也可以传入一个函数，该函数应返回包含额外类名的单个字符串。 |
-| `delay` | number, object | `0` | 延迟显示和隐藏工具提示（毫秒）——不适用于 manual 触发类型。如果提供数字，延迟将同时应用于隐藏和显示。对象结构为：`delay: { "show": 500, "hide": 100 }`。 |
+| `animation` | boolean | `true` | 为文字提示应用 CSS 淡入过渡。设为 `false` 会为提示添加 `.tooltip-instant`，从而关闭淡入效果。 |
+| `boundary` | string, element | `'clippingParents'` | 文字提示的溢出约束边界（仅适用于 Floating UI 的 shift 中间件）。默认为 `'clippingParents'`，可接受 HTMLElement 引用（仅通过 JavaScript）。更多信息请参阅 Floating UI 的 [shift 文档](https://floating-ui.com/docs/shift#boundary)。 |
+| `container` | string, element, false | `false` | 将文字提示附加到特定元素。示例：`container: 'body'`。此选项特别有用，因为它允许你将文字提示定位在文档流中靠近触发元素的位置——这将防止在窗口调整大小时文字提示从触发元素处飘走。 |
+| `customClass` | string, function | `''` | 在文字提示显示时为其添加类。请注意，这些类将添加到模板中指定的任何类之上。要添加多个类，请用空格分隔：`'class-1 class-2'`。你也可以传入一个函数，该函数应返回包含额外类名的单个字符串。 |
+| `delay` | number, object | `0` | 延迟显示和隐藏文字提示（毫秒）——不适用于 manual 触发类型。如果提供数字，延迟将同时应用于隐藏和显示。对象结构为：`delay: { "show": 500, "hide": 100 }`。 |
 | `fallbackPlacements` | array | `['top', 'right', 'bottom', 'left']` | 通过以数组形式（按优先级顺序）提供位置列表来定义后备位置。更多信息请参阅 Floating UI 的 [flip 文档](https://floating-ui.com/docs/flip#fallbackplacements)。 |
-| `html` | boolean | `false` | 允许工具提示中使用 HTML。如果为 true，工具提示 `title` 中的 HTML 标签将在工具提示中渲染。如果为 false，将使用 `innerText` 属性将内容插入 DOM。处理用户生成的输入时，优先使用文本以[防止 XSS 攻击](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)。 |
-| `offset` | array, string, function | `[0, 6]` | 工具提示相对于其目标的偏移量。你可以在 data 属性中传入以逗号分隔值的字符串，如：`data-bs-offset="10,20"`。当使用函数确定偏移量时，会以其第一个参数包含浮动位置、参考元素和浮动矩形的对象调用该函数。触发元素的 DOM 节点作为第二个参数传入。该函数必须返回包含两个数字的数组：[crossAxis](https://floating-ui.com/docs/offset#crossaxis)、[mainAxis](https://floating-ui.com/docs/offset#mainaxis)。更多信息请参阅 Floating UI 的 [offset 文档](https://floating-ui.com/docs/offset)。 |
-| `placement` | string, function | `'top'` | 如何定位工具提示：top、bottom、left、right。支持响应式前缀，如 `'top md:right lg:bottom'`，以在不同断点更改位置。当使用函数确定位置时，会以其第一个参数为工具提示 DOM 节点、第二个参数为触发元素 DOM 节点调用该函数。 |
+| `html` | boolean | `false` | 允许文字提示中使用 HTML。如果为 true，文字提示 `title` 中的 HTML 标签将在文字提示中渲染。如果为 false，将使用 `innerText` 属性将内容插入 DOM。处理用户生成的输入时，优先使用文本以[防止 XSS 攻击](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)。 |
+| `offset` | array, string, function | `[0, 6]` | 文字提示相对于其目标的偏移量。你可以在 data 属性中传入以逗号分隔值的字符串，如：`data-bs-offset="10,20"`。当使用函数确定偏移量时，会以其第一个参数包含浮动位置、参考元素和浮动矩形的对象调用该函数。触发元素的 DOM 节点作为第二个参数传入。该函数必须返回包含两个数字的数组：[crossAxis](https://floating-ui.com/docs/offset#crossaxis)、[mainAxis](https://floating-ui.com/docs/offset#mainaxis)。更多信息请参阅 Floating UI 的 [offset 文档](https://floating-ui.com/docs/offset)。 |
+| `placement` | string, function | `'top'` | 如何定位文字提示：top、bottom、left、right。支持响应式前缀，如 `'top md:right lg:bottom'`，以在不同断点更改位置。当使用函数确定位置时，会以其第一个参数为文字提示 DOM 节点、第二个参数为触发元素 DOM 节点调用该函数。 |
 | `floatingConfig` | null, object, function | `null` | 要更改 Bootstrap 的默认 Floating UI 配置，请参阅 [Floating UI 的配置](https://floating-ui.com/docs/computePosition)。当使用函数创建 Floating UI 配置时，会以其参数包含 Bootstrap 默认 Floating UI 配置的对象调用该函数。它可帮助你使用默认配置并与自己的配置合并。该函数必须为 Floating UI 返回一个配置对象。 |
 | `sanitize` | boolean | `true` | 启用[内容清理]([[docsref:/getting-started/javascript#sanitizer]])。如果为 true，`template`、`content` 和 `title` 选项将被清理。<Callout type="warning">**禁用内容清理时请务必谨慎。** 更多信息请参阅 [OWASP 的跨站脚本防护速查表](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)。仅因禁用内容清理而导致的漏洞不在 Bootstrap 安全模型的范围内。</Callout> |
 | `sanitizeFn` | null, function | `null` | 提供替代的[内容清理]([[docsref:/getting-started/javascript#sanitizer]])函数。如果你希望使用专用库执行清理，这会很有用。 |
-| `selector` | string, false | `false` | 如果提供了选择器，工具提示对象将委托给指定的目标。在实践中，这用于也将工具提示应用于动态添加的 DOM 元素（支持 `jQuery.on`）。请参阅[此 issue]([[config:repo]]/issues/4215)和[一个说明性示例](https://codepen.io/Johann-S/pen/djJYPb)。**注意**：`title` 属性不能用作选择器。 |
-| `template` | string | `'<div class="tooltip" role="tooltip"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div>'` | 创建工具提示时使用的基础 HTML。工具提示的 `title` 将被注入到 `.tooltip-inner`。`.tooltip-arrow` 将成为工具提示的箭头。最外层的包裹元素应具有 `.tooltip` 类和 `role="tooltip"`。 |
-| `title` | string, element, function | `''` | 工具提示标题。如果提供函数，则以其所附加的元素作为第一个参数调用它，并将其 `this` 引用设置为该同一元素。 |
-| `trigger` | string | `'hover focus'` | 工具提示的触发方式：click、hover、focus、manual。你可以传入多个触发器，用空格分隔。`'manual'` 表示工具提示将通过 `.tooltip('show')`、`.tooltip('hide')` 和 `.tooltip('toggle')` 方法以编程方式触发；此值不能与任何其他触发器组合。单独使用 `'hover'` 会导致工具提示无法通过键盘触发，因此仅当存在为键盘用户传达相同信息的替代方法时才应使用。 |
+| `selector` | string, false | `false` | 如果提供了选择器，文字提示对象将委托给指定的目标。在实践中，这用于也将文字提示应用于动态添加的 DOM 元素（支持 `jQuery.on`）。请参阅[此 issue]([[config:repo]]/issues/4215)和[一个说明性示例](https://codepen.io/Johann-S/pen/djJYPb)。**注意**：`title` 属性不能用作选择器。 |
+| `template` | string | `'<div class="tooltip" role="tooltip"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div>'` | 创建文字提示时使用的基础 HTML。文字提示的 `title` 将被注入到 `.tooltip-inner`。`.tooltip-arrow` 将成为文字提示的箭头。最外层的包裹元素应具有 `.tooltip` 类和 `role="tooltip"`。 |
+| `title` | string, element, function | `''` | 文字提示标题。如果提供函数，则以其所附加的元素作为第一个参数调用它，并将其 `this` 引用设置为该同一元素。 |
+| `trigger` | string | `'hover focus'` | 文字提示的触发方式：click、hover、focus、manual。你可以传入多个触发器，用空格分隔。`'manual'` 表示文字提示将通过 `.tooltip('show')`、`.tooltip('hide')` 和 `.tooltip('toggle')` 方法以编程方式触发；此值不能与任何其他触发器组合。单独使用 `'hover'` 会导致文字提示无法通过键盘触发，因此仅当存在为键盘用户传达相同信息的替代方法时才应使用。 |
 </BsTable>
 
 <Callout>
-#### 各个工具提示的 data 属性
+#### 各个文字提示的 data 属性
 
-各个工具提示的选项也可以通过使用 data 属性来指定，如上所述。
+各个文字提示的选项也可以通过使用 data 属性来指定，如上所述。
 </Callout>
 
 #### 将函数与 `floatingConfig` 一起使用
@@ -286,17 +286,17 @@ const tooltip = new bootstrap.Tooltip(element, {
 <BsTable>
 | 方法 | 描述 |
 | --- | --- |
-| `disable` | 移除显示元素工具提示的能力。只有在重新启用后，工具提示才能被显示。 |
-| `dispose` | 隐藏并销毁元素的工具提示（移除 DOM 元素上存储的数据）。使用委托创建的工具提示（通过 [`selector` 选项](#options)创建）无法在后代触发元素上单独销毁。 |
-| `enable` | 使元素的工具提示具备显示能力。**工具提示默认已启用。** |
-| `getInstance` | *静态* 方法，允许你获取与 DOM 元素关联的工具提示实例。 |
-| `getOrCreateInstance` | *静态* 方法，允许你获取与 DOM 元素关联的工具提示实例，如果尚未初始化则创建一个新实例。 |
-| `hide` | 隐藏元素的工具提示。**返回一个 promise，在工具提示隐藏后解析**（即在 `hidden.bs.tooltip` 事件触发后）。这被视为对工具提示的“手动”触发。 |
-| `setContent` | 提供一种在初始化后更改工具提示内容的方式。 |
-| `show` | 显示元素的工具提示。**返回一个 promise，在工具提示显示后解析**（即在 `shown.bs.tooltip` 事件触发后）。这被视为对工具提示的“手动”触发。标题为零长度的工具提示永远不会显示。 |
-| `toggle` | 切换元素的工具提示。**返回一个 promise，在工具提示显示或隐藏后解析**（即在 `shown.bs.tooltip` 或 `hidden.bs.tooltip` 事件触发后）。这被视为对工具提示的“手动”触发。 |
-| `toggleEnabled` | 切换元素的工具提示显示或隐藏的能力。 |
-| `update` | 更新元素工具提示的位置。 |
+| `disable` | 移除显示元素文字提示的能力。只有在重新启用后，文字提示才能被显示。 |
+| `dispose` | 隐藏并销毁元素的文字提示（移除 DOM 元素上存储的数据）。使用委托创建的文字提示（通过 [`selector` 选项](#options)创建）无法在后代触发元素上单独销毁。 |
+| `enable` | 使元素的文字提示具备显示能力。**文字提示默认已启用。** |
+| `getInstance` | *静态* 方法，允许你获取与 DOM 元素关联的文字提示实例。 |
+| `getOrCreateInstance` | *静态* 方法，允许你获取与 DOM 元素关联的文字提示实例，如果尚未初始化则创建一个新实例。 |
+| `hide` | 隐藏元素的文字提示。**返回一个 promise，在文字提示隐藏后解析**（即在 `hidden.bs.tooltip` 事件触发后）。这被视为对文字提示的“手动”触发。 |
+| `setContent` | 提供一种在初始化后更改文字提示内容的方式。 |
+| `show` | 显示元素的文字提示。**返回一个 promise，在文字提示显示后解析**（即在 `shown.bs.tooltip` 事件触发后）。这被视为对文字提示的“手动”触发。标题为零长度的文字提示永远不会显示。 |
+| `toggle` | 切换元素的文字提示。**返回一个 promise，在文字提示显示或隐藏后解析**（即在 `shown.bs.tooltip` 或 `hidden.bs.tooltip` 事件触发后）。这被视为对文字提示的“手动”触发。 |
+| `toggleEnabled` | 切换元素的文字提示显示或隐藏的能力。 |
+| `update` | 更新元素文字提示的位置。 |
 </BsTable>
 
 ```js
@@ -307,7 +307,7 @@ tooltip.setContent({ '.tooltip-inner': 'another title' })
 ```
 
 <Callout>
-`setContent` 方法接受一个 `object` 参数，其中每个属性键都是工具提示模板中的有效 `string` 选择器，每个相关属性值可以是 `string` | `element` | `function` | `null`
+`setContent` 方法接受一个 `object` 参数，其中每个属性键都是文字提示模板中的有效 `string` 选择器，每个相关属性值可以是 `string` | `element` | `function` | `null`
 </Callout>
 
 ### 事件
@@ -316,10 +316,10 @@ tooltip.setContent({ '.tooltip-inner': 'another title' })
 | 事件 | 描述 |
 | --- | --- |
 | `hide.bs.tooltip` | 在调用 `hide` 实例方法时立即触发此事件。 |
-| `hidden.bs.tooltip` | 当工具提示完成对用户的隐藏后触发此事件（将等待 CSS 过渡完成）。 |
-| `inserted.bs.tooltip` | 当工具提示模板已添加到 DOM 后，在 `show.bs.tooltip` 事件之后触发此事件。 |
+| `hidden.bs.tooltip` | 当文字提示完成对用户的隐藏后触发此事件（将等待 CSS 过渡完成）。 |
+| `inserted.bs.tooltip` | 当文字提示模板已添加到 DOM 后，在 `show.bs.tooltip` 事件之后触发此事件。 |
 | `show.bs.tooltip` | 在调用 `show` 实例方法时立即触发此事件。 |
-| `shown.bs.tooltip` | 当工具提示已对用户可见时触发此事件（将等待 CSS 过渡完成）。 |
+| `shown.bs.tooltip` | 当文字提示已对用户可见时触发此事件（将等待 CSS 过渡完成）。 |
 </BsTable>
 
 ```js

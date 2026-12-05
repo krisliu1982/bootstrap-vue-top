@@ -1,10 +1,10 @@
-title:                  "Bootstrap"
-baseURL:                "https://getbootstrap.com"
+title:                  "Bootstrap 中文文档"
+baseURL:                "https://bs60.bootstrap-vue.top"
 
 docsDir:                "site"
 
-subtitle:               "The most popular HTML, CSS, and JS library in the world."
-description:            "Powerful, extensible, and feature-packed frontend toolkit. Build and customize with Sass, utilize prebuilt grid system and components, and bring projects to life with powerful JavaScript plugins."
+subtitle:               "世界上流行的 HTML、CSS 和 JS 库。"
+description:            "强大、可扩展且功能丰富的前端工具包。使用 Sass 构建和定制，利用预置的网格系统和组件，并通过强大的 JavaScript 插件让项目焕发生机。"
 authors:                "Mark Otto, Jacob Thornton, and Bootstrap contributors"
 
 current_version:        "6.0.0-alpha.2"

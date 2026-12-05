@@ -11,7 +11,7 @@ const sidebarData =[
         { "title": "Approach", "slug": "approach", "zh-CN": "实现思路" },
         { "title": "CSS variables", "slug": "css-variables", "zh-CN": "CSS 变量" },
         { "title": "JavaScript", "slug": "javascript", "zh-CN": "JavaScript" },
-        { "title": "Browsers & devices", "slug": "browsers-devices", "zh-CN": "浏览器与设备" },
+        { "title": "Browsers & devices", "slug": "browsers-devices", "zh-CN": "浏览器" },
         { "title": "Accessibility", "slug": "accessibility", "zh-CN": "无障碍" }
       ]
     },
@@ -134,9 +134,9 @@ const sidebarData =[
         { "title": "Spinner", "slug": "spinner", "zh-CN": "加载指示器" },
         { "title": "Stepper", "slug": "stepper", "zh-CN": "步进器", "meta": [{ "added": "6.0.0" }] },
         { "title": "Tab", "slug": "tab", "zh-CN": "标签页" },
-        { "title": "Toasts", "slug": "toasts", "zh-CN": "轻提示" },
+        { "title": "Toasts", "slug": "toasts", "zh-CN": "消息提示" },
         { "title": "Toggler", "slug": "toggler", "zh-CN": "切换器", "meta": [{ "added": "6.0.0" }] },
-        { "title": "Tooltip", "slug": "tooltip", "zh-CN": "工具提示" }
+        { "title": "Tooltip", "slug": "tooltip", "zh-CN": "文字提示" }
       ]
     },
     {
@@ -227,6 +227,7 @@ const sidebarData =[
             { "title": "Font family", "slug": "font-family", "zh-CN": "字体族" },
             { "title": "Font size", "slug": "font-size", "zh-CN": "字体大小" },
             { "title": "Font style", "slug": "font-style", "zh-CN": "字体样式" },
+            { "title": "Font variant numeric", "slug": "font-variant-numeric", "zh-CN": "数字字体" },
             { "title": "Font weight", "slug": "font-weight", "zh-CN": "字体粗细" },
             { "title": "Line height", "slug": "line-height", "zh-CN": "行高" },
             { "title": "Link", "slug": "link", "zh-CN": "链接" },
