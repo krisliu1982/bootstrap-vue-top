@@ -7,15 +7,23 @@
         <p>为用户提供稳健、无障碍化、高效、灵活的 UI 解决方案。</p>
       </div>
       <p>
-        <a href="https://v12.bootstrap-vue.top" class="btn btn-primary btn-lg" rel="noopener noreferrer">阅读文档<span
-            class="badge text-bg-secondary ms-2" aria-label="当前版本 v1.2" rel="noopener noreferrer"
-            target="_blank">v1.2</span></a>
+        <a href="https://v12.bootstrap-vue.top" class="btn btn-primary btn-lg" rel="noopener noreferrer" target="_blank">阅读文档<span
+            class="badge text-bg-secondary ms-2" aria-label="当前版本 v1.2">v1.2</span></a>
       </p>
     </header>
 
     <nav aria-label="Bootstrap 文档链接">
       <h2 class="h5">以下是 Bootstrap 文档</h2>
       <ul class="ps-3">
+        <li class="py-1">
+          <a href="https://bs60.bootstrap-vue.top" target="_blank" rel="noopener noreferrer">Bootstrap v6.0 中文文档<span
+            class="badge text-bg-info ms-2">new</span></a>
+        </li>
+        <li class="py-1">
+          <a href="https://getbootstrap.com/docs/6.0" target="_blank" rel="noopener noreferrer">Bootstrap v6.0
+            官方文档（英文）<span
+            class="badge text-bg-info ms-2">new</span></a>
+        </li>
         <li class="py-1">
           <a href="https://bs53.bootstrap-vue.top" target="_blank" rel="noopener noreferrer">Bootstrap v5.3 中文文档</a>
         </li>
