@@ -7,10 +7,11 @@ import CodeCopy from '@components/shortcodes/CodeCopy.astro'
 ---
 
 <div class="bd-masthead mb-3">
-  <div class="2xl:container bd-gutter">
-    <div class="lg:col-10 mx-auto d-flex flex-column gap-5 align-items-center text-center">
+  <div class="2xl:container">
+    <div class="lg:col-9 mx-auto">
+      <p class="text-center">
       <a
-        class="badge badge-subtle badge-lg fs-md fw-normal theme-warning border border-bg border-opacity-50 rounded-pill gap-1"
+        class="fs-md fw-normal theme-warning"
         href="https://www.herodevs.com/support/nes-bootstrap?utm_source=Bootstrap_site&utm_medium=Banner&utm_campaign=v3and4_eol"
         rel="noopener"
         target="_blank"
@@ -19,16 +20,14 @@ import CodeCopy from '@components/shortcodes/CodeCopy.astro'
         <svg class="bi" style="width: 20px; height: 20px;" aria-hidden="true"><use href="#arrow-right-short"></use></svg
         >
       </a>
-      <div class="d-flex flex-column gap-3">
-        <h1 class="fw-semibold lh-1 text-balance">Bootstrap 是面向所有人的开源设计系统</h1>
-        <p class="md:fs-lg fg-2 mb-0 text-balance">
+      </p>
+        <h1>Bootstrap 是面向所有人的开源设计系统</h1>
+        <p class="fs-lg fw-light fg-2">
           Bootstrap 6 为当今的 Web 而重新构建，是一个与框架无关的设计工具包，任何人 —— 无论是人类还是 AI，无论是新手
           还是专业人士 —— 都可以用它来构建任何东西。全新的标准、全新的组件、焕然一新的视觉设计、CSS 优先的主题化，
           以及更强大的 JavaScript 插件。
-          <br /><a href="https://blog.getbootstrap.com/" class="underline-opacity-30">在博客上了解更多。</a>
         </p>
-      </div>
-      <div class="d-flex flex-column md:flex-row md:align-items-stretch md:my-2 gap-4">
+      <div class="d-flex flex-column md:flex-row md:align-items-stretch gap-4 mb-5">
         <CodeCopy code={`npm i bootstrap@${getConfig().current_version}`} lang="text" />
         <ForAgents />
         <div class="d-flex flex-stretch shadow shadow-accent rounded-7">
@@ -41,6 +40,7 @@ import CodeCopy from '@components/shortcodes/CodeCopy.astro'
           </a>
         </div>
       </div>
+      <p><a href="https://blog.getbootstrap.com/" class="underline-opacity-30">在博客上了解更多。</a></p>
       <div class="d-flex flex-column md:flex-row gap-2 fg-2">
         <span>当前版本 v{getConfig().current_version}</span>
         <span class="d-none md:d-inline">&middot;</span>
