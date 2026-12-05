@@ -1,32 +1,32 @@
 ---
 name: bootstrap-v5-v6-migration
-description: Migrate projects from Bootstrap 5 to Bootstrap 6. Use when upgrading from Bootstrap 5, migrating v5 to v6, or updating v5 class names, components, Sass, or JavaScript to the latest version. For Bootstrap 4 projects, start with the v4-to-v6 migration skill instead.
+description: 将项目从 Bootstrap 5 迁移到 Bootstrap 6。适用于从 Bootstrap 5 升级、迁移 v5 到 v6，或将 v5 类名、组件、Sass 或 JavaScript 更新到最新版本时。对于 Bootstrap 4 项目，请先从 v4-to-v6 迁移技能开始。
 guide: /guides/migration
 ---
 
-# Bootstrap v5 to v6 Migration
+# Bootstrap v5 到 v6 迁移
 
-## Workflow
+## 工作流
 
-Work through each step in order. After each step, search the codebase for remaining v5 patterns before moving on.
+按顺序完成每个步骤。每完成一步后，在代码库中搜索剩余的 v5 模式，然后再继续。
 
-- [ ] Step 1: Update dependencies and build setup
-- [ ] Step 2: Rename CSS classes and data attributes
-- [ ] Step 3: Restructure component HTML
-- [ ] Step 4: Update JavaScript
-- [ ] Step 5: Update Sass
-- [ ] Step 6: Verify
+- [ ] 步骤 1：更新依赖和构建设置
+- [ ] 步骤 2：重命名 CSS 类和数据属性
+- [ ] 步骤 3：重构组件 HTML
+- [ ] 步骤 4：更新 JavaScript
+- [ ] 步骤 5：更新 Sass
+- [ ] 步骤 6：验证
 
 ---
 
-## Step 1: Dependencies & Build
+## 步骤 1：依赖与构建
 
-1. Update `package.json`: `"bootstrap": "6.0.0-alpha.2"`
-2. Replace `@popperjs/core` with `@floating-ui/dom`
-3. If using Datepicker, add peer dep `vanilla-calendar-pro`
-4. Sass: replace all `@import` with `@use` (Node Sass is no longer supported)
+1. 更新 `package.json`：`"bootstrap": "6.0.0-alpha.2"`
+2. 用 `@floating-ui/dom` 替换 `@popperjs/core`
+3. 如果使用 Datepicker，添加 peer 依赖 `vanilla-calendar-pro`
+4. Sass：将所有 `@import` 替换为 `@use`（不再支持 Node Sass）
 
-`bootstrap.bundle.js` includes Floating UI and Vanilla Calendar Pro. Standalone `bootstrap.js` leaves both peer dependencies external. Direct browser loading of the standalone build needs an import map.
+`bootstrap.bundle.js` 包含 Floating UI 和 Vanilla Calendar Pro。独立的 `bootstrap.js` 将两个 peer 依赖保留为外部依赖。直接在浏览器中加载独立构建需要导入映射。
 
 ```scss
 // v5
@@ -35,7 +35,7 @@ Work through each step in order. After each step, search the codebase for remain
 // v6
 @use "bootstrap/scss/bootstrap";
 
-// v6 with overrides — customize CSS tokens through the token maps
+// v6 带覆盖 —— 通过令牌映射自定义 CSS 令牌
 @use "bootstrap/scss/bootstrap" with (
   $root-tokens: (
     --spacer: 1rem,
@@ -43,9 +43,9 @@ Work through each step in order. After each step, search the codebase for remain
 );
 ```
 
-Customize by overriding the CSS token maps — `$root-tokens` for global tokens and each component's `$*-tokens` map — rather than legacy Sass scalars. See [Customize › Sass](https://getbootstrap.com/docs/6.0/customize/sass/#compile-time-overrides). Token names are written **unprefixed** in Sass (e.g. `--spacer`, `--border-radius`); Bootstrap's dist/CDN CSS runs PostCSS to add the `--bs-` prefix (`--bs-spacer`), so when you compile the source yourself the properties stay unprefixed.
+通过覆盖 CSS 令牌映射来自定义 —— `$root-tokens` 用于全局令牌，每个组件的 `$*-tokens` 映射用于组件令牌 —— 而不是遗留的 Sass 标量。参见[自定义 › Sass](https://getbootstrap.com/docs/6.0/customize/sass/#compile-time-overrides)。在 Sass 中令牌名称书写时**不带前缀**（例如 `--spacer`、`--border-radius`）；Bootstrap 的 dist/CDN CSS 会运行 PostCSS 添加 `--bs-` 前缀（`--bs-spacer`），因此当你自行编译源码时，属性保持无前缀。
 
-`@use` doesn't put Bootstrap's members in the global scope like `@import` did. Bare v5 references to Bootstrap's variables, functions, or mixins fail with "Undefined variable", "Undefined function", or "Undefined mixin". Prefix them with the `bootstrap` namespace, or load Bootstrap with `as *` to keep the v5 names.
+`@use` 不会像 `@import` 那样把 Bootstrap 的成员放入全局作用域。对 Bootstrap 变量、函数或 mixin 的裸 v5 引用会以 "Undefined variable"、"Undefined function" 或 "Undefined mixin" 失败。用 `bootstrap` 命名空间给它们加前缀，或用 `as *` 加载 Bootstrap 以保留 v5 名称。
 
 ```scss
 // v5
@@ -53,36 +53,36 @@ Customize by overriding the CSS token maps — `$root-tokens` for global tokens 
 .custom { padding: $spacer * .5; }
 @include media-breakpoint-down(sm) { .custom { display: none; } }
 
-// v6 — namespaced
+// v6 —— 带命名空间
 @use "bootstrap/scss/bootstrap";
 .custom { padding: bootstrap.$spacer * .5; }
 @include bootstrap.media-breakpoint-down(sm) { .custom { display: none; } }
 
-// v6 — v5 names kept with `as *`
+// v6 —— 用 `as *` 保留 v5 名称
 @use "bootstrap/scss/bootstrap" as *;
 .custom { padding: $spacer * .5; }
 @include media-breakpoint-down(sm) { .custom { display: none; } }
 ```
 
-Each file that uses Bootstrap's members needs its own `@use`. See [Customize › Sass](https://getbootstrap.com/docs/6.0/customize/sass/#variables-functions-and-mixins).
+每个使用 Bootstrap 成员的文件都需要自己的 `@use`。参见[自定义 › Sass](https://getbootstrap.com/docs/6.0/customize/sass/#variables-functions-and-mixins)。
 
 ---
 
-## Step 2: CSS Class & Attribute Renames
+## 步骤 2：CSS 类和属性重命名
 
-### Responsive & state prefix syntax
+### 响应式和状态前缀语法
 
-v6 moves breakpoints and pseudo-states from infix/suffix to prefix with colon. Also renames `xxl` to `2xl`.
+v6 将断点和伪状态从中缀/后缀改为带冒号的前缀。还将 `xxl` 重命名为 `2xl`。
 
-**Pattern:** `.{class}-{bp}-{value}` becomes `.{bp}:{class}-{value}` and `.{class}-{bp}` becomes `.{bp}:{class}`
+**模式：** `.{class}-{bp}-{value}` 变为 `.{bp}:{class}-{value}`，`.{class}-{bp}` 变为 `.{bp}:{class}`
 
 | v5 | v6 |
 | --- | --- |
-| `.d-md-none`, `.p-lg-3` | `.md:d-none`, `.lg:p-3` |
+| `.d-md-none`、`.p-lg-3` | `.md:d-none`、`.lg:p-3` |
 | `.col-md-6` | `.md:col-6` |
 | `.row-cols-md-3` | `.md:row-cols-3` |
 | `.offset-md-2` | `.md:offset-2` |
-| `.g-md-3`, `.gx-md-3` | `.md:g-3`, `.md:gx-3` |
+| `.g-md-3`、`.gx-md-3` | `.md:g-3`、`.md:gx-3` |
 | `.g-col-md-4` | `.md:g-col-4` |
 | `.container-sm` | `.sm:container` |
 | `.navbar-expand-md` | `.md:navbar-expand` |
@@ -95,52 +95,52 @@ v6 moves breakpoints and pseudo-states from infix/suffix to prefix with colon. A
 | `.d-print-none` | `.print:d-none` |
 | `.opacity-50-hover` | `.hover:opacity-50` |
 
-The prefix does not identify the query type. Utilities, grid columns, containers, drawers, and responsive tables use viewport queries. Stacks, CSS Grid columns, navbar expansion, horizontal list groups, card groups, and stacked tables use container queries. Add the query container that each component’s documentation requires.
+前缀并不标识查询类型。工具类、栅格列、容器、抽屉和响应式表格使用视口查询。堆栈、CSS Grid 列、导航栏展开、水平列表组、卡片组和堆叠表格使用容器查询。添加每个组件文档所要求的查询容器。
 
-### Component renames
+### 组件重命名
 
-Three components have been fully renamed. Find-and-replace these prefixes across classes, data attributes, events, JS imports, and CSS variables.
+有三个组件被完全重命名。跨类、数据属性、事件、JS 导入和 CSS 变量查找替换这些前缀。
 
 #### Modal -> Dialog
 
-| Scope | v5 | v6 |
+| 范围 | v5 | v6 |
 | --- | --- | --- |
-| Classes | `.modal`, `.modal-header/body/footer/title` | `.dialog`, `.dialog-header/body/footer/title` |
-| Sizes | `.modal-sm/lg/xl/fullscreen` | `.dialog-sm/lg/xl/fullscreen` |
-| Data attrs | `data-bs-toggle="modal"`, `data-bs-dismiss="modal"` | `data-bs-toggle="dialog"`, `data-bs-dismiss="dialog"` |
-| JS export | `Modal` | `Dialog` |
-| Events | `*.bs.modal` | `*.bs.dialog` |
-| CSS vars | `--modal-*` | `--dialog-*` |
-| Body class | `.modal-open` on `<body>` | `.dialog-open` on `<html>` |
+| 类 | `.modal`、`.modal-header/body/footer/title` | `.dialog`、`.dialog-header/body/footer/title` |
+| 尺寸 | `.modal-sm/lg/xl/fullscreen` | `.dialog-sm/lg/xl/fullscreen` |
+| 数据属性 | `data-bs-toggle="modal"`、`data-bs-dismiss="modal"` | `data-bs-toggle="dialog"`、`data-bs-dismiss="dialog"` |
+| JS 导出 | `Modal` | `Dialog` |
+| 事件 | `*.bs.modal` | `*.bs.dialog` |
+| CSS 变量 | `--modal-*` | `--dialog-*` |
+| body 类 | `<body>` 上的 `.modal-open` | `<html>` 上的 `.dialog-open` |
 
-Remove `.modal-dialog` and `.modal-content` wrappers entirely — see Step 3.
+完全移除 `.modal-dialog` 和 `.modal-content` 包装器 —— 参见步骤 3。
 
 #### Offcanvas -> Drawer
 
-| Scope | v5 | v6 |
+| 范围 | v5 | v6 |
 | --- | --- | --- |
-| Classes | `.offcanvas`, `.offcanvas-start/end/top/bottom/header/body/title` | `.drawer`, `.drawer-start/end/top/bottom/header/body/title` |
-| Data attrs | `data-bs-toggle="offcanvas"`, `data-bs-dismiss="offcanvas"` | `data-bs-toggle="drawer"`, `data-bs-dismiss="drawer"` |
-| JS export | `Offcanvas` | `Drawer` |
-| Events | `*.bs.offcanvas` | `*.bs.drawer` |
-| CSS vars | `--offcanvas-*` | `--drawer-*` |
+| 类 | `.offcanvas`、`.offcanvas-start/end/top/bottom/header/body/title` | `.drawer`、`.drawer-start/end/top/bottom/header/body/title` |
+| 数据属性 | `data-bs-toggle="offcanvas"`、`data-bs-dismiss="offcanvas"` | `data-bs-toggle="drawer"`、`data-bs-dismiss="drawer"` |
+| JS 导出 | `Offcanvas` | `Drawer` |
+| 事件 | `*.bs.offcanvas` | `*.bs.drawer` |
+| CSS 变量 | `--offcanvas-*` | `--drawer-*` |
 | Sass | `$zindex-offcanvas` | `$zindex-drawer` |
 
 #### Dropdown -> Menu
 
-| Scope | v5 | v6 |
+| 范围 | v5 | v6 |
 | --- | --- | --- |
-| Classes | `.dropdown-menu`, `.dropdown-item`, `.dropdown-divider`, `.dropdown-header` | `.menu`, `.menu-item`, `.menu-divider`, `.menu-header` |
-| Data attrs | `data-bs-toggle="dropdown"` | `data-bs-toggle="menu"` |
-| JS export | `Dropdown` | `Menu` |
-| Events | `*.bs.dropdown` | `*.bs.menu` |
+| 类 | `.dropdown-menu`、`.dropdown-item`、`.dropdown-divider`、`.dropdown-header` | `.menu`、`.menu-item`、`.menu-divider`、`.menu-header` |
+| 数据属性 | `data-bs-toggle="dropdown"` | `data-bs-toggle="menu"` |
+| JS 导出 | `Dropdown` | `Menu` |
+| 事件 | `*.bs.dropdown` | `*.bs.menu` |
 | Sass | `$zindex-dropdown` | `$zindex-menu` |
 
-Also remove: `.dropdown-toggle` (no longer needed), `.dropdown` wrapper, `.dropdown-toggle-split`. See Step 3 for new markup.
+另外移除：`.dropdown-toggle`（不再需要）、`.dropdown` 包装器、`.dropdown-toggle-split`。新标记参见步骤 3。
 
-### Button & badge variants -> theme tokens
+### 按钮和徽章变体 -> 主题令牌
 
-Per-color classes are replaced by variant + `.theme-*` composition. Built-in theme keys are `primary`, `accent`, `success`, `danger`, `warning`, `info`, `inverse`, and `secondary`. Apply both classes to the same element.
+按颜色的类被变体 + `.theme-*` 组合取代。内置主题键是 `primary`、`accent`、`success`、`danger`、`warning`、`info`、`inverse` 和 `secondary`。将两个类应用于同一元素。
 
 | v5 | v6 |
 | --- | --- |
@@ -149,80 +149,80 @@ Per-color classes are replaced by variant + `.theme-*` composition. Built-in the
 | `.alert-primary` | `class="alert theme-primary"` |
 | `.badge.bg-primary` | `class="badge theme-primary"` |
 
-New button variants: `.btn-solid`, `.btn-outline`, `.btn-subtle`, `.btn-text`, `.btn-styled`, `.btn-link`.
+新的按钮变体：`.btn-solid`、`.btn-outline`、`.btn-subtle`、`.btn-text`、`.btn-styled`、`.btn-link`。
 
-Use `.theme-reset` on a nested subtree to drop inherited `--theme-*` tokens and return to component defaults.
+在嵌套的子树中使用 `.theme-reset`，可丢弃继承的 `--theme-*` 令牌并恢复为组件默认值。
 
-There are no `.theme-light` or `.theme-dark` classes. Review v5 light and dark variants manually. Use neutral surface utilities, color modes, or `.theme-inverse` as appropriate.
+没有 `.theme-light` 或 `.theme-dark` 类。请手动审查 v5 的浅色和深色变体。视情况使用中性表面工具类、颜色模式或 `.theme-inverse`。
 
-### Placeholder animations
+### 占位符动画
 
-Use `.placeholder-wave` for the standard loading animation. Replace `.placeholder-glow` with `.placeholder-pulse` when you want the old opacity animation. `.placeholder-glow` remains as a compatibility alias.
+使用 `.placeholder-wave` 作为标准加载动画。当你想要旧的透明度动画时，用 `.placeholder-pulse` 替换 `.placeholder-glow`。`.placeholder-glow` 保留为兼容性别名。
 
-### Utility class renames
+### 工具类重命名
 
 | v5 | v6 |
 | --- | --- |
-| `.text-primary`, `.text-danger`, etc. | `.fg-primary`, `.fg-danger`, etc. |
+| `.text-primary`、`.text-danger` 等 | `.fg-primary`、`.fg-danger` 等 |
 | `.text-muted` | `.fg-secondary` |
 | `.mh-*` | `.max-h-*` |
 | `.mw-*` | `.max-w-*` |
-| `.form-select` | `.form-control` (on `<select>`) |
+| `.form-select` | `.form-control`（用于 `<select>`） |
 | `.clearfix` | `.d-flow-root` |
-| `.has-validation` | Remove (no longer needed) |
+| `.has-validation` | 移除（不再需要） |
 | `.lh-base` | `.lh-md` |
 | `.text-bg-primary` | `class="bg-primary fg-contrast-primary"` |
-| `.link-offset-*`, `.link-underline-*` | `.underline-offset-*`, `.underline-*` |
+| `.link-offset-*`、`.link-underline-*` | `.underline-offset-*`、`.underline-*` |
 
-Remove `.display-1` through `.display-6` and `.lead`. Compose their styles with `.fs-*` and `.fw-*` utilities. Review `.bg-light`, `.bg-dark`, and `.bg-body-*`; use the v6 neutral surfaces and color modes described in the migration guide.
+移除 `.display-1` 到 `.display-6` 以及 `.lead`。用 `.fs-*` 和 `.fw-*` 工具类组合它们的样式。审查 `.bg-light`、`.bg-dark` 和 `.bg-body-*`；使用迁移指南中描述的 v6 中性表面和颜色模式。
 
-### Font size classes
+### 字号类
 
-v6 replaces the numeric scale with t-shirt sizes (ascending). The full v6 scale is `xs sm md lg xl 2xl 3xl 4xl 5xl 6xl`. The rem values below are the **v5** sizes, shown only to help you match each class.
+v6 用尺码名称（升序）取代数字刻度。完整的 v6 刻度是 `xs sm md lg xl 2xl 3xl 4xl 5xl 6xl`。下面的 rem 值是 **v5** 尺寸，仅为帮助你匹配各类。
 
-| v5 (size) | v6 |
+| v5（尺寸） | v6 |
 | --- | --- |
-| `.fs-1` (2.5rem) | `.fs-4xl` |
-| `.fs-2` (2rem) | `.fs-3xl` |
-| `.fs-3` (1.75rem) | `.fs-2xl` |
-| `.fs-4` (1.5rem) | `.fs-xl` |
-| `.fs-5` (1.25rem) | `.fs-lg` |
-| `.fs-6` (1rem) | `.fs-md` |
+| `.fs-1`（2.5rem） | `.fs-4xl` |
+| `.fs-2`（2rem） | `.fs-3xl` |
+| `.fs-3`（1.75rem） | `.fs-2xl` |
+| `.fs-4`（1.5rem） | `.fs-xl` |
+| `.fs-5`（1.25rem） | `.fs-lg` |
+| `.fs-6`（1rem） | `.fs-md` |
 
-Note: in v6, `lg` and larger are **fluid `clamp()` values** that scale with the viewport between a min and a max (e.g. `4xl` is `clamp(2.25rem, 1.75rem + 2.5vw, 3rem)`); `xs`/`sm`/`md` stay fixed. So sizes won't match v5 exactly — the mapping preserves the relative scale, not the precise rem.
+注意：在 v6 中，`lg` 及更大是**流式 `clamp()` 值**，在最小值和最大值之间随视口缩放（例如 `4xl` 是 `clamp(2.25rem, 1.75rem + 2.5vw, 3rem)`）；`xs`/`sm`/`md` 保持固定。因此尺寸不会与 v5 完全一致 —— 映射保留的是相对刻度，而非精确的 rem。
 
-### Spacer scale
+### Spacer 尺度
 
-Keys 2-5 have changed values. To preserve v5 spacing: `.p-2` (0.5rem) -> `.p-3`, `.p-3` (1rem) -> `.p-5`, `.p-4` (1.5rem) -> `.p-7`, `.p-5` (3rem) -> `.p-12`.
+键 2-5 的值已改变。要保留 v5 间距：`.p-2`（0.5rem）-> `.p-3`、`.p-3`（1rem）-> `.p-5`、`.p-4`（1.5rem）-> `.p-7`、`.p-5`（3rem）-> `.p-12`。
 
-| Key | v5 | v6 |
+| 键 | v5 | v6 |
 | --- | --- | --- |
 | 2 | `0.5rem` | `0.375rem` |
 | 3 | `1rem` | `0.5rem` |
 | 4 | `1.5rem` | `0.75rem` |
 | 5 | `3rem` | `1rem` |
-| 6-12 | — | `1.25rem` through `3rem`, in `0.25rem` steps |
+| 6-12 | — | 从 `1.25rem` 到 `3rem`，以 `0.25rem` 为步长 |
 
-Negative margins are limited to `.ms--1`, `.ms--2`, `.me--1`, `.me--2` (`-0.25rem`, `-0.5rem`). v5's `.m*-n*` classes (e.g. `.mt-n1`, `.ms-n3`) are gone: use one of these or a custom style.
+负外边距仅限于 `.ms--1`、`.ms--2`、`.me--1`、`.me--2`（`-0.25rem`、`-0.5rem`）。v5 的 `.m*-n*` 类（例如 `.mt-n1`、`.ms-n3`）已不存在：使用其中之一或自定义样式。
 
-### Form validation
+### 表单校验
 
 | v5 | v6 |
 | --- | --- |
-| `.needs-validation` on `<form>` | `data-bs-validate` on `<form>` |
-| `.was-validated` via JS | Remove — `:user-invalid` handles it |
+| `<form>` 上的 `.needs-validation` | `<form>` 上的 `data-bs-validate` |
+| 通过 JS 添加的 `.was-validated` | 移除 —— `:user-invalid` 会处理它 |
 | `<div class="valid-tooltip">` | `<div class="tooltip valid-tooltip">` |
 | `<div class="invalid-tooltip">` | `<div class="tooltip invalid-tooltip">` |
 
 ---
 
-## Step 3: Structural HTML Changes
+## 步骤 3：结构性 HTML 变更
 
-These components have fundamentally new markup, not just class renames.
+这些组件有了根本上的新标记，而不仅仅是类重命名。
 
-### Dialog (was Modal)
+### Dialog（原 Modal）
 
-Remove the `.modal-dialog` and `.modal-content` wrappers. Use a single `<dialog>` element. The backdrop is now native `::backdrop`.
+移除 `.modal-dialog` 和 `.modal-content` 包装器。使用单个 `<dialog>` 元素。背景现在使用原生的 `::backdrop`。
 
 ```html
 <!-- v5 -->
@@ -254,9 +254,9 @@ Remove the `.modal-dialog` and `.modal-content` wrappers. Use a single `<dialog>
 </dialog>
 ```
 
-### Drawer (was Offcanvas)
+### Drawer（原 Offcanvas）
 
-Use a native `<dialog>` element. A renamed `<div class="drawer">` does not work.
+使用原生 `<dialog>` 元素。仅重命名的 `<div class="drawer">` 不起作用。
 
 ```html
 <!-- v5 -->
@@ -266,11 +266,11 @@ Use a native `<dialog>` element. A renamed `<div class="drawer">` does not work.
 <dialog class="drawer drawer-start" id="menu">...</dialog>
 ```
 
-For responsive navbars, change `data-bs-toggle="collapse"` to `data-bs-toggle="drawer"`. Replace `.collapse.navbar-collapse` with a `<dialog class="drawer">` that contains `.drawer-header` and `.drawer-body`. Rename `.navbar-expand-md` to `.md:navbar-expand`, and remove `.navbar-light` or `.navbar-dark`.
+对于响应式导航栏，将 `data-bs-toggle="collapse"` 改为 `data-bs-toggle="drawer"`。用包含 `.drawer-header` 和 `.drawer-body` 的 `<dialog class="drawer">` 替换 `.collapse.navbar-collapse`。将 `.navbar-expand-md` 重命名为 `.md:navbar-expand`，并移除 `.navbar-light` 或 `.navbar-dark`。
 
 ### Accordion
 
-Replace Collapse JS with native `<details>`/`<summary>`. The `name` attribute creates exclusive groups (replaces `data-bs-parent`). Add `.accordion-icon` SVG inside `<summary>`. Remove `.accordion-button` and `.accordion-collapse`. New modifiers: `.accordion-sm` for compact padding and type, `.accordion-gap` to space items as separate rounded cards.
+用原生 `<details>`/`<summary>` 替换 Collapse JS。`name` 属性创建互斥组（取代 `data-bs-parent`）。在 `<summary>` 内添加 `.accordion-icon` SVG。移除 `.accordion-button` 和 `.accordion-collapse`。新修饰符：`.accordion-sm` 用于紧凑的内边距和字体，`.accordion-gap` 将条目间距化为独立的圆角卡片。
 
 ```html
 <!-- v5 -->
@@ -301,19 +301,19 @@ Replace Collapse JS with native `<details>`/`<summary>`. The `name` attribute cr
 
 ### Cards
 
-Review card markup and any custom card CSS. v6 changes card borders, layout, and several helper classes.
+审查卡片标记和任何自定义卡片 CSS。v6 更改了卡片边框、布局和若干辅助类。
 
-- `.card` owns the background, outer border, radius, shadow, and height. Headers and footers draw only their divider border.
-- `.card-body` is optional. It is now a flex column that removes direct-child block margins and uses `--card-body-gap` for spacing. Add `.flex-row` for a horizontal body.
-- Keep `.list-group-flush` on list groups inside cards. Do not add `.card-list`; that class is not available.
-- `.card-title` and `.card-text` no longer add styles. Keep them only as project hooks. `.card-subtitle` still reduces the gap above the subtitle.
-- `.card-link` is removed. Use normal links and flex or gap utilities when you need a link row.
-- Use `.card-row` for horizontal cards. Use `.card-subtle` or `.card-translucent` for the new visual variants.
-- Card groups now use a container query. Add `.contains-inline` to a parent or the cards remain stacked.
+- `.card` 拥有背景、外边框、圆角、阴影和高度。页眉和页脚只绘制它们的分隔边框。
+- `.card-body` 是可选的。它现在是一个 flex 列，移除直接子元素的块级外边距并使用 `--card-body-gap` 进行间距。为水平 body 添加 `.flex-row`。
+- 在卡片内的列表组上保留 `.list-group-flush`。不要添加 `.card-list`；该类不可用。
+- `.card-title` 和 `.card-text` 不再添加样式。仅将它们保留为项目钩子。`.card-subtitle` 仍会减小副标题上方的间距。
+- `.card-link` 已移除。当你需要一行链接时，使用普通链接和 flex 或 gap 工具类。
+- 使用 `.card-row` 表示水平卡片。使用 `.card-subtle` 或 `.card-translucent` 表示新的视觉变体。
+- 卡片组现在使用容器查询。在父元素上添加 `.contains-inline`，否则卡片会保持堆叠。
 
-### Menu (was Dropdown)
+### Menu（原 Dropdown）
 
-Remove `.dropdown` wrapper and `.dropdown-toggle`. Flatten `<ul><li><a>` to `<div><a>`. Toggle and `.menu` are siblings.
+移除 `.dropdown` 包装器和 `.dropdown-toggle`。将 `<ul><li><a>` 扁平化为 `<div><a>`。切换器和 `.menu` 是兄弟元素。
 
 ```html
 <!-- v5 -->
@@ -335,20 +335,20 @@ Remove `.dropdown` wrapper and `.dropdown-toggle`. Flatten `<ul><li><a>` to `<di
 </div>
 ```
 
-### Close button
+### 关闭按钮
 
-The markup does **not** change — `.btn-close` stays an empty element. Do **not** add a child SVG (that double-renders the icon). What changed is internal: v6 draws the icon with a CSS `mask` (`--btn-close-icon`) over `background-color: currentcolor`, so the button now inherits the current text `color` instead of a fixed image.
+标记**不**变 —— `.btn-close` 保持为空元素。**不要**添加子 SVG（那会双重渲染图标）。变化在内部：v6 用 CSS `mask`（`--btn-close-icon`）在 `background-color: currentcolor` 之上绘制图标，因此按钮现在继承当前文本 `color`，而非固定图像。
 
 ```html
-<!-- v5 and v6 — identical markup -->
+<!-- v5 和 v6 —— 标记相同 -->
 <button type="button" class="btn-close" aria-label="Close"></button>
 ```
 
-Because the icon is `currentcolor`, the v5 `.btn-close-white` variant is **removed** — to get a light close button, set the text color (e.g. place it in a dark `.theme-*` context or add a `.fg-*` / `color` utility) instead.
+因为图标是 `currentcolor`，v5 的 `.btn-close-white` 变体**已移除** —— 要获得浅色关闭按钮，请设置文本颜色（例如将其置于深色 `.theme-*` 上下文中，或添加 `.fg-*` / `color` 工具类）。
 
 ### Checkbox
 
-Apply `.check` directly on the `<input>`. No wrapper and no inline SVG — the mark is a CSS `mask` on `::before`. Radios (`.radio`) follow the same pattern. Switches keep a `.switch` wrapper around the input.
+直接在 `<input>` 上应用 `.check`。没有包装器，也没有内联 SVG —— 标记是 `::before` 上的 CSS `mask`。单选按钮（`.radio`）遵循相同模式。开关在输入周围保留 `.switch` 包装器。
 
 ```html
 <!-- v5 -->
@@ -364,16 +364,16 @@ Apply `.check` directly on the `<input>`. No wrapper and no inline SVG — the m
 </div>
 ```
 
-Radio and switch equivalents:
+单选和开关的等价写法：
 
 ```html
-<!-- v6 radio -->
+<!-- v6 单选 -->
 <div class="form-field">
   <input type="radio" id="radio1" class="radio">
   <label for="radio1">Pick me</label>
 </div>
 
-<!-- v6 switch -->
+<!-- v6 开关 -->
 <div class="form-field">
   <div class="switch">
     <input type="checkbox" id="switch1" role="switch" switch>
@@ -382,9 +382,9 @@ Radio and switch equivalents:
 </div>
 ```
 
-### Toggle buttons
+### 切换按钮
 
-Input is now nested inside the label. `.btn-check` goes on the label. No `id`/`for` needed.
+输入现在嵌套在标签内。`.btn-check` 放在标签上。无需 `id`/`for`。
 
 ```html
 <!-- v5 -->
@@ -400,7 +400,7 @@ Input is now nested inside the label. `.btn-check` goes on the label. No `id`/`f
 
 ### Range
 
-`.form-range` is now a wrapper and a JavaScript hook. Move the class from the input to a wrapper and add `.form-range-input` to the input.
+`.form-range` 现在是一个包装器和一个 JavaScript 钩子。将该类从输入移到包装器上，并给输入添加 `.form-range-input`。
 
 ```html
 <!-- v5 -->
@@ -414,7 +414,7 @@ Input is now nested inside the label. `.btn-check` goes on the label. No `id`/`f
 
 ### Breadcrumbs
 
-Add `.breadcrumb-link` on `<a>` elements. Add empty `.breadcrumb-divider` separators between items (replaces `::before` pseudo-elements). An empty divider renders a default chevron via a CSS mask. The default bottom margin is gone (v5 used `$spacer`).
+在 `<a>` 元素上添加 `.breadcrumb-link`。在条目之间添加空的 `.breadcrumb-divider` 分隔符（取代 `::before` 伪元素）。空分隔符通过 CSS mask 渲染一个默认的箭头符号。默认底部外边距已移除（v5 使用 `$spacer`）。
 
 ```html
 <!-- v5 -->
@@ -433,11 +433,11 @@ Add `.breadcrumb-link` on `<a>` elements. Add empty `.breadcrumb-divider` separa
 
 ---
 
-## Step 4: JavaScript
+## 步骤 4：JavaScript
 
-### ESM-only
+### 仅 ESM
 
-All dist files are now ES modules. No more UMD bundles or `window.bootstrap` global.
+所有 dist 文件现在都是 ES 模块。不再有 UMD bundle 或 `window.bootstrap` 全局。
 
 ```html
 <!-- v5 -->
@@ -447,25 +447,25 @@ All dist files are now ES modules. No more UMD bundles or `window.bootstrap` glo
 <script type="module" src="bootstrap.bundle.min.js"></script>
 ```
 
-Replace global namespace access with imports:
+用导入替换全局命名空间访问：
 
 ```js
-// v5 — global namespace
+// v5 —— 全局命名空间
 const tooltip = bootstrap.Tooltip.getOrCreateInstance(el)
 ```
 
 ```js
-// v6 — explicit import
+// v6 —— 显式导入
 import { Tooltip } from './bootstrap.bundle.min.js'
 
 const tooltip = Tooltip.getOrCreateInstance(el)
 ```
 
-Data API initialization still runs automatically after you add `type="module"`. Apply the component and data attribute renames in this skill. Bundler imports (`import { X } from 'bootstrap'`) work as before.
+在你添加 `type="module"` 之后，data API 初始化仍会自动运行。应用本技能中的组件和数据属性重命名。打包器导入（`import { X } from 'bootstrap'`）与之前一样工作。
 
-The bundled build includes Floating UI and Vanilla Calendar Pro. The standalone build requires installed peers or a browser import map.
+bundle 构建包含 Floating UI 和 Vanilla Calendar Pro。独立构建需要已安装的 peer 或浏览器导入映射。
 
-### Renamed JS exports
+### 重命名的 JS 导出
 
 | v5 | v6 |
 | --- | --- |
@@ -475,27 +475,27 @@ The bundled build includes Floating UI and Vanilla Calendar Pro. The standalone 
 
 ### Popper -> Floating UI
 
-Replace `@popperjs/core` with `@floating-ui/dom`. Rename the `popperConfig` option to `floatingConfig` on Tooltip, Popover, and Menu.
+用 `@floating-ui/dom` 替换 `@popperjs/core`。在 Tooltip、Popover 和 Menu 上将 `popperConfig` 选项重命名为 `floatingConfig`。
 
-### Lifecycle methods return a promise
+### 生命周期方法返回 promise
 
-`show()`, `hide()`, `toggle()`, and `close()` now return a promise that resolves when the transition ends. You can `await` them instead of listening for `shown.bs.*` / `hidden.bs.*`. The events still fire.
+`show()`、`hide()`、`toggle()` 和 `close()` 现在返回一个在过渡结束时解析的 promise。你可以 `await` 它们，而无需监听 `shown.bs.*` / `hidden.bs.*`。事件仍会触发。
 
-Hover and focus tooltips stay open while the pointer or focus is on the tip itself (WCAG 1.4.13). Press Escape or leave both the trigger and the tip to hide it.
+悬停和焦点工具提示在指针或焦点位于提示本身之上时保持打开（WCAG 1.4.13）。按 Escape 或离开触发器和提示以隐藏它。
 
-Popup datepickers close on outside interaction, on <kbd>Escape</kbd>, or when focus leaves the input and calendar.
+弹出式日期选择器在外部交互、按下 <kbd>Escape</kbd> 或焦点离开输入和日历时关闭。
 
-### TypeScript declarations
+### TypeScript 声明
 
-Bootstrap’s source is now TypeScript. The package includes type declarations, so remove `@types/bootstrap`. Deep `.js` imports resolve to compiled `js/dist` files.
+Bootstrap 的源码现在是 TypeScript。包包含类型声明，因此移除 `@types/bootstrap`。深层 `.js` 导入解析为编译后的 `js/dist` 文件。
 
-### Removed
+### 已移除
 
-- jQuery support
-- `bootstrap.esm.js` / `bootstrap.esm.min.js` — use `bootstrap.js`
+- jQuery 支持
+- `bootstrap.esm.js` / `bootstrap.esm.min.js` —— 使用 `bootstrap.js`
 - `js/index.umd.js`
 
-### Validation JS
+### 校验 JS
 
 ```js
 // v5
@@ -504,178 +504,178 @@ form.classList.add('was-validated')
 
 // v6
 document.querySelectorAll('form[data-bs-validate]')
-// Remove the was-validated line entirely
+// 完全移除 was-validated 那一行
 ```
 
 ---
 
-## Step 5: Sass
+## 步骤 5：Sass
 
-### Renamed files
+### 重命名的文件
 
 | v5 | v6 |
 | --- | --- |
 | `_variables.scss` | `_config.scss` |
-| `_variables-dark.scss` | Removed (merged into `_theme.scss`) |
-| `_maps.scss` | Removed |
+| `_variables-dark.scss` | 已移除（合并到 `_theme.scss`） |
+| `_maps.scss` | 已移除 |
 | `_placeholders.scss` | `_placeholder.scss` |
 | `_spinners.scss` | `_spinner.scss` |
-| `_form-check.scss` | `_check.scss`, `_radio.scss`, `_switch.scss` |
+| `_form-check.scss` | `_check.scss`、`_radio.scss`、`_switch.scss` |
 | `mixins/_forms.scss` | `mixins/_form-validation.scss` |
-| `forms/_form-variables.scss` | Removed |
-| `vendor/_rfs.scss` | Removed |
+| `forms/_form-variables.scss` | 已移除 |
+| `vendor/_rfs.scss` | 已移除 |
 
-### Renamed variables and functions
+### 重命名的变量和函数
 
 | v5 | v6 |
 | --- | --- |
 | `$grid-breakpoints` | `$breakpoints` |
-| `$border-radius`, `$border-radius-sm/lg/xl/xxl`, `$border-radius-pill` | Removed — see the radius scale below |
-| `$text-muted` | Use secondary color |
+| `$border-radius`、`$border-radius-sm/lg/xl/xxl`、`$border-radius-pill` | 已移除 —— 参见下面的圆角尺度 |
+| `$text-muted` | 使用 secondary 颜色 |
 | `$hr-bg-color` | `$hr-border-color` |
 | `$hr-height` | `$hr-border-width` |
 | `$zindex-dropdown` | `$zindex-menu` |
 | `$zindex-offcanvas` | `$zindex-drawer` |
 | `$form-validation-states` | `$validation-states` |
-| `$btn-close-white-filter` | Removed — icon uses `currentcolor` |
-| `$enable-negative-margins` | Removed — negative margins are always generated; customize `$negative-spacers` |
+| `$btn-close-white-filter` | 已移除 —— 图标使用 `currentcolor` |
+| `$enable-negative-margins` | 已移除 —— 负外边距总是生成；自定义 `$negative-spacers` |
 | `add()` / `subtract()` | `calc()` |
-| `breakpoint-infix()` | `breakpoint-prefix()` (returns `"md\:"` not `"-md"`) |
-| `$infix` (in loop mixins) | `$prefix` |
-| `$prefix` (CSS var prefix) | Removed — use PostCSS instead |
+| `breakpoint-infix()` | `breakpoint-prefix()`（返回 `"md\:"` 而不是 `"-md"`） |
+| 循环 mixin 中的 `$infix` | `$prefix` |
+| `$prefix`（CSS 变量前缀） | 已移除 —— 改用 PostCSS |
 
-### Border radius scale
+### 边框圆角尺度
 
-The `$border-radius-*` variables are gone. v6 uses a single base `$radius: .5rem` and a `$radii` map (keys `0`–`9`, e.g. `5: $radius`, `9: $radius * 2`), exposed as `--radius-0`–`--radius-9` tokens (plus `--radius-pill`). The `.rounded-*` utilities now span `0`–`9` and map to different values than v5, so shift class numbers up to keep the same roundness (e.g. `.rounded-1` → `.rounded-3`, `.rounded-3` → `.rounded-5`). Override the base or the map entries rather than the old per-size variables:
+`$border-radius-*` 变量已消失。v6 使用单一基准 `$radius: .5rem` 和一个 `$radii` 映射（键 `0`–`9`，例如 `5: $radius`、`9: $radius * 2`），以 `--radius-0`–`--radius-9` 令牌（外加 `--radius-pill`）暴露。`.rounded-*` 工具类现在跨越 `0`–`9`，且映射到与 v5 不同的值，因此要上调类编号以保持相同的圆度（例如 `.rounded-1` → `.rounded-3`、`.rounded-3` → `.rounded-5`）。覆盖基准或映射条目，而非旧的按尺寸变量：
 
 ```scss
-// $radius lives in _config.scss, so configure that module before loading Bootstrap
+// $radius 位于 _config.scss，因此先配置该模块再加载 Bootstrap
 @use "bootstrap/scss/config" with (
-  $radius: .375rem // scales the whole map
+  $radius: .375rem // 缩放整个映射
 );
 @use "bootstrap/scss/bootstrap";
 ```
 
-### Removed (no replacement)
+### 已移除（无替代）
 
 - `$nested-kbd-font-weight`
-- `$enable-dark-mode` — dark mode is always compiled
+- `$enable-dark-mode` —— 深色模式总是编译
 - `$enable-validation-icons`
-- `$enable-caret`, `$caret-width`, `$caret-vertical-align`, `$caret-spacing`
-- `$accordion-button-focus-border-color`, `$tooltip-arrow-color`
-- `$popover-arrow-color`, `$popover-arrow-outer-color`
-- `$alert-bg-scale`, `$alert-border-scale`, `$alert-color-scale`
-- `$list-group-item-bg-scale`, `$list-group-item-color-scale`
-- `$carousel-dark-indicator-active-bg`, `$carousel-dark-control-icon-filter`
+- `$enable-caret`、`$caret-width`、`$caret-vertical-align`、`$caret-spacing`
+- `$accordion-button-focus-border-color`、`$tooltip-arrow-color`
+- `$popover-arrow-color`、`$popover-arrow-outer-color`
+- `$alert-bg-scale`、`$alert-border-scale`、`$alert-color-scale`
+- `$list-group-item-bg-scale`、`$list-group-item-color-scale`
+- `$carousel-dark-indicator-active-bg`、`$carousel-dark-control-icon-filter`
 - `$dropdown-header-padding`
-- All `*-focus-box-shadow` variables — use `focus-ring()` mixin with `--focus-ring-*` CSS custom properties
-- RFS mixins — use `clamp()` for responsive sizing
+- 所有 `*-focus-box-shadow` 变量 —— 使用 `focus-ring()` mixin 配合 `--focus-ring-*` CSS 自定义属性
+- RFS mixin —— 使用 `clamp()` 进行响应式尺寸设置
 - `create-css-vars()` mixin
-- Caret mixins (`caret()`, `caret-down()`, `caret-up()`, `caret-end()`, `caret-start()`) — add an icon to the toggle markup instead
-- `muted`, `black-50`, `white-50` from text color utilities map
+- Caret mixin（`caret()`、`caret-down()`、`caret-up()`、`caret-end()`、`caret-start()`）—— 改为在切换器标记中添加图标
+- 文本颜色工具类映射中的 `muted`、`black-50`、`white-50`
 
-### Utility API
+### 工具类 API
 
-Removed `css-var`, `css-variable-name`, and `local-vars` options. Use `property` map and `variables` instead.
+移除了 `css-var`、`css-variable-name` 和 `local-vars` 选项。改用 `property` 映射和 `variables`。
 
-### Theme maps merge
+### 主题映射合并
 
-`$theme-colors`, `$theme-bgs`, `$theme-fgs`, `$theme-borders`, `$badge-variants`, and other global maps use `defaults()`. Pass only the keys you want to change through `@use ... with ()`. Set a key to `null` to drop it. Nested theme-color maps merge one level deep — pass the whole sub-map to change one role.
+`$theme-colors`、`$theme-bgs`、`$theme-fgs`、`$theme-borders`、`$badge-variants` 和其他全局映射使用 `defaults()`。通过 `@use ... with ()` 只传入你想更改的键。将某个键设为 `null` 以丢弃它。嵌套的主题色映射会合并一层深度 —— 传整个子映射以更改某个角色。
 
-Root tokens emit on `:root, :host`. Repeat `:root` overrides on `:host` if you use shadow DOM.
+根令牌在 `:root, :host` 上输出。如果你使用影子 DOM，请在 `:host` 上重复 `:root` 覆盖。
 
-### Forced colors
+### 强制颜色
 
-v6 includes styles for forced colors mode (for example, Windows high contrast themes), behind the new `$enable-forced-colors` option (`true` by default) and the `forced-colors()` mixin.
+v6 包含强制颜色模式（例如 Windows 高对比度主题）的样式，由新的 `$enable-forced-colors` 选项（默认 `true`）和 `forced-colors()` mixin 控制。
 
-- Remove any separate stylesheet that added forced colors fixes to v5 components. Its rules can conflict with the v6 ones.
-- Wrap your own `@media (forced-colors: active)` rules in `@include forced-colors() { … }`, so they follow `$enable-forced-colors`.
-- To remove these styles from the build, set `$enable-forced-colors: false` in `config`.
+- 移除任何为 v5 组件添加强制颜色修复的单独样式表。它的规则可能与 v6 的冲突。
+- 将你自己的 `@media (forced-colors: active)` 规则包裹在 `@include forced-colors() { … }` 中，使它们遵循 `$enable-forced-colors`。
+- 要从构建中移除这些样式，请在 `config` 中设置 `$enable-forced-colors: false`。
 
 ---
 
-## Rebuilt behavior & new components
+## 重建的行为和新组件
 
-Beyond the renames above, several things changed how a v5 project behaves or what's available. Check the docs for full markup/options.
+除上述重命名外，有几处改变了 v5 项目的行为或可用内容。完整标记/选项请查看文档。
 
-### Carousel — rebuilt on CSS scroll-snap
+### Carousel —— 基于 CSS scroll-snap 重建
 
-The markup (`.carousel` → `.carousel-inner` → `.carousel-item`) and the JS API (`next`/`prev`/`to`/`cycle`/`pause`, `slide`/`slid` events) are preserved, but several things changed:
+标记（`.carousel` → `.carousel-inner` → `.carousel-item`）和 JS API（`next`/`prev`/`to`/`cycle`/`pause`、`slide`/`slid` 事件）保持不变，但有几处改变：
 
-- **`ride` → `autoplay` (boolean, opt-in).** `data-bs-ride="carousel"` becomes `data-bs-autoplay="true"`; `{ ride: 'carousel' }` becomes `{ autoplay: true }`. Default is `autoplay: false`, so a v5 carousel that auto-advanced now sits still until you opt in. Interacting with an autoplaying carousel now **permanently stops** it (WCAG 2.2.2).
-- **`wrap` → `ends`.** `wrap: true` → `ends: "wrap"` (or the new default `"loop"`); `wrap: false` → `ends: "stop"`. Set via `data-bs-ends`. The `touch` option is removed (native scroll handles it).
-- **Removed classes:** `.carousel-control-prev/next` (compose a `.btn-icon` + `data-bs-slide` + `.carousel-icon-prev/next`), `.carousel-caption` (use your own markup), `.carousel-dark` (use `data-bs-theme="dark"`), `.carousel-stacked` (now the default), and the transitional `.carousel-item-start/end/next/prev`. Overlaid controls now require `.carousel-overlay`. Control-icon classes renamed `.carousel-control-prev-icon` → `.carousel-icon-prev` (and `-next`).
+- **`ride` → `autoplay`（布尔值，需选择加入）。** `data-bs-ride="carousel"` 变为 `data-bs-autoplay="true"`；`{ ride: 'carousel' }` 变为 `{ autoplay: true }`。默认是 `autoplay: false`，因此会自动前进的 v5 轮播现在会静止不动，直到你选择加入。与自动播放的轮播交互现在会**永久停止**它（WCAG 2.2.2）。
+- **`wrap` → `ends`。** `wrap: true` → `ends: "wrap"`（或新的默认值 `"loop"`）；`wrap: false` → `ends: "stop"`。通过 `data-bs-ends` 设置。`touch` 选项已移除（原生滚动会处理它）。
+- **移除的类：** `.carousel-control-prev/next`（组合 `.btn-icon` + `data-bs-slide` + `.carousel-icon-prev/next`）、`.carousel-caption`（使用你自己的标记）、`.carousel-dark`（使用 `data-bs-theme="dark"`）、`.carousel-stacked`（现在是默认值），以及过渡性的 `.carousel-item-start/end/next/prev`。叠加的控件现在需要 `.carousel-overlay`。控件图标类重命名：`.carousel-control-prev-icon` → `.carousel-icon-prev`（以及 `-next`）。
 
-### ScrollSpy — rebuilt on IntersectionObserver
+### ScrollSpy —— 基于 IntersectionObserver 重建
 
-The `data-bs-spy="scroll"` markup and the `activate.bs.scrollspy` event are unchanged, but detection is now driven by an **activation line** (no scroll-position polling), and the options changed:
+`data-bs-spy="scroll"` 标记和 `activate.bs.scrollspy` 事件不变，但检测现在由**激活线**驱动（不再轮询滚动位置），且选项发生了变化：
 
-- **Removed the deprecated `offset` and `method` options** (deprecated since v5.1.3) — no longer parsed.
-- **Added `topMargin`** (default `12%`) — positions the activation line as a `%` or `px` value from the top of the scroll root (e.g. `96px` to sit below a sticky navbar). This is the everyday knob; use it instead of `rootMargin`.
-- **`rootMargin`** is now an advanced override (default `null`, was `'0px 0px -25%'`); when set it takes precedence over `topMargin` and is passed straight to the observer.
-- **`threshold`** default changed from `[0.1, 0.5, 1]` to `[0]`.
-- With **`smoothScroll`**, clicking a link now restores the URL hash (`history.replaceState`) and moves focus to the target once the scroll settles (better keyboard/AT nav).
-- Target `id`s are resolved with `getElementById`, so ids with dots, colons, slashes, or percent-encoding work without manual escaping.
+- **移除了已弃用的 `offset` 和 `method` 选项**（自 v5.1.3 起弃用）—— 不再解析。
+- **添加了 `topMargin`**（默认 `12%`）—— 从滚动根顶部以 `%` 或 `px` 值定位激活线（例如 `96px` 使其位于粘性导航栏下方）。这是日常使用的旋钮；用它代替 `rootMargin`。
+- **`rootMargin`** 现在是高级覆盖（默认 `null`，原为 `'0px 0px -25%'`）；设置时它优先于 `topMargin` 并直接传递给观察者。
+- **`threshold`** 默认值从 `[0.1, 0.5, 1]` 改为 `[0]`。
+- 使用 **`smoothScroll`** 时，点击链接现在会恢复 URL 哈希（`history.replaceState`），并在滚动稳定后将焦点移到目标（更好的键盘/辅助技术导航）。
+- 目标 `id` 通过 `getElementById` 解析，因此含点、冒号、斜杠或百分号编码的 id 无需手动转义即可工作。
 
-### Collapse — simplified state and transitions
+### Collapse —— 简化的状态和过渡
 
-- Remove selectors and tests that depend on `.collapsing`. Collapse now toggles `.show` and uses native size interpolation.
-- Replace trigger `.collapsed` selectors with `[aria-expanded="false"]`.
-- Remove the `toggle` constructor option. Call `show()` or `hide()` when initialization must change state.
+- 移除依赖 `.collapsing` 的选择器和测试。Collapse 现在切换 `.show` 并使用原生尺寸插值。
+- 将触发器的 `.collapsed` 选择器替换为 `[aria-expanded="false"]`。
+- 移除 `toggle` 构造函数选项。当初始化必须改变状态时调用 `show()` 或 `hide()`。
 
-### New components (didn't exist in v5)
+### 新组件（v5 中不存在）
 
-| Component | Trigger / hook | Purpose |
+| 组件 | 触发器 / 钩子 | 用途 |
 | --- | --- | --- |
-| Combobox | `data-bs-toggle="combobox"` | Editable single or multiple selection and optional free entry, built on Menu |
-| Chip | `.chip` | Standalone tag / token presentation |
-| Datepicker | `data-bs-toggle="datepicker"` | Date picker (peer dep `vanilla-calendar-pro`) |
-| Range | `.form-range` (+ `data-bs-bubble`, ticks) | Enhanced range slider with a value bubble |
-| Strength | `data-bs-strength` | Password-strength meter |
-| OTP input | `data-bs-otp` | One-time-code input |
-| Nav overflow | `.nav-overflow` wrapper around a `.nav` | Collapses overflowing nav items into a menu |
-| Toggler | `data-bs-toggle="toggler"` | Generic class/attribute toggler |
-| Submenu | `.submenu` (within Menu) | Nested menus (`submenuTrigger`, `submenuDelay`) |
-| Stepper | `.stepper` | Multi-step workflow (CSS-only) |
-| Avatar | `.avatar` | Avatars with sizes, status, `.avatar-stack` (CSS-only) |
-| Form adorn | `.form-adorn` | Icon/text decoration on inputs (CSS-only) |
-| Prose | `.prose` / `.not-prose` | Rich-typography scoping (CSS-only) |
+| Combobox | `data-bs-toggle="combobox"` | 可编辑的单项或多项选择，以及可选的自由输入，基于 Menu 构建 |
+| Chip | `.chip` | 独立的标签 / 令牌呈现 |
+| Datepicker | `data-bs-toggle="datepicker"` | 日期选择器（peer 依赖 `vanilla-calendar-pro`） |
+| Range | `.form-range`（+ `data-bs-bubble`、刻度） | 带值气泡的增强范围滑块 |
+| Strength | `data-bs-strength` | 密码强度计 |
+| OTP 输入 | `data-bs-otp` | 一次性验证码输入 |
+| 导航溢出 | 围绕 `.nav` 的 `.nav-overflow` 包装器 | 将溢出的导航条目折叠进菜单 |
+| Toggler | `data-bs-toggle="toggler"` | 通用的类/属性切换器 |
+| Submenu | `.submenu`（Menu 内） | 嵌套菜单（`submenuTrigger`、`submenuDelay`） |
+| Stepper | `.stepper` | 多步骤工作流（仅 CSS） |
+| Avatar | `.avatar` | 带尺寸、状态的头像，`.avatar-stack`（仅 CSS） |
+| 表单装饰 | `.form-adorn` | 输入上的图标/文本装饰（仅 CSS） |
+| Prose | `.prose` / `.not-prose` | 富排版作用域（仅 CSS） |
 
-### Removed / changed internals
+### 已移除 / 改变的内部实现
 
-- **`util/backdrop.js`, `util/focustrap.js`, and `util/scrollbar.js` removed.** Dialog and Drawer use the native `<dialog>` element, which provides the backdrop (`::backdrop`), the focus trap, and an inert top layer; the body scroll-lock is now CSS (`:root.dialog-open`). If you imported `bootstrap/js/src/util/backdrop`, `.../focustrap`, or `.../scrollbar` directly, they're gone.
-- **CSS `@layer`.** Component styles are wrapped in cascade layers (`colors, theme, config, root, reboot, layout, content, forms, components, custom, helpers, utilities`). Author CSS outside any layer now wins over Bootstrap regardless of source order — if your v5 overrides relied on specificity or load order, re-check them.
-- **`--bs-*-rgb` variables removed.** The `$*-rgb` Sass vars and `--bs-*-rgb` custom properties are gone. Replace `rgba(var(--bs-primary-rgb), .5)` with `color-mix(in oklab, var(--bs-primary), transparent 50%)` (or use the color directly).
+- **`util/backdrop.js`、`util/focustrap.js` 和 `util/scrollbar.js` 已移除。** Dialog 和 Drawer 使用原生 `<dialog>` 元素，它提供背景（`::backdrop`）、焦点陷阱和惰性顶层；body 滚动锁定现在是 CSS（`:root.dialog-open`）。如果你直接导入过 `bootstrap/js/src/util/backdrop`、`.../focustrap` 或 `.../scrollbar`，它们已不存在。
+- **CSS `@layer`。** 组件样式包裹在级联层中（`colors, theme, config, root, reboot, layout, content, forms, components, custom, helpers, utilities`）。在任何层之外编写的 CSS 现在会胜过 Bootstrap，无论源码顺序如何 —— 如果你的 v5 覆盖依赖特异性或加载顺序，请重新检查它们。
+- **`--bs-*-rgb` 变量已移除。** `$*-rgb` Sass 变量和 `--bs-*-rgb` 自定义属性已消失。用 `color-mix(in oklab, var(--bs-primary), transparent 50%)` 替换 `rgba(var(--bs-primary-rgb), .5)`（或直接使用颜色）。
 
 ---
 
-## Step 6: Verify
+## 步骤 6：验证
 
-1. Build the project and fix any compilation errors.
-2. Search for remaining v5 patterns:
-   - `modal` classes/attributes (should be `dialog`)
-   - `offcanvas` (should be `drawer`)
-   - `dropdown` (should be `menu`)
-   - `d-md-`, `d-lg-`, `col-md-`, etc. (should use `md:` prefix syntax)
-   - `btn-primary`, `btn-outline-` (should use `.btn-solid .theme-*`)
-   - `.text-primary`, `.text-danger` (should be `.fg-*`)
-   - `@import` in Sass (should be `@use`)
-   - bare Bootstrap variables, functions, or mixins after `@use "bootstrap/scss/bootstrap"` (add the `bootstrap.` namespace, or load Bootstrap with `as *`)   - `form-select` (should be `form-control`)
-   - `was-validated`, `needs-validation` (should be `data-bs-validate`)
-   - `popperConfig` (should be `floatingConfig`)
-   - `form-check` (should be `check`, `radio`, or `switch`)
-   - `var(--bs-*-rgb)` / `rgba(var(--bs-…-rgb)` (removed — use `color-mix()`)
-   - `$border-radius` Sass vars (removed — use `$radius` / `$radii` / `--radius-*`)
-   - child `<svg>` inside `.btn-close` (should be empty — icon is a CSS mask)
-   - `.btn-close-white` (removed — set text `color` instead)
-   - `<div class="drawer">` (must be a native `<dialog class="drawer">`)
-   - `data-bs-ride` (renamed to `data-bs-autoplay`); `wrap:` carousel option (now `ends:`)
-   - `.carousel-control-prev/next`, `.carousel-caption`, `.carousel-dark`, `.carousel-stacked` (all removed)
-   - `.fs-1`–`.fs-6` (should be `.fs-4xl` … `.fs-md`)
-   - `.link-offset-*` / `.link-underline-*` (now `.underline-offset-*` / `.underline-*`)
-   - ScrollSpy `offset` / `method` options (removed — use `topMargin`)
-   - inline SVG inside `.check` (icon is a CSS mask on the input)
-   - `$theme-colors` full-map replacements (v6 merges via `defaults()`)
-   - `.collapsing`, `.collapsed` trigger selectors, and the Collapse `toggle` option
-   - responsive stacks, CSS Grid, navbars, list groups, card groups, and stacked tables without a query container
-3. Test in browser — v6 requires support for `oklch()` and `color-mix()`.
+1. 构建项目并修复任何编译错误。
+2. 搜索剩余的 v5 模式：
+   - `modal` 类/属性（应为 `dialog`）
+   - `offcanvas`（应为 `drawer`）
+   - `dropdown`（应为 `menu`）
+   - `d-md-`、`d-lg-`、`col-md-` 等（应使用 `md:` 前缀语法）
+   - `btn-primary`、`btn-outline-`（应使用 `.btn-solid .theme-*`）
+   - `.text-primary`、`.text-danger`（应为 `.fg-*`）
+   - Sass 中的 `@import`（应为 `@use`）
+   - `@use "bootstrap/scss/bootstrap"` 之后裸的 Bootstrap 变量、函数或 mixin（添加 `bootstrap.` 命名空间，或用 `as *` 加载 Bootstrap）   - `form-select`（应为 `form-control`）
+   - `was-validated`、`needs-validation`（应为 `data-bs-validate`）
+   - `popperConfig`（应为 `floatingConfig`）
+   - `form-check`（应为 `check`、`radio` 或 `switch`）
+   - `var(--bs-*-rgb)` / `rgba(var(--bs-…-rgb)`（已移除 —— 使用 `color-mix()`）
+   - `$border-radius` Sass 变量（已移除 —— 使用 `$radius` / `$radii` / `--radius-*`）
+   - `.btn-close` 内的子 `<svg>`（应为空 —— 图标是 CSS mask）
+   - `.btn-close-white`（已移除 —— 改为设置文本 `color`）
+   - `<div class="drawer">`（必须是原生 `<dialog class="drawer">`）
+   - `data-bs-ride`（重命名为 `data-bs-autoplay`）；`wrap:` 轮播选项（现在为 `ends:`）
+   - `.carousel-control-prev/next`、`.carousel-caption`、`.carousel-dark`、`.carousel-stacked`（均已移除）
+   - `.fs-1`–`.fs-6`（应为 `.fs-4xl` … `.fs-md`）
+   - `.link-offset-*` / `.link-underline-*`（现在为 `.underline-offset-*` / `.underline-*`）
+   - ScrollSpy `offset` / `method` 选项（已移除 —— 使用 `topMargin`）
+   - `.check` 内的内联 SVG（图标是输入上的 CSS mask）
+   - `$theme-colors` 全映射替换（v6 通过 `defaults()` 合并）
+   - `.collapsing`、`.collapsed` 触发器选择器，以及 Collapse 的 `toggle` 选项
+   - 没有查询容器的响应式堆栈、CSS Grid、导航栏、列表组、卡片组和堆叠表格
+3. 在浏览器中测试 —— v6 需要支持 `oklch()` 和 `color-mix()`。

@@ -195,9 +195,9 @@ Bootstrap 的样式是移动优先的——我们随着视口变大而添加样�
 
 我们使用范围媒体查询（例如 `width >= 768px`）在特定断点应用样式，并向上延续到更大的断点。例如，`.d-none` 从 `min-width: 0` 应用到无穷大。另一方面，`.md:d-none` 从中等断点及以上应用。
 
-### 类
+### 样式类
 
-除了 [Reboot]([[docsref:/content/reboot]])，我们尽量只使用类作为选择器。在可能的情况下，我们避免类型选择器和多余的父选择器，以获得更大的灵活性。
+除了 [Reboot]([[docsref:/content/reboot]])，我们尽量只使用样式类作为选择器。在可能的情况下，我们避免类型选择器和多余的父选择器，以获得更大的灵活性。
 
 组件通常使用基础类来共享属性-值对。例如，`.btn`、`.btn-solid` 和 `.theme-primary`。我们使用 `.btn` 来处理所有常见样式，如 `display`、`padding` 和 `border-width`。然后我们使用变体和主题修饰符（如 `.btn-solid.theme-primary`）来添加更多样式。
 

@@ -1,34 +1,34 @@
 ---
 name: bootstrap-component-js
-description: Add JavaScript behavior to a Bootstrap 6 component. Use when writing a component's TypeScript source, extending BaseComponent, wiring the data API, adding events or config options, or integrating Floating UI or a third-party library.
+description: 为 Bootstrap 6 组件添加 JavaScript 行为。适用于编写组件的 TypeScript 源码、扩展 BaseComponent、接入 data API、添加事件或配置选项，或集成 Floating UI 或第三方库时。
 guide: /getting-started/javascript
 ---
 
-# Bootstrap 6 component JavaScript
+# Bootstrap 6 组件 JavaScript
 
-Every Bootstrap plugin is a TypeScript module in `js/src/` that extends `BaseComponent`, which handles instance registration, config merging, and teardown. Follow the shared structure and a component gets `getInstance()`, `getOrCreateInstance()`, `data-bs-*` config, namespaced events, and `dispose()` without writing any of it.
+每个 Bootstrap 插件都是 `js/src/` 中一个扩展 `BaseComponent` 的 TypeScript 模块，`BaseComponent` 负责实例注册、配置合并和销毁清理。遵循共享结构，组件就能免费获得 `getInstance()`、`getOrCreateInstance()`、`data-bs-*` 配置、带命名空间的事件和 `dispose()`，无需自己编写其中任何一项。
 
-The sources are TypeScript, but the runtime patterns are the same ones v5 used with types layered on top. Bootstrap compiles them to JavaScript and emits its own declarations, so consumers need no `@types/bootstrap`.
+源码是 TypeScript，但运行时模式与 v5 相同，只是在其上叠加了类型。Bootstrap 将它们编译为 JavaScript 并生成自己的声明文件，因此使用者不需要 `@types/bootstrap`。
 
-For the component's styles, see the `bootstrap-component` skill.
+关于组件的样式，请参阅 `bootstrap-component` 技能。
 
-## Workflow
+## 工作流
 
-- [ ] Step 1: Scaffold the module
-- [ ] Step 2: Define config options
-- [ ] Step 3: Implement behavior and events
-- [ ] Step 4: Wire the data API
-- [ ] Step 5: Position with Floating UI (optional)
-- [ ] Step 6: Wrap a third-party library (optional)
-- [ ] Step 7: Clean up in dispose()
-- [ ] Step 8: Register and test
-- [ ] Step 9: Verify
+- [ ] 步骤 1：搭建模块骨架
+- [ ] 步骤 2：定义配置选项
+- [ ] 步骤 3：实现行为与事件
+- [ ] 步骤 4：接入 data API
+- [ ] 步骤 5：使用 Floating UI 定位（可选）
+- [ ] 步骤 6：封装第三方库（可选）
+- [ ] 步骤 7：在 dispose() 中清理
+- [ ] 步骤 8：注册并测试
+- [ ] 步骤 9：验证
 
 ---
 
-## Step 1: Scaffold the module
+## 步骤 1：搭建模块骨架
 
-Create `js/src/<name>.ts`. Read `js/src/alert.ts` first — it's the smallest complete example.
+创建 `js/src/<name>.ts`。先阅读 `js/src/alert.ts` —— 它是最小的完整示例。
 
 ```ts
 /**
@@ -71,19 +71,19 @@ class Widget extends BaseComponent {
 export default Widget
 ```
 
-- `NAME` is the only required static. `BaseComponent` derives `DATA_KEY` (`bs.<name>`) and `EVENT_KEY` (`.bs.<name>`) from it, stores the instance on the element with `Data.set()`, and disposes any previous instance bound to the same element.
-- Keep the section comments (`Constants`, `Class definition`, `Data API implementation`) and member grouping (`constructor`, `// Getters`, `// Public`, `// Private`, `// Static`) — every module in `js/src/` looks the same.
-- Repo style: ES modules only, no semicolons, 2-space indent, single quotes, and `override` on every member that overrides `BaseComponent` or `Config`.
-- Relative imports keep the ESM `.js` extension even though the file on disk is `.ts`, because `tsconfig.json` sets `moduleResolution: nodenext`. Rolldown, Vite, and Vitest all map the specifier back to the `.ts` source.
-- The compiler is strict in ways worth knowing before you write: `verbatimModuleSyntax` wants type imports marked (`import EventHandler, { type BootstrapEvent } from './dom/event-handler.js'`), and `erasableSyntaxOnly` rules out enums, namespaces, and constructor parameter properties.
-- Declare instance state as `protected declare _foo: Type` and assign it in the constructor, the way `toast.ts` does. `declare` is type-only; a real field without an initializer would emit `_foo = undefined` under `useDefineForClassFields` and wipe whatever the base constructor set.
-- v6 has **no `defineJQueryPlugin`** and **no `js/src/util.ts`**. Helpers live in `js/src/util/`; DOM wrappers in `js/src/dom/` (`event-handler`, `selector-engine`, `manipulator`, `data`).
+- `NAME` 是唯一必需的静态成员。`BaseComponent` 由它派生出 `DATA_KEY`（`bs.<name>`）和 `EVENT_KEY`（`.bs.<name>`），用 `Data.set()` 将实例存储在元素上，并销毁绑定到同一元素的任何先前实例。
+- 保留分节注释（`Constants`、`Class definition`、`Data API implementation`）和成员分组（`constructor`、`// Getters`、`// Public`、`// Private`、`// Static`）—— `js/src/` 中的每个模块看起来都一样。
+- 仓库风格：仅 ES 模块、不加分号、2 空格缩进、单引号，并且每个覆盖 `BaseComponent` 或 `Config` 的成员都要加 `override`。
+- 相对导入保留 ESM 的 `.js` 扩展名，尽管磁盘上的文件是 `.ts`，因为 `tsconfig.json` 设置了 `moduleResolution: nodenext`。Rolldown、Vite 和 Vitest 都会将说明符映射回 `.ts` 源码。
+- 编译器在某些方面是严格的，值得在编写前了解：`verbatimModuleSyntax` 要求标记类型导入（`import EventHandler, { type BootstrapEvent } from './dom/event-handler.js'`），而 `erasableSyntaxOnly` 排除了枚举、命名空间和构造函数参数属性。
+- 将实例状态声明为 `protected declare _foo: Type`，并在构造函数中赋值，就像 `toast.ts` 那样。`declare` 仅作用于类型；一个没有初始化器的真实字段会在 `useDefineForClassFields` 下输出 `_foo = undefined`，并清除基类构造函数设置的任何内容。
+- v6 **没有 `defineJQueryPlugin`**，**也没有 `js/src/util.ts`**。辅助函数位于 `js/src/util/`；DOM 包装器位于 `js/src/dom/`（`event-handler`、`selector-engine`、`manipulator`、`data`）。
 
 ---
 
-## Step 2: Define config options
+## 步骤 2：定义配置选项
 
-Declare the config shape, the defaults, and the runtime types as module constants, then expose them as statics:
+将配置形状、默认值和运行时类型声明为模块常量，然后将它们作为静态成员公开：
 
 ```ts
 type WidgetConfig = {
@@ -129,15 +129,15 @@ export default Widget
 export type { WidgetConfig }
 ```
 
-- The config type does double duty: `Default` is typed with it, the constructor accepts a `Partial<>` of it since callers pass a subset, and redeclaring `protected declare _config: WidgetConfig` narrows `BaseComponent`'s loose config so `this._config.delay` is a `number`. `DefaultType` stays a plain string map — it drives the runtime check, not the compiler. Export the type; the type tests import it.
-- Merge order, applied by `Config._mergeConfigObj()` (last wins): `Default` → the JSON in `data-bs-config` → individual `data-bs-*` attributes → the object passed to the constructor. You don't write any of this.
-- `data-bs-*` names are camelCased when read, so `data-bs-auto-hide="false"` becomes `autoHide: false`.
-- Every key in `DefaultType` is validated and throws a `TypeError` on mismatch. Values are matched as regex, so unions work: `'boolean'`, `'(number|string)'`, `'(string|element|function)'`.
-- Normalize a value before validation by overriding `_configAfterMerge(config)` — the usual place to resolve a selector string into an element or coerce a shorthand.
+- 配置类型身兼两职：`Default` 用它来标注类型，构造函数接受它的 `Partial<>`，因为调用方只传一部分，而重新声明 `protected declare _config: WidgetConfig` 缩小了 `BaseComponent` 松散配置的类型范围，使 `this._config.delay` 成为 `number`。`DefaultType` 保持为普通的字符串映射 —— 它驱动运行时检查，而非编译器。导出该类型；类型测试会导入它。
+- 合并顺序由 `Config._mergeConfigObj()` 应用（后者优先）：`Default` → `data-bs-config` 中的 JSON → 各个 `data-bs-*` 属性 → 传给构造函数的对象。这些内容你都不需要编写。
+- 读取 `data-bs-*` 名称时会转为驼峰式，因此 `data-bs-auto-hide="false"` 变成 `autoHide: false`。
+- `DefaultType` 中的每个键都会进行校验，不匹配时抛出 `TypeError`。值以正则匹配，因此联合类型可用：`'boolean'`、`'(number|string)'`、`'(string|element|function)'`。
+- 通过覆盖 `_configAfterMerge(config)` 在校验前规范化值 —— 通常在此处将选择器字符串解析为元素，或强制转换简写。
 
 ---
 
-## Step 3: Implement behavior and events
+## 步骤 3：实现行为与事件
 
 ```ts
 class Widget extends BaseComponent {
@@ -158,17 +158,17 @@ class Widget extends BaseComponent {
 }
 ```
 
-- Events come in pairs: an infinitive fired before the action (`show.bs.widget`, cancelable) and a past participle after it (`shown.bs.widget`). Always bail when the "before" event is `defaultPrevented`.
-- `_queueCallback(callback, element, isAnimated)` runs the callback after the CSS transition on `element` finishes, and skips it if the instance was disposed mid-transition. Pass the animation flag from config so non-animated components fire immediately.
-- Add a payload when listeners need context: `EventHandler.trigger(this._element, EVENT_SHOWN, { relatedTarget })`. `trigger()` returns a `BootstrapEvent`, an `Event` widened with the payload keys, so reading them back in a handler needs no cast.
-- Query with `SelectorEngine` (`findOne`, `find`, `next`, `prev`, `getElementFromSelector`) instead of raw `querySelector`, and read or write attributes with `Manipulator`.
-- Bind internal listeners with `EventHandler.on(this._element, EVENT_MOUSEOVER, …)` using the namespaced constants, so `dispose()` removes them in one call.
+- 事件成对出现：动作之前触发的不定式事件（`show.bs.widget`，可取消）和动作之后触发的过去分词事件（`shown.bs.widget`）。当“之前”事件是 `defaultPrevented` 时始终退出。
+- `_queueCallback(callback, element, isAnimated)` 在 `element` 上的 CSS 过渡结束后运行回调，如果实例在过渡期间被销毁则跳过。从配置传入动画标志，使非动画组件立即触发。
+- 当监听器需要上下文时添加负载：`EventHandler.trigger(this._element, EVENT_SHOWN, { relatedTarget })`。`trigger()` 返回 `BootstrapEvent`，即一个被负载键拓宽的 `Event`，因此在处理器中读回它们无需强制转换。
+- 使用 `SelectorEngine`（`findOne`、`find`、`next`、`prev`、`getElementFromSelector`）查询，而非原始的 `querySelector`，并使用 `Manipulator` 读写属性。
+- 使用带命名空间的常量，通过 `EventHandler.on(this._element, EVENT_MOUSEOVER, …)` 绑定内部监听器，这样 `dispose()` 可以在一次调用中移除它们。
 
 ---
 
-## Step 4: Wire the data API
+## 步骤 4：接入 data API
 
-The data API goes at the bottom of the module, after the class, as an import side effect:
+data API 位于模块底部、类之后，作为导入的副作用：
 
 ```ts
 /**
@@ -181,18 +181,18 @@ EventHandler.on(document, EVENT_CLICK_DATA_API, SELECTOR_DATA_TOGGLE, function (
 })
 ```
 
-- Delegate from `document` and namespace the event with `.data-api` so it stays distinguishable from user listeners.
-- Keep `function` rather than an arrow when you need the delegated element: `EventHandler` types the callback's `this`, so `this` is the match for `SELECTOR_DATA_TOGGLE`. Use an arrow and reach for `event.target` only when you need the actual click target.
-- Prefer the shared helpers in `js/src/util/component-functions.ts` over hand-rolled handlers:
-  - `enableDismissTrigger(Widget)` wires `[data-bs-dismiss="widget"]` to `hide()`. Pass a method name for anything else: `enableDismissTrigger(Alert, 'close')`.
-  - `eventActionOnPlugin(Widget, 'click', SELECTOR_DATA_TOGGLE, 'toggle')` handles the "trigger points at one or more targets via `data-bs-target`" case and skips disabled elements.
-- Because these are side effects, the data API only exists once the module is imported. Anything importing a single component file gets that component's data API and nothing else.
+- 从 `document` 进行委托，并用 `.data-api` 给事件加命名空间，使其与用户监听器保持可区分。
+- 当你需要委托元素时使用 `function` 而非箭头函数：`EventHandler` 为回调的 `this` 标注类型，因此 `this` 就是与 `SELECTOR_DATA_TOGGLE` 匹配的元素。仅在需要实际点击目标时才使用箭头函数并访问 `event.target`。
+- 优先使用 `js/src/util/component-functions.ts` 中的共享辅助函数，而非手工编写的处理器：
+  - `enableDismissTrigger(Widget)` 将 `[data-bs-dismiss="widget"]` 连接到 `hide()`。对于其他任何情况，传入方法名：`enableDismissTrigger(Alert, 'close')`。
+  - `eventActionOnPlugin(Widget, 'click', SELECTOR_DATA_TOGGLE, 'toggle')` 处理“触发器通过 `data-bs-target` 指向一个或多个目标”的情况，并跳过被禁用的元素。
+- 由于这些是副作用，data API 仅在模块被导入后才存在。任何导入单个组件文件的东西都会获得该组件的 data API，别无其他。
 
 ---
 
-## Step 5: Position with Floating UI (optional)
+## 步骤 5：使用 Floating UI 定位（可选）
 
-Menus, tooltips, and popovers position with `@floating-ui/dom`, an optional peer dependency. Guard for it in the constructor before calling `super()` — legal here because the class declares its fields instead of initializing them:
+菜单、工具提示和弹出框使用 `@floating-ui/dom` 定位，这是一个可选的 peer 依赖。在调用 `super()` 之前在构造函数中为它做防护 —— 这里合法，因为类声明了它的字段而非初始化它们：
 
 ```ts
 import { autoUpdate, computePosition } from '@floating-ui/dom'
@@ -211,7 +211,7 @@ class Widget extends BaseComponent {
 }
 ```
 
-Create the positioner when the element is shown and keep the cleanup function so it can be cancelled:
+在元素显示时创建定位器，并保留清理函数以便取消它：
 
 ```ts
 class Widget extends BaseComponent {
@@ -230,25 +230,25 @@ class Widget extends BaseComponent {
 }
 ```
 
-`js/src/util/floating-ui.ts` handles placement so you don't reimplement it: `getDefaultPlacement()` flips `-start` / `-end` for RTL, `parseResponsivePlacement()` and `getResponsivePlacement()` support `data-bs-placement="bottom-start md:top-end"`, and `createBreakpointListeners()` / `disposeBreakpointListeners()` re-position on breakpoint changes.
+`js/src/util/floating-ui.ts` 处理定位，因此你无需重新实现：`getDefaultPlacement()` 为 RTL 翻转 `-start` / `-end`，`parseResponsivePlacement()` 和 `getResponsivePlacement()` 支持 `data-bs-placement="bottom-start md:top-end"`，而 `createBreakpointListeners()` / `disposeBreakpointListeners()` 在断点变化时重新定位。
 
 ---
 
-## Step 6: Wrap a third-party library (optional)
+## 步骤 6：封装第三方库（可选）
 
-`js/src/datepicker.ts` wraps `vanilla-calendar-pro` and is the reference for this pattern:
+`js/src/datepicker.ts` 封装了 `vanilla-calendar-pro`，是此模式的参考：
 
-1. Keep Bootstrap's config surface. Users set `data-bs-*` options; a private builder (`_buildCalendarOptions()`) translates them into the library's option shape.
-2. Instantiate in a private initializer called from the constructor and hold the instance on a private field typed with the library's own type (`protected declare _calendar: Calendar | null`).
-3. Re-emit the library's callbacks as namespaced Bootstrap events so consumers only learn one API.
-4. Call the library's teardown in `dispose()` before `super.dispose()`, and null the field.
-5. Add the package to `peerDependencies` in `package.json`, guard for its absence, and document the extra install step on the component's docs page.
+1. 保留 Bootstrap 的配置面。用户设置 `data-bs-*` 选项；一个私有构造器（`_buildCalendarOptions()`）将它们转换为该库的选项形状。
+2. 在从构造函数调用的私有初始化器中实例化，并将实例保存在一个用该库自身类型标注的私有字段中（`protected declare _calendar: Calendar | null`）。
+3. 将该库的回调重新作为带命名空间的 Bootstrap 事件发出，使使用者只需了解一个 API。
+4. 在 `dispose()` 中、`super.dispose()` 之前调用该库的清理，并将字段置为 null。
+5. 将包添加到 `package.json` 的 `peerDependencies`，为其缺失做防护，并在组件的文档页面上记录额外的安装步骤。
 
-Don't fork or vendor the library, and don't expose its instance as public API — anything users need should be a method or event on the Bootstrap class.
+不要分叉或内嵌该库，也不要将其实例作为公共 API 暴露 —— 用户需要的任何东西都应是 Bootstrap 类上的方法或事件。
 
 ---
 
-## Step 7: Clean up in dispose()
+## 步骤 7：在 dispose() 中清理
 
 ```ts
 class Widget extends BaseComponent {
@@ -263,23 +263,23 @@ class Widget extends BaseComponent {
 }
 ```
 
-`super.dispose()` removes the `Data` entry, removes every listener bound on `this._element` under `EVENT_KEY`, and nulls the instance's own properties. Everything else is yours to undo first: timers, `MutationObserver` / `ResizeObserver` instances, listeners bound on `document` or `window`, Floating UI cleanups, and third-party instances. Leaks here show up as failing "should dispose" specs.
+`super.dispose()` 移除 `Data` 条目、移除在 `EVENT_KEY` 下绑定到 `this._element` 的每个监听器，并将实例自身的属性置空。其余的一切都需要你先撤销：定时器、`MutationObserver` / `ResizeObserver` 实例、绑定在 `document` 或 `window` 上的监听器、Floating UI 的清理，以及第三方实例。这里的泄漏会表现为失败的 “should dispose” 规格。
 
 ---
 
-## Step 8: Register and test
+## 步骤 8：注册并测试
 
-1. Add the export to `js/src/index.ts`:
+1. 将导出添加到 `js/src/index.ts`：
 
    ```ts
    export { default as Widget } from './widget.js'
    ```
 
-   That barrel is the package entry point and feeds both `dist/js/bootstrap.js` and the bundle. Nothing else needs updating: Rolldown builds from `js/src/index.ts`, `build/build-plugins.mjs` globs `js/src/**/*.ts` for the per-plugin files in `js/dist/`, and Vitest picks up `js/tests/unit/**/*.spec.js`.
+   该桶文件是包的入口点，同时供给 `dist/js/bootstrap.js` 和 bundle。无需更新其他东西：Rolldown 从 `js/src/index.ts` 构建，`build/build-plugins.mjs` 用 glob 匹配 `js/src/**/*.ts` 生成 `js/dist/` 中的每插件文件，而 Vitest 会拾取 `js/tests/unit/**/*.spec.js`。
 
-2. Extend both type tests. `js/tests/types/api.ts` asserts the public surface against the sources; `js/tests/types/consumer.ts` asserts the same surface against the shipped `js/dist/*.d.ts`, imported through the package name the way a downstream project does. Add the class, its config type, and its methods to both — a declaration-emit bug passes the first and fails the second.
+2. 扩展两个类型测试。`js/tests/types/api.ts` 针对源码断言公共表面；`js/tests/types/consumer.ts` 针对随附的 `js/dist/*.d.ts` 断言同样的表面，通过包名导入，就像下游项目那样。将类、其配置类型及其方法添加到两者 —— 声明生成的 bug 会通过第一个而失败于第二个。
 
-3. Add a spec at `js/tests/unit/<name>.spec.js`. Specs are plain JavaScript and run in a real Chromium through Vitest browser mode:
+3. 在 `js/tests/unit/<name>.spec.js` 添加规格。规格是纯 JavaScript，并通过 Vitest 浏览器模式在真实的 Chromium 中运行：
 
    ```js
    import Widget from '../../src/widget.js'
@@ -303,27 +303,27 @@ class Widget extends BaseComponent {
    })
    ```
 
-   - `describe`, `it`, `expect`, and the hooks are globals (`globals: true` in `js/tests/vitest.config.mts`), so don't import them. Import `vi` from `vitest` when you need spies or fake timers — that's the preferred API for new specs.
-   - `js/tests/vitest-setup.js` maps the Jasmine API the older specs are written against onto Vitest, so `spyOn`, `jasmine.clock()`, `toHaveClass`, `toBeTrue`, `toBeFalse`, and `toHaveSize` still work. Two gotchas: the shimmed `spyOn` stubs the method (add `.and.callThrough()` for the real one), and Vitest 4 dropped the `done` callback, so an asynchronous test returns a promise and resolves it from the listener.
-   - Cover the constructor with both a selector and an element, config coming from `data-bs-*`, each public method, both events including the cancelable one, the data API without manual instantiation, and `dispose()`. Coverage counts every file in `js/src`, so a component with no spec drags the run below the thresholds in `js/tests/vitest.config.mts` (90% of statements, functions, and lines; 88% of branches) and fails the build.
+   - `describe`、`it`、`expect` 和这些钩子是全局的（`js/tests/vitest.config.mts` 中 `globals: true`），因此不要导入它们。当你需要间谍或假定时器时从 `vitest` 导入 `vi` —— 这是新规格的首选 API。
+   - `js/tests/vitest-setup.js` 将旧规格所针对的 Jasmine API 映射到 Vitest，因此 `spyOn`、`jasmine.clock()`、`toHaveClass`、`toBeTrue`、`toBeFalse` 和 `toHaveSize` 仍然有效。两个陷阱：垫片后的 `spyOn` 会打桩该方法（要调用真实方法请添加 `.and.callThrough()`），并且 Vitest 4 移除了 `done` 回调，因此异步测试返回一个 promise 并从监听器解析它。
+   - 用选择器和元素覆盖构造函数、来自 `data-bs-*` 的配置、每个公共方法、包括可取消事件在内的两个事件、无需手动实例化的 data API，以及 `dispose()`。覆盖率统计 `js/src` 中的每个文件，因此没有规格的组件会把运行拖到 `js/tests/vitest.config.mts` 中的阈值以下（语句、函数和行 90%；分支 88%），并使构建失败。
 
-4. Document it on the component's docs page: add `js: optional` (or `js: required`) to the frontmatter, `<JsDataAttributes />` in an `### Options` section, and `<BsTable>` tables for options, methods, and events. Demo snippets live in `site/src/assets/partials/snippets.js` and render with `<JsDocs name="live-widget" file="site/src/assets/partials/snippets.js" />`.
+4. 在组件的文档页面上记录它：将 `js: optional`（或 `js: required`）添加到 frontmatter，在 `### Options` 部分添加 `<JsDataAttributes />`，并为选项、方法和事件添加 `<BsTable>` 表格。演示片段位于 `site/src/assets/partials/snippets.js`，用 `<JsDocs name="live-widget" file="site/src/assets/partials/snippets.js" />` 渲染。
 
 ---
 
-## Step 9: Verify
+## 步骤 9：验证
 
 1. `npm run js-lint`
-2. `npm run js-typecheck` — `tsc --noEmit` over `js/src` and the type tests.
-3. `npm run js-test-unit`, or `npm run js-test` to add the two Rolldown integration bundles that prove the module is tree-shakeable. Playwright needs its browser once per machine (`npx playwright install chromium`), and `npm run js-debug` runs the specs in a visible browser.
-4. `npm run js` — Rolldown compiles the sources to `dist/js` and `js/dist`, terser minifies, and `tsc` emits the `.d.ts` files. Check the bundle grew by roughly what you'd expect; `npm run bundlewatch` enforces size budgets.
-5. `npm start` and exercise the component on its docs page, with the keyboard as well as the mouse.
+2. `npm run js-typecheck` —— 对 `js/src` 和类型测试运行 `tsc --noEmit`。
+3. `npm run js-test-unit`，或运行 `npm run js-test` 以添加两个 Rolldown 集成 bundle，它们证明模块是可 tree-shake 的。Playwright 每台机器需要安装一次浏览器（`npx playwright install chromium`），而 `npm run js-debug` 会在可见浏览器中运行规格。
+4. `npm run js` —— Rolldown 将源码编译到 `dist/js` 和 `js/dist`，terser 压缩，`tsc` 输出 `.d.ts` 文件。检查 bundle 的增长大致符合预期；`npm run bundlewatch` 强制实施大小预算。
+5. `npm start` 并在其文档页面上试用组件，既用键盘也用鼠标。
 
 ---
 
-## In your own project
+## 在你自己的项目中
 
-`package.json` maps `bootstrap/js/src/*.js` to the compiled `js/dist/*.js` and its declarations, so the same specifier works from JavaScript and TypeScript, and custom components can build on the same base class:
+`package.json` 将 `bootstrap/js/src/*.js` 映射到编译后的 `js/dist/*.js` 及其声明，因此相同的说明符在 JavaScript 和 TypeScript 中都能工作，自定义组件也可以基于同一个基类构建：
 
 ```ts
 import BaseComponent from 'bootstrap/js/src/base-component.js'
@@ -336,4 +336,4 @@ class Widget extends BaseComponent {
 }
 ```
 
-Two things to keep in mind. Importing a Bootstrap component module runs its data API as a side effect, which is what you want in an app entry point but not inside a library. And `DATA_KEY` is derived as `bs.<name>`, so pick a `NAME` that doesn't collide with a Bootstrap plugin or your instance will replace theirs on shared elements.
+有两点需要记住。导入 Bootstrap 组件模块会作为副作用运行其 data API，这在应用入口点中是想要的，但在库内部则不是。并且 `DATA_KEY` 派生为 `bs.<name>`，因此要选择一个不与 Bootstrap 插件冲突的 `NAME`，否则你的实例会在共享元素上替换它们的实例。

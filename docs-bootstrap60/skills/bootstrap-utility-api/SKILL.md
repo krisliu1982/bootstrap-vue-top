@@ -1,30 +1,30 @@
 ---
 name: bootstrap-utility-api
-description: Use, extend, and customize Bootstrap 6's utility API. Use when adding a custom utility class, modifying or removing Bootstrap's default utilities, enabling responsive or state variants, or trimming the generated utility CSS.
+description: 使用、扩展和自定义 Bootstrap 6 的工具类 API。适用于添加自定义工具类、修改或移除 Bootstrap 的默认工具类、启用响应式或状态变体，或精简生成的工具类 CSS 时。
 guide: /utilities/api
 ---
 
-# Bootstrap 6 utility API
+# Bootstrap 6 工具类 API
 
-Every utility class Bootstrap ships is generated from one Sass map, `$utilities`. Each entry describes a family of classes — the property it sets, the values it accepts, and which variants to generate. Customizing utilities means editing that map, not writing CSS.
+Bootstrap 提供的每个工具类都由一个 Sass 映射 `$utilities` 生成。每个条目描述一个类族 —— 它设置的属性、接受的值，以及要生成的变体。自定义工具类意味着编辑该映射，而不是编写 CSS。
 
-## Workflow
+## 工作流
 
-- [ ] Step 1: Understand how generation works
-- [ ] Step 2: Read a utility definition
-- [ ] Step 3: Add a utility
-- [ ] Step 4: Modify, rename, or remove a default utility
-- [ ] Step 5: Generate responsive, state, print, and dark variants
-- [ ] Step 6: Compose values with custom properties and advanced selectors
-- [ ] Step 7: Trim the generated CSS
-- [ ] Step 8: Add a utility to Bootstrap itself
-- [ ] Step 9: Verify
+- [ ] 步骤 1：理解生成机制
+- [ ] 步骤 2：阅读工具类定义
+- [ ] 步骤 3：添加工具类
+- [ ] 步骤 4：修改、重命名或移除默认工具类
+- [ ] 步骤 5：生成响应式、状态、打印和深色变体
+- [ ] 步骤 6：使用自定义属性和高级选择器组合值
+- [ ] 步骤 7：精简生成的 CSS
+- [ ] 步骤 8：向 Bootstrap 本身添加工具类
+- [ ] 步骤 9：验证
 
 ---
 
-## Step 1: Understand how generation works
+## 步骤 1：理解生成机制
 
-`scss/utilities/_api.scss` is the whole pipeline:
+`scss/utilities/_api.scss` 就是整条管道：
 
 ```scss
 @include generate-utility-at-properties($utilities);
@@ -34,32 +34,32 @@ Every utility class Bootstrap ships is generated from one Sass map, `$utilities`
 }
 ```
 
-Three consequences worth knowing before you touch anything:
+在你动手之前，有三点后果值得了解：
 
-- **Utilities are the last cascade layer**, so they win over component styles without needing `!important`. Only groups that opt in with `important: true` add it.
-- **`@property` registration happens outside the layer.** Every custom property a utility assigns (`--bg`, `--fg`, `--bc`, `--rounded-size`, …) is registered with `syntax: "*"; inherits: false`, so applying `.border-inverse` doesn't leak its composed value into descendants. New utilities that assign custom properties get this automatically.
-- **The map is configured on the `config` module, not `bootstrap`.** `$utilities` is declared in `scss/_config.scss` and only *populated* in `scss/_utilities.scss` (which loads config with `@use "config" as *`). Configuring the wrong module fails:
+- **工具类是最后一个级联层**，因此无需 `!important` 即可胜过组件样式。只有通过 `important: true` 选择加入的组才会添加它。
+- **`@property` 注册发生在层之外。** 工具类赋值的每个自定义属性（`--bg`、`--fg`、`--bc`、`--rounded-size` 等）都以 `syntax: "*"; inherits: false` 注册，因此应用 `.border-inverse` 不会将其组合后的值泄漏到后代。赋值自定义属性的新工具类会自动获得这一点。
+- **映射是在 `config` 模块上配置的，而不是 `bootstrap`。** `$utilities` 在 `scss/_config.scss` 中声明，仅在 `scss/_utilities.scss` 中被*填充*（后者通过 `@use "config" as *` 加载 config）。配置错误的模块会失败：
 
 ```scss
-// Does NOT work — "This variable was not declared with !default in the @used module."
+// 不起作用 —— "This variable was not declared with !default in the @used module."
 @use "bootstrap/scss/bootstrap" with (
   $utilities: (…)
 );
 
-// Works — configure config first, then load Bootstrap
+// 有效 —— 先配置 config，再加载 Bootstrap
 @use "bootstrap/scss/config" with (
   $utilities: (…)
 );
 @use "bootstrap/scss/bootstrap";
 ```
 
-The same applies to any variable that lives in `_config.scss` (`$radius`, `$spacers`, `$breakpoints`, `$zindex-levels`). Variables declared in a partial that `bootstrap.scss` forwards — `$root-tokens`, `$colors`, `$blue` — can be configured on `bootstrap` directly.
+这同样适用于任何位于 `_config.scss` 中的变量（`$radius`、`$spacers`、`$breakpoints`、`$zindex-levels`）。在 `bootstrap.scss` 转发的部分文件中声明的变量 —— `$root-tokens`、`$colors`、`$blue` —— 可以直接在 `bootstrap` 上配置。
 
 ---
 
-## Step 2: Read a utility definition
+## 步骤 2：阅读工具类定义
 
-A group is a map. The simplest form needs two keys:
+一个组是一个映射。最简单的形式需要两个键：
 
 ```scss
 "overflow": (
@@ -68,30 +68,30 @@ A group is a map. The simplest form needs two keys:
 ),
 ```
 
-The full option set, as validated by `generate-utility()`:
+完整的选项集，由 `generate-utility()` 校验：
 
-| Key | Required | What it does |
+| 键 | 必需 | 作用 |
 | --- | --- | --- |
-| `property` | Yes | Property name, space-separated list of names, or a map of property-to-value pairs |
-| `values` | Yes | List (class suffix equals the value) or map (keys become suffixes; a `null` key omits the suffix) |
-| `class` | No | Class name to use instead of the property name |
-| `selector` | No | `class` (default), `attr-starts`, or `attr-includes` |
-| `child-selector` | No | Descendant selector, wrapped in `:where()` for zero specificity |
-| `variables` | No | Custom properties to emit — a map of static values, or a list that each receive the utility value |
-| `state` | No | Pseudo-class variants to generate, e.g. `hover focus` |
-| `responsive` | No | Generate a class per breakpoint (default `false`) |
-| `print` | No | Generate `print:`-prefixed classes (default `false`) |
-| `dark` | No | Generate `dark:`-prefixed classes inside `prefers-color-scheme: dark` (default `false`) |
-| `important` | No | Append `!important` (default `false`) |
-| `enabled` | No | Set `false` to suppress output while keeping the definition (default `true`) |
+| `property` | 是 | 属性名、以空格分隔的名称列表，或属性到值的映射 |
+| `values` | 是 | 列表（类后缀等于值）或映射（键成为后缀；`null` 键省略后缀） |
+| `class` | 否 | 代替属性名使用的类名 |
+| `selector` | 否 | `class`（默认）、`attr-starts` 或 `attr-includes` |
+| `child-selector` | 否 | 后代选择器，包裹在 `:where()` 中以实现零特异性 |
+| `variables` | 否 | 要输出的自定义属性 —— 静态值的映射，或每个都接收工具类值的列表 |
+| `state` | 否 | 要生成的伪类变体，例如 `hover focus` |
+| `responsive` | 否 | 每个断点生成一个类（默认 `false`） |
+| `print` | 否 | 生成 `print:` 前缀的类（默认 `false`） |
+| `dark` | 否 | 在 `prefers-color-scheme: dark` 内生成 `dark:` 前缀的类（默认 `false`） |
+| `important` | 否 | 追加 `!important`（默认 `false`） |
+| `enabled` | 否 | 设为 `false` 以抑制输出而保留定义（默认 `true`） |
 
-The generator validates as it goes, which makes mistakes cheap to find: a missing `property` or `values` is a hard `@error`, a non-boolean `responsive` is a hard `@error`, and a misspelled key is a `@warn` listing the valid ones.
+生成器在生成过程中进行校验，这使得错误易于发现：缺少 `property` 或 `values` 是硬性 `@error`，非布尔的 `responsive` 是硬性 `@error`，而拼错的键是列出有效键的 `@warn`。
 
 ---
 
-## Step 3: Add a utility
+## 步骤 3：添加工具类
 
-Your map is merged over Bootstrap's defaults, so pass only what's new:
+你的映射会合并到 Bootstrap 的默认值之上，因此只传新增的内容：
 
 ```scss
 @use "bootstrap/scss/config" with (
@@ -107,49 +107,49 @@ Your map is merged over Bootstrap's defaults, so pass only what's new:
 @use "bootstrap/scss/bootstrap";
 ```
 
-That yields `.cursor-auto`, `.cursor-pointer`, `.cursor-grab`, plus `.sm:cursor-*` through `.2xl:cursor-*`.
+这会生成 `.cursor-auto`、`.cursor-pointer`、`.cursor-grab`，以及从 `.sm:cursor-*` 到 `.2xl:cursor-*`。
 
-Value shapes control the class names:
+值的形状控制类名：
 
 ```scss
-// List — suffix is the value itself: .cursor-pointer
+// 列表 —— 后缀就是值本身：.cursor-pointer
 values: auto pointer grab,
 
-// Map — keys become suffixes: .tint-brand
+// 映射 —— 键成为后缀：.tint-brand
 values: (brand: var(--purple-500), muted: var(--gray-200)),
 
-// null key — no suffix at all: .shout
+// null 键 —— 完全没有后缀：.shout
 values: (null: uppercase),
 ```
 
 ---
 
-## Step 4: Modify, rename, or remove a default utility
+## 步骤 4：修改、重命名或移除默认工具类
 
-The merge is **shallow**: supplying an existing group key replaces that entire group. Overriding one option and omitting the rest fails loudly —
+合并是**浅层**的：提供现有组键会替换整个组。只覆盖一个选项而省略其余会显式报错 ——
 
 ```scss
-// Errors: "Utility is missing required `property` key"
+// 报错："Utility is missing required `property` key"
 "overflow": (
   responsive: true,
   values: visible hidden scroll auto,
 ),
 ```
 
-so copy the full definition from `scss/_utilities.scss` and add your change:
+因此请从 `scss/_utilities.scss` 复制完整定义并添加你的更改：
 
 ```scss
 @use "bootstrap/scss/config" with (
   $utilities: (
-    // Make overflow responsive
+    // 让 overflow 支持响应式
     "overflow": (
       property: overflow,
       values: auto hidden visible scroll,
       responsive: true,
     ),
-    // Remove a family entirely
+    // 完全移除一个类族
     "width": null,
-    // Rename .ms-* to v4-style .ml-*: drop the original, add a replacement
+    // 将 .ms-* 重命名为 v4 风格的 .ml-*：移除原始项，添加替代项
     "margin-start": null,
     "margin-start-alias": (
       property: margin-inline-start,
@@ -162,9 +162,9 @@ so copy the full definition from `scss/_utilities.scss` and add your change:
 @use "bootstrap/scss/bootstrap";
 ```
 
-Note the CSS tokens in that last group. The file configuring `config` can't read Bootstrap's Sass members — `$spacers`, `$negative-spacers`, and helpers like `map-merge-multiple()` aren't in scope yet — so restate values as CSS tokens (`var(--spacer-2)`, which tracks the spacer scale) or as literals.
+注意最后一组中的 CSS 令牌。配置 `config` 的文件无法读取 Bootstrap 的 Sass 成员 —— `$spacers`、`$negative-spacers` 和 `map-merge-multiple()` 等辅助函数尚未在作用域内 —— 因此请将值重述为 CSS 令牌（`var(--spacer-2)`，它跟踪 spacer 尺度）或字面量。
 
-To *extend* an existing family without copying its definition, register a new group that reuses the same `class`:
+若要*扩展*现有类族而不复制其定义，请注册一个复用相同 `class` 的新组：
 
 ```scss
 "width-extra": (
@@ -175,30 +175,30 @@ To *extend* an existing family without copying its definition, register a new gr
 ),
 ```
 
-This adds `.w-10` and `.w-15` next to Bootstrap's `.w-25` … `.w-100`, and is usually the better choice — it survives Bootstrap updates that change the original group.
+这在 Bootstrap 的 `.w-25` … `.w-100` 旁边添加了 `.w-10` 和 `.w-15`，通常是更好的选择 —— 它能经受住会更改原始组的 Bootstrap 更新。
 
-Prefer `enabled: false` over `null` when you want the definition to stay visible in the map (useful in a shared config where the group is documented but intentionally off).
+当你希望定义在映射中保持可见时（在一个共享配置中，组有文档但有意关闭时有用），优先使用 `enabled: false` 而非 `null`。
 
 ---
 
-## Step 5: Generate responsive, state, print, and dark variants
+## 步骤 5：生成响应式、状态、打印和深色变体
 
-v6 uses **prefixes**, not infixes or suffixes. All four variant types compose with the base class name:
+v6 使用**前缀**，而非中缀或后缀。所有四种变体类型都与基础类名组合：
 
-| Option | Generated class | Notes |
+| 选项 | 生成的类 | 说明 |
 | --- | --- | --- |
-| `responsive: true` | `.md:cursor-pointer` | One pass per key in `$breakpoints`; written `.md\:` in the CSS |
-| `state: hover focus` | `.hover:cursor-pointer` | Selector is `.hover\:cursor-pointer:hover` |
-| `print: true` | `.print:d-none` | Wrapped in `@media print` |
-| `dark: true` | `.dark:bg-black` | Wrapped in `@media (prefers-color-scheme: dark)` |
+| `responsive: true` | `.md:cursor-pointer` | 对 `$breakpoints` 中的每个键执行一次；在 CSS 中写作 `.md\:` |
+| `state: hover focus` | `.hover:cursor-pointer` | 选择器为 `.hover\:cursor-pointer:hover` |
+| `print: true` | `.print:d-none` | 包裹在 `@media print` 中 |
+| `dark: true` | `.dark:bg-black` | 包裹在 `@media (prefers-color-scheme: dark)` 中 |
 
-`responsive` and `state` stack, producing `.md:hover:cursor-pointer`. Each variant multiplies the generated CSS, so enable them per group rather than globally.
+`responsive` 和 `state` 可以叠加，生成 `.md:hover:cursor-pointer`。每个变体都会成倍增加生成的 CSS，因此按组启用它们，而非全局启用。
 
 ---
 
-## Step 6: Compose values with custom properties and advanced selectors
+## 步骤 6：使用自定义属性和高级选择器组合值
 
-Most color-ish utilities don't set the property directly. They assign a local custom property and then consume it, which is what makes opacity and composition work:
+大多数偏颜色的工具类不直接设置属性。它们赋值一个本地自定义属性，然后消费它，这正是让透明度和组合生效的原因：
 
 ```scss
 "tint": (
@@ -211,7 +211,7 @@ Most color-ish utilities don't set the property directly. They assign a local cu
 ),
 ```
 
-A `null` value in the property map means "receive the utility's value"; every other entry is emitted as written. The above generates:
+属性映射中的 `null` 值表示“接收工具类的值”；其他每个条目都按书写原样输出。上面的定义生成：
 
 ```css
 .tint-brand {
@@ -220,52 +220,52 @@ A `null` value in the property map means "receive the utility's value"; every ot
 }
 ```
 
-Related mechanics:
+相关机制：
 
-- **`variables`** emits extra custom properties. As a map, each gets a static value on every class in the group; as a list, each receives the utility's value.
-- **Property maps plus map values.** When `property` is a map and a `values` entry is itself a map keyed by property name, each property picks its own value — useful for a group that sets several related properties at different values.
-- **`selector: attr-starts` / `attr-includes`** targets `[class^="…"]` / `[class*="…"]` instead of a class, and requires a `class` key. Bootstrap uses it so `.ratio-16x9` can feed `aspect-ratio` through `--ratio`.
-- **`child-selector`** wraps the rule in `:where()`, e.g. `:where(.stack-gap-1 > *)`. Zero specificity means a child's own styles still win.
+- **`variables`** 输出额外的自定义属性。作为映射时，每个都在组内每个类上获得静态值；作为列表时，每个都接收工具类的值。
+- **属性映射加映射值。** 当 `property` 是映射且 `values` 条目本身是按属性名键控的映射时，每个属性选取自己的值 —— 对于在不同值下设置多个相关属性的组很有用。
+- **`selector: attr-starts` / `attr-includes`** 以 `[class^="…"]` / `[class*="…"]` 为目标，而非类，并要求一个 `class` 键。Bootstrap 使用它以便 `.ratio-16x9` 能通过 `--ratio` 供给 `aspect-ratio`。
+- **`child-selector`** 将规则包裹在 `:where()` 中，例如 `:where(.stack-gap-1 > *)`。零特异性意味着子元素自身的样式仍然胜出。
 
-Custom property names are written **unprefixed** in Sass. Bootstrap's dist and CDN CSS run PostCSS to add `--bs-`, so compiling the source yourself keeps them unprefixed.
+在 Sass 中，自定义属性名称书写时**不带前缀**。Bootstrap 的 dist 和 CDN CSS 会运行 PostCSS 添加 `--bs-`，因此自行编译源码会保持它们无前缀。
 
 ---
 
-## Step 7: Trim the generated CSS
+## 步骤 7：精简生成的 CSS
 
-Utilities are the biggest slice of Bootstrap's CSS, and the map is the cheapest place to cut:
+工具类是 Bootstrap CSS 中最大的一块，而映射是最省事的削减之处：
 
-1. Start from the utilities-only entry point if you don't need components:
+1. 如果你不需要组件，从仅工具类的入口点开始：
 
    ```scss
    @use "bootstrap/scss/config" with ($utilities: (…));
    @use "bootstrap/scss/bootstrap-utilities";
    ```
 
-2. Set unused groups to `null` (or `enabled: false`) rather than relying on the minifier or a purge step.
-3. Turn `responsive` off on groups you only use at one breakpoint — a responsive group costs six copies of itself.
-4. Narrow `values` maps instead of deleting whole groups when you only need a few steps.
+2. 将未使用的组设为 `null`（或 `enabled: false`），而不是依赖压缩器或清除步骤。
+3. 对只在一个断点使用的组关闭 `responsive` —— 一个响应式组会花费它自身的六份副本。
+4. 当你只需要几个阶梯时，缩小 `values` 映射，而不是删除整个组。
 
-See [Optimize]([[docsref:/customize/optimize/]]) for the wider picture, including Lightning CSS and purging.
-
----
-
-## Step 8: Add a utility to Bootstrap itself
-
-When contributing a utility to the framework rather than a project:
-
-1. Add the group to the `$utilities` map in `scss/_utilities.scss`, near related groups, wrapped in `// scss-docs-start utils-<name>` / `// scss-docs-end utils-<name>` markers.
-2. Prefer composing through a custom property when the utility should interact with opacity or theme colors, and reuse existing token values (`$spacers`, `$util-opacity`, `theme-color-refs()`) instead of literals.
-3. Document it on the matching page in `site/src/content/docs/utilities/`, rendering the definition with `<ScssDocs name="utils-<name>" file="scss/_utilities.scss" />`, and add a `site/data/sidebar.yml` entry if the page is new.
-4. Add coverage in `scss/tests/utilities/_api.test.scss`, which calls the generator mixins directly with a fixture map.
-5. Run `npm run css`. Its `css-docs` step regenerates `dist/css/bootstrap-utilities.metadata.json`, which the docs read — commit it alongside your change.
+有关更全面的情况（包括 Lightning CSS 和清除），请参阅[优化]([[docsref:/customize/optimize/]])。
 
 ---
 
-## Step 9: Verify
+## 步骤 8：向 Bootstrap 本身添加工具类
 
-1. `npm run css-lint`, then `npm run css`.
-2. Grep the compiled CSS for the classes you expected, including the escaped variants (`\.md\\:cursor-pointer`), and confirm nothing you removed is still present.
-3. Confirm new custom properties appear in the `@property` block at the top of the file — if one is missing, the utility isn't assigning it through `property` or `variables`.
-4. Watch the Sass output for `@warn` lines about unknown keys; they're the fastest signal that an option was misspelled and silently ignored.
-5. Check specificity in the browser: utilities should override component styles through the layer order alone, without `!important`.
+当为框架而非项目贡献工具类时：
+
+1. 在 `scss/_utilities.scss` 的 `$utilities` 映射中，在相关组附近添加该组，包裹在 `// scss-docs-start utils-<name>` / `// scss-docs-end utils-<name>` 标记中。
+2. 当工具类应与透明度或主题色交互时，优先通过自定义属性进行组合，并复用现有令牌值（`$spacers`、`$util-opacity`、`theme-color-refs()`）而非字面量。
+3. 在 `site/src/content/docs/utilities/` 中匹配页面上记录它，用 `<ScssDocs name="utils-<name>" file="scss/_utilities.scss" />` 渲染定义，如果页面是新的，则添加一个 `site/data/sidebar.yml` 条目。
+4. 在 `scss/tests/utilities/_api.test.scss` 中添加覆盖，它用一个 fixture 映射直接调用生成器 mixin。
+5. 运行 `npm run css`。它的 `css-docs` 步骤会重新生成文档所读取的 `dist/css/bootstrap-utilities.metadata.json` —— 将其与你的更改一起提交。
+
+---
+
+## 步骤 9：验证
+
+1. 运行 `npm run css-lint`，然后运行 `npm run css`。
+2. 在编译后的 CSS 中 grep 你期望的类，包括转义的变体（`\.md\\:cursor-pointer`），并确认你移除的内容都不再存在。
+3. 确认新的自定义属性出现在文件顶部的 `@property` 块中 —— 如果某个缺失，说明该工具类没有通过 `property` 或 `variables` 赋值它。
+4. 留意 Sass 输出中关于未知键的 `@warn` 行；它们是某个选项被拼错并被静默忽略的最快信号。
+5. 在浏览器中检查特异性：工具类应仅通过层顺序就覆盖组件样式，而无需 `!important`。

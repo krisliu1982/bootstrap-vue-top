@@ -1,70 +1,70 @@
 ---
 name: bootstrap-v4-v6-migration
-description: Migrate a project from Bootstrap 4 to Bootstrap 6. Use when upgrading from Bootstrap 4, jumping two major versions, or updating v4 class names, data attributes, forms, and JavaScript across the v4-to-v5 and v5-to-v6 steps.
+description: 将项目从 Bootstrap 4 迁移到 Bootstrap 6。适用于从 Bootstrap 4 升级、跨越两个主版本，或跨 v4-to-v5 和 v5-to-v6 步骤更新 v4 类名、数据属性、表单和 JavaScript 时。
 guide: /guides/migration
 ---
 
-# Bootstrap v4 to v6 Migration
+# Bootstrap v4 到 v6 迁移
 
-There is no direct v4 to v6 path. Migrate in two stages — v4 to v5 first (this skill), then v5 to v6 (the `bootstrap-v5-v6-migration` skill). Skipping the middle stage doesn't work, because many v4 names were renamed in v5 and renamed *again* in v6: `.text-primary` becomes `.fg-primary` only after passing through v5, and `.badge-primary` becomes `.badge.theme-primary` by way of `.badge.bg-primary`.
+没有从 v4 直达 v6 的路径。分两个阶段迁移 —— 先 v4 到 v5（本技能），再 v5 到 v6（`bootstrap-v5-v6-migration` 技能）。跳过中间阶段行不通，因为许多 v4 名称在 v5 中被重命名，而在 v6 中*再次*被重命名：`.text-primary` 只有在经过 v5 后才变成 `.fg-primary`，而 `.badge-primary` 经由 `.badge.bg-primary` 变成 `.badge.theme-primary`。
 
-## Workflow
+## 工作流
 
-Work through each step in order. After each step, search the codebase for remaining v4 patterns before moving on.
+按顺序完成每个步骤。每完成一步后，在代码库中搜索剩余的 v4 模式，然后再继续。
 
-- [ ] Step 1: Plan the two-stage migration
-- [ ] Step 2: v4 to v5 — dependencies, build, and Sass
-- [ ] Step 3: v4 to v5 — JavaScript
-- [ ] Step 4: v4 to v5 — classes and attributes
-- [ ] Step 5: v5 to v6 — hand off to the v6 migration skill
-- [ ] Step 6: Verify
-
----
-
-## Step 1: Plan the two-stage migration
-
-1. Get the project onto Bootstrap 5 and **working** — build passing, pages rendering, tests green — before touching v6. Landing the v5 stage as its own commit (or PR) keeps the two rename waves separable when something breaks.
-2. Inventory what you're dealing with first. The v4 features that cost the most time are custom forms, `.input-group-append` / `.input-group-prepend`, jumbotrons, `.media` objects, `.card-deck` / `.card-columns`, and any jQuery that calls Bootstrap plugins.
-3. Decide about jQuery separately. Bootstrap 5 dropped it, but your app may use it for other things; removing Bootstrap's dependency on it does not require removing jQuery itself.
-4. Note the browser floor. Bootstrap 5 drops IE. Bootstrap 6 requires Chrome and Edge 130, Firefox 132, and Safari 18 on macOS and iOS.
+- [ ] 步骤 1：规划两阶段迁移
+- [ ] 步骤 2：v4 到 v5 —— 依赖、构建和 Sass
+- [ ] 步骤 3：v4 到 v5 —— JavaScript
+- [ ] 步骤 4：v4 到 v5 —— 类和属性
+- [ ] 步骤 5：v5 到 v6 —— 交给 v6 迁移技能
+- [ ] 步骤 6：验证
 
 ---
 
-## Step 2: v4 to v5 — dependencies, build, and Sass
+## 步骤 1：规划两阶段迁移
 
-1. Update the dependency and drop the jQuery/Popper v1 pair:
+1. 在触碰 v6 之前，先让项目运行在 Bootstrap 5 上并**正常工作** —— 构建通过、页面渲染、测试全绿。将 v5 阶段作为独立的提交（或 PR）落地，可以在出问题时将两波重命名分开。
+2. 先盘点你面对的情况。最耗时的 v4 特性是自定义表单、`.input-group-append` / `.input-group-prepend`、jumbotron、`.media` 对象、`.card-deck` / `.card-columns`，以及任何调用 Bootstrap 插件的 jQuery。
+3. 单独决定 jQuery 的去留。Bootstrap 5 移除了对它的依赖，但你的应用可能为了其他用途仍在使用它；移除 Bootstrap 对它的依赖并不要求移除 jQuery 本身。
+4. 注意浏览器下限。Bootstrap 5 放弃 IE。Bootstrap 6 要求 Chrome 和 Edge 130、Firefox 132，以及 macOS 和 iOS 上的 Safari 18。
+
+---
+
+## 步骤 2：v4 到 v5 —— 依赖、构建和 Sass
+
+1. 更新依赖并移除 jQuery/Popper v1 这一对：
 
    ```sh
    npm i --save bootstrap@5 @popperjs/core
    npm uninstall popper.js
    ```
 
-   `popper.js` (v1) is replaced by `@popperjs/core` (v2). Bootstrap 5's bundle includes Popper; the standalone `bootstrap.js` does not.
+   `popper.js`（v1）由 `@popperjs/core`（v2）取代。Bootstrap 5 的 bundle 包含 Popper；独立的 `bootstrap.js` 则不含。
 
-2. Switch the Sass compiler to Dart Sass (`npm i --save-dev sass`). Node Sass / LibSass is not supported. Keep using `@import` for now — v5 still uses it; the move to `@use` happens in the v6 stage.
+2. 将 Sass 编译器切换为 Dart Sass（`npm i --save-dev sass`）。不支持 Node Sass / LibSass。暂时继续使用 `@import` —— v5 仍在使用它；向 `@use` 的迁移发生在 v6 阶段。
 
-3. Sass maps no longer merge automatically. In v4, adding one key to `$theme-colors` was enough; in v5 you must define the complete map, including the keys you're keeping.
+3. Sass 映射不再自动合并。在 v4 中，向 `$theme-colors` 添加一个键就足够了；在 v5 中你必须定义完整映射，包括你要保留的键。
 
-4. Update renamed functions and mixins:
+4. 更新重命名的函数和 mixin：
 
    | v4 | v5 |
    | --- | --- |
    | `color-yiq()` | `color-contrast()` |
-   | `theme-color()`, `gray()` | Removed — reference `$theme-colors` / `$grays` directly |
+   | `theme-color()`、`gray()` | 已移除 —— 直接引用 `$theme-colors` / `$grays` |
    | `theme-color-level()` | `tint-color()` / `shade-color()` |
    | `lighten()` / `darken()` | `tint-color()` / `shade-color()` |
-   | `media-breakpoint-down(md)` | `media-breakpoint-down(lg)` — takes the breakpoint itself, not the next one down |
-   | `media-breakpoint-between(sm, md)` | `media-breakpoint-between(sm, lg)` — same shift on the upper bound |
+   | `media-breakpoint-down(md)` | `media-breakpoint-down(lg)` —— 接收断点本身，而非下一级 |
+   | `media-breakpoint-between(sm, md)` | `media-breakpoint-between(sm, lg)` —— 上界同样偏移 |
 
-   The breakpoint parameter change is silent: nothing errors, your media queries just apply one breakpoint off. Audit every call.
+   断点参数的变化是静默的：不会报错，你的媒体查询只是偏移了一个断点。审计每一处调用。
 
-5. Print styles, `$enable-*` flags, and the utility API all changed shape in v5. If you generated custom utilities with v4 mixins, rewrite them through v5's `$utilities` map.
+5. 打印样式、`$enable-*` 标志和工具类 API 在 v5 中都改变了形状。如果你用 v4 mixin 生成了自定义工具类，请通过 v5 的 `$utilities` 映射重写它们。
 
 ---
 
-## Step 3: v4 to v5 — JavaScript
+## 步骤 3：v4 到 v5 —— JavaScript
 
-1. Namespace every data attribute with `bs`. This is a mechanical but wide-reaching change:
+1. 用 `bs` 为每个数据属性加命名空间。这是机械但影响广泛的更改：
 
    | v4 | v5 |
    | --- | --- |
@@ -73,14 +73,14 @@ Work through each step in order. After each step, search the codebase for remain
    | `data-dismiss` | `data-bs-dismiss` |
    | `data-parent` | `data-bs-parent` |
    | `data-ride` | `data-bs-ride` |
-   | `data-slide`, `data-slide-to` | `data-bs-slide`, `data-bs-slide-to` |
+   | `data-slide`、`data-slide-to` | `data-bs-slide`、`data-bs-slide-to` |
    | `data-spy` | `data-bs-spy` |
-   | `data-backdrop`, `data-keyboard` | `data-bs-backdrop`, `data-bs-keyboard` |
-   | `data-content`, `data-placement`, `data-trigger` | `data-bs-content`, `data-bs-placement`, `data-bs-trigger` |
+   | `data-backdrop`、`data-keyboard` | `data-bs-backdrop`、`data-bs-keyboard` |
+   | `data-content`、`data-placement`、`data-trigger` | `data-bs-content`、`data-bs-placement`、`data-bs-trigger` |
 
-   Any option passed as an attribute follows the same rule: `data-<option>` becomes `data-bs-<option>`.
+   任何作为属性传递的选项都遵循相同规则：`data-<option>` 变成 `data-bs-<option>`。
 
-2. Replace jQuery plugin calls with constructors or static getters:
+2. 用构造函数或静态 getter 替换 jQuery 插件调用：
 
    ```js
    // v4
@@ -94,62 +94,62 @@ Work through each step in order. After each step, search the codebase for remain
    bootstrap.Tooltip.getOrCreateInstance(document.querySelector('#myTooltip'))
    ```
 
-3. Replace jQuery event handlers with native listeners. Bootstrap 5 dispatches native `CustomEvent`s, so `$(el).on('shown.bs.modal', …)` stops firing:
+3. 用原生监听器替换 jQuery 事件处理器。Bootstrap 5 派发原生 `CustomEvent`，因此 `$(el).on('shown.bs.modal', …)` 不再触发：
 
    ```js
    // v5
    document.querySelector('#myModal').addEventListener('shown.bs.modal', event => {
-     // event.relatedTarget replaces event.relatedTarget from the jQuery event
+     // event.relatedTarget 替代 jQuery 事件中的 event.relatedTarget
    })
    ```
 
-4. Smaller API renames:
+4. 较小的 API 重命名：
 
-   - `_getInstance()` → `getInstance()`, and prefer the new `getOrCreateInstance()`.
-   - The sanitizer option `whiteList` → `allowList`.
-   - Tooltip and Popover `title` / `content` still accept functions, but `this` is no longer the jQuery element.
+   - `_getInstance()` → `getInstance()`，并优先使用新的 `getOrCreateInstance()`。
+   - 净化器选项 `whiteList` → `allowList`。
+   - Tooltip 和 Popover 的 `title` / `content` 仍接受函数，但 `this` 不再是 jQuery 元素。
 
-5. If you relied on jQuery's `noConflict` or on `$.fn.button('toggle')`-style calls, rewrite them against the class API — there is no jQuery interface left to shim.
+5. 如果你依赖 jQuery 的 `noConflict` 或 `$.fn.button('toggle')` 风格的调用，请针对类 API 重写它们 —— 已没有可垫片的 jQuery 接口。
 
 ---
 
-## Step 4: v4 to v5 — classes and attributes
+## 步骤 4：v4 到 v5 —— 类和属性
 
-### Directional utilities become logical (RTL support)
-
-| v4 | v5 |
-| --- | --- |
-| `.ml-*`, `.mr-*` | `.ms-*`, `.me-*` |
-| `.pl-*`, `.pr-*` | `.ps-*`, `.pe-*` |
-| `.float-left`, `.float-right` | `.float-start`, `.float-end` |
-| `.text-left`, `.text-right` | `.text-start`, `.text-end` |
-| `.border-left`, `.border-right` | `.border-start`, `.border-end` |
-| `.rounded-left`, `.rounded-right` | `.rounded-start`, `.rounded-end` |
-| `.dropleft`, `.dropright` | `.dropstart`, `.dropend` |
-
-The responsive variants follow the same rename (`.ml-md-3` → `.ms-md-3`).
-
-### Typography and helpers
+### 方向性工具类变为逻辑属性（RTL 支持）
 
 | v4 | v5 |
 | --- | --- |
-| `.font-weight-bold`, `-normal`, `-light`, `-bolder`, `-lighter` | `.fw-bold`, `.fw-normal`, `.fw-light`, `.fw-bolder`, `.fw-lighter` |
+| `.ml-*`、`.mr-*` | `.ms-*`、`.me-*` |
+| `.pl-*`、`.pr-*` | `.ps-*`、`.pe-*` |
+| `.float-left`、`.float-right` | `.float-start`、`.float-end` |
+| `.text-left`、`.text-right` | `.text-start`、`.text-end` |
+| `.border-left`、`.border-right` | `.border-start`、`.border-end` |
+| `.rounded-left`、`.rounded-right` | `.rounded-start`、`.rounded-end` |
+| `.dropleft`、`.dropright` | `.dropstart`、`.dropend` |
+
+响应式变体遵循相同的重命名（`.ml-md-3` → `.ms-md-3`）。
+
+### 排版和辅助类
+
+| v4 | v5 |
+| --- | --- |
+| `.font-weight-bold`、`-normal`、`-light`、`-bolder`、`-lighter` | `.fw-bold`、`.fw-normal`、`.fw-light`、`.fw-bolder`、`.fw-lighter` |
 | `.font-italic` | `.fst-italic` |
 | `.text-monospace` | `.font-monospace` |
-| `.sr-only`, `.sr-only-focusable` | `.visually-hidden`, `.visually-hidden-focusable` |
-| `.embed-responsive`, `.embed-responsive-16by9` | `.ratio`, `.ratio-16x9` |
-| `.text-justify`, `.text-hide`, `.pre-scrollable` | Removed |
-| `.rounded-sm`, `.rounded-lg` | `.rounded-1`, `.rounded-3` |
+| `.sr-only`、`.sr-only-focusable` | `.visually-hidden`、`.visually-hidden-focusable` |
+| `.embed-responsive`、`.embed-responsive-16by9` | `.ratio`、`.ratio-16x9` |
+| `.text-justify`、`.text-hide`、`.pre-scrollable` | 已移除 |
+| `.rounded-sm`、`.rounded-lg` | `.rounded-1`、`.rounded-3` |
 
-### Forms
+### 表单
 
-This is the largest v4 to v5 rewrite: custom form controls were merged into the standard classes.
+这是 v4 到 v5 最大的一次重写：自定义表单控件被合并到标准类中。
 
 | v4 | v5 |
 | --- | --- |
 | `.custom-select` | `.form-select` |
 | `.custom-range` | `.form-range` |
-| `.custom-file`, `.form-control-file` | `.form-control` (on `<input type="file">`) |
+| `.custom-file`、`.form-control-file` | `.form-control`（用于 `<input type="file">`） |
 | `.form-control-range` | `.form-range` |
 | `.custom-control.custom-checkbox` | `.form-check` |
 | `.custom-control.custom-radio` | `.form-check` |
@@ -157,72 +157,72 @@ This is the largest v4 to v5 rewrite: custom form controls were merged into the 
 | `.custom-control-input` | `.form-check-input` |
 | `.custom-control-label` | `.form-check-label` |
 | `.custom-control-inline` | `.form-check-inline` |
-| `.form-group` | Spacing utilities, e.g. `.mb-3` |
-| `.form-row` | `.row` plus gutter utilities (`.g-*`) |
-| `.form-inline` | Grid or flex utilities (`.row .row-cols-lg-auto`, `.d-flex`) |
-| `<label>` with no class | `<label class="form-label">` |
+| `.form-group` | 间距工具类，例如 `.mb-3` |
+| `.form-row` | `.row` 加 gutter 工具类（`.g-*`） |
+| `.form-inline` | 栅格或 flex 工具类（`.row .row-cols-lg-auto`、`.d-flex`） |
+| 无类的 `<label>` | `<label class="form-label">` |
 
-Input groups lose their wrappers: delete `.input-group-append` and `.input-group-prepend` and place `.input-group-text`, buttons, and controls as direct children of `.input-group`. Validation feedback moves out of the removed wrappers too.
+输入组失去其包装器：删除 `.input-group-append` 和 `.input-group-prepend`，并将 `.input-group-text`、按钮和控件作为 `.input-group` 的直接子元素放置。校验反馈也移出了已移除的包装器。
 
-### Components dropped or restructured
+### 被移除或重构的组件
 
 | v4 | v5 |
 | --- | --- |
-| `.jumbotron` | Removed — compose with `.bg-*`, `.p-*`, `.rounded-*` |
-| `.media` | Removed — use `.d-flex` and gap/margin utilities |
-| `.card-deck`, `.card-columns` | Removed — use the grid, or CSS columns for masonry |
-| `.close` | `.btn-close` (drop the `&times;` child; the icon is a background image) |
-| `.badge-primary` and friends | `.badge` plus `.bg-primary` |
+| `.jumbotron` | 已移除 —— 用 `.bg-*`、`.p-*`、`.rounded-*` 组合 |
+| `.media` | 已移除 —— 使用 `.d-flex` 和 gap/margin 工具类 |
+| `.card-deck`、`.card-columns` | 已移除 —— 使用栅格，或用于瀑布流的 CSS 列 |
+| `.close` | `.btn-close`（删除 `&times;` 子元素；图标是背景图像） |
+| `.badge-primary` 等 | `.badge` 加上 `.bg-primary` |
 | `.badge-pill` | `.rounded-pill` |
-| `.btn-block` | A `.d-grid` wrapper (add `.gap-*` for stacked buttons) |
-| `.thead-light`, `.thead-dark` | `.table-light`, `.table-dark` on `<thead>` |
-| `.arrow` (tooltip/popover) | `.tooltip-arrow`, `.popover-arrow` |
-| `.carousel-item-left`, `-right` | `.carousel-item-start`, `-end` |
+| `.btn-block` | `.d-grid` 包装器（为堆叠按钮添加 `.gap-*`） |
+| `.thead-light`、`.thead-dark` | `<thead>` 上的 `.table-light`、`.table-dark` |
+| `.arrow`（工具提示/弹出框） | `.tooltip-arrow`、`.popover-arrow` |
+| `.carousel-item-left`、`-right` | `.carousel-item-start`、`-end` |
 
-Badges also lost their link styling — a `<a class="badge">` no longer gets hover/focus states.
+徽章也失去了链接样式 —— `<a class="badge">` 不再获得悬停/焦点状态。
 
-### Grid, navbars, and navs
+### 栅格、导航栏和导航
 
-- `.no-gutters` → `.g-0`, and gutters are now controlled by the `.g-*`, `.gx-*`, `.gy-*` utilities.
-- A new `xxl` breakpoint (1400px) exists; existing `xl` classes keep their meaning.
-- Navbars now require a container inside `.navbar` (`<nav class="navbar"><div class="container">…`).
-- For tabs and pills, `.active` moves from `.nav-item` to `.nav-link`. `.nav-item` is optional as a wrapper.
-- `.dropdown-menu` items can be `<button>` or `<a>`; `.dropdown-item-text` was added for plain text.
-
----
-
-## Step 5: v5 to v6 — hand off to the v6 migration skill
-
-Once the project builds and renders on Bootstrap 5, switch to the **`bootstrap-v5-v6-migration`** skill and work through its steps. Do not attempt those renames while v4 patterns are still present — its find-and-replace steps assume v5 names.
-
-That stage covers, among other things:
-
-- `@import` to `@use`, and the move from Sass scalars to CSS token maps (`defaults()` merges theme maps again in v6)
-- Popper to Floating UI, plus Vanilla Calendar Pro for Datepicker. The bundled build includes both peers; the standalone build leaves them external.
-- The `md:` responsive prefix syntax replacing `-md-` infixes
-- Modal to Dialog, Offcanvas to Drawer, Dropdown to Menu. Dialog and Drawer use native `<dialog>` elements.
-- `.btn-primary` to `.btn-solid .theme-primary`, and `.text-*` to `.fg-*`
-- ESM-only JavaScript with no `window.bootstrap` global
-- Container-query contexts for responsive stacks, CSS Grid, navbars, list groups, card groups, and stacked tables
-
-Two v4-era details worth flagging before you start it: the `.close` → `.btn-close` element you produced in Step 4 keeps that name in v6 (but must stay empty, with no child SVG), and the `.form-check` markup you just wrote gets rebuilt again into v6's `.check` / `.radio` / `.switch` structure.
+- `.no-gutters` → `.g-0`，gutter 现在由 `.g-*`、`.gx-*`、`.gy-*` 工具类控制。
+- 存在一个新的 `xxl` 断点（1400px）；现有的 `xl` 类保持其含义。
+- 导航栏现在需要在 `.navbar` 内有一个容器（`<nav class="navbar"><div class="container">…`）。
+- 对于标签页和胶囊，`.active` 从 `.nav-item` 移到 `.nav-link`。`.nav-item` 作为包装器是可选的。
+- `.dropdown-menu` 条目可以是 `<button>` 或 `<a>`；为纯文本添加了 `.dropdown-item-text`。
 
 ---
 
-## Step 6: Verify
+## 步骤 5：v5 到 v6 —— 交给 v6 迁移技能
 
-1. Build the project and fix compilation errors before looking at the rendered output.
-2. Search for leftover v4 patterns:
-   - `data-toggle=`, `data-target=`, `data-dismiss=`, `data-ride=`, `data-slide`, `data-spy=` (should all be `data-bs-*`)
-   - `class="close"`, `&times;` inside a close button (should be `.btn-close`)
-   - `badge-`, `badge-pill` (should be `.badge .bg-*` / `.rounded-pill`)
-   - `custom-select`, `custom-control`, `custom-switch`, `custom-range`, `custom-file`
-   - `form-group`, `form-row`, `form-inline`, `input-group-append`, `input-group-prepend`
-   - `\bm[lr]-`, `\bp[lr]-`, `float-left`, `float-right`, `text-left`, `text-right`, `border-left`, `border-right`
-   - `font-weight-`, `font-italic`, `text-monospace`
-   - `no-gutters`, `sr-only`, `embed-responsive`, `jumbotron`, `media-body`, `card-deck`, `card-columns`, `btn-block`, `thead-light`, `thead-dark`, `pre-scrollable`, `text-justify`
-   - `\$(`, `jQuery(` near Bootstrap plugin names (`.modal(`, `.tooltip(`, `.collapse(`)
-   - `theme-color(`, `color-yiq(`, `theme-color-level(`, `media-breakpoint-down(`
-3. Click through every interactive component — the data attribute renames fail silently, so a missed `data-toggle` looks like a dead button rather than an error.
-4. Check forms especially closely: custom controls, input groups, and validation feedback all changed structure.
-5. Then move to Step 5 and repeat this discipline for the v6 stage.
+一旦项目在 Bootstrap 5 上构建并渲染，就切换到 **`bootstrap-v5-v6-migration`** 技能并完成其步骤。在 v4 模式仍然存在时不要尝试那些重命名 —— 它的查找替换步骤假定是 v5 名称。
+
+该阶段涵盖（除其他内容外）：
+
+- `@import` 到 `@use`，以及从 Sass 标量到 CSS 令牌映射的转变（在 v6 中 `defaults()` 再次合并主题映射）
+- Popper 到 Floating UI，以及为 Datepicker 添加 Vanilla Calendar Pro。bundle 构建包含两个 peer；独立构建将它们保留为外部依赖。
+- `md:` 响应式前缀语法取代 `-md-` 中缀
+- Modal 改为 Dialog，Offcanvas 改为 Drawer，Dropdown 改为 Menu。Dialog 和 Drawer 使用原生 `<dialog>` 元素。
+- `.btn-primary` 改为 `.btn-solid .theme-primary`，`.text-*` 改为 `.fg-*`
+- 仅 ESM 的 JavaScript，没有 `window.bootstrap` 全局
+- 响应式堆栈、CSS Grid、导航栏、列表组、卡片组和堆叠表格的容器查询上下文
+
+在开始之前，有两点 v4 时代的细节值得留意：你在步骤 4 中产生的 `.close` → `.btn-close` 元素在 v6 中保留该名称（但必须保持为空，没有子 SVG），而你现在编写的 `.form-check` 标记会被再次重建为 v6 的 `.check` / `.radio` / `.switch` 结构。
+
+---
+
+## 步骤 6：验证
+
+1. 构建项目并在查看渲染输出之前修复编译错误。
+2. 搜索遗留的 v4 模式：
+   - `data-toggle=`、`data-target=`、`data-dismiss=`、`data-ride=`、`data-slide`、`data-spy=`（都应改为 `data-bs-*`）
+   - `class="close"`、关闭按钮内的 `&times;`（应为 `.btn-close`）
+   - `badge-`、`badge-pill`（应为 `.badge .bg-*` / `.rounded-pill`）
+   - `custom-select`、`custom-control`、`custom-switch`、`custom-range`、`custom-file`
+   - `form-group`、`form-row`、`form-inline`、`input-group-append`、`input-group-prepend`
+   - `\bm[lr]-`、`\bp[lr]-`、`float-left`、`float-right`、`text-left`、`text-right`、`border-left`、`border-right`
+   - `font-weight-`、`font-italic`、`text-monospace`
+   - `no-gutters`、`sr-only`、`embed-responsive`、`jumbotron`、`media-body`、`card-deck`、`card-columns`、`btn-block`、`thead-light`、`thead-dark`、`pre-scrollable`、`text-justify`
+   - Bootstrap 插件名称附近的 `\$(`, `jQuery(`（`.modal(`、`.tooltip(`、`.collapse(`）
+   - `theme-color(`、`color-yiq(`、`theme-color-level(`、`media-breakpoint-down(`
+3. 点击每个交互式组件 —— 数据属性重命名会静默失败，因此遗漏的 `data-toggle` 看起来像一个失效按钮而非错误。
+4. 尤其要仔细检查表单：自定义控件、输入组和校验反馈都改变了结构。
+5. 然后转到步骤 5，并为 v6 阶段重复这一纪律。

@@ -1,38 +1,38 @@
 ---
 name: bootstrap-v6-install
-description: Add Bootstrap 6 to a project and set it up for local development. Use when installing Bootstrap, adding Bootstrap to a new or existing project, or setting up Bootstrap's CSS and JavaScript via CDN or a package manager.
+description: 将 Bootstrap 6 添加到项目并设置本地开发环境。适用于安装 Bootstrap、将 Bootstrap 添加到新项目或现有项目，或通过 CDN 或包管理器设置 Bootstrap 的 CSS 和 JavaScript 时。
 guide: /getting-started/install
 ---
 
-# Add Bootstrap 6 to a Project
+# 将 Bootstrap 6 添加到项目
 
-This skill sets up Bootstrap 6 in a user's project. Pick the path that matches the project: **CDN** for the fastest start with no build step, or **package manager** (npm) for customizing Sass and bundling JS. For a full bundler-specific setup, use the dedicated `bootstrap-npm`, `bootstrap-vite`, `bootstrap-webpack`, or `bootstrap-parcel` skills instead.
+本技能在用户的项目中设置 Bootstrap 6。选择与项目匹配的路径：**CDN** 用于无需构建步骤的最快开始，或**包管理器**（npm）用于自定义 Sass 和打包 JS。如需完整的特定打包器设置，请改用专门的 `bootstrap-npm`、`bootstrap-vite`、`bootstrap-webpack` 或 `bootstrap-parcel` 技能。
 
-## Workflow
+## 工作流
 
-- [ ] Step 1: Choose an install path (CDN vs. package manager)
-- [ ] Step 2: Install Bootstrap and dependencies
-- [ ] Step 3: Include Bootstrap's CSS
-- [ ] Step 4: Include Bootstrap's JavaScript
-- [ ] Step 5: Verify
-
----
-
-## Step 1: Choose an install path
-
-- **CDN** — no build step. Best for static pages, demos, and prototypes. Skip to the CDN section below.
-- **Package manager (npm)** — required to customize Bootstrap's Sass tokens or tree-shake JS. Requires Node.js and a Sass compiler. Continue with the npm section.
-
-Bootstrap 6 depends on two optional peer packages:
-
-- `@floating-ui/dom` — positioning for menus, popovers, and tooltips. Omit if you don't use them.
-- `vanilla-calendar-pro` — the datepicker. Omit if you don't use it.
+- [ ] 步骤 1：选择安装路径（CDN 还是包管理器）
+- [ ] 步骤 2：安装 Bootstrap 和依赖
+- [ ] 步骤 3：包含 Bootstrap 的 CSS
+- [ ] 步骤 4：包含 Bootstrap 的 JavaScript
+- [ ] 步骤 5：验证
 
 ---
 
-## Step 2 & 3 (CDN): Include via CDN
+## 步骤 1：选择安装路径
 
-Add Bootstrap's CSS in `<head>` and the JS bundle before the closing `</body>`. The bundle includes Floating UI and Vanilla Calendar Pro.
+- **CDN** —— 无需构建步骤。最适合静态页面、演示和原型。跳到下面的 CDN 部分。
+- **包管理器（npm）** —— 自定义 Bootstrap 的 Sass 令牌或 tree-shake JS 所需。需要 Node.js 和 Sass 编译器。继续 npm 部分。
+
+Bootstrap 6 依赖两个可选的 peer 包：
+
+- `@floating-ui/dom` —— 菜单、弹出框和工具提示的定位。不使用则可省略。
+- `vanilla-calendar-pro` —— 日期选择器。不使用则可省略。
+
+---
+
+## 步骤 2 和 3（CDN）：通过 CDN 包含
+
+在 `<head>` 中添加 Bootstrap 的 CSS，并在 `</body>` 关闭标签之前添加 JS bundle。该 bundle 包含 Floating UI 和 Vanilla Calendar Pro。
 
 ```html
 <!doctype html>
@@ -53,9 +53,9 @@ Add Bootstrap's CSS in `<head>` and the JS bundle before the closing `</body>`. 
 </html>
 ```
 
-Copy the exact URLs and hashes from the Install docs when you use a different version. Never guess an SRI hash. The `crossorigin="anonymous"` attribute is required for SRI to work.
+当你使用其他版本时，请从 Install 文档复制确切的 URL 和哈希值。绝不要猜测 SRI 哈希值。SRI 要正常工作，`crossorigin="anonymous"` 属性是必需的。
 
-To load Floating UI and Vanilla Calendar Pro separately (smaller payload), use the non-bundle JS with an import map:
+要单独加载 Floating UI 和 Vanilla Calendar Pro（负载更小），请使用非 bundle 的 JS 加导入映射：
 
 ```html
 <script type="importmap">
@@ -69,32 +69,32 @@ To load Floating UI and Vanilla Calendar Pro separately (smaller payload), use t
 <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.min.js" integrity="sha384-wGZcuA/a1tAECVtTlosaRE/NJbXzzkIgFwA3gIghQGd9C3ENH3UQtKHseJPjUa2w" crossorigin="anonymous"></script>
 ```
 
-For a CDN setup you're done — skip to **Step 5: Verify**.
+对于 CDN 设置，你已经完成 —— 跳到 **步骤 5：验证**。
 
 ---
 
-## Step 2 (npm): Install
+## 步骤 2（npm）：安装
 
 ```sh
 npm install bootstrap@6.0.0-alpha.2 @floating-ui/dom vanilla-calendar-pro
 ```
 
-Bootstrap 6 requires a **Sass compiler** (Dart Sass) and **PostCSS/Autoprefixer** to match the official compiled output. Node Sass is not supported. Install the build tooling your setup needs, e.g.:
+Bootstrap 6 需要 **Sass 编译器**（Dart Sass）和 **PostCSS/Autoprefixer** 才能与官方编译输出匹配。不支持 Node Sass。安装你的设置所需的构建工具，例如：
 
 ```sh
 npm install --save-dev sass autoprefixer postcss postcss-cli
 ```
 
-## Step 3 (npm): Include Bootstrap's CSS
+## 步骤 3（npm）：包含 Bootstrap 的 CSS
 
-Import Bootstrap's source Sass with the modern `@use` rule (never `@import` — it's removed in Dart Sass and unsupported in v6):
+使用现代 `@use` 规则导入 Bootstrap 的源码 Sass（切勿使用 `@import` —— 它在 Dart Sass 中已被移除，且在 v6 中不受支持）：
 
 ```scss
-// Import all of Bootstrap's CSS
+// 导入 Bootstrap 的全部 CSS
 @use "bootstrap/scss/bootstrap";
 ```
 
-Customize tokens with the `with ()` syntax. Only include the keys you want to change — Bootstrap merges overrides with its defaults:
+使用 `with ()` 语法自定义令牌。只包含你想更改的键 —— Bootstrap 会将覆盖与默认值合并：
 
 ```scss
 @use "bootstrap/scss/bootstrap" with (
@@ -105,34 +105,34 @@ Customize tokens with the `with ()` syntax. Only include the keys you want to ch
 );
 ```
 
-Override CSS custom properties through the token maps (`$root-tokens` and each component's `$*-tokens` map), following [Customize › Sass](https://getbootstrap.com/docs/6.0/customize/sass/#compile-time-overrides). Token names are written **unprefixed** in Sass (e.g. `--border-radius`, `--spacer`); Bootstrap's dist/CDN CSS runs PostCSS to add the `--bs-` prefix, so compiling the source yourself keeps them unprefixed.
+通过令牌映射（`$root-tokens` 和每个组件的 `$*-tokens` 映射）覆盖 CSS 自定义属性，遵循[自定义 › Sass](https://getbootstrap.com/docs/6.0/customize/sass/#compile-time-overrides)。在 Sass 中令牌名称书写时**不带前缀**（例如 `--border-radius`、`--spacer`）；Bootstrap 的 dist/CDN CSS 会运行 PostCSS 添加 `--bs-` 前缀，因此自行编译源码会保持它们无前缀。
 
-Compile the Sass to CSS with a `--load-path=node_modules` so `bootstrap` resolves, then run Autoprefixer via PostCSS.
+使用 `--load-path=node_modules` 将 Sass 编译为 CSS，以便解析 `bootstrap`，然后通过 PostCSS 运行 Autoprefixer。
 
-## Step 4 (npm): Include Bootstrap's JavaScript
+## 步骤 4（npm）：包含 Bootstrap 的 JavaScript
 
-Bootstrap 6 JavaScript is ESM-only. Import all plugins onto a `bootstrap` object:
+Bootstrap 6 JavaScript 仅支持 ESM。将所有插件导入到一个 `bootstrap` 对象上：
 
 ```js
 import * as bootstrap from 'bootstrap'
 ```
 
-Or import only what you need for automatic tree-shaking:
+或只导入你需要的内容以实现自动 tree-shaking：
 
 ```js
 import { Tooltip, Toast, Popover } from 'bootstrap'
 ```
 
-You can also import a single plugin directly from its file under `bootstrap/js/dist/`.
+你也可以直接从其 `bootstrap/js/dist/` 下的文件导入单个插件。
 
-Floating UI and Vanilla Calendar Pro are imported automatically through Bootstrap when a bundler is used.
+使用打包器时，Floating UI 和 Vanilla Calendar Pro 会通过 Bootstrap 自动导入。
 
 ---
 
-## Step 5: Verify
+## 步骤 5：验证
 
-1. Load the page (or run the dev server) and confirm the sample `.btn-solid.theme-primary` button and `.container` are styled — that proves Bootstrap's CSS is loaded.
-2. Trigger a JS component (e.g. a tooltip or dialog) to confirm the JavaScript loaded without console errors.
-3. For CDN setups, confirm the `integrity` hashes match the version you linked (mismatched hashes block the file from loading).
-4. If Sass fails to compile, confirm you used `@use` (not `@import`) and passed `--load-path=node_modules`. If it reports an undefined Bootstrap variable or mixin, add the `bootstrap.` namespace (`bootstrap.$spacer`) or load Bootstrap with `@use "bootstrap/scss/bootstrap" as *;`.
-5. Bootstrap 6 requires a browser that supports `oklch()` and `color-mix()`.
+1. 加载页面（或运行开发服务器），确认示例 `.btn-solid.theme-primary` 按钮和 `.container` 已被样式化 —— 这证明 Bootstrap 的 CSS 已加载。
+2. 触发一个 JS 组件（例如工具提示或对话框），确认 JavaScript 加载时没有控制台错误。
+3. 对于 CDN 设置，确认 `integrity` 哈希值与所链接的版本匹配（不匹配的哈希值会阻止文件加载）。
+4. 如果 Sass 编译失败，确认你使用了 `@use`（而非 `@import`）并传入了 `--load-path=node_modules`。如果它报告未定义的 Bootstrap 变量或 mixin，添加 `bootstrap.` 命名空间（`bootstrap.$spacer`），或使用 `@use "bootstrap/scss/bootstrap" as *;` 加载 Bootstrap。
+5. Bootstrap 6 需要支持 `oklch()` 和 `color-mix()` 的浏览器。

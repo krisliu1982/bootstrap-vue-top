@@ -1,45 +1,45 @@
 ---
 name: bootstrap-npm
-description: Build a Bootstrap 6 starter project using just npm and command-line tools (no bundler). Use when setting up Bootstrap with npm, compiling Bootstrap's Sass to CSS from the command line, or creating an npm-based Bootstrap project.
+description: 仅使用 npm 和命令行工具（无打包器）构建 Bootstrap 6 入门项目。适用于使用 npm 设置 Bootstrap、从命令行将 Bootstrap 的 Sass 编译为 CSS，或创建基于 npm 的 Bootstrap 项目时。
 guide: /guides/npm
 ---
 
-# Bootstrap 6 with npm
+# 使用 npm 的 Bootstrap 6
 
-Set up a Bootstrap 6 project that compiles Sass to CSS using npm command-line tools, with no JavaScript bundler. Bootstrap's pre-built JS bundle is loaded directly via a `<script>` tag. Requires Node.js and terminal familiarity.
+使用 npm 命令行工具设置一个将 Sass 编译为 CSS 的 Bootstrap 6 项目，无需 JavaScript 打包器。Bootstrap 预构建的 JS bundle 通过 `<script>` 标签直接加载。需要 Node.js 和终端操作经验。
 
-## Workflow
+## 工作流
 
-- [ ] Step 1: Set up npm and install dependencies
-- [ ] Step 2: Create the project structure
-- [ ] Step 3: Configure npm scripts and config files
-- [ ] Step 4: Import Bootstrap's Sass
-- [ ] Step 5: Verify
+- [ ] 步骤 1：设置 npm 并安装依赖
+- [ ] 步骤 2：创建项目结构
+- [ ] 步骤 3：配置 npm 脚本和配置文件
+- [ ] 步骤 4：导入 Bootstrap 的 Sass
+- [ ] 步骤 5：验证
 
 ---
 
-## Step 1: Set up npm and install dependencies
+## 步骤 1：设置 npm 并安装依赖
 
-1. Create the project and initialize npm:
+1. 创建项目并初始化 npm：
 
    ```sh
    mkdir my-project && cd my-project
    npm init -y
    ```
 
-2. Install Bootstrap and its optional peer dependencies (omit `@floating-ui/dom` if not using menus/popovers/tooltips; omit `vanilla-calendar-pro` if not using the datepicker):
+2. 安装 Bootstrap 及其可选 peer 依赖（不使用菜单/弹出框/工具提示则省略 `@floating-ui/dom`；不使用日期选择器则省略 `vanilla-calendar-pro`）：
 
    ```sh
    npm i --save bootstrap@6.0.0-alpha.2 @floating-ui/dom vanilla-calendar-pro
    ```
 
-3. Install the tools to compile and post-process CSS:
+3. 安装用于编译和后处理 CSS 的工具：
 
    ```sh
    npm i --save-dev autoprefixer postcss postcss-cli sass
    ```
 
-4. Install local dev tooling (watch, run scripts, serve, lint):
+4. 安装本地开发工具（监听、运行脚本、服务、lint）：
 
    ```sh
    npm i --save-dev nodemon npm-run-all sirv-cli stylelint stylelint-config-twbs-bootstrap
@@ -47,14 +47,14 @@ Set up a Bootstrap 6 project that compiles Sass to CSS using npm command-line to
 
 ---
 
-## Step 2: Create the project structure
+## 步骤 2：创建项目结构
 
 ```sh
 mkdir {css,scss}
 touch index.html scss/styles.scss postcss.config.js stylelint.config.mjs
 ```
 
-Target layout:
+目标布局：
 
 ```text
 my-project/
@@ -70,9 +70,9 @@ my-project/
 
 ---
 
-## Step 3: Configure npm scripts and config files
+## 步骤 3：配置 npm 脚本和配置文件
 
-1. `postcss.config.js` — run Autoprefixer after Sass:
+1. `postcss.config.js` —— 在 Sass 之后运行 Autoprefixer：
 
    ```js
    const autoprefixer = require('autoprefixer')
@@ -84,7 +84,7 @@ my-project/
    }
    ```
 
-2. `index.html` — link the compiled CSS and load Bootstrap's pre-built JS bundle (no bundler here, so use `dist`):
+2. `index.html` —— 链接编译后的 CSS 并加载 Bootstrap 预构建的 JS bundle（这里没有打包器，因此使用 `dist`）：
 
    ```html
    <!doctype html>
@@ -105,7 +105,7 @@ my-project/
    </html>
    ```
 
-3. `package.json` — add scripts. Note `--load-path=node_modules` so Sass resolves `bootstrap`:
+3. `package.json` —— 添加脚本。注意 `--load-path=node_modules`，以便 Sass 解析 `bootstrap`：
 
    ```json
    {
@@ -121,7 +121,7 @@ my-project/
    }
    ```
 
-4. `stylelint.config.mjs`:
+4. `stylelint.config.mjs`：
 
    ```js
    /** @type {import('stylelint').Config} */
@@ -130,7 +130,7 @@ my-project/
    }
    ```
 
-5. Start the dev server:
+5. 启动开发服务器：
 
    ```sh
    npm start
@@ -138,16 +138,16 @@ my-project/
 
 ---
 
-## Step 4: Import Bootstrap's Sass
+## 步骤 4：导入 Bootstrap 的 Sass
 
-Add to `scss/styles.scss` using the modern `@use` rule (never `@import`):
+使用现代 `@use` 规则（切勿使用 `@import`）添加到 `scss/styles.scss`：
 
 ```scss
-// Import all of Bootstrap's CSS
+// 导入 Bootstrap 的全部 CSS
 @use "bootstrap/scss/bootstrap";
 ```
 
-Customize tokens with `with ()` — include only the keys you want to change:
+使用 `with ()` 自定义令牌 —— 只包含你想更改的键：
 
 ```scss
 @use "bootstrap/scss/bootstrap" with (
@@ -158,16 +158,16 @@ Customize tokens with `with ()` — include only the keys you want to change:
 );
 ```
 
-Override CSS custom properties through the token maps (`$root-tokens` and each component's `$*-tokens` map), following [Customize › Sass](https://getbootstrap.com/docs/6.0/customize/sass/#compile-time-overrides). Token names are written **unprefixed** in Sass (e.g. `--border-radius`, `--spacer`); Bootstrap's dist/CDN CSS runs PostCSS to add the `--bs-` prefix, so compiling the source yourself keeps them unprefixed.
+通过令牌映射（`$root-tokens` 和每个组件的 `$*-tokens` 映射）覆盖 CSS 自定义属性，遵循[自定义 › Sass](https://getbootstrap.com/docs/6.0/customize/sass/#compile-time-overrides)。在 Sass 中令牌名称书写时**不带前缀**（例如 `--border-radius`、`--spacer`）；Bootstrap 的 dist/CDN CSS 会运行 PostCSS 添加 `--bs-` 前缀，因此自行编译源码会保持它们无前缀。
 
 ---
 
-## Step 5: Verify
+## 步骤 5：验证
 
-1. Run `npm start` and open `http://localhost:8080` — the `.container` and `.btn-solid.theme-primary` button should be styled once the CSS compiles.
-2. Confirm `css/styles.css` is generated and updates when you edit `scss/styles.scss` (watch is running).
-3. Confirm no console errors from the JS bundle.
-4. Run `npm run lint` to check Sass against Bootstrap's stylelint config.
-5. Bootstrap 6 requires a browser that supports `oklch()` and `color-mix()`.
+1. 运行 `npm start` 并打开 `http://localhost:8080` —— CSS 编译后 `.container` 和 `.btn-solid.theme-primary` 按钮应当已被样式化。
+2. 确认 `css/styles.css` 已生成，并在你编辑 `scss/styles.scss` 时更新（watch 正在运行）。
+3. 确认 JS bundle 没有控制台错误。
+4. 运行 `npm run lint` 以针对 Bootstrap 的 stylelint 配置检查 Sass。
+5. Bootstrap 6 需要支持 `oklch()` 和 `color-mix()` 的浏览器。
 
-For an optimized build that imports only the parts of Bootstrap you use, see the [twbs/examples sass-js project](https://github.com/twbs/examples/tree/main/sass-js).
+如需只导入所用 Bootstrap 部分的优化构建，请参阅 [twbs/examples sass-js 项目](https://github.com/twbs/examples/tree/main/sass-js)。

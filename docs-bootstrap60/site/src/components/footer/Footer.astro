@@ -15,8 +15,16 @@ const columns = getFooterColumns({
   openCollectiveHref: site.opencollective
 })
 ---
-
-<SharedFooter brand="Bootstrap" columns={columns}>
+  <ul class="list-unstyled small fg-3 md:text-center px-5">
+    <li class="mb-2">
+由 Bootstrap 团队倾注全心设计与构建，并得到了<a href={`${site.repo}/graphs/contributors`}>我们的贡献者</a>的帮助。
+    </li>
+    <li class="mb-2">
+代码采用 <a href={`${site.repo}/blob/main/LICENSE`} target="_blank" rel="license noopener">MIT</a> 许可证，文档采用 <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="license noopener">CC BY 3.0</a> 许可证。
+    </li>
+    <li class="mb-2">当前 v{site.current_version}.</li>
+  </ul>
+<!-- <SharedFooter brand="Bootstrap" columns={columns}>
   <ul class="list-unstyled small">
     <li class="mb-2">
       Designed and built with all the love in the world by the Bootstrap team with the help of <a
@@ -32,4 +40,4 @@ const columns = getFooterColumns({
     </li>
     <li class="mb-2">Currently v{site.current_version}.</li>
   </ul>
-</SharedFooter>
+</SharedFooter> -->

@@ -1,45 +1,45 @@
 ---
 name: bootstrap-vite
-description: Include and bundle Bootstrap 6's CSS and JavaScript in a project using Vite. Use when setting up Bootstrap with Vite, bundling Bootstrap's Sass and JS through Vite, or creating a Vite-based Bootstrap project.
+description: 在使用 Vite 的项目中包含并打包 Bootstrap 6 的 CSS 和 JavaScript。适用于使用 Vite 设置 Bootstrap、通过 Vite 打包 Bootstrap 的 Sass 和 JS，或创建基于 Vite 的 Bootstrap 项目时。
 guide: /guides/vite
 ---
 
-# Bootstrap 6 with Vite
+# 使用 Vite 的 Bootstrap 6
 
-Set up a Bootstrap 6 project bundled with Vite. Requires Node.js and terminal familiarity.
+设置一个使用 Vite 打包的 Bootstrap 6 项目。需要 Node.js 和终端操作经验。
 
-## Workflow
+## 工作流
 
-- [ ] Step 1: Set up npm and install dependencies
-- [ ] Step 2: Create the project structure
-- [ ] Step 3: Configure Vite
-- [ ] Step 4: Import Bootstrap's CSS and JS
-- [ ] Step 5: Verify
+- [ ] 步骤 1：设置 npm 并安装依赖
+- [ ] 步骤 2：创建项目结构
+- [ ] 步骤 3：配置 Vite
+- [ ] 步骤 4：导入 Bootstrap 的 CSS 和 JS
+- [ ] 步骤 5：验证
 
 ---
 
-## Step 1: Set up npm and install dependencies
+## 步骤 1：设置 npm 并安装依赖
 
-1. Create the project and initialize npm:
+1. 创建项目并初始化 npm：
 
    ```sh
    mkdir my-project && cd my-project
    npm init -y
    ```
 
-2. Install Vite:
+2. 安装 Vite：
 
    ```sh
    npm i --save-dev vite
    ```
 
-3. Install Bootstrap and its optional peer dependencies (omit `@floating-ui/dom` if not using menus/popovers/tooltips; omit `vanilla-calendar-pro` if not using the datepicker):
+3. 安装 Bootstrap 及其可选 peer 依赖（不使用菜单/弹出框/工具提示则省略 `@floating-ui/dom`；不使用日期选择器则省略 `vanilla-calendar-pro`）：
 
    ```sh
    npm i --save bootstrap@6.0.0-alpha.2 @floating-ui/dom vanilla-calendar-pro
    ```
 
-4. Install Sass to compile Bootstrap's source:
+4. 安装 Sass 以编译 Bootstrap 的源码：
 
    ```sh
    npm i --save-dev sass
@@ -47,14 +47,14 @@ Set up a Bootstrap 6 project bundled with Vite. Requires Node.js and terminal fa
 
 ---
 
-## Step 2: Create the project structure
+## 步骤 2：创建项目结构
 
 ```sh
 mkdir {src,src/js,src/scss}
 touch src/index.html src/js/main.js src/scss/styles.scss vite.config.js
 ```
 
-Target layout:
+目标布局：
 
 ```text
 my-project/
@@ -71,9 +71,9 @@ my-project/
 
 ---
 
-## Step 3: Configure Vite
+## 步骤 3：配置 Vite
 
-1. `vite.config.js`:
+1. `vite.config.js`：
 
    ```js
    import path from 'path'
@@ -89,7 +89,7 @@ my-project/
    }
    ```
 
-2. `src/index.html` — load the entry module:
+2. `src/index.html` —— 加载入口模块：
 
    ```html
    <!doctype html>
@@ -109,7 +109,7 @@ my-project/
    </html>
    ```
 
-3. `package.json` — add the start script:
+3. `package.json` —— 添加启动脚本：
 
    ```json
    {
@@ -120,7 +120,7 @@ my-project/
    }
    ```
 
-4. Start Vite:
+4. 启动 Vite：
 
    ```sh
    npm start
@@ -128,26 +128,26 @@ my-project/
 
 ---
 
-## Step 4: Import Bootstrap's CSS and JS
+## 步骤 4：导入 Bootstrap 的 CSS 和 JS
 
-1. `src/scss/styles.scss` — import the source Sass with `@use` (never `@import`):
+1. `src/scss/styles.scss` —— 使用 `@use` 导入源码 Sass（切勿使用 `@import`）：
 
    ```scss
-   // Import all of Bootstrap's CSS
+   // 导入 Bootstrap 的全部 CSS
    @use "bootstrap/scss/bootstrap";
    ```
 
-   To customize, override Bootstrap's CSS token maps (`$root-tokens`, `$*-tokens`) — see [Customize › Sass](https://getbootstrap.com/docs/6.0/customize/sass/#compile-time-overrides). Token names are written unprefixed in Sass; Bootstrap's dist/CDN CSS adds the `--bs-` prefix via PostCSS, so compiling the source yourself keeps them unprefixed.
+   要自定义，覆盖 Bootstrap 的 CSS 令牌映射（`$root-tokens`、`$*-tokens`）—— 参见[自定义 › Sass](https://getbootstrap.com/docs/6.0/customize/sass/#compile-time-overrides)。在 Sass 中令牌名称书写时无前缀；Bootstrap 的 dist/CDN CSS 通过 PostCSS 添加 `--bs-` 前缀，因此自行编译源码会保持它们无前缀。
 
-2. `src/js/main.js` — load the CSS and import Bootstrap's JS. Floating UI and Vanilla Calendar Pro are imported automatically through Bootstrap:
+2. `src/js/main.js` —— 加载 CSS 并导入 Bootstrap 的 JS。Floating UI 和 Vanilla Calendar Pro 通过 Bootstrap 自动导入：
 
    ```js
-   // Import our custom CSS, then all of Bootstrap’s JS
+   // 先导入我们自定义的 CSS，再导入 Bootstrap 的全部 JS
    import '../scss/styles.scss'
    import * as bootstrap from 'bootstrap'
    ```
 
-   Import only the plugins you need to keep bundle sizes down:
+   只导入你需要的插件以减小 bundle 体积：
 
    ```js
    import { Tooltip, Toast, Popover } from 'bootstrap'
@@ -155,11 +155,11 @@ my-project/
 
 ---
 
-## Step 5: Verify
+## 步骤 5：验证
 
-1. Run `npm start` and open `http://localhost:8080` — the `.container` and `.btn-solid.theme-primary` button should be styled.
-2. Confirm the browser console is free of module-resolution errors (Bootstrap, Floating UI, Vanilla Calendar Pro).
-3. Trigger a JS component (tooltip/dialog) to confirm the JS bundle works.
-4. Bootstrap 6 requires a browser that supports `oklch()` and `color-mix()`.
+1. 运行 `npm start` 并打开 `http://localhost:8080` —— `.container` 和 `.btn-solid.theme-primary` 按钮应当已被样式化。
+2. 确认浏览器控制台没有模块解析错误（Bootstrap、Floating UI、Vanilla Calendar Pro）。
+3. 触发一个 JS 组件（工具提示/对话框）以确认 JS bundle 正常工作。
+4. Bootstrap 6 需要支持 `oklch()` 和 `color-mix()` 的浏览器。
 
-For an optimized build that imports only the parts of Bootstrap you use, see the [twbs/examples Vite project](https://github.com/twbs/examples/tree/main/vite).
+如需只导入所用 Bootstrap 部分的优化构建，请参阅 [twbs/examples Vite 项目](https://github.com/twbs/examples/tree/main/vite)。

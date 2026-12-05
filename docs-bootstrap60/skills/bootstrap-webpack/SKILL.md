@@ -1,46 +1,46 @@
 ---
 name: bootstrap-webpack
-description: Include and bundle Bootstrap 6's CSS and JavaScript in a project using Webpack. Use when setting up Bootstrap with Webpack, configuring Webpack loaders for Bootstrap's Sass and JS, or creating a Webpack-based Bootstrap project.
+description: 在使用 Webpack 的项目中包含并打包 Bootstrap 6 的 CSS 和 JavaScript。适用于使用 Webpack 设置 Bootstrap、为 Bootstrap 的 Sass 和 JS 配置 Webpack loader，或创建基于 Webpack 的 Bootstrap 项目时。
 guide: /guides/webpack
 ---
 
-# Bootstrap 6 with Webpack
+# 使用 Webpack 的 Bootstrap 6
 
-Set up a Bootstrap 6 project bundled with Webpack, including the loaders needed to process Sass. Requires Node.js and terminal familiarity.
+设置一个使用 Webpack 打包的 Bootstrap 6 项目，包括处理 Sass 所需的 loader。需要 Node.js 和终端操作经验。
 
-## Workflow
+## 工作流
 
-- [ ] Step 1: Set up npm and install dependencies
-- [ ] Step 2: Create the project structure
-- [ ] Step 3: Configure Webpack (boilerplate + dev server)
-- [ ] Step 4: Set up loaders and import Bootstrap
-- [ ] Step 5: Verify
-- [ ] Step 6 (optional): Production optimizations
+- [ ] 步骤 1：设置 npm 并安装依赖
+- [ ] 步骤 2：创建项目结构
+- [ ] 步骤 3：配置 Webpack（样板 + 开发服务器）
+- [ ] 步骤 4：设置 loader 并导入 Bootstrap
+- [ ] 步骤 5：验证
+- [ ] 步骤 6（可选）：生产环境优化
 
 ---
 
-## Step 1: Set up npm and install dependencies
+## 步骤 1：设置 npm 并安装依赖
 
-1. Create the project and initialize npm:
+1. 创建项目并初始化 npm：
 
    ```sh
    mkdir my-project && cd my-project
    npm init -y
    ```
 
-2. Install Webpack and its tooling:
+2. 安装 Webpack 及其工具：
 
    ```sh
    npm i --save-dev webpack webpack-cli webpack-dev-server html-webpack-plugin
    ```
 
-3. Install Bootstrap and its optional peer dependencies (omit `@floating-ui/dom` if not using menus/popovers/tooltips; omit `vanilla-calendar-pro` if not using the datepicker):
+3. 安装 Bootstrap 及其可选 peer 依赖（不使用菜单/弹出框/工具提示则省略 `@floating-ui/dom`；不使用日期选择器则省略 `vanilla-calendar-pro`）：
 
    ```sh
    npm i --save bootstrap@6.0.0-alpha.2 @floating-ui/dom vanilla-calendar-pro
    ```
 
-4. Install the loaders and Sass/Autoprefixer needed to bundle Bootstrap's CSS:
+4. 安装打包 Bootstrap 的 CSS 所需的 loader 和 Sass/Autoprefixer：
 
    ```sh
    npm i --save-dev autoprefixer css-loader postcss-loader sass sass-loader style-loader
@@ -48,14 +48,14 @@ Set up a Bootstrap 6 project bundled with Webpack, including the loaders needed 
 
 ---
 
-## Step 2: Create the project structure
+## 步骤 2：创建项目结构
 
 ```sh
 mkdir {src,src/js,src/scss}
 touch src/index.html src/js/main.js src/scss/styles.scss webpack.config.js
 ```
 
-Target layout:
+目标布局：
 
 ```text
 my-project/
@@ -72,9 +72,9 @@ my-project/
 
 ---
 
-## Step 3: Configure Webpack
+## 步骤 3：配置 Webpack
 
-1. `webpack.config.js` — entry, output, and dev server:
+1. `webpack.config.js` —— 入口、输出和开发服务器：
 
    ```js
    'use strict'
@@ -100,7 +100,7 @@ my-project/
    }
    ```
 
-2. `src/index.html`:
+2. `src/index.html`：
 
    ```html
    <!doctype html>
@@ -119,7 +119,7 @@ my-project/
    </html>
    ```
 
-3. `package.json` — add scripts:
+3. `package.json` —— 添加脚本：
 
    ```json
    {
@@ -131,7 +131,7 @@ my-project/
    }
    ```
 
-4. Start Webpack:
+4. 启动 Webpack：
 
    ```sh
    npm start
@@ -139,9 +139,9 @@ my-project/
 
 ---
 
-## Step 4: Set up loaders and import Bootstrap
+## 步骤 4：设置 loader 并导入 Bootstrap
 
-1. Add the `module.rules` loader chain to `webpack.config.js` (order matters: `sass-loader` compiles, `postcss-loader` runs Autoprefixer, `css-loader` resolves imports, `style-loader` injects CSS):
+1. 将 `module.rules` loader 链添加到 `webpack.config.js`（顺序很重要：`sass-loader` 编译，`postcss-loader` 运行 Autoprefixer，`css-loader` 解析导入，`style-loader` 注入 CSS）：
 
    ```js
    'use strict'
@@ -190,24 +190,24 @@ my-project/
    }
    ```
 
-2. `src/scss/styles.scss` — import the source Sass with `@use` (never `@import`):
+2. `src/scss/styles.scss` —— 使用 `@use` 导入源码 Sass（切勿使用 `@import`）：
 
    ```scss
-   // Import all of Bootstrap's CSS
+   // 导入 Bootstrap 的全部 CSS
    @use "bootstrap/scss/bootstrap";
    ```
 
-   To customize, override Bootstrap's CSS token maps (`$root-tokens`, `$*-tokens`) — see [Customize › Sass](https://getbootstrap.com/docs/6.0/customize/sass/#compile-time-overrides). Token names are written unprefixed in Sass; Bootstrap's dist/CDN CSS adds the `--bs-` prefix via PostCSS, so compiling the source yourself keeps them unprefixed.
+   要自定义，覆盖 Bootstrap 的 CSS 令牌映射（`$root-tokens`、`$*-tokens`）—— 参见[自定义 › Sass](https://getbootstrap.com/docs/6.0/customize/sass/#compile-time-overrides)。在 Sass 中令牌名称书写时无前缀；Bootstrap 的 dist/CDN CSS 通过 PostCSS 添加 `--bs-` 前缀，因此自行编译源码会保持它们无前缀。
 
-3. `src/js/main.js` — load the CSS and import Bootstrap's JS. Floating UI and Vanilla Calendar Pro are imported automatically through Bootstrap:
+3. `src/js/main.js` —— 加载 CSS 并导入 Bootstrap 的 JS。Floating UI 和 Vanilla Calendar Pro 通过 Bootstrap 自动导入：
 
    ```js
-   // Import our custom CSS, then all of Bootstrap’s JS
+   // 先导入我们自定义的 CSS，再导入 Bootstrap 的全部 JS
    import '../scss/styles.scss'
    import * as bootstrap from 'bootstrap'
    ```
 
-   Import only the plugins you need to keep bundle sizes down:
+   只导入你需要的插件以减小 bundle 体积：
 
    ```js
    import { Tooltip, Toast, Popover } from 'bootstrap'
@@ -215,20 +215,20 @@ my-project/
 
 ---
 
-## Step 5: Verify
+## 步骤 5：验证
 
-1. Run `npm start` and open `http://localhost:8080` — the `.container` and `.btn-solid.theme-primary` button should be styled.
-2. Confirm the console is free of module-resolution or loader errors.
-3. Trigger a JS component (tooltip/dialog) to confirm the JS bundle works.
-4. Bootstrap 6 requires a browser that supports `oklch()` and `color-mix()`.
+1. 运行 `npm start` 并打开 `http://localhost:8080` —— `.container` 和 `.btn-solid.theme-primary` 按钮应当已被样式化。
+2. 确认控制台没有模块解析或 loader 错误。
+3. 触发一个 JS 组件（工具提示/对话框）以确认 JS bundle 正常工作。
+4. Bootstrap 6 需要支持 `oklch()` 和 `color-mix()` 的浏览器。
 
 ---
 
-## Step 6 (optional): Production optimizations
+## 步骤 6（可选）：生产环境优化
 
-Not required for a working setup; apply only if needed.
+并非可正常工作设置所必需；仅在需要时应用。
 
-- **Extract CSS to a file** (for strict CSP or to avoid a large JS bundle): install `mini-css-extract-plugin`, replace `style-loader` with `miniCssExtractPlugin.loader`, add the plugin, then link the generated `dist/main.css` from your HTML.
-- **Extract inline SVGs**: Bootstrap's CSS references SVGs via inline `data:` URIs. If your CSP blocks `data:` images, add a Webpack asset-module rule matching `mimetype: 'image/svg+xml'` / `scheme: 'data'` with `type: 'asset/resource'` to emit them as files.
+- **将 CSS 提取到文件**（用于严格的 CSP 或避免 JS bundle 过大）：安装 `mini-css-extract-plugin`，将 `style-loader` 替换为 `miniCssExtractPlugin.loader`，添加该插件，然后在 HTML 中链接生成的 `dist/main.css`。
+- **提取内联 SVG**：Bootstrap 的 CSS 通过内联 `data:` URI 引用 SVG。如果你的 CSP 阻止 `data:` 图像，添加一个匹配 `mimetype: 'image/svg+xml'` / `scheme: 'data'` 的 Webpack 资源模块规则，并设置 `type: 'asset/resource'`，将它们作为文件输出。
 
-For a complete reference, see the [twbs/examples Webpack project](https://github.com/twbs/examples/tree/main/webpack).
+完整参考请参阅 [twbs/examples Webpack 项目](https://github.com/twbs/examples/tree/main/webpack)。

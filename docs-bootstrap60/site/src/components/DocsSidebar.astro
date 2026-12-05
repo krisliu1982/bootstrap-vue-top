@@ -64,7 +64,8 @@ const sidebar = getData('sidebar')
                               class:list={['nav-link bd-links-link border-0', { active }]}
                               aria-current={active ? 'page' : undefined}
                             >
-                              {getZhCNBySlug(docSlug)} <span class="fg-4">{page.title} </span>
+                              <span>{getZhCNBySlug(docSlug)}</span>
+                              <span class="fg-4 fs-xs">{page.title}</span>
                               {addedMeta && <NewBadge version={addedMeta.added} />}
                             </a>
                           </li>
@@ -103,7 +104,8 @@ const sidebar = getData('sidebar')
                       class:list={['nav-link bd-links-link border-0', { active }]}
                       aria-current={active ? 'page' : undefined}
                     >
-                      {getZhCNBySlug(docSlug)} <span class="fg-4">{item.title} </span>
+                      <span>{getZhCNBySlug(docSlug)}</span>
+                      <span class="fg-4 fs-xs">{item.title}</span>
                       {itemAddedMeta && <NewBadge version={itemAddedMeta.added} />}
                     </a>
                   </li>
