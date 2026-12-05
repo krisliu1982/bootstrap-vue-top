@@ -94,6 +94,7 @@
     "lint": "npm-run-all --aggregate-output --continue-on-error --parallel js-lint js-typecheck css-lint lockfile-lint docs-mdx docs-md docs-lint docs-typecheck",
     "docs": "npm-run-all docs-build docs-lint",
     "docs-build": "npm run astro-build",
+    "docs-deploy": "npm run astro-build && wrangler deploy",
     "docs-compile": "npm run docs-build",
     "docs-html-validate": "node build/html-validate.mjs",
     "docs-mdx": "markdownlint \"site/src/content/**/*.mdx\"",
@@ -196,6 +197,7 @@
     "unist-util-visit": "^5.2.0",
     "vanilla-calendar-pro": "^3.4.2",
     "vitest": "^5.0.3",
+    "wrangler": "^4.171.0",
     "yaml": "^2.9.1",
     "zod": "^4.6.7"
   },
