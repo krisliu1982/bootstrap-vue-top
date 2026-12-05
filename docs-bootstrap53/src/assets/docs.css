@@ -732,6 +732,11 @@
     margin-top: 2rem
 }
 
+.bd-content>ul,
+.bd-content>ol {
+    padding-left: 1rem;
+}
+
 .bd-content>ul li,
 .bd-content>ol li {
     margin-bottom: .25rem;
