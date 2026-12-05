@@ -15,6 +15,7 @@ import HelperReferenceTable from '@components/HelperReferenceTable.astro'
 import { getData, type SidebarItem, type SidebarSubItem } from '@libs/data'
 import CloseButton from '@components/shortcodes/CloseButton.astro'
 import PageMeta from '@components/PageMeta.astro'
+import { getZhCNBySlug } from '../../data/sidebar';
 
 interface NavigationPage {
   title: string
@@ -149,7 +150,7 @@ if (currentPageIndex < allPages.length - 1) {
             }
           </div>
         </dialog>
-        <Ads />
+        <!-- <Ads /> -->
       </div>
 
       <div class="bd-content prose lg:ps-2 lg:pt-4" data-pagefind-body>
@@ -188,9 +189,7 @@ if (currentPageIndex < allPages.length - 1) {
                   class="d-flex flex-column gap-2 p-5 text-decoration-none border rounded-5 flex-grow-1"
                   rel="prev"
                 >
-                  <div class="fg-3">← Previous</div>
-                  <div class="fw-semibold">{prevPage.title}</div>
-                  <div class="fg-3">{prevPage.groupTitle}</div>
+                  <div class="fw-semibold py-3">← {getZhCNBySlug(getSlug(prevPage.title))}</div>
                 </a>
               )
             }
@@ -201,9 +200,7 @@ if (currentPageIndex < allPages.length - 1) {
                   class="d-flex flex-column gap-2 p-5 text-decoration-none text-end border rounded-5 flex-grow-1"
                   rel="next"
                 >
-                  <div class="fg-3">Next →</div>
-                  <div class="fw-semibold">{nextPage.title}</div>
-                  <div class="fg-3">{nextPage.groupTitle}</div>
+                  <div class="fw-semibold py-3">{getZhCNBySlug(getSlug(nextPage.title))} →</div>
                 </a>
               )
             }

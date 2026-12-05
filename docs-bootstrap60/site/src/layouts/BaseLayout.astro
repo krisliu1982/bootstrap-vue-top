@@ -47,8 +47,8 @@ const mainProps = overrides?.main ?? {}
     )
   }
 
-  <Footer slot="footer" />
-  <Fragment slot="scripts">
+<!--   <Footer slot="footer" />
+ -->  <Fragment slot="scripts">
     <Scripts layout={layout} />
     {frontmatter?.extra_js && frontmatter.extra_js.map((js) => <script is:inline async={js.async} src={js.src} />)}
     {
