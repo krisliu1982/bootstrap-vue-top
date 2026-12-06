@@ -7,8 +7,8 @@
     </p>
 
     <p>
-      尽管 Bootstrap 提供浏览器原生的校验方式。但对于更为灵活的校验场景很难满足其要求， 可以使用 <a href="https://github.com/jquense/yup" target="_blank">Yup</a> 或
-      <a href="https://zod.dev/" target="_blank">Zod</a> 校验工具来处理复杂校验的场景。
+      尽管 Bootstrap 提供浏览器原生的校验方式。但对于更为灵活的校验场景很难满足其要求， 可以使用 <a href="https://github.com/jquense/yup" target="_blank" rel="noopener noreferrer">Yup</a> 或
+      <a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod</a> 校验工具来处理复杂校验的场景。
     </p>
     <p>这里我们选用 <code>yup</code> 校验工具和 <code>es-toolkit</code> 工具库来演示表单验证。先需安装它们。</p>
     <CodeWrapper code="npm i yup es-toolkit" lang="shell" />

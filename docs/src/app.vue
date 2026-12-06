@@ -6,11 +6,11 @@
         <span class="ms-2">v1.2</span>
         <div class="d-none d-lg-block ms-auto">
           <div class="d-flex align-items-center gap-3">
-            <a class="link-body-emphasis text-decoration-none" href="https://getbootstrap.com/" target="_blank">Bootstrap</a>
-            <a class="link-body-emphasis text-decoration-none" href="https://cn.vuejs.org/" target="_blank">Vue</a>
+            <a class="link-body-emphasis text-decoration-none" href="https://getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap</a>
+            <a class="link-body-emphasis text-decoration-none" href="https://cn.vuejs.org/" target="_blank" rel="noopener noreferrer">Vue</a>
             <div class="vr"></div>
-            <a class="link-body-emphasis text-decoration-none" href="https://gitee.com/asdfghjkl012345/bootstrap-vue" target="_blank">Gitee</a>
-            <a class="link-body-emphasis text-decoration-none" href="https://github.com/krisliu1982/bootstrap-vue-top" target="_blank">Github</a>
+            <a class="link-body-emphasis text-decoration-none" href="https://gitee.com/asdfghjkl012345/bootstrap-vue" target="_blank" rel="noopener noreferrer">Gitee</a>
+            <a class="link-body-emphasis text-decoration-none" href="https://github.com/krisliu1982/bootstrap-vue-top" target="_blank" rel="noopener noreferrer">Github</a>
             <div class="vr"></div>
             <div class="dropdown">
               <a data-bs-toggle="dropdown" class="link-body-emphasis text-decoration-none dropdown-toggle" title="布局大小" href="#" role="button" aria-expanded="false">
@@ -33,9 +33,16 @@
           </div>
         </div>
         <div class="d-lg-none ms-auto">
-          <a href="#" role="button" class="link-body-emphasis fs-5" @click.prevent="offcanvasNavRef.toggle()">
-            <bi-three-dots />
-          </a>
+          <div class="d-flex gap-3">
+            <a class="link-body-emphasis text-decoration-none" href="https://getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap</a>
+            <a class="link-body-emphasis text-decoration-none" href="https://cn.vuejs.org/" target="_blank" rel="noopener noreferrer">Vue</a>
+            <a v-if="theme === 'light'" href="#" role="button" class="link-body-emphasis text-decoration-none" title="切换到暗黑" @click.prevent="handleThemeChange('dark')">
+              <bi-sun />
+            </a>
+            <a v-else href="#" role="button" class="link-body-emphasis text-decoration-none" title="切换到明亮" @click.prevent="handleThemeChange('light')">
+              <bi-moon />
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -55,13 +62,17 @@
 
   <div class="container-xxl">
     <div class="docs-layout">
-      <bv-offcanvas ref="offcanvasSidebarRef" title="文档菜单" offcanvas-class="offcanvas-lg offcanvas-start docs-sidebar" offcanvas-style="--bs-offcanvas-width: 75vw">
+      <bv-offcanvas ref="offcanvasSidebarRef" title="文档菜单" offcanvas-class="offcanvas-lg offcanvas-start docs-sidebar" offcanvas-style="--bs-offcanvas-width: 75vw;">
         <ul ref="sidebarRef" class="list-unstyled">
           <li v-for="t in data.sidebar" class="mb-4">
-            <h6 class="fw-bold">{{ t['zh-CN'] }}</h6>
+            <h6 class="fw-bold ms-1">{{ t['zh-CN'] }}</h6>
             <ul class="list-unstyled">
-              <li v-for="tt in t.pages" class="py-1">
-                <RouterLink :to="`/${t.slug}/${tt.slug}`" class="docs-sidebar-link" exact-active-class="active">{{ tt.title }} {{ tt['zh-CN'] }}</RouterLink>
+              <li v-for="tt in t.pages">
+                <RouterLink :to="`/${t.slug}/${tt.slug}`" class="docs-sidebar-link small d-flex align-items-center" exact-active-class="active"
+                  ><span>{{ tt['zh-CN'] }}</span
+                  ><span class="small ms-1">{{ tt.title }}</span
+                  ><span class="text-info ms-auto" v-if="tt.vue">vue</span></RouterLink
+                >
               </li>
             </ul>
           </li>
@@ -72,13 +83,6 @@
       </main>
     </div>
   </div>
-
-  <bv-offcanvas ref="offcanvasNavRef" title="BootstrapVueTop v1.2" offcanvas-class="offcanvas offcanvas-end" offcanvas-style="--bs-offcanvas-width:75vw;">
-    <div class="list-group list-group-flush" @click="offcanvasNavRef.toggle()">
-      <a class="list-group-item list-group-item-action" href="https://getbootstrap.com/" target="_blank">Bootstrap</a>
-      <a class="list-group-item list-group-item-action" href="https://cn.vuejs.org/" target="_blank">Vue</a>
-    </div>
-  </bv-offcanvas>
 </template>
 
 <script setup>
@@ -129,7 +133,6 @@ function handleThemeChange(_theme) {
 handleFontSizeChange(getFontSize());
 handleThemeChange(getTheme());
 
-const offcanvasNavRef = ref(null);
 const offcanvasSidebarRef = ref(null);
 const sidebarRef = ref(null);
 onMounted(() => {

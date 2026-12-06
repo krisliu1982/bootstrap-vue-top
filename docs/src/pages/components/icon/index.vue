@@ -1,9 +1,7 @@
 <template>
   <article class="docs-content">
     <h1>Icon 图标</h1>
-    <p class="lead">
-      Bootstrap Icons 是一个不断丰富的 SVG 图标库。就像 Bootstrap 一样，我们的图标集基于 MIT 许可，向所有人开放。
-    </p>
+    <p class="lead">Bootstrap Icons 是一个不断丰富的 SVG 图标库。就像 Bootstrap 一样，我们的图标集基于 MIT 许可，向所有人开放。</p>
 
     <h2 id="usage">如何使用<a class="anchor-link" href="#basic-usage" aria-label="如何使用"></a></h2>
     <p>使用 unplugin-icons 方式按需打包，只有你实际用到的图标才会进入最终构建产物，适合大多数 Vite 项目。</p>
