@@ -45,31 +45,16 @@
           </div>
         </div>
         <div class="d-lg-none">
-          <a href="#" role="button" class="link-body-emphasis fs-5" @click.prevent="offcanvasNav.toggle()">
-            <bi-three-dots />
-          </a>
+            <a v-if="theme === 'light'" href="#" role="button" class="link-body-emphasis text-decoration-none" title="切换到暗黑" @click.prevent="handleThemeChange('dark')">
+              <bi-sun />
+            </a>
+            <a v-else href="#" role="button" class="link-body-emphasis text-decoration-none" title="切换到明亮" @click.prevent="handleThemeChange('light')">
+              <bi-moon />
+            </a>
         </div>
       </div>
     </div>
   </nav>
-
-  <div class="offcanvas offcanvas-end" tabindex="-1" style="--bs-offcanvas-width: 75vw" id="offcanvasNav" aria-labelledby="offcanvasNavLabel">
-    <div class="offcanvas-header">
-      <h5 class="offcanvas-title" id="offcanvasNavLabel">Bootstrap v5.3</h5>
-      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#offcanvasNav" aria-label="Close"></button>
-    </div>
-    <div class="offcanvas-body">
-      <div class="list-group list-group-flush" @click="offcanvasNav.toggle()">
-        <a class="list-group-item list-group-item-action" href="https://getbootstrap.com/">Bootstrap 官网</a>
-        <a v-if="theme === 'light'" href="#" class="list-group-item list-group-item-action" @click.prevent="handleThemeChange('dark')">
-          <bi-sun />
-        </a>
-        <a v-else href="#" class="list-group-item list-group-item-action" @click.prevent="handleThemeChange('light')">
-          <bi-moon />
-        </a>
-      </div>
-    </div>
-  </div>
 
   <div class="sticky-top bg-body-tertiary border-bottom border-body d-lg-none">
     <div class="container-xxl">
@@ -203,11 +188,9 @@ onMounted(() => {
   handleThemeChange(getTheme());
 });
 
-let offcanvasNav = null;
 let offcanvasSidebar = null;
 onMounted(() => {
   import('bootstrap').then((bootstrap) => {
-    offcanvasNav = new bootstrap.Offcanvas('#offcanvasNav');
     offcanvasSidebar = new bootstrap.Offcanvas('#offcanvasSidebar');
     document.getElementById('menuSidebar').addEventListener('click', function (e) {
       e.preventDefault();
