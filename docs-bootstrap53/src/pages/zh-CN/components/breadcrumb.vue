@@ -49,14 +49,20 @@
         <strong>内联 SVG 需要正确转义的字符。</strong> 诸如 <code>&lt;</code>、<code>&gt;</code> 和 <code>#</code> 等保留字符必须经过 URL 编码或转义。我们使用 <a href="/customize/sass#escape-svg"><code>escape-svg()</code> Sass 函数</a> 通过 <code>$breadcrumb-divider</code> 变量完成了这一处理。在自定义 CSS
         变量时，你必须自行处理这些字符。更多信息请阅读 <a href="https://codepen.io/kevinweber/pen/dXWoRw">Kevin Weber 在 CodePen 上的说明</a> 。
       </p> </Callout
-    ><Example
-      code='<nav style="--bs-breadcrumb-divider: url(&#39;data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="8" height="8"%3E%3Cpath d="M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z" fill="%236c757d"/%3E%3C/svg%3E&#39;);" aria-label="breadcrumb">
+    >
+    <ExampleCustom code='<nav style="--bs-breadcrumb-divider: url(&amp;#34;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; width=&#39;8&#39; height=&#39;8&#39;%3E%3Cpath d=&#39;M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z&#39; fill=&#39;%236c757d&#39;/%3E%3C/svg%3E&amp;#34;);" aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="#">Home</a></li>
     <li class="breadcrumb-item active" aria-current="page">Library</li>
   </ol>
-</nav>'
-    />
+</nav>'>
+      <nav style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='%236c757d'/%3E%3C/svg%3E&#34;);" aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="#">Home</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Library</li>
+  </ol>
+</nav>
+    </ExampleCustom>
     <CodeWrapper
       code='$breadcrumb-divider: url("data:image/svg+xml,&lt;svg xmlns=&#39;http://www.w3.org/2000/svg&#39; width=&#39;8&#39; height=&#39;8&#39;&gt;&lt;path d=&#39;M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z&#39; fill=&#39;#{$breadcrumb-divider-color}&#39;/&gt;&lt;/svg&gt;");
 '
