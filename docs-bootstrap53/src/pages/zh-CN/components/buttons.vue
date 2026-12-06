@@ -72,7 +72,7 @@
     />
     <h3 id="link-functionality-caveat">链接功能注意事项<a class="anchor-link" href="#link-functionality-caveat" aria-label="链接功能注意事项链接"></a></h3>
     <p>
-      为应对必须在禁用链接上保留 <code>href</code> 属性的情况，<code>.disabled</code> 类使用 <code>pointer-events: none</code> 来尝试禁用 <code>&lt;a&gt;</code> 的链接功能。请注意，此 CSS 属性尚未针对 HTML 标准化，但所有现代浏览器都支持它。此外， 即使在支持
+      为应对必须在禁用链接上保留 <code>href</code> 属性的情况，<code>.disabled</code> 类使用 <code>pointer-events: none</code> 来尝试禁用 <code>&lt;a&gt;</code> 的链接功能。请注意，此 CSS 属性尚未针对 HTML 标准化，但所有现代浏览器都支持它。此外，即使在支持
       <code>pointer-events: none</code> 的浏览器中，键盘导航也不受影响，这意味着有视力的键盘用户和辅助技术用户仍然能够激活这些链接。因此，为了安全起见，除了 <code>aria-disabled=&quot;true&quot;</code> 之外，还应在这类链接上添加 <code>tabindex=&quot;-1&quot;</code> 属性，以防止它们获得键盘焦点，并使用自定义 JavaScript 完全禁用其功能。
     </p>
     <Example

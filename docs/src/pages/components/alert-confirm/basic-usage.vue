@@ -7,10 +7,10 @@ import { alertConfirm, alertMessage } from 'bootstrap-vue-top';
 
 function handleClick() {
   alertConfirm({
-    message: 'This is a AlertConfirm message.',
+    message: 'This is a message.',
     confirm: function () {
       setTimeout(() => {
-        alertMessage({ type: 'success', message: 'This is a AlertMessage.' });
+        alertMessage({ type: 'success', message: 'A confirm message.' });
       }, 1000);
     }
   });

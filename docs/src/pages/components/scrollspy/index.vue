@@ -13,7 +13,7 @@
       <a href="https://bs53.bootstrap-vue.top/components/list-group">列表组</a>
       配合使用，但它也可用于当前页面中的任何锚点元素。它的工作方式如下。
     </p>
-    <ul>
+    <ul class="ps-3">
       <li>
         <p>
           首先，滚动监听需要两样东西：一个导航、列表组或一组简单的链接，以及一个可滚动容器。可滚动容器可以是 <code>&lt;body&gt;</code>，也可以是设置了 <code>height</code> 和

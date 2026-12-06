@@ -7,14 +7,17 @@
     </p>
 
     <p>
-      尽管 Bootstrap 提供浏览器原生的校验方式。但对于更为灵活的校验场景很难满足其要求， 可以使用 <a href="https://github.com/jquense/yup" target="_blank" rel="noopener noreferrer">Yup</a> 或
-      <a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod</a> 校验工具来处理复杂校验的场景。
+      尽管 Bootstrap 提供浏览器原生的校验方式。但对于更为灵活的校验场景很难满足其要求，可以使用 <a href="https://github.com/jquense/yup" target="_blank" rel="noopener noreferrer">yup</a> 或
+      <a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">zod</a> 校验工具来处理复杂校验的场景。
     </p>
     <p>这里我们选用 <code>yup</code> 校验工具和 <code>es-toolkit</code> 工具库来演示表单验证。先需安装它们。</p>
     <CodeWrapper code="npm i yup es-toolkit" lang="shell" />
 
     <h2 id="validation-form">表单校验<a class="anchor-link" aria-label="Link to this section: 表单校验" href="#validation-form"> </a></h2>
-    <p>使用 <code>.is-invalid</code> 样式类指示无效表单字段。请注意，<code>.invalid-feedback</code> 样式类用于校验信息反馈。</p>
+    <p>
+      使用 <code>.is-invalid</code> 样式类指示无效表单字段，使用 <code>.invalid-feedback</code> 样式类用于错误信息反馈。<strong>注意</strong>: <code>.invalid-feedback</code> 元素在
+      <code>.is-invalid</code> 元素下方。
+    </p>
     <div class="docs-example">
       <ValidationForm />
     </div>

@@ -63,7 +63,7 @@ const sidebar = [
       { title: 'Tabs', slug: 'tabs', 'zh-CN': '标签页', vue: true },
       { title: 'Toast', slug: 'toast', 'zh-CN': '消息提示', vue: true },
       { title: 'Tooltip', slug: 'tooltip', 'zh-CN': '文字提示', vue: true },
-      { title: 'Tree', slug: 'tree', 'zh-CN': '树', vue: true },
+      { title: 'Tree', slug: 'tree', 'zh-CN': '树形结构', vue: true },
       { title: 'TreeTable', slug: 'tree-table', 'zh-CN': '树形表格', vue: true }
     ]
   }

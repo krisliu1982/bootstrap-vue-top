@@ -13,12 +13,12 @@
     <CodeWrapper :code="BasicUsageCode" />
 
     <h2 id="optional-type">可选类型<a class="anchor-link" href="#optional-type" aria-label="可选类型"></a></h2>
-    <p>通过 <code>type</code> 属性来设置类型， 我们提供了四种不同类型: <code>success | danger | warning | info</code>，默认为 <code>info</code>。</p>
+    <p>通过 <code>type</code> 属性来设置类型，我们提供了四种不同类型: <code>success | danger | warning | info</code>，默认为 <code>info</code>。</p>
     <div class="docs-example"><OptionalType /></div>
     <CodeWrapper :code="OptionalTypeCode" />
 
     <h2 id="optional-position">可选位置<a class="anchor-link" href="#optional-position" aria-label="可选位置"></a></h2>
-    <p>通过 <code>position</code> 属性来设置位置， 支持五个选项: <code>top-right | top-left | top-center | bottom-right | bottom-left</code>， 默认为 <code>top-right</code>。</p>
+    <p>通过 <code>position</code> 属性来设置位置，支持五个选项: <code>top-right | top-left | top-center | bottom-right | bottom-left</code>，默认为 <code>top-right</code>。</p>
     <div class="docs-example"><OptionalPosition /></div>
     <CodeWrapper :code="OptionalPositionCode" />
 

@@ -1,7 +1,7 @@
 <template>
   <form novalidate @submit.prevent="submitForm">
     <div class="row mb-3">
-      <label for="id-mobile" class="col-sm-3 col-form-label text-end"><strong class="text-danger">*</strong><span class="ms-1">Mobile</span></label>
+      <label for="id-mobile" class="col-sm-3 col-form-label"><strong class="text-danger">*</strong><span class="ms-1">Mobile</span></label>
       <div class="col-sm-9">
         <input type="tel" class="form-control" id="id-mobile" v-model="data.mobile" :class="{ 'is-invalid': errors.mobile }" @change="validateField('mobile')" />
         <div class="invalid-feedback">
@@ -10,7 +10,7 @@
       </div>
     </div>
     <div class="row mb-3">
-      <label for="id-verification" class="col-sm-3 col-form-label text-end"><strong class="text-danger">*</strong><span class="ms-1">Verification code</span></label>
+      <label for="id-verification" class="col-sm-3 col-form-label"><strong class="text-danger">*</strong><span class="ms-1">Verification code</span></label>
       <div class="col-sm-9">
         <div class="input-group has-validation">
           <input type="text" class="form-control" :class="{ 'is-invalid': errors.verification }" id="id-verification" v-model="data.verification" @change="validateField('verification')" />

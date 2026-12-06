@@ -6,6 +6,6 @@
 import { alertMessage } from 'bootstrap-vue-top';
 
 function handleClick() {
-  alertMessage({ message: 'This is a alert message.' });
+  alertMessage({ message: 'This is a message.' });
 }
 </script>

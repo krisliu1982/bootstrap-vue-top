@@ -4,7 +4,7 @@
     <p class="lead">本节将介绍如何在项目中使用 BootstrapVueTop。</p>
 
     <h2 id="vite">使用 Vite 开发<a class="anchor-link" href="#vite" aria-label="使用 Vite 开发"></a></h2>
-    <p>我们将构建一个使用 BootstrapVueTop 的 Vite 项目。注意，演示开发过程使用 <code>.js</code> 文件。</p>
+    <p>我们将构建一个使用 BootstrapVueTop 的 Vite 项目。演示开发过程使用 <code>javascript</code> 语言。</p>
 
     <ol class="ps-3">
       <li>
@@ -33,7 +33,10 @@
         <CodeWrapper code="npm i bootstrap-vue-top@~1.2.7" lang="shell" />
       </li>
       <li>
-        <p><strong>安装 Sass</strong>。以便正确导入和打包 Bootstrap 的 CSS。<strong>注意。</strong>如果不需要定制主题，这个步骤可以忽略。</p>
+        <p>
+          <strong>安装 Sass</strong>。如果你<strong>完全不需要定制</strong>，只想直接使用 Bootstrap 默认样式，确实可以跳过安装 Sass，改为直接在 HTML 中引入编译好的 CSS 文件或使用
+          CDN。但一旦涉及主题定制或源文件打包，Sass 就是必需的前置依赖。
+        </p>
         <CodeWrapper code="npm i sass@~1.78.0 -D" lang="shell" />
       </li>
       <li>

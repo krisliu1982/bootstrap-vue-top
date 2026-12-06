@@ -155,7 +155,11 @@
     <CodeWrapper :code="CloseDestroyCode" />
 
     <h2 id="draggable">可拖拽<a class="anchor-link" href="#draggable" aria-label="可拖拽"></a></h2>
-    <p>通过设置 <code>draggable</code> 属性为 <code>true</code> 来实现，需按住头部进行拖动。如果 <code>:destroy="true"</code>， 切换时位置会重置。</p>
+    <p>
+      通过设置 <code>draggable</code> 属性为 <code>true</code> 来实现，需按住头部进行拖动。如果 <code>:destroy="true"</code>，切换时位置会重置。<span class="text-bg-warning"
+        >触摸设备上不支持拖动。</span
+      >
+    </p>
     <div class="docs-example">
       <Draggable />
     </div>

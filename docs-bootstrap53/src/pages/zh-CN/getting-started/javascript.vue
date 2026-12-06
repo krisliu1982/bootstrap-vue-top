@@ -9,7 +9,7 @@
     <h2 id="usage-with-javascript-frameworks">与 JavaScript 框架一起使用<a class="anchor-link" href="#usage-with-javascript-frameworks" aria-label="与 JavaScript 框架一起使用链接"></a></h2>
     <p>
       虽然 Bootstrap CSS 可用于任何框架，但
-      <strong>Bootstrap JavaScript 与 React、Vue 和 Angular 等 JavaScript 框架并不完全兼容</strong>， 因为这些框架假定自己有对 DOM 的完整掌控权。Bootstrap 和框架都可能尝试修改同一个 DOM 元素，从而导致诸如下拉菜单卡在"打开"位置之类的问题。
+      <strong>Bootstrap JavaScript 与 React、Vue 和 Angular 等 JavaScript 框架并不完全兼容</strong>，因为这些框架假定自己有对 DOM 的完整掌控权。Bootstrap 和框架都可能尝试修改同一个 DOM 元素，从而导致诸如下拉菜单卡在"打开"位置之类的问题。
     </p>
     <p>
       对于使用此类框架的用户来说，更好的选择是使用针对该框架的专用包，

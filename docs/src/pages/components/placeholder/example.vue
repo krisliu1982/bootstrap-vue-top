@@ -1,7 +1,7 @@
 <template>
   <div class="d-flex justify-content-around">
     <div class="card" style="width: 15rem">
-      <img src="https://picsum.photos/id/110/400/300" class="card-img-top" alt="picsum image" />
+      <img src="https://picsum.photos/id/112/400/300" class="card-img-top" alt="picsum image" />
 
       <div class="card-body">
         <h5 class="card-title">Card title</h5>
@@ -11,7 +11,7 @@
     </div>
 
     <div class="card" aria-hidden="true" style="width: 15rem">
-      <img src="https://picsum.photos/id/110/400/300?grayscale" class="card-img-top" alt="placeholder image" />
+      <img src="https://picsum.photos/id/112/400/300?grayscale" class="card-img-top" alt="占位图片" />
       <div class="card-body">
         <h5 class="card-title placeholder-glow">
           <span class="placeholder col-6"></span>

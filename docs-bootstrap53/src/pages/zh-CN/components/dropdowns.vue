@@ -1106,7 +1106,7 @@ const dropdownList = [...dropdownElementList].map(dropdownToggleEl =&gt; new boo
       </table>
     </div>
     <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件链接"></a></h3>
-    <p>所有下拉菜单事件都在切换元素上触发，然后向上冒泡。因此，你也可以在 <code>.dropdown-menu</code> 的父元素上添加事件监听器。<code>hide.bs.dropdown</code> 和 <code>hidden.bs.dropdown</code> 事件有一个 <code>clickEvent</code> 属性（仅当原始 Event 类型为 <code>click</code> 时）， 其中包含点击事件的 Event 对象。</p>
+    <p>所有下拉菜单事件都在切换元素上触发，然后向上冒泡。因此，你也可以在 <code>.dropdown-menu</code> 的父元素上添加事件监听器。<code>hide.bs.dropdown</code> 和 <code>hidden.bs.dropdown</code> 事件有一个 <code>clickEvent</code> 属性（仅当原始 Event 类型为 <code>click</code> 时），其中包含点击事件的 Event 对象。</p>
     <div class="table-responsive">
       <table class="table">
         <thead>

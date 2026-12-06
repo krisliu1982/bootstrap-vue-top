@@ -88,7 +88,7 @@ const modal = new Modal(document.getElementById(&#39;myModal&#39;))
     </p>
     <p>
       通过 HTTPS 提供服务的站点也应通过 HTTPS 连接访问所有样式表、脚本和其他资源。否则，你将向用户发送
-      <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Mixed_content">混合活动内容</a> ，可能导致站点通过更改依赖项而被攻破的潜在漏洞。这可能会引发安全问题，并向用户显示浏览器内警告。无论你是从 CDN 获取 Bootstrap 还是自行提供服务， 请确保仅通过 HTTPS 连接访问它。
+      <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Mixed_content">混合活动内容</a> ，可能导致站点通过更改依赖项而被攻破的潜在漏洞。这可能会引发安全问题，并向用户显示浏览器内警告。无论你是从 CDN 获取 Bootstrap 还是自行提供服务，请确保仅通过 HTTPS 连接访问它。
     </p>
     <DocsPager />
   </article>

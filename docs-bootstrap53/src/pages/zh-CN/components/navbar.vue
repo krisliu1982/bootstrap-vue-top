@@ -673,7 +673,7 @@
       lang="html"
     />
     <p>
-      在深色导航栏中使用抽屉时，请注意你可能需要为抽屉内容设置深色背景，以避免文本变得难以辨认。在下面的示例中，我们为 <code>.navbar</code> 添加 <code>.navbar-dark</code> 和 <code>.bg-dark</code>，为 <code>.offcanvas</code> 添加 <code>.text-bg-dark</code>， 为 <code>.dropdown-menu</code> 添加 <code>.dropdown-menu-dark</code>，为
+      在深色导航栏中使用抽屉时，请注意你可能需要为抽屉内容设置深色背景，以避免文本变得难以辨认。在下面的示例中，我们为 <code>.navbar</code> 添加 <code>.navbar-dark</code> 和 <code>.bg-dark</code>，为 <code>.offcanvas</code> 添加 <code>.text-bg-dark</code>，为 <code>.dropdown-menu</code> 添加 <code>.dropdown-menu-dark</code>，为
       <code>.btn-close</code> 添加 <code>.btn-close-white</code>，以便在深色抽屉下获得正确的样式。
     </p>
     <Example

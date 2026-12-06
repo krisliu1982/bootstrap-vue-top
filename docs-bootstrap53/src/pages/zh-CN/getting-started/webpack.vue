@@ -289,7 +289,7 @@ import { Tooltip, Toast, Popover } from &#39;bootstrap&#39;
         <img class="img-fluid" src="https://getbootstrap.com/docs/5.3/assets/img/guides/webpack-dev-server-bootstrap.png" alt="正在运行 Bootstrap 的 Webpack 开发服务器" />
         <p>
           现在你可以开始添加任何想要使用的 Bootstrap 组件了。请务必
-          <a href="https://github.com/twbs/examples/tree/main/webpack">查看完整的 Webpack 示例项目</a> ， 了解如何引入额外的自定义 Sass，以及如何通过仅导入所需的 Bootstrap CSS 和 JS 部分来优化构建。
+          <a href="https://github.com/twbs/examples/tree/main/webpack">查看完整的 Webpack 示例项目</a> ，了解如何引入额外的自定义 Sass，以及如何通过仅导入所需的 Bootstrap CSS 和 JS 部分来优化构建。
         </p>
       </li>
     </ol>

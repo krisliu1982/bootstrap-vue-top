@@ -1,6 +1,6 @@
 <template>
-  <nav v-scrollspy="'container-scroll'" class="navbar bg-body-tertiary px-3 mb-3">
-    <a class="navbar-brand" href="#">Navbar</a>
+  <nav v-scrollspy="'container-scroll'" class="navbar bg-body-secondary px-3 mb-3">
+    <a class="navbar-brand" href="#">Brand</a>
     <ul class="nav nav-pills">
       <li class="nav-item">
         <a class="nav-link" href="#scrollspyHeading1">First</a>
@@ -19,7 +19,7 @@
       </li>
     </ul>
   </nav>
-  <div id="container-scroll" class="overflow-y-auto bg-body-tertiary p-3 rounded-2" style="height: 200px" tabindex="0">
+  <div id="container-scroll" class="overflow-y-auto bg-body-secondary p-3 rounded-2" style="height: 200px" tabindex="0">
     <h4 id="scrollspyHeading1">First heading</h4>
     <p class="display-1">First Content</p>
     <h4 id="scrollspyHeading2">Second heading</h4>

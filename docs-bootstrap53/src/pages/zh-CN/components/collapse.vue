@@ -131,7 +131,7 @@
     </ul>
     <p>这些类可以在 <code>_transitions.scss</code> 中找到。</p>
     <h3 id="via-data-attributes">通过 data 属性<a class="anchor-link" href="#via-data-attributes" aria-label="通过 data 属性链接"></a></h3>
-    <p>只需为元素添加 <code>data-bs-toggle=&quot;collapse&quot;</code> 和一个 <code>data-bs-target</code>，即可自动将一个或多个折叠元素的控制权分配给该元素。<code>data-bs-target</code> 属性接受一个 CSS 选择器，以应用折叠效果。请确保为折叠元素添加 <code>collapse</code> 类。如果你希望它默认打开， 请添加额外的 <code>show</code> 类。</p>
+    <p>只需为元素添加 <code>data-bs-toggle=&quot;collapse&quot;</code> 和一个 <code>data-bs-target</code>，即可自动将一个或多个折叠元素的控制权分配给该元素。<code>data-bs-target</code> 属性接受一个 CSS 选择器，以应用折叠效果。请确保为折叠元素添加 <code>collapse</code> 类。如果你希望它默认打开，请添加额外的 <code>show</code> 类。</p>
     <p>
       要为可折叠区域添加类似折叠面板的分组管理，请添加 data 属性
       <code>data-bs-parent=&quot;#selector&quot;</code>。有关更多信息，请参阅 <a href="/components/accordion">折叠面板页面</a> 。

@@ -116,7 +116,7 @@
       </li>
     </ul>
     <hr class="mb-4" />
-    <p>如需完整的变更列表， <a href="https://github.com/orgs/twbs/projects/13">请参阅 GitHub 上的 v5.3.0-alpha2 项目</a> 。</p>
+    <p>如需完整的变更列表，<a href="https://github.com/orgs/twbs/projects/13">请参阅 GitHub 上的 v5.3.0-alpha2 项目</a> 。</p>
     <h2 id="v530-alpha1">v5.3.0-alpha1<a class="anchor-link" href="#v530-alpha1" aria-label="v5.3.0-alpha1链接"></a></h2>
     <hr class="mb-4" />
     <h3 id="color-modes-1">色彩模式！<a class="anchor-link" href="#color-modes-1" aria-label="色彩模式！链接"></a></h3>
@@ -213,7 +213,7 @@ index 8f8296def..449d70487 100644
     </ul>
     <h3 id="progress-bars">进度条<a class="anchor-link" href="#progress-bars" aria-label="进度条链接"></a></h3>
     <p>
-      <a href="/components/progress">进度条</a> 的标记在 v5.3.0 中已更新。由于 <code>role</code> 和各种 <code>aria-</code> 属性被放在内层的 <code>.progress-bar</code> 元素上，<strong>部分屏幕阅读器无法朗读值为零的进度条</strong>。现在， <code>role=&quot;progressbar&quot;</code> 和相关 <code>aria-*</code> 属性被放在外层的
+      <a href="/components/progress">进度条</a> 的标记在 v5.3.0 中已更新。由于 <code>role</code> 和各种 <code>aria-</code> 属性被放在内层的 <code>.progress-bar</code> 元素上，<strong>部分屏幕阅读器无法朗读值为零的进度条</strong>。现在，<code>role=&quot;progressbar&quot;</code> 和相关 <code>aria-*</code> 属性被放在外层的
       <code>.progress</code> 元素上，<code>.progress-bar</code> 仅用于进度条的视觉呈现和可选标签。
     </p>
     <p>虽然我们建议采用新的标记以提高与所有屏幕阅读器的兼容性，但请注意，旧版进度条结构仍会像之前一样正常工作。</p>
@@ -289,7 +289,7 @@ index 8f8296def..449d70487 100644
         <p><a href="/utilities/shadows">盒阴影工具类</a> （以及 Sass 变量）已针对深色模式更新。它们现在使用 <code>--bs-body-color-rgb</code> 生成 <code>rgba()</code> 颜色值，使其能够根据指定的前景色轻松适应色彩模式。</p>
       </li>
     </ul>
-    <p>如需完整的变更列表， <a href="https://github.com/twbs/bootstrap/projects/">请参阅 GitHub 上的 v5.3.0 项目</a> 。</p>
+    <p>如需完整的变更列表，<a href="https://github.com/twbs/bootstrap/projects/">请参阅 GitHub 上的 v5.3.0 项目</a> 。</p>
     <h2 id="v520">v5.2.0<a class="anchor-link" href="#v520" aria-label="v5.2.0链接"></a></h2>
     <hr class="mb-4" />
     <h3 id="refreshed-design">焕新的设计<a class="anchor-link" href="#refreshed-design" aria-label="焕新的设计链接"></a></h3>
@@ -394,7 +394,7 @@ index 8f8296def..449d70487 100644
         <p>通过新增的 <code>.table-striped-columns</code> 类，为表格添加了 <a href="/content/tables#striped-columns">条纹列</a> 支持。</p>
       </li>
     </ul>
-    <p>如需完整的变更列表， <a href="https://github.com/twbs/bootstrap/projects/32">请参阅 GitHub 上的 v5.2.0 项目</a> 。</p>
+    <p>如需完整的变更列表，<a href="https://github.com/twbs/bootstrap/projects/32">请参阅 GitHub 上的 v5.2.0 项目</a> 。</p>
     <h2 id="v510">v5.1.0<a class="anchor-link" href="#v510" aria-label="v5.1.0链接"></a></h2>
     <hr class="mb-4" />
     <ul>
@@ -1016,7 +1016,7 @@ index 8f8296def..449d70487 100644
       <li>
         <p>
           <span class="badge text-bg-danger">破坏性变更</span>
-          <strong>响应式嵌入辅助类已重命名为 <a href="/helpers/ratio">比例辅助类</a> </strong>， 并采用新的类名和改进后的行为，还提供了一个实用的 CSS 变量。
+          <strong>响应式嵌入辅助类已重命名为 <a href="/helpers/ratio">比例辅助类</a> </strong>，并采用新的类名和改进后的行为，还提供了一个实用的 CSS 变量。
         </p>
         <ul>
           <li>类名已重命名，将宽高比中的 <code>by</code> 改为 <code>x</code>。例如，<code>.ratio-16by9</code> 现在是 <code>.ratio-16x9</code>。</li>
