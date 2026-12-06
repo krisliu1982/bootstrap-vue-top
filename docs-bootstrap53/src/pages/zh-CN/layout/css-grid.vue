@@ -7,7 +7,7 @@
     <Callout type="warning">
       <p><strong>注意——从 v5.1.0 起，我们的 CSS Grid 系统是实验性的，需要主动启用！</strong> 我们在文档的 CSS 中包含了它，以便向你演示，但默认是禁用的。继续阅读，了解如何在你的项目中启用它。</p>
     </Callout>
-    <h2 id="how-it-works">工作原理<a class="anchor-link" href="#how-it-works" aria-label="工作原理链接"></a></h2>
+    <h2 id="how-it-works">工作原理<a class="anchor-link" href="#how-it-works" aria-label="工作原理"></a></h2>
     <p>在 Bootstrap 5 中，我们新增了一个选项，可以启用一个独立的、基于 CSS Grid 构建的网格系统，并带有 Bootstrap 的特色。你仍然可以使用随取随用的类来构建响应式布局，但底层采用了不同的实现思路。</p>
     <ul>
       <li>
@@ -28,7 +28,7 @@
       </li>
     </ul>
     <p>未来，由于 <code>gap</code> 属性在 flexbox 上已获得几乎全面的浏览器支持，Bootstrap 很可能会转向混合方案。</p>
-    <h2 id="key-differences">主要区别<a class="anchor-link" href="#key-differences" aria-label="主要区别链接"></a></h2>
+    <h2 id="key-differences">主要区别<a class="anchor-link" href="#key-differences" aria-label="主要区别"></a></h2>
     <p>与默认网格系统相比：</p>
     <ul>
       <li><p>Flex 工具类对 CSS Grid 列的影响方式不同。</p></li>
@@ -51,8 +51,8 @@
         </p>
       </li>
     </ul>
-    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例链接"></a></h2>
-    <h3 id="three-columns">三列<a class="anchor-link" href="#three-columns" aria-label="三列链接"></a></h3>
+    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例"></a></h2>
+    <h3 id="three-columns">三列<a class="anchor-link" href="#three-columns" aria-label="三列"></a></h3>
     <p>
       使用
       <code>.g-col-4</code> 类可以在所有视口和设备上创建三个等宽的列。添加 <a href="#responsive">响应式类</a> 以按视口尺寸更改布局。
@@ -65,7 +65,7 @@
   <div class="g-col-4">.g-col-4</div>
 </div>'
     />
-    <h3 id="responsive">响应式<a class="anchor-link" href="#responsive" aria-label="响应式链接"></a></h3>
+    <h3 id="responsive">响应式<a class="anchor-link" href="#responsive" aria-label="响应式"></a></h3>
     <p>使用响应式类在不同视口间调整布局。这里我们在最窄的视口上从两列开始，然后在中等及以上视口上扩展为三列。</p>
     <Example
       class="bd-example-cssgrid"
@@ -83,7 +83,7 @@
   <div class="g-col-6">.g-col-6</div>
 </div>'
     />
-    <h2 id="wrapping">换行<a class="anchor-link" href="#wrapping" aria-label="换行链接"></a></h2>
+    <h2 id="wrapping">换行<a class="anchor-link" href="#wrapping" aria-label="换行"></a></h2>
     <p>
       当水平方向没有更多空间时，网格项会自动换行到下一行。请注意，
       <code>gap</code> 同时应用于网格项之间的水平和垂直间隙。
@@ -98,7 +98,7 @@
   <div class="g-col-6">.g-col-6</div>
 </div>'
     />
-    <h2 id="starts">起始位置<a class="anchor-link" href="#starts" aria-label="起始位置链接"></a></h2>
+    <h2 id="starts">起始位置<a class="anchor-link" href="#starts" aria-label="起始位置"></a></h2>
     <p>
       起始位置类（Start classes）旨在取代默认网格的偏移类，但它们并不完全相同。CSS Grid 通过样式创建网格模板，告诉浏览器“从此列开始”和“到此列结束”。这些属性分别是 <code>grid-column-start</code> 和 <code>grid-column-end</code>。起始位置类正是前者的简写。将它们与列类搭配使用，即可按需调整列的大小和对齐方式。起始位置类从
       <code>1</code> 开始，因为对这些属性来说 <code>0</code> 是无效值。
@@ -110,7 +110,7 @@
   <div class="g-col-4 g-start-6">.g-col-4 .g-start-6</div>
 </div>'
     />
-    <h2 id="auto-columns">自动列<a class="anchor-link" href="#auto-columns" aria-label="自动列链接"></a></h2>
+    <h2 id="auto-columns">自动列<a class="anchor-link" href="#auto-columns" aria-label="自动列"></a></h2>
     <p>当网格项（<code>.grid</code> 的直接子元素）上没有任何类时，每个网格项将自动调整尺寸为一列。</p>
     <Example
       class="bd-example-cssgrid"
@@ -142,7 +142,7 @@
   <div>1</div>
 </div>'
     />
-    <h2 id="nesting">嵌套<a class="anchor-link" href="#nesting" aria-label="嵌套链接"></a></h2>
+    <h2 id="nesting">嵌套<a class="anchor-link" href="#nesting" aria-label="嵌套"></a></h2>
     <p>与我们的默认网格系统类似，我们的 CSS Grid 支持轻松嵌套 <code>.grid</code>。然而，与默认网格不同，此网格会继承行、列和间隙的变化。请看下面的示例：</p>
     <ul>
       <li>我们通过局部 CSS 变量覆盖默认列数：<code>--bs-columns: 3</code>。</li>
@@ -172,7 +172,7 @@
   <div>Third auto-column</div>
 </div>'
     />
-    <h2 id="customizing">自定义<a class="anchor-link" href="#customizing" aria-label="自定义链接"></a></h2>
+    <h2 id="customizing">自定义<a class="anchor-link" href="#customizing" aria-label="自定义"></a></h2>
     <p>使用局部 CSS 变量自定义列数、行数和间隙宽度。</p>
     <div class="table-responsive">
       <table class="table">
@@ -203,7 +203,7 @@
       </table>
     </div>
     <p>这些 CSS 变量没有默认值；它们会应用回退值，在提供局部实例之前一直<em>使用</em>这些回退值。例如，我们的 CSS Grid 行使用 <code>var(--bs-rows, 1)</code>，由于 <code>--bs-rows</code> 尚未在任何地方设置，因此该值会被忽略。一旦设置了它，<code>.grid</code> 实例就会使用该值，而不是回退值 <code>1</code>。</p>
-    <h3 id="no-grid-classes">无网格类<a class="anchor-link" href="#no-grid-classes" aria-label="无网格类链接"></a></h3>
+    <h3 id="no-grid-classes">无网格类<a class="anchor-link" href="#no-grid-classes" aria-label="无网格类"></a></h3>
     <p><code>.grid</code> 的直接子元素即为网格项，因此无需显式添加 <code>.g-col</code> 类即可设置其尺寸。</p>
     <Example
       class="bd-example-cssgrid"
@@ -213,7 +213,7 @@
   <div>Auto-column</div>
 </div>'
     />
-    <h3 id="columns-and-gaps">列与间隙<a class="anchor-link" href="#columns-and-gaps" aria-label="列与间隙链接"></a></h3>
+    <h3 id="columns-and-gaps">列与间隙<a class="anchor-link" href="#columns-and-gaps" aria-label="列与间隙"></a></h3>
     <p>调整列数和间隙。</p>
     <Example
       class="bd-example-cssgrid"
@@ -228,7 +228,7 @@
   <div class="g-col-4">.g-col-4</div>
 </div>'
     />
-    <h3 id="adding-rows">添加行<a class="anchor-link" href="#adding-rows" aria-label="添加行链接"></a></h3>
+    <h3 id="adding-rows">添加行<a class="anchor-link" href="#adding-rows" aria-label="添加行"></a></h3>
     <p>添加更多行并更改列的位置：</p>
     <Example
       class="bd-example-cssgrid"
@@ -238,7 +238,7 @@
   <div class="g-start-3" style="grid-row: 3">Auto-column</div>
 </div>'
     />
-    <h3 id="gaps">间隙<a class="anchor-link" href="#gaps" aria-label="间隙链接"></a></h3>
+    <h3 id="gaps">间隙<a class="anchor-link" href="#gaps" aria-label="间隙"></a></h3>
     <p>仅通过修改 <code>row-gap</code> 来更改垂直间隙。请注意，我们在 <code>.grid</code> 上使用 <code>gap</code>，但可以根据需要修改 <code>row-gap</code> 和 <code>column-gap</code>。</p>
     <Example
       class="bd-example-cssgrid"
@@ -261,7 +261,7 @@
   <div class="g-col-6">.g-col-6</div>
 </div>'
     />
-    <h2 id="sass">Sass<a class="anchor-link" href="#sass" aria-label="Sass 链接"></a></h2>
+    <h2 id="sass">Sass<a class="anchor-link" href="#sass" aria-label="Sass "></a></h2>
     <p>
       CSS Grid 的一个限制是，我们的默认类仍然由两个 Sass 变量生成：
       <code>$grid-columns</code> 和 <code>$grid-gutter-width</code>。这实际上预先决定了编译后的 CSS 中生成的类数量。这里你有两个选择：

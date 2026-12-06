@@ -3,7 +3,7 @@
     <h1>下拉菜单</h1>
     <p class="lead">使用 Bootstrap 下拉菜单插件切换上下文浮层，以显示链接列表等内容。</p>
 
-    <h2 id="overview">概述<a class="anchor-link" href="#overview" aria-label="概述链接"></a></h2>
+    <h2 id="overview">概述<a class="anchor-link" href="#overview" aria-label="概述"></a></h2>
     <p>
       下拉菜单是可切换的上下文浮层，用于显示链接列表等内容。它们通过与 Bootstrap 一同提供的下拉菜单 JavaScript 插件实现交互。它们通过点击而非悬停来切换；这是
       <a href="https://markdotto.com/blog/bootstrap-explained-dropdowns/">有意为之的设计决策</a> 。
@@ -12,7 +12,7 @@
       下拉菜单构建于第三方库 <a href="https://github.com/floating-ui/popper-docs/blob/main/docs/v2/index.md">Popper</a> 之上，该库提供动态定位和视口检测。请确保在 Bootstrap 的 JavaScript 之前引入 <a href="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js">popper.min.js</a> ，或使用 包含 Popper 的
       <code>bootstrap.bundle.min.js</code> / <code>bootstrap.bundle.js</code>。不过，导航栏中的下拉菜单并不使用 Popper 定位，因为那里不需要动态定位。
     </p>
-    <h2 id="accessibility">无障碍<a class="anchor-link" href="#accessibility" aria-label="无障碍链接"></a></h2>
+    <h2 id="accessibility">无障碍<a class="anchor-link" href="#accessibility" aria-label="无障碍"></a></h2>
     <p>
       <a href="https://www.w3.org/TR/wai-aria/"><abbr title="Web Accessibility Initiative">WAI</abbr> <abbr title="Accessible Rich Internet Applications">ARIA</abbr></a
       >标准定义了一种真正的 <a href="https://www.w3.org/TR/wai-aria/#menu"><code>role=&quot;menu&quot;</code> 部件</a> ，但它专门针对触发操作或功能的类应用菜单。<abbr title="Accessible Rich Internet Applications">ARIA</abbr> 菜单只能包含菜单项、复选框菜单项、单选按钮菜单项、单选按钮组 和子菜单。
@@ -22,12 +22,12 @@
       <code>aria-</code> 属性。作者需要自行添加这些更具体的属性。
     </p>
     <p>不过，Bootstrap 确实为大多数标准键盘菜单交互提供了内置支持，例如使用方向键在单个 <code>.dropdown-item</code> 元素间移动，以及按 <kbd>Esc</kbd> 键关闭菜单。</p>
-    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例链接"></a></h2>
+    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例"></a></h2>
     <p>
       将下拉菜单的切换按钮（你的按钮或链接）和下拉菜单包裹在 <code>.dropdown</code> 或声明了 <code>position: relative;</code> 的其他元素中。理想情况下，应使用 <code>&lt;button&gt;</code> 元素作为下拉菜单触发器，不过该插件也能配合 <code>&lt;a&gt;</code> 元素使用。此处 展示的示例在适当位置使用了语义化的
       <code>&lt;ul&gt;</code> 元素，但也支持自定义标记。
     </p>
-    <h3 id="single-button">单按钮<a class="anchor-link" href="#single-button" aria-label="单按钮链接"></a></h3>
+    <h3 id="single-button">单按钮<a class="anchor-link" href="#single-button" aria-label="单按钮"></a></h3>
     <p>任何单个 <code>.btn</code> 只需稍作标记修改即可变为下拉菜单切换按钮。以下是如何将它们与 <code>&lt;button&gt;</code> 元素配合使用：</p>
     <Example
       code='<div class="dropdown">
@@ -135,7 +135,7 @@
 &lt;/div&gt;'
       lang="html"
     />
-    <h3 id="split-button">分割按钮<a class="anchor-link" href="#split-button" aria-label="分割按钮链接"></a></h3>
+    <h3 id="split-button">分割按钮<a class="anchor-link" href="#split-button" aria-label="分割按钮"></a></h3>
     <p>类似地，创建分割按钮下拉菜单的标记与单按钮下拉菜单几乎完全相同，只是额外添加了 <code>.dropdown-toggle-split</code>，以便在下拉箭头周围留出合适的间距。</p>
     <p>我们使用这个额外的类将箭头两侧的水平 <code>padding</code> 减少 25%，并移除普通按钮下拉菜单中添加的 <code>margin-left</code>。这些额外的改动使箭头在分割按钮中保持居中，并在主按钮旁提供更合适大小的点击区域。</p>
     <Example
@@ -236,7 +236,7 @@
 &lt;/div&gt;'
       lang="html"
     />
-    <h2 id="sizing">尺寸<a class="anchor-link" href="#sizing" aria-label="尺寸链接"></a></h2>
+    <h2 id="sizing">尺寸<a class="anchor-link" href="#sizing" aria-label="尺寸"></a></h2>
     <p>按钮下拉菜单适用于各种尺寸的按钮，包括默认和分割下拉按钮。</p>
     <Example
       :showMarkup="false"
@@ -339,7 +339,7 @@
 &lt;/div&gt;'
       lang="html"
     />
-    <h2 id="dark-dropdowns">深色下拉菜单<a class="anchor-link" href="#dark-dropdowns" aria-label="深色下拉菜单链接"></a></h2>
+    <h2 id="dark-dropdowns">深色下拉菜单<a class="anchor-link" href="#dark-dropdowns" aria-label="深色下拉菜单"></a></h2>
     <DeprecatedIn version="5.3.0" />
     <p>在现有的 <code>.dropdown-menu</code> 上添加 <code>.dropdown-menu-dark</code>，即可启用更深的深色下拉菜单，以匹配深色导航栏或自定义样式。下拉菜单项无需任何更改。</p>
     <CalloutDeprecatedDarkVariants component="dropdown-menu" /><Example
@@ -381,11 +381,11 @@
   </div>
 </nav>'
     />
-    <h2 id="directions">方向<a class="anchor-link" href="#directions" aria-label="方向链接"></a></h2>
+    <h2 id="directions">方向<a class="anchor-link" href="#directions" aria-label="方向"></a></h2>
     <Callout>
       <p><strong>在 RTL 模式下方向会翻转。</strong>因此，<code>.dropstart</code> 将显示在右侧。</p>
     </Callout>
-    <h3 id="centered">居中<a class="anchor-link" href="#centered" aria-label="居中链接"></a></h3>
+    <h3 id="centered">居中<a class="anchor-link" href="#centered" aria-label="居中"></a></h3>
     <p>在父元素上使用 <code>.dropdown-center</code>，使下拉菜单居中显示在切换按钮下方。</p>
     <Example
       code='<div class="dropdown-center">
@@ -399,7 +399,7 @@
   </ul>
 </div>'
     />
-    <h3 id="dropup">上拉菜单<a class="anchor-link" href="#dropup" aria-label="上拉菜单链接"></a></h3>
+    <h3 id="dropup">上拉菜单<a class="anchor-link" href="#dropup" aria-label="上拉菜单"></a></h3>
     <p>在父元素上添加 <code>.dropup</code>，即可在元素上方触发下拉菜单。</p>
     <Example
       :showMarkup="false"
@@ -454,7 +454,7 @@
 &lt;/div&gt;'
       lang="html"
     />
-    <h3 id="dropup-centered">上拉居中对齐<a class="anchor-link" href="#dropup-centered" aria-label="上拉居中对齐链接"></a></h3>
+    <h3 id="dropup-centered">上拉居中对齐<a class="anchor-link" href="#dropup-centered" aria-label="上拉居中对齐"></a></h3>
     <p>在父元素上使用 <code>.dropup-center</code>，使上拉菜单居中显示在切换按钮上方。</p>
     <Example
       code='<div class="dropup-center dropup">
@@ -468,7 +468,7 @@
   </ul>
 </div>'
     />
-    <h3 id="dropend">右侧下拉菜单<a class="anchor-link" href="#dropend" aria-label="右侧下拉菜单链接"></a></h3>
+    <h3 id="dropend">右侧下拉菜单<a class="anchor-link" href="#dropend" aria-label="右侧下拉菜单"></a></h3>
     <p>在父元素上添加 <code>.dropend</code>，即可在元素右侧触发下拉菜单。</p>
     <Example
       :showMarkup="false"
@@ -523,7 +523,7 @@
 &lt;/div&gt;'
       lang="html"
     />
-    <h3 id="dropstart">左侧下拉菜单<a class="anchor-link" href="#dropstart" aria-label="左侧下拉菜单链接"></a></h3>
+    <h3 id="dropstart">左侧下拉菜单<a class="anchor-link" href="#dropstart" aria-label="左侧下拉菜单"></a></h3>
     <p>在父元素上添加 <code>.dropstart</code>，即可在元素左侧触发下拉菜单。</p>
     <Example
       :showMarkup="false"
@@ -578,7 +578,7 @@
 &lt;/div&gt;'
       lang="html"
     />
-    <h2 id="menu-items">菜单项<a class="anchor-link" href="#menu-items" aria-label="菜单项链接"></a></h2>
+    <h2 id="menu-items">菜单项<a class="anchor-link" href="#menu-items" aria-label="菜单项"></a></h2>
     <p>你可以使用 <code>&lt;a&gt;</code> 或 <code>&lt;button&gt;</code> 元素作为下拉菜单项。</p>
     <Example
       code='<div class="dropdown">
@@ -601,7 +601,7 @@
   <li><a class="dropdown-item" href="#">Something else here</a></li>
 </ul>'
     />
-    <h3 id="active">激活状态<a class="anchor-link" href="#active" aria-label="激活状态链接"></a></h3>
+    <h3 id="active">激活状态<a class="anchor-link" href="#active" aria-label="激活状态"></a></h3>
     <p>为下拉菜单中的项添加 <code>.active</code>，<strong>将其样式设置为激活状态</strong>。要向辅助技术传达激活状态，请使用 <code>aria-current</code> 属性——对当前页面使用 <code>page</code> 值，或对一组中的当前项使用 <code>true</code>。</p>
     <Example
       code='<ul class="dropdown-menu">
@@ -610,7 +610,7 @@
   <li><a class="dropdown-item" href="#">Another link</a></li>
 </ul>'
     />
-    <h3 id="disabled">禁用状态<a class="anchor-link" href="#disabled" aria-label="禁用状态链接"></a></h3>
+    <h3 id="disabled">禁用状态<a class="anchor-link" href="#disabled" aria-label="禁用状态"></a></h3>
     <p>为下拉菜单中的项添加 <code>.disabled</code>，<strong>将其样式设置为禁用状态</strong>。</p>
     <Example
       code='<ul class="dropdown-menu">
@@ -619,7 +619,7 @@
   <li><a class="dropdown-item" href="#">Another link</a></li>
 </ul>'
     />
-    <h2 id="menu-alignment">菜单对齐<a class="anchor-link" href="#menu-alignment" aria-label="菜单对齐链接"></a></h2>
+    <h2 id="menu-alignment">菜单对齐<a class="anchor-link" href="#menu-alignment" aria-label="菜单对齐"></a></h2>
     <p>
       默认情况下，下拉菜单会自动定位在父元素顶部向下 100%、并沿其左侧对齐的位置。你可以通过方向类
       <code>.drop*</code> 来改变这一点，但也可以使用额外的修饰类来控制它们。
@@ -639,7 +639,7 @@
   </ul>
 </div>'
     />
-    <h3 id="responsive-alignment">响应式对齐<a class="anchor-link" href="#responsive-alignment" aria-label="响应式对齐链接"></a></h3>
+    <h3 id="responsive-alignment">响应式对齐<a class="anchor-link" href="#responsive-alignment" aria-label="响应式对齐"></a></h3>
     <p>
       如果你希望使用响应式对齐，请添加
       <code>data-bs-display=&quot;static&quot;</code> 属性来禁用动态定位，并使用响应式变体类。
@@ -671,7 +671,7 @@
 </div>'
     />
     <p>请注意，你无需为导航栏中的下拉按钮添加 <code>data-bs-display=&quot;static&quot;</code> 属性，因为导航栏中不使用 Popper。</p>
-    <h3 id="alignment-options">对齐选项<a class="anchor-link" href="#alignment-options" aria-label="对齐选项链接"></a></h3>
+    <h3 id="alignment-options">对齐选项<a class="anchor-link" href="#alignment-options" aria-label="对齐选项"></a></h3>
     <p>采用上面展示的大部分选项，这里用一个小的综合示例集中演示各种下拉菜单对齐选项。</p>
     <Example
       code='<div class="btn-group">
@@ -751,8 +751,8 @@
   </ul>
 </div>'
     />
-    <h2 id="menu-content">菜单内容<a class="anchor-link" href="#menu-content" aria-label="菜单内容链接"></a></h2>
-    <h3 id="headers">标题<a class="anchor-link" href="#headers" aria-label="标题链接"></a></h3>
+    <h2 id="menu-content">菜单内容<a class="anchor-link" href="#menu-content" aria-label="菜单内容"></a></h2>
+    <h3 id="headers">标题<a class="anchor-link" href="#headers" aria-label="标题"></a></h3>
     <p>在任何下拉菜单中添加标题，用于标记操作分区。</p>
     <Example
       code='<ul class="dropdown-menu">
@@ -761,7 +761,7 @@
   <li><a class="dropdown-item" href="#">Another action</a></li>
 </ul>'
     />
-    <h3 id="dividers">分隔线<a class="anchor-link" href="#dividers" aria-label="分隔线链接"></a></h3>
+    <h3 id="dividers">分隔线<a class="anchor-link" href="#dividers" aria-label="分隔线"></a></h3>
     <p>使用分隔线将相关的菜单项分组隔开。</p>
     <Example
       code='<ul class="dropdown-menu">
@@ -772,7 +772,7 @@
   <li><a class="dropdown-item" href="#">Separated link</a></li>
 </ul>'
     />
-    <h3 id="text">文本<a class="anchor-link" href="#text" aria-label="文本链接"></a></h3>
+    <h3 id="text">文本<a class="anchor-link" href="#text" aria-label="文本"></a></h3>
     <p>在下拉菜单中放置任意自由形式的文本，并使用 <a href="/utilities/spacing">间距工具类</a> 。请注意，你可能需要额外的尺寸样式来限制菜单宽度。</p>
     <Example
       code='<div class="dropdown-menu p-4 text-body-secondary" style="max-width: 200px;">
@@ -784,7 +784,7 @@
   </p>
 </div>'
     />
-    <h3 id="forms">表单<a class="anchor-link" href="#forms" aria-label="表单链接"></a></h3>
+    <h3 id="forms">表单<a class="anchor-link" href="#forms" aria-label="表单"></a></h3>
     <p>在下拉菜单中放置表单，或直接将表单作为下拉菜单，并使用 <a href="/utilities/spacing">外边距或内边距工具类</a> 给它留出所需的空白区域。</p>
     <Example
       code='<div class="dropdown-menu">
@@ -837,7 +837,7 @@
   </form>
 </div>'
     />
-    <h2 id="dropdown-options">下拉菜单选项<a class="anchor-link" href="#dropdown-options" aria-label="下拉菜单选项链接"></a></h2>
+    <h2 id="dropdown-options">下拉菜单选项<a class="anchor-link" href="#dropdown-options" aria-label="下拉菜单选项"></a></h2>
     <p>使用 <code>data-bs-offset</code> 或 <code>data-bs-reference</code> 来改变下拉菜单的位置。</p>
     <Example
       code='<div class="d-flex">
@@ -866,7 +866,7 @@
   </div>
 </div>'
     />
-    <h3 id="auto-close-behavior">自动关闭行为<a class="anchor-link" href="#auto-close-behavior" aria-label="自动关闭行为链接"></a></h3>
+    <h3 id="auto-close-behavior">自动关闭行为<a class="anchor-link" href="#auto-close-behavior" aria-label="自动关闭行为"></a></h3>
     <p>
       默认情况下，在下拉菜单内部或外部点击时，下拉菜单都会关闭。你可以使用
       <code>autoClose</code> 选项来更改下拉菜单的此行为。
@@ -916,8 +916,8 @@
   </ul>
 </div>'
     />
-    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS 链接"></a></h2>
-    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量链接"></a></h3>
+    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS "></a></h2>
+    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量"></a></h3>
     <AddedIn version="5.2.0" />
     <p>
       作为 Bootstrap 不断演进的 CSS 变量方案的一部分，下拉菜单现在在
@@ -931,17 +931,17 @@
     </Callout>
     <p>通过 CSS 变量进行自定义的方式可以在 <code>.dropdown-menu-dark</code> 类中看到，其中我们在不添加重复 CSS 选择器的情况下覆盖了特定值。</p>
     <ScssDocs name="dropdown-dark-css-vars" file="scss/_dropdown.scss" />
-    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量链接"></a></h3>
+    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量"></a></h3>
     <p>所有下拉菜单的变量：</p>
     <ScssDocs name="dropdown-variables" file="scss/_variables.scss" />
     <p><a href="#dark-dropdowns">深色下拉菜单</a> 的变量：</p>
     <ScssDocs name="dropdown-dark-variables" file="scss/_variables.scss" />
     <p>用于 CSS 箭头（指示下拉菜单可交互状态）的变量：</p>
     <ScssDocs name="caret-variables" file="scss/_variables.scss" />
-    <h3 id="sass-mixins">Sass mixins<a class="anchor-link" href="#sass-mixins" aria-label="Sass mixins 链接"></a></h3>
+    <h3 id="sass-mixins">Sass mixins<a class="anchor-link" href="#sass-mixins" aria-label="Sass mixins "></a></h3>
     <p>Mixins 用于生成基于 CSS 的箭头，可在 <code>scss/mixins/_caret.scss</code> 中找到。</p>
     <ScssDocs name="caret-mixins" file="scss/mixins/_caret.scss" />
-    <h2 id="usage">用法<a class="anchor-link" href="#usage" aria-label="用法链接"></a></h2>
+    <h2 id="usage">用法<a class="anchor-link" href="#usage" aria-label="用法"></a></h2>
     <p>通过数据属性或 JavaScript，下拉菜单插件通过切换父级 <code>.dropdown-menu</code> 上的 <code>.show</code> 类来切换隐藏内容（下拉菜单）。在应用层面上，关闭下拉菜单依赖于 <code>data-bs-toggle=&quot;dropdown&quot;</code> 属性，因此最好始终使用它。</p>
     <Callout>
       <p>
@@ -949,7 +949,7 @@
         下拉菜单外任意位置轻触将无法触发关闭下拉菜单的代码。一旦下拉菜单关闭，这些额外的空 <code>mouseover</code> 处理程序就会被移除。
       </p>
     </Callout>
-    <h3 id="via-data-attributes">通过数据属性<a class="anchor-link" href="#via-data-attributes" aria-label="通过数据属性链接"></a></h3>
+    <h3 id="via-data-attributes">通过数据属性<a class="anchor-link" href="#via-data-attributes" aria-label="通过数据属性"></a></h3>
     <p>在链接或按钮上添加 <code>data-bs-toggle=&quot;dropdown&quot;</code> 以切换下拉菜单。</p>
     <CodeWrapper
       code='&lt;div class="dropdown"&gt;
@@ -962,7 +962,7 @@
 &lt;/div&gt;'
       lang="html"
     />
-    <h3 id="via-javascript">通过 JavaScript<a class="anchor-link" href="#via-javascript" aria-label="通过 JavaScript 链接"></a></h3>
+    <h3 id="via-javascript">通过 JavaScript<a class="anchor-link" href="#via-javascript" aria-label="通过 JavaScript "></a></h3>
     <Callout type="warning">
       <p>无论你是通过 JavaScript 调用下拉菜单还是使用数据 API，下拉菜单的触发元素上都必须有 <code>data-bs-toggle=&quot;dropdown&quot;</code>。</p>
     </Callout>
@@ -973,7 +973,7 @@ const dropdownList = [...dropdownElementList].map(dropdownToggleEl =&gt; new boo
 "
       lang="javascript"
     />
-    <h3 id="options">选项<a class="anchor-link" href="#options" aria-label="选项链接"></a></h3>
+    <h3 id="options">选项<a class="anchor-link" href="#options" aria-label="选项"></a></h3>
     <JsDataAttributes />
     <div class="table-responsive">
       <table class="table">
@@ -1058,7 +1058,7 @@ const dropdownList = [...dropdownElementList].map(dropdownToggleEl =&gt; new boo
 "
       lang="javascript"
     />
-    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法链接"></a></h3>
+    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法"></a></h3>
     <div class="table-responsive">
       <table class="table">
         <thead>
@@ -1105,7 +1105,7 @@ const dropdownList = [...dropdownElementList].map(dropdownToggleEl =&gt; new boo
         </tbody>
       </table>
     </div>
-    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件链接"></a></h3>
+    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件"></a></h3>
     <p>所有下拉菜单事件都在切换元素上触发，然后向上冒泡。因此，你也可以在 <code>.dropdown-menu</code> 的父元素上添加事件监听器。<code>hide.bs.dropdown</code> 和 <code>hidden.bs.dropdown</code> 事件有一个 <code>clickEvent</code> 属性（仅当原始 Event 类型为 <code>click</code> 时），其中包含点击事件的 Event 对象。</p>
     <div class="table-responsive">
       <table class="table">

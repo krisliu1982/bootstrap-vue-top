@@ -3,7 +3,7 @@
     <h1>滚动监听</h1>
     <p class="lead">根据滚动位置自动更新 Bootstrap 导航或列表组组件，以指示视口中当前处于活动状态的链接。</p>
 
-    <h2 id="how-it-works">工作原理<a class="anchor-link" href="#how-it-works" aria-label="工作原理链接"></a></h2>
+    <h2 id="how-it-works">工作原理<a class="anchor-link" href="#how-it-works" aria-label="工作原理"></a></h2>
     <p>
       当锚点的 <code>href</code> 所引用的 <code>id</code> 对应元素滚动进入视图时，滚动监听会切换锚点（<code>&lt;a&gt;</code>）元素上的 <code>.active</code> 类。滚动监听最适合与 Bootstrap 的 <a href="/components/navs-tabs">导航组件</a> 或 <a href="/components/list-group">列表组</a> 配合使用，但它也可用于当前页面中的任何锚点元素。它的工作方式如下。
     </p>
@@ -30,8 +30,8 @@
         </p>
       </li>
     </ul>
-    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例链接"></a></h2>
-    <h3 id="navbar">导航栏<a class="anchor-link" href="#navbar" aria-label="导航栏链接"></a></h3>
+    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例"></a></h2>
+    <h3 id="navbar">导航栏<a class="anchor-link" href="#navbar" aria-label="导航栏"></a></h3>
     <p>滚动导航栏下方的区域，观察活动类的变化。打开下拉菜单，观察下拉菜单项也会被高亮显示。</p>
     <Example
       :showMarkup="false"
@@ -103,7 +103,7 @@
 &lt;/div&gt;'
       lang="html"
     />
-    <h3 id="nested-nav">嵌套导航<a class="anchor-link" href="#nested-nav" aria-label="嵌套导航链接"></a></h3>
+    <h3 id="nested-nav">嵌套导航<a class="anchor-link" href="#nested-nav" aria-label="嵌套导航"></a></h3>
     <p>滚动监听也适用于嵌套的 <code>.nav</code>。如果嵌套的 <code>.nav</code> 处于 <code>.active</code> 状态，它的父级也会处于 <code>.active</code> 状态。滚动导航栏旁边的区域，观察活动类的变化。</p>
     <Example
       :showMarkup="false"
@@ -222,7 +222,7 @@
 &lt;/div&gt;'
       lang="html"
     />
-    <h3 id="list-group">列表组<a class="anchor-link" href="#list-group" aria-label="列表组链接"></a></h3>
+    <h3 id="list-group">列表组<a class="anchor-link" href="#list-group" aria-label="列表组"></a></h3>
     <p>滚动监听也适用于 <code>.list-group</code>。滚动列表组旁边的区域，观察活动类的变化。</p>
     <Example
       :showMarkup="false"
@@ -275,7 +275,7 @@
 &lt;/div&gt;'
       lang="html"
     />
-    <h3 id="simple-anchors">简单锚点<a class="anchor-link" href="#simple-anchors" aria-label="简单锚点链接"></a></h3>
+    <h3 id="simple-anchors">简单锚点<a class="anchor-link" href="#simple-anchors" aria-label="简单锚点"></a></h3>
     <p>滚动监听并不限于导航组件和列表组，它适用于当前 articleEl 中的任何 <code>&lt;a&gt;</code> 锚点元素。滚动该区域，观察 <code>.active</code> 类的变化。</p>
     <Example
       :showMarkup="false"
@@ -334,7 +334,7 @@
 &lt;/div&gt;'
       lang="html"
     />
-    <h2 id="non-visible-elements">不可见元素<a class="anchor-link" href="#non-visible-elements" aria-label="不可见元素链接"></a></h2>
+    <h2 id="non-visible-elements">不可见元素<a class="anchor-link" href="#non-visible-elements" aria-label="不可见元素"></a></h2>
     <p>
       不可见的目标元素将被忽略，其对应的导航项也不会获得
       <code>.active</code> 类。在不可见包裹元素中初始化的滚动监听实例将忽略所有目标元素。一旦包裹元素变得可见，请使用 <code>refresh</code> 方法来检查可观察的元素。
@@ -350,8 +350,8 @@
 '
       lang="javascript"
     />
-    <h2 id="usage">用法<a class="anchor-link" href="#usage" aria-label="用法链接"></a></h2>
-    <h3 id="via-data-attributes">通过 data 属性<a class="anchor-link" href="#via-data-attributes" aria-label="通过 data 属性链接"></a></h3>
+    <h2 id="usage">用法<a class="anchor-link" href="#usage" aria-label="用法"></a></h2>
+    <h3 id="via-data-attributes">通过 data 属性<a class="anchor-link" href="#via-data-attributes" aria-label="通过 data 属性"></a></h3>
     <p>要为顶部导航栏轻松添加滚动监听行为，请为你想要监视的元素（通常最典型的是 <code>&lt;body&gt;</code>）添加 <code>data-bs-spy=&quot;scroll&quot;</code>。然后添加 <code>data-bs-target</code> 属性，其值为任意 Bootstrap <code>.nav</code> 组件父元素的 <code>id</code> 或类名。</p>
     <CodeWrapper
       code='&lt;body data-bs-spy="scroll" data-bs-target="#navbar-example"&gt;
@@ -365,7 +365,7 @@
 &lt;/body&gt;'
       lang="html"
     />
-    <h3 id="via-javascript">通过 JavaScript<a class="anchor-link" href="#via-javascript" aria-label="通过 JavaScript 链接"></a></h3>
+    <h3 id="via-javascript">通过 JavaScript<a class="anchor-link" href="#via-javascript" aria-label="通过 JavaScript "></a></h3>
     <CodeWrapper
       code="const scrollSpy = new bootstrap.ScrollSpy(document.body, {
   target: &#39;#navbar-example&#39;
@@ -373,7 +373,7 @@
 "
       lang="javascript"
     />
-    <h3 id="options">选项<a class="anchor-link" href="#options" aria-label="选项链接"></a></h3>
+    <h3 id="options">选项<a class="anchor-link" href="#options" aria-label="选项"></a></h3>
     <JsDataAttributes />
     <div class="table-responsive">
       <table class="table">
@@ -425,7 +425,7 @@
       <p><strong>已弃用的选项</strong></p>
       <p>直到 v5.1.3，我们一直使用 <code>offset</code> 和 <code>method</code> 选项，它们现在已被弃用并替换为 <code>rootMargin</code>。为保持向后兼容，我们将继续把给定的 <code>offset</code> 解析为 <code>rootMargin</code>，但此功能将在 <strong>v6</strong> 中移除。</p>
     </Callout>
-    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法链接"></a></h3>
+    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法"></a></h3>
     <div class="table-responsive">
       <table class="table">
         <thead>
@@ -463,7 +463,7 @@ dataSpyList.forEach(dataSpyEl =&gt; {
 '
       lang="javascript"
     />
-    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件链接"></a></h3>
+    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件"></a></h3>
     <div class="table-responsive">
       <table class="table">
         <thead>

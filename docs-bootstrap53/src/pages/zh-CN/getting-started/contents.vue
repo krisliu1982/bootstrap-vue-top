@@ -3,7 +3,7 @@
     <h1>目录内容</h1>
     <p class="lead">了解 Bootstrap 包含的内容，包括编译版本和源代码版本。</p>
 
-    <h2 id="compiled-bootstrap">编译后的 Bootstrap<a class="anchor-link" href="#compiled-bootstrap" aria-label="编译后的 Bootstrap 链接"></a></h2>
+    <h2 id="compiled-bootstrap">编译后的 Bootstrap<a class="anchor-link" href="#compiled-bootstrap" aria-label="编译后的 Bootstrap "></a></h2>
     <p>下载后，解压压缩包，你会看到类似下面的目录结构：</p>
     <CodeWrapper
       code="bootstrap/
@@ -60,7 +60,7 @@
       这是 Bootstrap 最基本的形式：编译好的文件，可直接嵌入几乎任何 Web 项目中快速使用。我们提供了编译后的 CSS 和 JS（<code>bootstrap.*</code>），以及编译并压缩后的 CSS 和 JS（<code>bootstrap.min.*</code>）。 <a href="https://web.dev/articles/source-maps">Source map</a> （<code>bootstrap.*.map</code>）可用于某些浏览器的开发者工具。打包的 JS
       文件（<code>bootstrap.bundle.js</code> 和压缩版 <code>bootstrap.bundle.min.js</code>）包含 <a href="https://github.com/floating-ui/popper-docs/blob/main/docs/v2/index.md">Popper</a> 。
     </p>
-    <h3 id="css-files">CSS 文件<a class="anchor-link" href="#css-files" aria-label="CSS 文件链接"></a></h3>
+    <h3 id="css-files">CSS 文件<a class="anchor-link" href="#css-files" aria-label="CSS 文件"></a></h3>
     <p>Bootstrap 提供了多种选项，可用于引入我们的部分或全部编译后 CSS。</p>
     <div class="table-responsive">
       <table class="table">
@@ -125,7 +125,7 @@
         </tbody>
       </table>
     </div>
-    <h3 id="js-files">JS 文件<a class="anchor-link" href="#js-files" aria-label="JS 文件链接"></a></h3>
+    <h3 id="js-files">JS 文件<a class="anchor-link" href="#js-files" aria-label="JS 文件"></a></h3>
     <p>同样，我们也提供了多种选项，可用于引入我们的部分或全部编译后 JavaScript。</p>
     <div class="table-responsive">
       <table class="table">
@@ -153,7 +153,7 @@
         </tbody>
       </table>
     </div>
-    <h2 id="bootstrap-source-code">Bootstrap 源代码<a class="anchor-link" href="#bootstrap-source-code" aria-label="Bootstrap 源代码链接"></a></h2>
+    <h2 id="bootstrap-source-code">Bootstrap 源代码<a class="anchor-link" href="#bootstrap-source-code" aria-label="Bootstrap 源代码"></a></h2>
     <p>Bootstrap 源代码下载包包含编译后的 CSS 和 JavaScript 资源，以及 Sass、JavaScript 源代码和文档。更具体地说，它包含以下内容等：</p>
     <CodeWrapper
       code="bootstrap/

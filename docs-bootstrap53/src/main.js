@@ -30,6 +30,10 @@ const routes = [
   {
     path: '/',
     redirect: `${flatPages[0].path}`
+  },
+  {
+    path: '/about-this-site',
+    component: () => import('@/about-this-site.vue')
   }
 ];
 

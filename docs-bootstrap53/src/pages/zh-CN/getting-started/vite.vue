@@ -10,9 +10,9 @@
         进行在线编辑。
       </p>
     </Callout>
-    <h2 id="what-is-vite">什么是 Vite？<a class="anchor-link" href="#what-is-vite" aria-label="什么是 Vite？链接"></a></h2>
+    <h2 id="what-is-vite">什么是 Vite？<a class="anchor-link" href="#what-is-vite" aria-label="什么是 Vite？"></a></h2>
     <p><a href="https://vite.dev/">Vite</a> 是一款现代前端构建工具，专为速度和简洁而设计。它提供了高效、流畅的开发体验，尤其适合现代 JavaScript 框架。</p>
-    <h2 id="setup">搭建<a class="anchor-link" href="#setup" aria-label="搭建链接"></a></h2>
+    <h2 id="setup">搭建<a class="anchor-link" href="#setup" aria-label="搭建"></a></h2>
     <p>我们将从零开始构建一个使用 Bootstrap 的 Vite 项目，因此在真正开始之前还有一些前置条件和准备步骤。本指南要求你已安装 Node.js，并熟悉终端操作。</p>
     <ol>
       <li>
@@ -38,7 +38,7 @@ npm init -y
       </li>
     </ol>
     <p>现在所有必要的依赖都已安装并配置完毕，我们可以开始创建项目文件并导入 Bootstrap 了。</p>
-    <h2 id="project-structure">项目结构<a class="anchor-link" href="#project-structure" aria-label="项目结构链接"></a></h2>
+    <h2 id="project-structure">项目结构<a class="anchor-link" href="#project-structure" aria-label="项目结构"></a></h2>
     <p>我们已经创建了 <code>my-project</code> 文件夹并初始化了 npm。现在我们将创建 <code>src</code> 文件夹、样式表和 JavaScript 文件，以完善项目结构。请在 <code>my-project</code> 中运行以下命令，或按下图手动创建文件夹和文件结构。</p>
     <CodeWrapper
       code="mkdir {src,src/js,src/scss}
@@ -63,7 +63,7 @@ touch src/index.html src/js/main.js src/scss/styles.scss vite.config.js"
       到这里，所有文件都已就位，但 Vite 还无法运行，因为我们尚未填写
       <code>vite.config.js</code>。
     </p>
-    <h2 id="configure-vite">配置 Vite<a class="anchor-link" href="#configure-vite" aria-label="配置 Vite 链接"></a></h2>
+    <h2 id="configure-vite">配置 Vite<a class="anchor-link" href="#configure-vite" aria-label="配置 Vite "></a></h2>
     <p>依赖已安装完毕，项目文件夹也已准备好开始编码，现在我们可以配置 Vite 并在本地运行项目了。</p>
     <ol>
       <li>
@@ -152,7 +152,7 @@ export default {
       </li>
     </ol>
     <p>在本指南接下来的最后一节中，我们将导入 Bootstrap 的全部 CSS 和 JavaScript。</p>
-    <h2 id="import-bootstrap">导入 Bootstrap<a class="anchor-link" href="#import-bootstrap" aria-label="导入 Bootstrap 链接"></a></h2>
+    <h2 id="import-bootstrap">导入 Bootstrap<a class="anchor-link" href="#import-bootstrap" aria-label="导入 Bootstrap "></a></h2>
     <ol>
       <li>
         <p><strong>导入 Bootstrap 的 CSS。</strong>将以下内容添加到 <code>src/scss/styles.scss</code>，以导入 Bootstrap 的所有源 Sass。</p>

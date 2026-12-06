@@ -7,7 +7,7 @@
     <Callout>
       <p><strong>注意！</strong>本文内容仍在完善中。</p>
     </Callout>
-    <h3 id="general-outline">总体大纲<a class="anchor-link" href="#general-outline" aria-label="总体大纲链接"></a></h3>
+    <h3 id="general-outline">总体大纲<a class="anchor-link" href="#general-outline" aria-label="总体大纲"></a></h3>
     <ul>
       <li>使用 CSS</li>
       <li>使用 Sass 文件</li>

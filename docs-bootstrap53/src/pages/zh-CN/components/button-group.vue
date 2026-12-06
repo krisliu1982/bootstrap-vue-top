@@ -3,7 +3,7 @@
     <h1>按钮组</h1>
     <p class="lead">将一系列按钮组合在同一行中，或将它们堆叠成一列。</p>
 
-    <h2 id="basic-example">基本示例<a class="anchor-link" href="#basic-example" aria-label="基本示例链接"></a></h2>
+    <h2 id="basic-example">基本示例<a class="anchor-link" href="#basic-example" aria-label="基本示例"></a></h2>
     <p>将一系列带有 <code>.btn</code> 的按钮包裹在 <code>.btn-group</code> 中。</p>
     <Example
       code='<div class="btn-group" role="group" aria-label="Basic example">
@@ -25,7 +25,7 @@
   <a href="#" class="btn btn-primary">Link</a> 
 </div>'
     />
-    <h2 id="mixed-styles">混合样式<a class="anchor-link" href="#mixed-styles" aria-label="混合样式链接"></a></h2>
+    <h2 id="mixed-styles">混合样式<a class="anchor-link" href="#mixed-styles" aria-label="混合样式"></a></h2>
     <Example
       code='<div class="btn-group" role="group" aria-label="Basic mixed styles example">
   <button type="button" class="btn btn-danger">Left</button>
@@ -33,7 +33,7 @@
   <button type="button" class="btn btn-success">Right</button>
 </div>'
     />
-    <h2 id="outlined-styles">轮廓样式<a class="anchor-link" href="#outlined-styles" aria-label="轮廓样式链接"></a></h2>
+    <h2 id="outlined-styles">轮廓样式<a class="anchor-link" href="#outlined-styles" aria-label="轮廓样式"></a></h2>
     <Example
       code='<div class="btn-group" role="group" aria-label="Basic outlined example">
   <button type="button" class="btn btn-outline-primary">Left</button>
@@ -41,7 +41,7 @@
   <button type="button" class="btn btn-outline-primary">Right</button>
 </div>'
     />
-    <h2 id="checkbox-and-radio-button-groups">复选框和单选按钮组<a class="anchor-link" href="#checkbox-and-radio-button-groups" aria-label="复选框和单选按钮组链接"></a></h2>
+    <h2 id="checkbox-and-radio-button-groups">复选框和单选按钮组<a class="anchor-link" href="#checkbox-and-radio-button-groups" aria-label="复选框和单选按钮组"></a></h2>
     <p>将按钮式的复选框和单选 <a href="/forms/checks-radios">切换按钮</a> 组合成外观无缝的按钮组。</p>
     <Example
       code='<div class="btn-group" role="group" aria-label="Basic checkbox toggle button group">
@@ -67,7 +67,7 @@
   <label class="btn btn-outline-primary" for="btnradio3">Radio 3</label>
 </div>'
     />
-    <h2 id="button-toolbar">按钮工具栏<a class="anchor-link" href="#button-toolbar" aria-label="按钮工具栏链接"></a></h2>
+    <h2 id="button-toolbar">按钮工具栏<a class="anchor-link" href="#button-toolbar" aria-label="按钮工具栏"></a></h2>
     <p>将多组按钮组合成按钮工具栏，以构建更复杂的组件。可根据需要使用工具类来为组、按钮等添加间距。</p>
     <Example
       code='<div class="btn-toolbar" role="toolbar" aria-label="Toolbar with button groups">
@@ -115,7 +115,7 @@
   </div>
 </div>'
     />
-    <h2 id="sizing">尺寸<a class="anchor-link" href="#sizing" aria-label="尺寸链接"></a></h2>
+    <h2 id="sizing">尺寸<a class="anchor-link" href="#sizing" aria-label="尺寸"></a></h2>
     <p>无需为组内的每个按钮应用按钮尺寸类，只需为每个 <code>.btn-group</code> 添加 <code>.btn-group-*</code>，嵌套多个组时也要为每个组添加。</p>
     <Example
       code='<div class="btn-group btn-group-lg" role="group" aria-label="Large button group">
@@ -136,7 +136,7 @@
   <button type="button" class="btn btn-outline-primary">Right</button>
 </div>'
     />
-    <h2 id="nesting">嵌套<a class="anchor-link" href="#nesting" aria-label="嵌套链接"></a></h2>
+    <h2 id="nesting">嵌套<a class="anchor-link" href="#nesting" aria-label="嵌套"></a></h2>
     <p>当你希望在一系列按钮中混合下拉菜单时，可将一个 <code>.btn-group</code> 放入另一个 <code>.btn-group</code> 中。</p>
     <Example
       code='<div class="btn-group" role="group" aria-label="Button group with nested dropdown">
@@ -154,7 +154,7 @@
   </div>
 </div>'
     />
-    <h2 id="vertical-variation">垂直排列变体<a class="anchor-link" href="#vertical-variation" aria-label="垂直排列变体链接"></a></h2>
+    <h2 id="vertical-variation">垂直排列变体<a class="anchor-link" href="#vertical-variation" aria-label="垂直排列变体"></a></h2>
     <p>
       让一组按钮呈垂直堆叠显示，而不是水平排列。
       <strong>此处不支持分裂式下拉按钮。</strong>

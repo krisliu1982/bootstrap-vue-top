@@ -3,7 +3,7 @@
     <h1>弹性布局 (Flex)</h1>
     <p class="lead">借助一整套响应式弹性布局工具类，快速管理网格列、导航、组件等的布局、对齐和尺寸。对于更复杂的实现，可能需要自定义 CSS。</p>
 
-    <h2 id="enable-flex-behaviors">启用弹性布局行为<a class="anchor-link" href="#enable-flex-behaviors" aria-label="启用弹性布局行为链接"></a></h2>
+    <h2 id="enable-flex-behaviors">启用弹性布局行为<a class="anchor-link" href="#enable-flex-behaviors" aria-label="启用弹性布局行为"></a></h2>
     <p>应用 <code>display</code> 工具类创建一个弹性布局容器，并将<strong>直接子元素</strong>转换为弹性项目。弹性容器和项目还可以通过额外的弹性属性进一步修改。</p>
     <Example class="bd-example-flex" code='<div class="d-flex p-2">I&#39;m a flexbox container!</div>' />
     <Example class="bd-example-flex" code='<div class="d-inline-flex p-2">I&#39;m an inline flexbox container!</div>' />
@@ -18,7 +18,7 @@
         </li>
       </template>
     </ul>
-    <h2 id="direction">方向<a class="anchor-link" href="#direction" aria-label="方向链接"></a></h2>
+    <h2 id="direction">方向<a class="anchor-link" href="#direction" aria-label="方向"></a></h2>
     <p>使用方向工具类设置弹性容器中弹性项目的方向。在大多数情况下，你可以省略这里的水平类，因为浏览器默认值就是 <code>row</code>。不过，你可能会遇到需要显式设置该值的情况（例如响应式布局）。</p>
     <p>使用 <code>.flex-row</code> 设置水平方向（浏览器默认值），或使用 <code>.flex-row-reverse</code> 从相反一侧开始设置水平方向。</p>
     <Example
@@ -65,7 +65,7 @@
         </li>
       </template>
     </ul>
-    <h2 id="justify-content">主轴对齐<a class="anchor-link" href="#justify-content" aria-label="主轴对齐链接"></a></h2>
+    <h2 id="justify-content">主轴对齐<a class="anchor-link" href="#justify-content" aria-label="主轴对齐"></a></h2>
     <p>在弹性布局容器上使用 <code>justify-content</code> 工具类，可以更改弹性项目在主轴上的对齐方式（起始为 x 轴，如果 <code>flex-direction: column</code> 则为 y 轴）。可选择 <code>start</code>（浏览器默认值）、<code>end</code>、<code>center</code>、<code>between</code>、<code>around</code> 或 <code>evenly</code>。</p>
     <div class="bd-example bd-example-flex">
       <div class="d-flex justify-content-start mb-3">
@@ -131,7 +131,7 @@
         </li>
       </template>
     </ul>
-    <h2 id="align-items">交叉轴对齐<a class="anchor-link" href="#align-items" aria-label="交叉轴对齐链接"></a></h2>
+    <h2 id="align-items">交叉轴对齐<a class="anchor-link" href="#align-items" aria-label="交叉轴对齐"></a></h2>
     <p>在弹性布局容器上使用 <code>align-items</code> 工具类，可以更改弹性项目在交叉轴上的对齐方式（起始为 y 轴，如果 <code>flex-direction: column</code> 则为 x 轴）。可选择 <code>start</code>、<code>end</code>、<code>center</code>、<code>baseline</code> 或 <code>stretch</code>（浏览器默认值）。</p>
     <div class="bd-example bd-example-flex">
       <div class="d-flex align-items-start mb-3" style="height: 100px">
@@ -188,7 +188,7 @@
         </li>
       </template>
     </ul>
-    <h2 id="align-self">单项对齐<a class="anchor-link" href="#align-self" aria-label="单项对齐链接"></a></h2>
+    <h2 id="align-self">单项对齐<a class="anchor-link" href="#align-self" aria-label="单项对齐"></a></h2>
     <p>在弹性项目上使用 <code>align-self</code> 工具类，可以单独更改其在交叉轴上的对齐方式（起始为 y 轴，如果 <code>flex-direction: column</code> 则为 x 轴）。可选择与 <code>align-items</code> 相同的选项：<code>start</code>、<code>end</code>、<code>center</code>、<code>baseline</code> 或 <code>stretch</code>（浏览器默认值）。</p>
     <div class="bd-example bd-example-flex">
       <div class="d-flex mb-3" style="height: 100px">
@@ -245,7 +245,7 @@
         </li>
       </template>
     </ul>
-    <h2 id="fill">填充<a class="anchor-link" href="#fill" aria-label="填充链接"></a></h2>
+    <h2 id="fill">填充<a class="anchor-link" href="#fill" aria-label="填充"></a></h2>
     <p>在一组同级元素上使用 <code>.flex-fill</code> 类，可强制它们采用与其内容相等的宽度（如果它们的内容不超过其边框盒，则宽度相等），同时占据所有可用的水平空间。</p>
     <Example
       class="bd-example-flex"
@@ -261,7 +261,7 @@
         <code>.flex{{ breakpoint.abbr }}-fill</code>
       </li>
     </ul>
-    <h2 id="grow-and-shrink">增长与收缩<a class="anchor-link" href="#grow-and-shrink" aria-label="增长与收缩链接"></a></h2>
+    <h2 id="grow-and-shrink">增长与收缩<a class="anchor-link" href="#grow-and-shrink" aria-label="增长与收缩"></a></h2>
     <p>使用 <code>.flex-grow-*</code> 工具类切换弹性项目填充可用空间的能力。在下面的示例中，<code>.flex-grow-1</code> 元素会尽可能使用所有可用空间，同时为其余两个弹性项目保留其必要的空间。</p>
     <Example
       class="bd-example-flex"
@@ -290,7 +290,7 @@
         </li>
       </template>
     </ul>
-    <h2 id="auto-margins">自动外边距<a class="anchor-link" href="#auto-margins" aria-label="自动外边距链接"></a></h2>
+    <h2 id="auto-margins">自动外边距<a class="anchor-link" href="#auto-margins" aria-label="自动外边距"></a></h2>
     <p>将弹性对齐与自动外边距结合使用时，弹性布局能实现非常出色的效果。下面展示了通过自动外边距控制弹性项目的三个示例：默认（无自动外边距）、将两个项目推到右侧（<code>.me-auto</code>）、将两个项目推到左侧（<code>.ms-auto</code>）。</p>
     <Example
       class="bd-example-flex"
@@ -312,7 +312,7 @@
         <div class="ms-auto p-2">Flex item</div>
       </div>'
     />
-    <h3 id="with-align-items">配合 align-items 使用<a class="anchor-link" href="#with-align-items" aria-label="配合 align-items 使用链接"></a></h3>
+    <h3 id="with-align-items">配合 align-items 使用<a class="anchor-link" href="#with-align-items" aria-label="配合 align-items 使用"></a></h3>
     <p>通过混合使用 <code>align-items</code>、<code>flex-direction: column</code> 以及 <code>margin-top: auto</code> 或 <code>margin-bottom: auto</code>，可以将某个弹性项目垂直移动到容器的顶部或底部。</p>
     <Example
       class="bd-example-flex"
@@ -328,7 +328,7 @@
   <div class="mt-auto p-2">Flex item</div>
 </div>'
     />
-    <h2 id="wrap">换行<a class="anchor-link" href="#wrap" aria-label="换行链接"></a></h2>
+    <h2 id="wrap">换行<a class="anchor-link" href="#wrap" aria-label="换行"></a></h2>
     <p>
       更改弹性容器中弹性项目的换行方式。可选择完全不换行（浏览器默认值）
       <code>.flex-nowrap</code>、换行 <code>.flex-wrap</code>，或反向换行 <code>.flex-wrap-reverse</code>。
@@ -410,7 +410,7 @@
         </li>
       </template>
     </ul>
-    <h2 id="order">排序<a class="anchor-link" href="#order" aria-label="排序链接"></a></h2>
+    <h2 id="order">排序<a class="anchor-link" href="#order" aria-label="排序"></a></h2>
     <p>使用一些 <code>order</code> 工具类更改特定弹性项目的<em>视觉</em>顺序。我们仅提供将项目置于最前或最后的选项，以及恢复使用 DOM 顺序的重置选项。由于 <code>order</code> 接受从 0 到 5 的任意整数值，如需其他值请添加自定义 CSS。</p>
     <Example
       class="bd-example-flex"
@@ -432,7 +432,7 @@
         <code>.order{{ breakpoint.abbr }}-{value}</code>
       </li>
     </ul>
-    <h2 id="align-content">内容对齐<a class="anchor-link" href="#align-content" aria-label="内容对齐链接"></a></h2>
+    <h2 id="align-content">内容对齐<a class="anchor-link" href="#align-content" aria-label="内容对齐"></a></h2>
     <p>在弹性布局容器上使用 <code>align-content</code> 工具类，可将弹性项目在交叉轴上<em>整体</em>对齐。可选择 <code>start</code>（浏览器默认值）、<code>end</code>、<code>center</code>、<code>between</code>、<code>around</code> 或 <code>stretch</code>。为了演示这些工具类，我们强制设置了 <code>flex-wrap: wrap</code> 并增加了弹性项目的数量。</p>
     <p><strong>请注意！</strong>该属性对单行弹性项目没有任何效果。</p>
     <div class="bd-example bd-example-flex">
@@ -583,7 +583,7 @@
         </li>
       </template>
     </ul>
-    <h2 id="media-object">媒体对象<a class="anchor-link" href="#media-object" aria-label="媒体对象链接"></a></h2>
+    <h2 id="media-object">媒体对象<a class="anchor-link" href="#media-object" aria-label="媒体对象"></a></h2>
     <p>
       想在 Bootstrap 4 中复刻
       <a href="https://getbootstrap.com/docs/4.6/components/media-object/">媒体对象组件</a> 吗？借助几个弹性布局工具类，你就能立即重现它，而且比以往更加灵活、更易于定制。
@@ -622,7 +622,7 @@
       </div></ExampleCustom
     >
     <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="Link to CSS"></a></h2>
-    <h3 id="sass-utilities-api">Sass 工具类 API<a class="anchor-link" href="#sass-utilities-api" aria-label="Sass 工具类 API链接"></a></h3>
+    <h3 id="sass-utilities-api">Sass 工具类 API<a class="anchor-link" href="#sass-utilities-api" aria-label="Sass 工具类 API"></a></h3>
     <p>
       弹性布局工具类在我们 <code>scss/_utilities.scss</code> 中的工具类 API 里声明。
       <a href="/utilities/api#using-the-api">了解如何使用工具类 API。</a>

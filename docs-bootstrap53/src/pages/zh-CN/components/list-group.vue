@@ -3,7 +3,7 @@
     <h1>列表组</h1>
     <p class="lead">列表组是一个灵活而强大的组件，用于显示一系列内容。你可以修改和扩展它们，以支持几乎任意类型的内容。</p>
 
-    <h2 id="basic-example">基本示例<a class="anchor-link" href="#basic-example" aria-label="基本示例链接"></a></h2>
+    <h2 id="basic-example">基本示例<a class="anchor-link" href="#basic-example" aria-label="基本示例"></a></h2>
     <p>最基本的列表组是一个带有列表项和相应类的无序列表。可以使用后续介绍的选项，或根据需要配合你自己的 CSS 来扩展它。</p>
     <Example
       code='<ul class="list-group">
@@ -14,7 +14,7 @@
   <li class="list-group-item">And a fifth one</li>
 </ul>'
     />
-    <h2 id="active-items">激活项<a class="anchor-link" href="#active-items" aria-label="激活项链接"></a></h2>
+    <h2 id="active-items">激活项<a class="anchor-link" href="#active-items" aria-label="激活项"></a></h2>
     <p>为 <code>.list-group-item</code> 添加 <code>.active</code>，以表示当前激活的选中项。</p>
     <Example
       code='<ul class="list-group">
@@ -25,7 +25,7 @@
   <li class="list-group-item">And a fifth one</li>
 </ul>'
     />
-    <h2 id="links-and-buttons">链接与按钮<a class="anchor-link" href="#links-and-buttons" aria-label="链接与按钮链接"></a></h2>
+    <h2 id="links-and-buttons">链接与按钮<a class="anchor-link" href="#links-and-buttons" aria-label="链接与按钮"></a></h2>
     <p>使用 <code>&lt;a&gt;</code> 或 <code>&lt;button&gt;</code> 并通过添加 <code>.list-group-item-action</code> 来创建具有悬停、禁用和激活状态的<em>可交互</em>列表组项。我们将这些伪类分开，以确保由非交互式元素（如 <code>&lt;li&gt;</code> 或 <code>&lt;div&gt;</code>）构成的列表组 不会提供可点击或轻触的提示。</p>
     <p>通过添加 <code>.disabled</code> 和 <code>aria-disabled=&quot;true&quot;</code> 使 <code>.list-group-item-action</code> 实例<em>看起来</em>处于禁用状态，并告知辅助技术该元素已被禁用。你可能需要额外的 JavaScript 才能完全禁用链接和按钮。</p>
     <p>
@@ -54,7 +54,7 @@
   <button type="button" class="list-group-item list-group-item-action" disabled>A disabled button item</button>
 </div>'
     />
-    <h2 id="flush">无边框<a class="anchor-link" href="#flush" aria-label="无边框链接"></a></h2>
+    <h2 id="flush">无边框<a class="anchor-link" href="#flush" aria-label="无边框"></a></h2>
     <p>添加 <code>.list-group-flush</code> 可移除部分边框和圆角，使列表组项在父容器（例如卡片）中紧贴边缘显示。</p>
     <Example
       code='<ul class="list-group list-group-flush">
@@ -65,7 +65,7 @@
   <li class="list-group-item">And a fifth one</li>
 </ul>'
     />
-    <h2 id="numbered">带编号<a class="anchor-link" href="#numbered" aria-label="带编号链接"></a></h2>
+    <h2 id="numbered">带编号<a class="anchor-link" href="#numbered" aria-label="带编号"></a></h2>
     <p>添加 <code>.list-group-numbered</code> 修饰类（并可选地使用 <code>&lt;ol&gt;</code> 元素），即可启用带编号的列表组项。编号通过 CSS 生成（而非 <code>&lt;ol&gt;</code> 的浏览器默认样式），以便在列表组项内更好地定位，并实现更好的自定义。</p>
     <p>编号通过在 <code>&lt;ol&gt;</code> 上设置 <code>counter-reset</code> 生成，然后通过 <code>counter-increment</code> 和 <code>content</code> 在 <code>&lt;li&gt;</code> 上使用 <code>::before</code> 伪元素进行样式设置和定位。</p>
     <Example
@@ -101,7 +101,7 @@
   </li>
 </ol>'
     />
-    <h2 id="horizontal">水平排列<a class="anchor-link" href="#horizontal" aria-label="水平排列链接"></a></h2>
+    <h2 id="horizontal">水平排列<a class="anchor-link" href="#horizontal" aria-label="水平排列"></a></h2>
     <p>
       在所有断点下添加 <code>.list-group-horizontal</code> 可将列表组项的布局从垂直改为水平。或者，选择响应式变体 <code>.list-group-horizontal-{sm|md|lg|xl|xxl}</code> 使列表组从该断点的 <code>min-width</code> 开始水平排列。目前
       <strong>水平列表组不能与无边框列表组（flush）组合使用。</strong>
@@ -120,7 +120,7 @@
           .join('\n')
       "
     />
-    <h2 id="variants">变体<a class="anchor-link" href="#variants" aria-label="变体链接"></a></h2>
+    <h2 id="variants">变体<a class="anchor-link" href="#variants" aria-label="变体"></a></h2>
     <Callout>
       <p><strong>注意！</strong>自 v5.3.0 起，<code>list-group-item-variant()</code> Sass mixin 已弃用。列表组项变体现在通过 <a href="#sass-loops">一个 Sass 循环</a> 覆盖其 CSS 变量。</p>
     </Callout>
@@ -136,7 +136,7 @@
         ].join('\n')
       "
     />
-    <h3 id="for-links-and-buttons">用于链接和按钮<a class="anchor-link" href="#for-links-and-buttons" aria-label="用于链接和按钮链接"></a></h3>
+    <h3 id="for-links-and-buttons">用于链接和按钮<a class="anchor-link" href="#for-links-and-buttons" aria-label="用于链接和按钮"></a></h3>
     <p>上下文类也适用于 <code>&lt;a&gt;</code> 和 <code>&lt;button&gt;</code> 元素的 <code>.list-group-item-action</code>。请注意这里新增了前一个示例中没有的悬停样式。同样支持 <code>.active</code> 状态；应用它来表示上下文列表组项上的激活选中状态。</p>
     <Example
       :code="
@@ -149,7 +149,7 @@
         ].join('\n')
       "
     /><Callout name="warning-color-assistive-technologies" />
-    <h2 id="with-badges">带徽章<a class="anchor-link" href="#with-badges" aria-label="带徽章链接"></a></h2>
+    <h2 id="with-badges">带徽章<a class="anchor-link" href="#with-badges" aria-label="带徽章"></a></h2>
     <p>借助一些 <a href="/utilities/flex">工具类</a> 为任何列表组项添加徽章，以显示未读数量、活动状态等。</p>
     <Example
       code='<ul class="list-group">
@@ -167,7 +167,7 @@
   </li>
 </ul>'
     />
-    <h2 id="custom-content">自定义内容<a class="anchor-link" href="#custom-content" aria-label="自定义内容链接"></a></h2>
+    <h2 id="custom-content">自定义内容<a class="anchor-link" href="#custom-content" aria-label="自定义内容"></a></h2>
     <p>借助 <a href="/utilities/flex">弹性盒子工具类</a> ，你几乎可以在其中添加任意 HTML，即使是像下面这样的链接列表组。</p>
     <Example
       code='<div class="list-group">
@@ -197,7 +197,7 @@
   </a> 
 </div>'
     />
-    <h2 id="checkboxes-and-radios">复选框与单选按钮<a class="anchor-link" href="#checkboxes-and-radios" aria-label="复选框与单选按钮链接"></a></h2>
+    <h2 id="checkboxes-and-radios">复选框与单选按钮<a class="anchor-link" href="#checkboxes-and-radios" aria-label="复选框与单选按钮"></a></h2>
     <p>
       将 Bootstrap 的复选框和单选按钮放在列表组项中，并根据需要自定义。你可以在不搭配
       <code>&lt;label&gt;</code> 的情况下使用它们，但请记得为无障碍添加 <code>aria-label</code> 属性及其值。
@@ -250,22 +250,22 @@
   </li>
 </ul>'
     />
-    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS 链接"></a></h2>
-    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量链接"></a></h3>
+    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS "></a></h2>
+    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量"></a></h3>
     <AddedIn version="5.2.0" />
     <p>
       作为 Bootstrap 不断演进的 CSS 变量方案的一部分，列表组现在在
       <code>.list-group</code> 上使用局部 CSS 变量，以增强实时自定义能力。CSS 变量的值通过 Sass 设置，因此依然支持 Sass 自定义。
     </p>
     <ScssDocs name="list-group-css-vars" file="scss/_list-group.scss" />
-    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量链接"></a></h3>
+    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量"></a></h3>
     <ScssDocs name="list-group-variables" file="scss/_variables.scss" />
-    <h3 id="sass-mixins">Sass mixins<a class="anchor-link" href="#sass-mixins" aria-label="Sass mixins 链接"></a></h3>
+    <h3 id="sass-mixins">Sass mixins<a class="anchor-link" href="#sass-mixins" aria-label="Sass mixins "></a></h3>
     <DeprecatedIn version="5.3.0" /><ScssDocs name="list-group-mixin" file="scss/mixins/_list-group.scss" />
-    <h3 id="sass-loops">Sass 循环<a class="anchor-link" href="#sass-loops" aria-label="Sass 循环链接"></a></h3>
+    <h3 id="sass-loops">Sass 循环<a class="anchor-link" href="#sass-loops" aria-label="Sass 循环"></a></h3>
     <p>生成修饰类并覆盖 CSS 变量的循环。</p>
     <ScssDocs name="list-group-modifiers" file="scss/_list-group.scss" />
-    <h2 id="javascript-behavior">JavaScript 行为<a class="anchor-link" href="#javascript-behavior" aria-label="JavaScript 行为链接"></a></h2>
+    <h2 id="javascript-behavior">JavaScript 行为<a class="anchor-link" href="#javascript-behavior" aria-label="JavaScript 行为"></a></h2>
     <p>使用标签页 JavaScript 插件——单独引入它，或通过编译后的 <code>bootstrap.js</code> 文件引入——来扩展我们的列表组，创建可切换的本地内容面板。</p>
     <div class="bd-example" role="tabpanel">
       <div class="row">
@@ -316,7 +316,7 @@
 &lt;/div&gt;'
       lang="html"
     />
-    <h3 id="using-data-attributes">使用数据属性<a class="anchor-link" href="#using-data-attributes" aria-label="使用数据属性链接"></a></h3>
+    <h3 id="using-data-attributes">使用数据属性<a class="anchor-link" href="#using-data-attributes" aria-label="使用数据属性"></a></h3>
     <p>你只需在元素上指定 <code>data-bs-toggle=&quot;list&quot;</code>，无需编写任何 JavaScript 即可激活列表组导航。在 <code>.list-group-item</code> 上使用这些数据属性。</p>
     <CodeWrapper
       code='&lt;div role="tabpanel"&gt;
@@ -338,7 +338,7 @@
 &lt;/div&gt;'
       lang="html"
     />
-    <h3 id="via-javascript">通过 JavaScript<a class="anchor-link" href="#via-javascript" aria-label="通过 JavaScript 链接"></a></h3>
+    <h3 id="via-javascript">通过 JavaScript<a class="anchor-link" href="#via-javascript" aria-label="通过 JavaScript "></a></h3>
     <p>通过 JavaScript 启用可切换的列表项（每个列表项都需要单独激活）：</p>
     <CodeWrapper
       code="const triggerTabList = document.querySelectorAll(&#39;#myTab a&#39;)
@@ -363,7 +363,7 @@ bootstrap.Tab.getInstance(triggerFirstTabEl).show() // Select first tab
 '
       lang="javascript"
     />
-    <h3 id="fade-effect">淡入效果<a class="anchor-link" href="#fade-effect" aria-label="淡入效果链接"></a></h3>
+    <h3 id="fade-effect">淡入效果<a class="anchor-link" href="#fade-effect" aria-label="淡入效果"></a></h3>
     <p>要使标签页面板淡入，请为每个 <code>.tab-pane</code> 添加 <code>.fade</code>。第一个标签页面板还必须带有 <code>.show</code>，以使初始内容可见。</p>
     <CodeWrapper
       code='&lt;div class="tab-content"&gt;
@@ -374,7 +374,7 @@ bootstrap.Tab.getInstance(triggerFirstTabEl).show() // Select first tab
 &lt;/div&gt;'
       lang="html"
     />
-    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法链接"></a></h3>
+    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法"></a></h3>
     <Callout name="danger-async-methods" type="danger" />
     <p>将你的内容作为标签页元素激活。</p>
     <p>你可以使用构造函数创建标签页实例，例如：</p>
@@ -413,7 +413,7 @@ bootstrap.Tab.getInstance(triggerFirstTabEl).show() // Select first tab
         </tbody>
       </table>
     </div>
-    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件链接"></a></h3>
+    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件"></a></h3>
     <p>显示新标签页时，事件按以下顺序触发：</p>
     <ol>
       <li><code>hide.bs.tab</code>（在当前激活的标签页上）</li>

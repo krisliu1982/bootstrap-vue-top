@@ -3,7 +3,7 @@
     <h1>模态框</h1>
     <p class="lead">使用 Bootstrap 的 JavaScript 模态框插件为你的站点添加对话框，用于灯箱、用户通知或完全自定义的内容。</p>
 
-    <h2 id="how-it-works">工作原理<a class="anchor-link" href="#how-it-works" aria-label="工作原理链接"></a></h2>
+    <h2 id="how-it-works">工作原理<a class="anchor-link" href="#how-it-works" aria-label="工作原理"></a></h2>
     <p>在开始使用 Bootstrap 的模态框组件之前，请务必阅读以下内容，因为我们的菜单选项最近有所变化。</p>
     <ul>
       <li>模态框由 HTML、CSS 和 JavaScript 构建。它们定位在文档中其他所有内容之上，并移除 <code>&lt;body&gt;</code> 的滚动，以便改为滚动模态框内容。</li>
@@ -29,8 +29,8 @@ myModal.addEventListener(&#39;shown.bs.modal&#39;, () =&gt; {
     />
     <Callout name="info-prefersreducedmotion" />
     <p>继续阅读以了解演示和用法指南。</p>
-    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例链接"></a></h2>
-    <h3 id="modal-components">模态框组件<a class="anchor-link" href="#modal-components" aria-label="模态框组件链接"></a></h3>
+    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例"></a></h2>
+    <h3 id="modal-components">模态框组件<a class="anchor-link" href="#modal-components" aria-label="模态框组件"></a></h3>
     <p>下面是一个<em>静态</em>模态框示例（即其 <code>position</code> 和 <code>display</code> 已被覆盖）。其中包含模态框头部、模态框主体（<code>padding</code> 所需）和模态框页脚（可选）。我们建议你尽可能为模态框头部添加关闭操作，或提供另一种明确的 关闭操作。</p>
     <div class="bd-example bg-body-tertiary border rounded-3 p-3 mb-3">
       <div class="modal position-static d-block" tabindex="-1">
@@ -76,7 +76,7 @@ myModal.addEventListener(&#39;shown.bs.modal&#39;, () =&gt; {
         在上面的静态示例中，我们使用 <code>&lt;h5&gt;</code>，以避免文档页面中标题层级的问题。不过，从结构上讲，模态框对话框代表其自身独立的文档/上下文，因此 <code>.modal-title</code> 理想情况下应为 <code>&lt;h1&gt;</code>。如有必要，你可以使用 <a href="/utilities/text#font-size">字体大小工具类</a> 控制标题的外观。下面所有实时示例均采用此方法。
       </p>
     </Callout>
-    <h3 id="live-demo">实时演示<a class="anchor-link" href="#live-demo" aria-label="实时演示链接"></a></h3>
+    <h3 id="live-demo">实时演示<a class="anchor-link" href="#live-demo" aria-label="实时演示"></a></h3>
     <p>点击下面的按钮来切换一个可用的模态框演示。它将从页面顶部滑下并淡入。</p>
     <div class="modal fade" id="exampleModalLive" tabindex="-1" aria-labelledby="exampleModalLiveLabel" aria-hidden="true">
       <div class="modal-dialog">
@@ -127,7 +127,7 @@ myModal.addEventListener(&#39;shown.bs.modal&#39;, () =&gt; {
 &lt;/div&gt;'
       lang="html"
     />
-    <h3 id="static-backdrop">静态背景<a class="anchor-link" href="#static-backdrop" aria-label="静态背景链接"></a></h3>
+    <h3 id="static-backdrop">静态背景<a class="anchor-link" href="#static-backdrop" aria-label="静态背景"></a></h3>
     <p>当背景遮罩设置为 static 时，点击模态框外部不会关闭模态框。点击下面的按钮试试看。</p>
     <div class="modal fade" id="staticBackdropLive" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLiveLabel" aria-hidden="true">
       <div class="modal-dialog">
@@ -178,7 +178,7 @@ myModal.addEventListener(&#39;shown.bs.modal&#39;, () =&gt; {
 &lt;/div&gt;'
       lang="html"
     />
-    <h3 id="scrolling-long-content">滚动长内容<a class="anchor-link" href="#scrolling-long-content" aria-label="滚动长内容链接"></a></h3>
+    <h3 id="scrolling-long-content">滚动长内容<a class="anchor-link" href="#scrolling-long-content" aria-label="滚动长内容"></a></h3>
     <p>当模态框内容对用户视口或设备来说过长时，它们会独立于页面本身滚动。试试下面的演示来了解我们的意思。</p>
     <div class="modal fade" id="exampleModalLong" tabindex="-1" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
       <div class="modal-dialog">
@@ -236,7 +236,7 @@ myModal.addEventListener(&#39;shown.bs.modal&#39;, () =&gt; {
 &lt;/div&gt;'
       lang="html"
     />
-    <h3 id="vertically-centered">垂直居中<a class="anchor-link" href="#vertically-centered" aria-label="垂直居中链接"></a></h3>
+    <h3 id="vertically-centered">垂直居中<a class="anchor-link" href="#vertically-centered" aria-label="垂直居中"></a></h3>
     <p>在 <code>.modal-dialog</code> 上添加 <code>.modal-dialog-centered</code>，使模态框垂直居中。</p>
     <Example
       :showMarkup="false"
@@ -293,7 +293,7 @@ myModal.addEventListener(&#39;shown.bs.modal&#39;, () =&gt; {
 &lt;/div&gt;'
       lang="html"
     />
-    <h3 id="tooltips-and-popovers">文字提示与弹出框<a class="anchor-link" href="#tooltips-and-popovers" aria-label="文字提示与弹出框链接"></a></h3>
+    <h3 id="tooltips-and-popovers">文字提示与弹出框<a class="anchor-link" href="#tooltips-and-popovers" aria-label="文字提示与弹出框"></a></h3>
     <p><a href="/components/tooltips">文字提示</a> 和 <a href="/components/popovers">弹出框</a> 可以根据需要放置在模态框内。当模态框关闭时，其中的任何文字提示和弹出框也会自动消失。</p>
     <Example
       :showMarkup="false"
@@ -331,7 +331,7 @@ myModal.addEventListener(&#39;shown.bs.modal&#39;, () =&gt; {
 &lt;/div&gt;'
       lang="html"
     />
-    <h3 id="using-the-grid">使用栅格<a class="anchor-link" href="#using-the-grid" aria-label="使用栅格链接"></a></h3>
+    <h3 id="using-the-grid">使用栅格<a class="anchor-link" href="#using-the-grid" aria-label="使用栅格"></a></h3>
     <p>在模态框中使用 Bootstrap 栅格系统：在 <code>.modal-body</code> 中嵌套 <code>.container-fluid</code>。然后，像在其他任何地方一样使用常规的栅格系统类。</p>
     <div class="modal fade" id="gridSystemModal" tabindex="-1" aria-labelledby="gridModalLabel" aria-hidden="true">
       <div class="modal-dialog">
@@ -408,7 +408,7 @@ myModal.addEventListener(&#39;shown.bs.modal&#39;, () =&gt; {
 &lt;/div&gt;'
       lang="html"
     />
-    <h3 id="varying-modal-content">变化模态框内容<a class="anchor-link" href="#varying-modal-content" aria-label="变化模态框内容链接"></a></h3>
+    <h3 id="varying-modal-content">变化模态框内容<a class="anchor-link" href="#varying-modal-content" aria-label="变化模态框内容"></a></h3>
     <p>
       有一堆按钮都触发同一个模态框，但内容略有不同？使用
       <code>event.relatedTarget</code> 和
@@ -450,7 +450,7 @@ myModal.addEventListener(&#39;shown.bs.modal&#39;, () =&gt; {
 </div>'
     />
     <JsDocs name="varying-modal-content" file="site/src/assets/partials/snippets.js" />
-    <h3 id="toggle-between-modals">在模态框之间切换<a class="anchor-link" href="#toggle-between-modals" aria-label="在模态框之间切换链接"></a></h3>
+    <h3 id="toggle-between-modals">在模态框之间切换<a class="anchor-link" href="#toggle-between-modals" aria-label="在模态框之间切换"></a></h3>
     <p>通过对 <code>data-bs-target</code> 和 <code>data-bs-toggle</code> 属性进行一些巧妙的放置，可在多个模态框之间切换。例如，你可以在已打开的登录模态框中切换出密码重置模态框。<strong>请注意，多个模态框不能同时打开</strong>——此方法只是在 两个独立的模态框之间切换。</p>
     <Example
       code='<div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel" tabindex="-1">
@@ -487,10 +487,10 @@ myModal.addEventListener(&#39;shown.bs.modal&#39;, () =&gt; {
 </div>
 <button class="btn btn-primary" data-bs-target="#exampleModalToggle" data-bs-toggle="modal">Open first modal</button>'
     />
-    <h3 id="change-animation">更改动画<a class="anchor-link" href="#change-animation" aria-label="更改动画链接"></a></h3>
+    <h3 id="change-animation">更改动画<a class="anchor-link" href="#change-animation" aria-label="更改动画"></a></h3>
     <p><code>$modal-fade-transform</code> 变量决定模态框淡入动画之前 <code>.modal-dialog</code> 的变换状态，<code>$modal-show-transform</code> 变量决定模态框淡入动画结束时 <code>.modal-dialog</code> 的变换。</p>
     <p>例如，如果你想要缩放（zoom-in）动画，可以设置 <code>$modal-fade-transform: scale(.8)</code>。</p>
-    <h3 id="remove-animation">移除动画<a class="anchor-link" href="#remove-animation" aria-label="移除动画链接"></a></h3>
+    <h3 id="remove-animation">移除动画<a class="anchor-link" href="#remove-animation" aria-label="移除动画"></a></h3>
     <p>对于只是直接出现而非淡入的模态框，请从模态框标记中移除 <code>.fade</code> 类。</p>
     <CodeWrapper
       code='&lt;div class="modal" tabindex="-1" aria-labelledby="..." aria-hidden="true"&gt;
@@ -498,13 +498,13 @@ myModal.addEventListener(&#39;shown.bs.modal&#39;, () =&gt; {
 &lt;/div&gt;'
       lang="html"
     />
-    <h3 id="dynamic-heights">动态高度<a class="anchor-link" href="#dynamic-heights" aria-label="动态高度链接"></a></h3>
+    <h3 id="dynamic-heights">动态高度<a class="anchor-link" href="#dynamic-heights" aria-label="动态高度"></a></h3>
     <p>如果模态框在打开状态时高度发生变化，你应该调用 <code>myModal.handleUpdate()</code> 重新调整模态框的位置，以防出现滚动条。</p>
-    <h3 id="accessibility">无障碍<a class="anchor-link" href="#accessibility" aria-label="无障碍链接"></a></h3>
+    <h3 id="accessibility">无障碍<a class="anchor-link" href="#accessibility" aria-label="无障碍"></a></h3>
     <p>请务必为 <code>.modal</code> 添加引用模态框标题的 <code>aria-labelledby=&quot;...&quot;</code>。此外，你还可以在 <code>.modal</code> 上使用 <code>aria-describedby</code> 为模态框对话框提供描述。请注意，你无需添加 <code>role=&quot;dialog&quot;</code>，因为我们已通过 JavaScript 添加了它。</p>
-    <h3 id="embedding-youtube-videos">嵌入 YouTube 视频<a class="anchor-link" href="#embedding-youtube-videos" aria-label="嵌入 YouTube 视频链接"></a></h3>
+    <h3 id="embedding-youtube-videos">嵌入 YouTube 视频<a class="anchor-link" href="#embedding-youtube-videos" aria-label="嵌入 YouTube 视频"></a></h3>
     <p>在模态框中嵌入 YouTube 视频需要 Bootstrap 之外的额外 JavaScript 才能自动停止播放等。 更多信息请 <a href="https://stackoverflow.com/questions/18622508/bootstrap-3-and-youtube-in-modal">参阅这篇有用的 Stack Overflow 帖子</a> 。</p>
-    <h2 id="optional-sizes">可选尺寸<a class="anchor-link" href="#optional-sizes" aria-label="可选尺寸链接"></a></h2>
+    <h2 id="optional-sizes">可选尺寸<a class="anchor-link" href="#optional-sizes" aria-label="可选尺寸"></a></h2>
     <p>模态框有四种可选尺寸，可通过修饰类放置在 <code>.modal-dialog</code> 上。这些尺寸会在特定断点下生效，以避免在较窄的视口中出现水平滚动条。</p>
     <div class="table-responsive">
       <table class="table">
@@ -603,7 +603,7 @@ myModal.addEventListener(&#39;shown.bs.modal&#39;, () =&gt; {
         </div>
       </div>
     </div>
-    <h2 id="fullscreen-modal">全屏模态框<a class="anchor-link" href="#fullscreen-modal" aria-label="全屏模态框链接"></a></h2>
+    <h2 id="fullscreen-modal">全屏模态框<a class="anchor-link" href="#fullscreen-modal" aria-label="全屏模态框"></a></h2>
     <p>另一种覆盖方式是弹出一个覆盖用户视口的模态框，可通过放置在 <code>.modal-dialog</code> 上的修饰类来实现。</p>
     <div class="table-responsive">
       <table class="table">
@@ -741,25 +741,25 @@ myModal.addEventListener(&#39;shown.bs.modal&#39;, () =&gt; {
         </div>
       </div>
     </div>
-    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS 链接"></a></h2>
-    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量链接"></a></h3>
+    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS "></a></h2>
+    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量"></a></h3>
     <AddedIn version="5.2.0" />
     <p>
       作为 Bootstrap 不断演进的 CSS 变量方案的一部分，模态框现在在
       <code>.modal</code> 和 <code>.modal-backdrop</code> 上使用局部 CSS 变量，以增强实时自定义能力。CSS 变量的值通过 Sass 设置，因此依然支持 Sass 自定义。
     </p>
     <ScssDocs name="modal-css-vars" file="scss/_modal.scss" /><ScssDocs name="modal-backdrop-css-vars" file="scss/_modal.scss" />
-    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量链接"></a></h3>
+    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量"></a></h3>
     <ScssDocs name="modal-variables" file="scss/_variables.scss" />
-    <h3 id="sass-loops">Sass 循环<a class="anchor-link" href="#sass-loops" aria-label="Sass 循环链接"></a></h3>
+    <h3 id="sass-loops">Sass 循环<a class="anchor-link" href="#sass-loops" aria-label="Sass 循环"></a></h3>
     <p><a href="#fullscreen-modal">响应式全屏模态框</a> 通过 <code>$breakpoints</code> 映射和 <code>scss/_modal.scss</code> 中的一个循环生成。</p>
     <ScssDocs name="modal-fullscreen-loop" file="scss/_modal.scss" />
-    <h2 id="usage">用法<a class="anchor-link" href="#usage" aria-label="用法链接"></a></h2>
+    <h2 id="usage">用法<a class="anchor-link" href="#usage" aria-label="用法"></a></h2>
     <p>
       模态框插件通过数据属性或 JavaScript 按需切换你隐藏的内容。它还会覆盖默认的滚动行为，并生成
       <code>.modal-backdrop</code>，以便在点击模态框外部时提供关闭已显示模态框的点击区域。
     </p>
-    <h3 id="via-data-attributes">通过数据属性<a class="anchor-link" href="#via-data-attributes" aria-label="通过数据属性链接"></a></h3>
+    <h3 id="via-data-attributes">通过数据属性<a class="anchor-link" href="#via-data-attributes" aria-label="通过数据属性"></a></h3>
     <h4 id="toggle">切换</h4>
     <p>无需编写 JavaScript 即可激活模态框。在控制器元素（如按钮）上设置 <code>data-bs-toggle=&quot;modal&quot;</code>，并配合 <code>data-bs-target=&quot;#foo&quot;</code> 或 <code>href=&quot;#foo&quot;</code> 来指定要切换的特定模态框。</p>
     <CodeWrapper code='&lt;button type="button" data-bs-toggle="modal" data-bs-target="#myModal"&gt;Launch modal&lt;/button&gt;' lang="html" />
@@ -770,7 +770,7 @@ myModal.addEventListener(&#39;shown.bs.modal&#39;, () =&gt; {
         <a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialogmodal/">ARIA 编写实践指南中的对话框（模态框）模式</a> 。请自行承担风险。
       </p>
     </Callout>
-    <h3 id="via-javascript">通过 JavaScript<a class="anchor-link" href="#via-javascript" aria-label="通过 JavaScript 链接"></a></h3>
+    <h3 id="via-javascript">通过 JavaScript<a class="anchor-link" href="#via-javascript" aria-label="通过 JavaScript "></a></h3>
     <p>用一行 JavaScript 创建模态框：</p>
     <CodeWrapper
       code="const myModal = new bootstrap.Modal(document.getElementById(&#39;myModal&#39;), options)
@@ -779,7 +779,7 @@ const myModalAlternative = new bootstrap.Modal(&#39;#myModal&#39;, options)
 "
       lang="javascript"
     />
-    <h3 id="options">选项<a class="anchor-link" href="#options" aria-label="选项链接"></a></h3>
+    <h3 id="options">选项<a class="anchor-link" href="#options" aria-label="选项"></a></h3>
     <JsDataAttributes />
     <div class="table-responsive">
       <table class="table">
@@ -813,7 +813,7 @@ const myModalAlternative = new bootstrap.Modal(&#39;#myModal&#39;, options)
         </tbody>
       </table>
     </div>
-    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法链接"></a></h3>
+    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法"></a></h3>
     <Callout name="danger-async-methods" type="danger" />
     <h4 id="passing-options">传递选项</h4>
     <p>将你的内容作为模态框激活。接受可选的选项 <code>object</code>。</p>
@@ -873,7 +873,7 @@ const myModalAlternative = new bootstrap.Modal(&#39;#myModal&#39;, options)
         </tbody>
       </table>
     </div>
-    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件链接"></a></h3>
+    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件"></a></h3>
     <p>
       Bootstrap 的模态框类公开了几个事件，用于挂接模态框功能。所有模态框事件都在模态框本身触发（即在
       <code>&lt;div class=&quot;modal&quot;&gt;</code> 上）。

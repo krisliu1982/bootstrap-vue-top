@@ -3,10 +3,10 @@
     <h1>折叠面板</h1>
     <p class="lead">结合我们的折叠 JavaScript 插件，创建可垂直折叠的折叠面板。</p>
 
-    <h2 id="how-it-works">工作原理<a class="anchor-link" href="#how-it-works" aria-label="工作原理链接"></a></h2>
+    <h2 id="how-it-works">工作原理<a class="anchor-link" href="#how-it-works" aria-label="工作原理"></a></h2>
     <p>折叠面板内部使用 <a href="/components/collapse">折叠</a> 来使其可折叠。</p>
     <Callout name="info-prefersreducedmotion" />
-    <h2 id="example">示例<a class="anchor-link" href="#example" aria-label="示例链接"></a></h2>
+    <h2 id="example">示例<a class="anchor-link" href="#example" aria-label="示例"></a></h2>
     <p>点击下面的折叠面板来展开/折叠其内容。</p>
     <p>要渲染一个默认展开的折叠面板：</p>
     <ul>
@@ -53,7 +53,7 @@
   </div>
 </div>'
     />
-    <h3 id="flush">贴边显示<a class="anchor-link" href="#flush" aria-label="贴边显示链接"></a></h3>
+    <h3 id="flush">贴边显示<a class="anchor-link" href="#flush" aria-label="贴边显示"></a></h3>
     <p>添加 <code>.accordion-flush</code> 以移除部分边框和圆角，使折叠面板与其父容器边缘贴合。</p>
     <Example
       class="bg-body-secondary"
@@ -90,7 +90,7 @@
   </div>
 </div>'
     />
-    <h3 id="always-open">始终展开<a class="anchor-link" href="#always-open" aria-label="始终展开链接"></a></h3>
+    <h3 id="always-open">始终展开<a class="anchor-link" href="#always-open" aria-label="始终展开"></a></h3>
     <p>省略每个 <code>.accordion-collapse</code> 上的 <code>data-bs-parent</code> 属性，即可在打开某个折叠面板项时保持其他项展开。</p>
     <Example
       code='<div class="accordion" id="accordionPanelsStayOpenExample">
@@ -132,22 +132,22 @@
   </div>
 </div>'
     />
-    <h2 id="accessibility">无障碍<a class="anchor-link" href="#accessibility" aria-label="无障碍链接"></a></h2>
+    <h2 id="accessibility">无障碍<a class="anchor-link" href="#accessibility" aria-label="无障碍"></a></h2>
     <p>
       请阅读
       <a href="/components/collapse#accessibility">折叠无障碍章节</a> 以了解更多信息。
     </p>
-    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS链接"></a></h2>
-    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量链接"></a></h3>
+    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS"></a></h2>
+    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量"></a></h3>
     <AddedIn version="5.2.0" />
     <p>
       作为 Bootstrap 不断演进的 CSS 变量方案的一部分，折叠面板现在在
       <code>.accordion</code> 上使用本地 CSS 变量，以增强实时自定义能力。CSS 变量的值由 Sass 设置，因此仍然支持 Sass 自定义。
     </p>
     <ScssDocs name="accordion-css-vars" file="scss/_accordion.scss" />
-    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量链接"></a></h3>
+    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量"></a></h3>
     <ScssDocs name="accordion-variables" file="scss/_variables.scss" />
-    <h2 id="usage">用法<a class="anchor-link" href="#usage" aria-label="用法链接"></a></h2>
+    <h2 id="usage">用法<a class="anchor-link" href="#usage" aria-label="用法"></a></h2>
     <p>折叠插件使用几个类来完成主要工作：</p>
     <ul>
       <li><code>.collapse</code> 隐藏内容</li>
@@ -155,13 +155,13 @@
       <li><code>.collapsing</code> 在过渡开始时添加，在过渡结束时移除</li>
     </ul>
     <p>这些类可以在 <code>_transitions.scss</code> 中找到。</p>
-    <h3 id="via-data-attributes">通过 data 属性<a class="anchor-link" href="#via-data-attributes" aria-label="通过 data 属性链接"></a></h3>
+    <h3 id="via-data-attributes">通过 data 属性<a class="anchor-link" href="#via-data-attributes" aria-label="通过 data 属性"></a></h3>
     <p>只需在元素上添加 <code>data-bs-toggle=&quot;collapse&quot;</code> 和 <code>data-bs-target</code>，即可自动为一个或多个可折叠元素分配控制权。<code>data-bs-target</code> 属性接受一个 CSS 选择器，用于指定要应用折叠的目标。请确保为可折叠元素添加 <code>collapse</code> 类。如果你希望它默认展开，请额外添加 <code>show</code> 类。</p>
     <p>
       要为可折叠区域添加折叠面板组管理，请添加数据属性
       <code>data-bs-parent=&quot;#selector&quot;</code>。
     </p>
-    <h3 id="via-javascript">通过 JavaScript<a class="anchor-link" href="#via-javascript" aria-label="通过 JavaScript链接"></a></h3>
+    <h3 id="via-javascript">通过 JavaScript<a class="anchor-link" href="#via-javascript" aria-label="通过 JavaScript"></a></h3>
     <p>手动启用：</p>
     <CodeWrapper
       code="const accordionCollapseElementList = document.querySelectorAll(&#39;#myAccordion .collapse&#39;)
@@ -169,7 +169,7 @@ const accordionCollapseList = [...accordionCollapseElementList].map(accordionCol
 "
       lang="javascript"
     />
-    <h3 id="options">选项<a class="anchor-link" href="#options" aria-label="选项链接"></a></h3>
+    <h3 id="options">选项<a class="anchor-link" href="#options" aria-label="选项"></a></h3>
     <JsDataAttributes />
     <div class="table-responsive">
       <table class="table">
@@ -197,7 +197,7 @@ const accordionCollapseList = [...accordionCollapseElementList].map(accordionCol
         </tbody>
       </table>
     </div>
-    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法链接"></a></h3>
+    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法"></a></h3>
     <Callout name="danger-async-methods" type="danger" />
     <p>将您的内容激活为可折叠元素。接受一个可选的选项 <code>object</code>。</p>
     <p>你可以使用构造函数创建一个折叠实例，例如：</p>
@@ -260,7 +260,7 @@ const accordionCollapseList = [...accordionCollapseElementList].map(accordionCol
         </tbody>
       </table>
     </div>
-    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件链接"></a></h3>
+    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件"></a></h3>
     <p>Bootstrap 的折叠（collapse）类暴露了几个事件，用于挂接折叠功能。</p>
     <div class="table-responsive">
       <table class="table">

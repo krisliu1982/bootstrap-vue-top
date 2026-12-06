@@ -31,8 +31,8 @@
         <figcaption class="figure-caption text-end">A caption for the above image.</figcaption>
       </figure></ExampleCustom
     >
-    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS 链接"></a></h2>
-    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量链接"></a></h3>
+    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS "></a></h2>
+    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量"></a></h3>
     <ScssDocs name="figure-variables" file="scss/_variables.scss" />
     <DocsPager />
   </article>

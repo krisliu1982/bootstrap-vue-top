@@ -3,7 +3,7 @@
     <h1>弹出框</h1>
     <p class="lead">如何向站点中的任意元素添加 Bootstrap 弹出框（类似 iOS 中的弹出框）的文档和示例。</p>
 
-    <h2 id="overview">概览<a class="anchor-link" href="#overview" aria-label="概览链接"></a></h2>
+    <h2 id="overview">概览<a class="anchor-link" href="#overview" aria-label="概览"></a></h2>
     <p>使用弹出框插件时需要了解的事项：</p>
     <ul>
       <li>弹出框依赖第三方库 <a href="https://github.com/floating-ui/popper-docs/blob/main/docs/v2/index.md">Popper</a> 进行定位。你必须在 <code>bootstrap.js</code> 之前引入 <a href="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js">popper.min.js</a> ，或者使用包含 Popper 的 <code>bootstrap.bundle.min.js</code>。</li>
@@ -20,8 +20,8 @@
     <Callout name="info-sanitizer" />
     <Callout name="info-prefersreducedmotion" />
     <p>继续阅读，了解弹出框如何通过一些示例工作。</p>
-    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例链接"></a></h2>
-    <h3 id="enable-popovers">启用弹出框<a class="anchor-link" href="#enable-popovers" aria-label="启用弹出框链接"></a></h3>
+    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例"></a></h2>
+    <h3 id="enable-popovers">启用弹出框<a class="anchor-link" href="#enable-popovers" aria-label="启用弹出框"></a></h3>
     <p>
       如上所述，你必须先初始化弹出框才能使用它们。在页面上初始化所有弹出框的一种方法是根据它们的
       <code>data-bs-toggle</code> 属性来选择它们，如下所示：
@@ -32,14 +32,14 @@ const popoverList = [...popoverTriggerList].map(popoverTriggerEl =&gt; new boots
 '
       lang="javascript"
     />
-    <h3 id="live-demo">在线演示<a class="anchor-link" href="#live-demo" aria-label="在线演示链接"></a></h3>
+    <h3 id="live-demo">在线演示<a class="anchor-link" href="#live-demo" aria-label="在线演示"></a></h3>
     <p>
       我们使用与上面代码片段类似的 JavaScript 来渲染以下实时弹出框。标题通过
       <code>data-bs-title</code> 设置，主体内容通过 <code>data-bs-content</code> 设置。
     </p>
     <Callout name="warning-data-bs-title-vs-title" type="warning" />
     <Example addStackblitzJs code='<button type="button" class="btn btn-lg btn-danger" data-bs-toggle="popover" data-bs-title="Popover title" data-bs-content="And here’s some amazing content. It’s very engaging. Right?">Click to toggle popover</button>' />
-    <h3 id="four-directions">四个方向<a class="anchor-link" href="#four-directions" aria-label="四个方向链接"></a></h3>
+    <h3 id="four-directions">四个方向<a class="anchor-link" href="#four-directions" aria-label="四个方向"></a></h3>
     <p>
       有四个选项可用：上、右、下和左。在 RTL 中使用 Bootstrap 时，方向会镜像反转。设置
       <code>data-bs-placement</code> 可以改变方向。
@@ -59,7 +59,7 @@ const popoverList = [...popoverTriggerList].map(popoverTriggerEl =&gt; new boots
   Popover on left
 </button>'
     />
-    <h3 id="custom-container">自定义 <code>container</code><a class="anchor-link" href="#custom-container" aria-label="自定义 container 链接"></a></h3>
+    <h3 id="custom-container">自定义 <code>container</code><a class="anchor-link" href="#custom-container" aria-label="自定义 container "></a></h3>
     <p>
       当父元素上的一些样式会干扰弹出框时，你可能会想指定一个自定义的
       <code>container</code>，使弹出框的 HTML 改为出现在该元素内部。这种情况常见于响应式表格、输入组以及类似组件。
@@ -79,7 +79,7 @@ const popoverList = [...popoverTriggerList].map(popoverTriggerEl =&gt; new boots
 "
       lang="javascript"
     />
-    <h3 id="custom-popovers">自定义弹出框<a class="anchor-link" href="#custom-popovers" aria-label="自定义弹出框链接"></a></h3>
+    <h3 id="custom-popovers">自定义弹出框<a class="anchor-link" href="#custom-popovers" aria-label="自定义弹出框"></a></h3>
     <AddedIn version="5.2.0" />
     <p>你可以使用 <a href="#variables">CSS 变量</a> 来自定义弹出框的外观。我们通过 <code>data-bs-custom-class=&quot;custom-popover&quot;</code> 设置一个自定义类，以限定自定义外观的作用范围，并用它来覆盖部分本地 CSS 变量。</p>
     <ScssDocs name="custom-popovers" file="site/src/scss/_component-examples.scss" />
@@ -94,7 +94,7 @@ const popoverList = [...popoverTriggerList].map(popoverTriggerEl =&gt; new boots
   Custom popover
 </button>'
     />
-    <h3 id="dismiss-on-next-click">下次点击时关闭<a class="anchor-link" href="#dismiss-on-next-click" aria-label="下次点击时关闭链接"></a></h3>
+    <h3 id="dismiss-on-next-click">下次点击时关闭<a class="anchor-link" href="#dismiss-on-next-click" aria-label="下次点击时关闭"></a></h3>
     <p>使用 <code>focus</code> 触发器，用户下次点击除切换元素之外的其他元素时即可关闭弹出框。</p>
     <Callout type="danger">
       <p>
@@ -111,7 +111,7 @@ const popoverList = [...popoverTriggerList].map(popoverTriggerEl =&gt; new boots
 "
       lang="javascript"
     />
-    <h3 id="disabled-elements">禁用元素<a class="anchor-link" href="#disabled-elements" aria-label="禁用元素链接"></a></h3>
+    <h3 id="disabled-elements">禁用元素<a class="anchor-link" href="#disabled-elements" aria-label="禁用元素"></a></h3>
     <p>带有 <code>disabled</code> 属性的元素不可交互，这意味着用户无法通过聚焦、悬停或点击它们来触发弹出框（或文字提示）。作为变通方法，你可以从包裹的 <code>&lt;div&gt;</code> 或 <code>&lt;span&gt;</code> 触发弹出框，最好使用 <code>tabindex=&quot;0&quot;</code> 使其可被键盘聚焦。</p>
     <p>对于禁用元素的弹出框触发器，你可能还需要设置 <code>data-bs-trigger=&quot;hover focus&quot;</code>，这样弹出框会作为即时视觉反馈呈现给用户，因为他们可能并不期望<em>点击</em>一个禁用元素。</p>
     <Example
@@ -120,17 +120,17 @@ const popoverList = [...popoverTriggerList].map(popoverTriggerEl =&gt; new boots
   <button class="btn btn-primary" type="button" disabled>Disabled button</button>
 </span>'
     />
-    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS 链接"></a></h2>
-    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量链接"></a></h3>
+    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS "></a></h2>
+    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量"></a></h3>
     <AddedIn version="5.2.0" />
     <p>
       作为 Bootstrap 不断演进的 CSS 变量方案的一部分，弹出框现在在
       <code>.popover</code> 上使用本地 CSS 变量，以增强实时自定义能力。CSS 变量的值通过 Sass 设置，因此仍然支持 Sass 自定义。
     </p>
     <ScssDocs name="popover-css-vars" file="scss/_popover.scss" />
-    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量链接"></a></h3>
+    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量"></a></h3>
     <ScssDocs name="popover-variables" file="scss/_variables.scss" />
-    <h2 id="usage">用法<a class="anchor-link" href="#usage" aria-label="用法链接"></a></h2>
+    <h2 id="usage">用法<a class="anchor-link" href="#usage" aria-label="用法"></a></h2>
     <p>通过 JavaScript 启用弹出框：</p>
     <CodeWrapper
       code="const exampleEl = articleEl.getElementById(&#39;example&#39;)
@@ -146,7 +146,7 @@ const popover = new bootstrap.Popover(exampleEl, options)
       <p>避免在使用 <code>html</code> 选项的弹出框中添加过多内容。弹出框显示后，其内容通过 <code>aria-describedby</code> 属性与触发器元素关联，这会导致弹出框的所有内容作为一段冗长、不间断的内容一次性播报给辅助技术用户。</p>
       <p>弹出框不管理键盘焦点顺序，且它们在 DOM 中的位置可能是随机的，因此在添加交互元素（如表单或链接）时要格外小心，因为这可能导致不合逻辑的焦点顺序，或者使弹出框内容本身对键盘用户完全不可访问。如果必须使用这些元素，请考虑改用 模态对话框。</p>
     </Callout>
-    <h3 id="options">选项<a class="anchor-link" href="#options" aria-label="选项链接"></a></h3>
+    <h3 id="options">选项<a class="anchor-link" href="#options" aria-label="选项"></a></h3>
     <JsDataAttributes />
     <Callout type="warning">
       <p>请注意，出于安全原因，<code>sanitize</code>、<code>sanitizeFn</code> 和 <code>allowList</code> 选项不能通过数据属性提供。</p>
@@ -326,7 +326,7 @@ const popover = new bootstrap.Popover(exampleEl, options)
 "
       lang="javascript"
     />
-    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法链接"></a></h3>
+    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法"></a></h3>
     <Callout name="danger-async-methods" type="danger" />
     <div class="table-responsive">
       <table class="table">
@@ -414,7 +414,7 @@ popover.setContent({
         <code>null</code>
       </p>
     </Callout>
-    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件链接"></a></h3>
+    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件"></a></h3>
     <div class="table-responsive">
       <table class="table">
         <thead>

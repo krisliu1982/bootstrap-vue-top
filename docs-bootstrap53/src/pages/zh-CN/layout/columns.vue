@@ -6,7 +6,7 @@
     <Callout>
       <p><strong>注意！</strong> 在深入了解如何修改和自定义网格列之前，请务必先 <a href="/layout/grid">阅读网格页面</a> 。</p>
     </Callout>
-    <h2 id="how-they-work">工作原理<a class="anchor-link" href="#how-they-work" aria-label="工作原理链接"></a></h2>
+    <h2 id="how-they-work">工作原理<a class="anchor-link" href="#how-they-work" aria-label="工作原理"></a></h2>
     <ul>
       <li>
         <p><strong>列构建在网格的 flexbox 架构之上。</strong> Flexbox 意味着我们可以选择修改单个列，以及 <a href="/layout/grid#row-columns">在行级别修改列组</a> 。你可以选择列如何增长、收缩或以其他方式变化。</p>
@@ -18,9 +18,9 @@
         <p><strong>Bootstrap 包含预定义的类，用于创建快速的响应式布局。</strong> 借助 <a href="/layout/breakpoints">六个断点</a> 以及每个网格层级十二列，我们已经为你构建了数十个类，用于创建所需的布局。如果你愿意，可以通过 Sass 禁用它们。</p>
       </li>
     </ul>
-    <h2 id="alignment">对齐<a class="anchor-link" href="#alignment" aria-label="对齐链接"></a></h2>
+    <h2 id="alignment">对齐<a class="anchor-link" href="#alignment" aria-label="对齐"></a></h2>
     <p>使用 flexbox 对齐工具类来垂直和水平对齐列。</p>
-    <h3 id="vertical-alignment">垂直对齐<a class="anchor-link" href="#vertical-alignment" aria-label="垂直对齐链接"></a></h3>
+    <h3 id="vertical-alignment">垂直对齐<a class="anchor-link" href="#vertical-alignment" aria-label="垂直对齐"></a></h3>
     <p>使用任意响应式 <code>align-items-*</code> 类来更改垂直对齐方式。</p>
     <Example
       class="bd-example-row bd-example-row-flex-cols"
@@ -90,7 +90,7 @@
   </div>
 </div>'
     />
-    <h3 id="horizontal-alignment">水平对齐<a class="anchor-link" href="#horizontal-alignment" aria-label="水平对齐链接"></a></h3>
+    <h3 id="horizontal-alignment">水平对齐<a class="anchor-link" href="#horizontal-alignment" aria-label="水平对齐"></a></h3>
     <p>使用任意响应式 <code>justify-content-*</code> 类来更改水平对齐方式。</p>
     <Example
       class="bd-example-row"
@@ -145,7 +145,7 @@
   </div>
 </div>'
     />
-    <h3 id="column-wrapping">列换行<a class="anchor-link" href="#column-wrapping" aria-label="列换行链接"></a></h3>
+    <h3 id="column-wrapping">列换行<a class="anchor-link" href="#column-wrapping" aria-label="列换行"></a></h3>
     <p>如果在一行中放置了超过 12 列，每组多余的列将作为一个整体换行到新的一行。</p>
     <Example
       class="bd-example-row"
@@ -157,7 +157,7 @@
   </div>
 </div>'
     />
-    <h3 id="column-breaks">列换行符<a class="anchor-link" href="#column-breaks" aria-label="列换行符链接"></a></h3>
+    <h3 id="column-breaks">列换行符<a class="anchor-link" href="#column-breaks" aria-label="列换行符"></a></h3>
     <p>在 flexbox 中让列换行到新的一行需要一个小技巧：在你想让列换行到新行的位置添加一个 <code>width: 100%</code> 的元素。通常这是通过多个 <code>.row</code> 来实现的，但并非每种实现方式都能满足这一点。</p>
     <Example
       class="bd-example-row"
@@ -198,8 +198,8 @@
   </div>
 </div>'
     />
-    <h2 id="reordering">重新排序<a class="anchor-link" href="#reordering" aria-label="重新排序链接"></a></h2>
-    <h3 id="order-classes">排序类<a class="anchor-link" href="#order-classes" aria-label="排序类链接"></a></h3>
+    <h2 id="reordering">重新排序<a class="anchor-link" href="#reordering" aria-label="重新排序"></a></h2>
+    <h3 id="order-classes">排序类<a class="anchor-link" href="#order-classes" aria-label="排序类"></a></h3>
     <p>使用 <code>.order-</code> 类来控制内容的<strong>视觉顺序</strong>。这些类是响应式的，因此你可以按断点设置 <code>order</code>（例如 <code>.order-1.order-md-2</code>）。在所有六个网格层级上都支持 <code>1</code> 到 <code>5</code>。</p>
     <Example
       class="bd-example-row"
@@ -256,7 +256,7 @@
 '
       lang="scss"
     />
-    <h3 id="offsetting-columns">偏移列<a class="anchor-link" href="#offsetting-columns" aria-label="偏移列链接"></a></h3>
+    <h3 id="offsetting-columns">偏移列<a class="anchor-link" href="#offsetting-columns" aria-label="偏移列"></a></h3>
     <p>你可以通过两种方式偏移网格列：我们的响应式 <code>.offset-</code> 网格类和我们的 <a href="/utilities/spacing">外边距工具类</a> 。网格类的尺寸与列相匹配，而外边距则更适合宽度可变的快速布局。</p>
     <h4 id="offset-classes">偏移类</h4>
     <p>使用 <code>.offset-md-*</code> 类将列向右移动。这些类会将列的左边距增加 <code>*</code> 列。例如，<code>.offset-md-4</code> 将 <code>.col-md-4</code> 向右移动四列。</p>
@@ -312,7 +312,7 @@
         </div>
       </div>'
     />
-    <h2 id="standalone-column-classes">独立列类<a class="anchor-link" href="#standalone-column-classes" aria-label="独立列类链接"></a></h2>
+    <h2 id="standalone-column-classes">独立列类<a class="anchor-link" href="#standalone-column-classes" aria-label="独立列类"></a></h2>
     <p><code>.col-*</code> 类也可以在 <code>.row</code> 之外使用，为元素指定特定的宽度。当列类作为行的非直接子元素使用时，内边距将被省略。</p>
     <Example
       class="bd-example-row"

@@ -3,7 +3,7 @@
     <h1>抽屉</h1>
     <p class="lead">只需几个类和我们提供的 JavaScript 插件，即可在项目中构建用于导航、购物车等的隐藏侧边栏。</p>
 
-    <h2 id="how-it-works">工作原理<a class="anchor-link" href="#how-it-works" aria-label="工作原理链接"></a></h2>
+    <h2 id="how-it-works">工作原理<a class="anchor-link" href="#how-it-works" aria-label="工作原理"></a></h2>
     <p>抽屉是一个侧边栏组件，可以通过 JavaScript 切换，从视口的左侧、右侧、顶部或底部边缘出现。按钮或锚点用作触发器并附加到你要切换的特定元素上，同时使用 <code>data</code> 属性来调用我们的 JavaScript。</p>
     <ul>
       <li>抽屉与模态框共享部分相同的 JavaScript 代码。从概念上讲，它们非常相似，但它们是独立的插件。</li>
@@ -13,8 +13,8 @@
     </ul>
     <p><strong>请注意！</strong>鉴于 CSS 处理动画的方式，你不能在 <code>.offcanvas</code> 元素上使用 <code>margin</code> 或 <code>translate</code>。请将该类用作独立的包裹元素。</p>
     <Callout name="info-prefersreducedmotion" />
-    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例链接"></a></h2>
-    <h3 id="offcanvas-components">抽屉组件<a class="anchor-link" href="#offcanvas-components" aria-label="抽屉组件链接"></a></h3>
+    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例"></a></h2>
+    <h3 id="offcanvas-components">抽屉组件<a class="anchor-link" href="#offcanvas-components" aria-label="抽屉组件"></a></h3>
     <p>下面是一个默认显示（通过在 <code>.offcanvas</code> 上添加 <code>.show</code>）的抽屉示例。抽屉支持包含关闭按钮的头部，以及一个可选的 body 类来设置一些初始 <code>padding</code>。我们建议尽可能为抽屉包含带有关闭操作的头部，或提供一个明确的关闭操作。</p>
     <Example
       class="bd-example-offcanvas p-0 bg-body-tertiary overflow-hidden"
@@ -28,7 +28,7 @@
   </div>
 </div>'
     />
-    <h3 id="live-demo">实时演示<a class="anchor-link" href="#live-demo" aria-label="实时演示链接"></a></h3>
+    <h3 id="live-demo">实时演示<a class="anchor-link" href="#live-demo" aria-label="实时演示"></a></h3>
     <p>使用下面的按钮通过 JavaScript 显示和隐藏抽屉元素，该 JavaScript 会切换带有 <code>.offcanvas</code> 类的元素上的 <code>.show</code> 类。</p>
     <ul>
       <li><code>.offcanvas</code> 隐藏内容（默认）</li>
@@ -69,7 +69,7 @@
   </div>
 </div>'
     />
-    <h3 id="body-scrolling">页面主体滚动<a class="anchor-link" href="#body-scrolling" aria-label="页面主体滚动链接"></a></h3>
+    <h3 id="body-scrolling">页面主体滚动<a class="anchor-link" href="#body-scrolling" aria-label="页面主体滚动"></a></h3>
     <p>当抽屉及其背景遮罩可见时，<code>&lt;body&gt;</code> 元素的滚动会被禁用。使用 <code>data-bs-scroll</code> 属性来启用 <code>&lt;body&gt;</code> 滚动。</p>
     <Example
       code='<button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling">Enable body scrolling</button>
@@ -84,7 +84,7 @@
   </div>
 </div>'
     />
-    <h3 id="body-scrolling-and-backdrop">页面主体滚动与背景遮罩<a class="anchor-link" href="#body-scrolling-and-backdrop" aria-label="页面主体滚动与背景遮罩链接"></a></h3>
+    <h3 id="body-scrolling-and-backdrop">页面主体滚动与背景遮罩<a class="anchor-link" href="#body-scrolling-and-backdrop" aria-label="页面主体滚动与背景遮罩"></a></h3>
     <p>你也可以在背景遮罩可见的情况下启用 <code>&lt;body&gt;</code> 滚动。</p>
     <Example
       code='<button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions">Enable both scrolling & backdrop</button>
@@ -99,7 +99,7 @@
   </div>
 </div>'
     />
-    <h3 id="static-backdrop">静态背景遮罩<a class="anchor-link" href="#static-backdrop" aria-label="静态背景遮罩链接"></a></h3>
+    <h3 id="static-backdrop">静态背景遮罩<a class="anchor-link" href="#static-backdrop" aria-label="静态背景遮罩"></a></h3>
     <p>当背景遮罩设置为静态时，点击抽屉外部不会关闭它。</p>
     <Example
       code='<button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#staticBackdrop" aria-controls="staticBackdrop">
@@ -118,7 +118,7 @@
   </div>
 </div>'
     />
-    <h2 id="dark-offcanvas">深色抽屉<a class="anchor-link" href="#dark-offcanvas" aria-label="深色抽屉链接"></a></h2>
+    <h2 id="dark-offcanvas">深色抽屉<a class="anchor-link" href="#dark-offcanvas" aria-label="深色抽屉"></a></h2>
     <DeprecatedIn version="5.3.0" class="me-2" />
     <AddedIn version="5.2.0" />
     <p>使用工具类更改抽屉的外观，使其更好地匹配深色导航栏等不同场景。这里我们为 <code>.offcanvas</code> 添加 <code>.text-bg-dark</code>，并为 <code>.btn-close</code> 添加 <code>.btn-close-white</code>，以在深色抽屉中获得正确的样式。如果其中包含下拉菜单，请考虑同时为 <code>.dropdown-menu</code> 添加 <code>.dropdown-menu-dark</code>。</p>
@@ -137,7 +137,7 @@
   </div>
 </div>'
     />
-    <h2 id="responsive">响应式<a class="anchor-link" href="#responsive" aria-label="响应式链接"></a></h2>
+    <h2 id="responsive">响应式<a class="anchor-link" href="#responsive" aria-label="响应式"></a></h2>
     <AddedIn version="5.2.0" />
     <p>响应式抽屉类会在指定的断点及以下隐藏视口之外的内容。在该断点之上，其中的内容将照常显示。例如，<code>.offcanvas-lg</code> 在 <code>lg</code> 断点以下以抽屉形式隐藏内容，但在 <code>lg</code> 断点以上显示内容。每个断点都有对应的响应式抽屉类。</p>
     <ul>
@@ -164,7 +164,7 @@
   </div>
 </div>'
     />
-    <h2 id="placement">位置<a class="anchor-link" href="#placement" aria-label="位置链接"></a></h2>
+    <h2 id="placement">位置<a class="anchor-link" href="#placement" aria-label="位置"></a></h2>
     <p>抽屉组件没有默认位置，因此你必须添加下面其中一个修饰类。</p>
     <ul>
       <li><code>.offcanvas-start</code> 将抽屉放置在视口左侧（如上所示）</li>
@@ -212,19 +212,19 @@
   </div>
 </div>'
     />
-    <h2 id="accessibility">无障碍访问<a class="anchor-link" href="#accessibility" aria-label="无障碍访问链接"></a></h2>
+    <h2 id="accessibility">无障碍访问<a class="anchor-link" href="#accessibility" aria-label="无障碍访问"></a></h2>
     <p>由于画布外面板在概念上是一个模态对话框，请务必为 <code>.offcanvas</code> 添加 <code>aria-labelledby=&quot;...&quot;</code>——引用抽屉的标题。请注意，你无需添加 <code>role=&quot;dialog&quot;</code>，因为我们已经通过 JavaScript 添加了它。</p>
-    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS 链接"></a></h2>
-    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量链接"></a></h3>
+    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS "></a></h2>
+    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量"></a></h3>
     <AddedIn version="5.2.0" />
     <p>
       作为 Bootstrap 不断演进的 CSS 变量方案的一部分，抽屉现在在
       <code>.offcanvas</code> 上使用本地 CSS 变量，以增强实时自定义能力。CSS 变量的值通过 Sass 设置，因此仍然支持 Sass 自定义。
     </p>
     <ScssDocs name="offcanvas-css-vars" file="scss/_offcanvas.scss" />
-    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量链接"></a></h3>
+    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量"></a></h3>
     <ScssDocs name="offcanvas-variables" file="scss/_variables.scss" />
-    <h2 id="usage">用法<a class="anchor-link" href="#usage" aria-label="用法链接"></a></h2>
+    <h2 id="usage">用法<a class="anchor-link" href="#usage" aria-label="用法"></a></h2>
     <p>抽屉插件利用一些类和属性来完成主要工作：</p>
     <ul>
       <li><code>.offcanvas</code> 隐藏内容</li>
@@ -235,7 +235,7 @@
       <li><code>.offcanvas-bottom</code> 在底部隐藏抽屉</li>
     </ul>
     <p>使用 <code>data-bs-dismiss=&quot;offcanvas&quot;</code> 属性添加一个关闭按钮，它会触发 JavaScript 功能。请务必配合使用 <code>&lt;button&gt;</code> 元素，以确保在所有设备上的行为正确。</p>
-    <h3 id="via-data-attributes">通过 data 属性<a class="anchor-link" href="#via-data-attributes" aria-label="通过 data 属性链接"></a></h3>
+    <h3 id="via-data-attributes">通过 data 属性<a class="anchor-link" href="#via-data-attributes" aria-label="通过 data 属性"></a></h3>
     <h4 id="toggle">切换</h4>
     <p>为元素添加 <code>data-bs-toggle=&quot;offcanvas&quot;</code> 以及 <code>data-bs-target</code> 或 <code>href</code>，即可自动为其分配对某个抽屉元素的控制权。<code>data-bs-target</code> 属性接受一个 CSS 选择器，用于指定应用抽屉的目标。请务必为抽屉元素添加类 <code>offcanvas</code>。如果你希望它默认打开，请添加额外的类 <code>show</code>。</p>
     <h4 id="dismiss">关闭</h4>
@@ -246,7 +246,7 @@
         <a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialogmodal/">ARIA Authoring Practices Guide 对话框（模态）模式</a> 。请自行承担风险。
       </p>
     </Callout>
-    <h3 id="via-javascript">通过 JavaScript<a class="anchor-link" href="#via-javascript" aria-label="通过 JavaScript 链接"></a></h3>
+    <h3 id="via-javascript">通过 JavaScript<a class="anchor-link" href="#via-javascript" aria-label="通过 JavaScript "></a></h3>
     <p>手动启用：</p>
     <CodeWrapper
       code="const offcanvasElementList = document.querySelectorAll(&#39;.offcanvas&#39;)
@@ -254,7 +254,7 @@ const offcanvasList = [...offcanvasElementList].map(offcanvasEl =&gt; new bootst
 "
       lang="javascript"
     />
-    <h3 id="options">选项<a class="anchor-link" href="#options" aria-label="选项链接"></a></h3>
+    <h3 id="options">选项<a class="anchor-link" href="#options" aria-label="选项"></a></h3>
     <JsDataAttributes />
     <div class="table-responsive">
       <table class="table">
@@ -288,7 +288,7 @@ const offcanvasList = [...offcanvasElementList].map(offcanvasEl =&gt; new bootst
         </tbody>
       </table>
     </div>
-    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法链接"></a></h3>
+    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法"></a></h3>
     <Callout name="danger-async-methods" type="danger" />
     <p>将你的内容激活为抽屉元素。接受一个可选的选项 <code>object</code>。</p>
     <p>你可以通过构造函数创建抽屉实例，例如：</p>
@@ -343,7 +343,7 @@ const offcanvasList = [...offcanvasElementList].map(offcanvasEl =&gt; new bootst
         </tbody>
       </table>
     </div>
-    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件链接"></a></h3>
+    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件"></a></h3>
     <p>Bootstrap 的抽屉类暴露了几个事件，可用于接入抽屉的功能。</p>
     <div class="table-responsive">
       <table class="table">

@@ -3,28 +3,28 @@
     <h1>迁移到 v5</h1>
     <p class="lead">跟踪并查阅 Bootstrap 源文件、文档和组件的变更，以便帮助你从 v4 迁移到 v5。</p>
 
-    <h2 id="v536">v5.3.6<a class="anchor-link" href="#v536" aria-label="v5.3.6链接"></a></h2>
-    <h3 id="dependencies">依赖项<a class="anchor-link" href="#dependencies" aria-label="依赖项链接"></a></h3>
+    <h2 id="v536">v5.3.6<a class="anchor-link" href="#v536" aria-label="v5.3.6"></a></h2>
+    <h3 id="dependencies">依赖项<a class="anchor-link" href="#dependencies" aria-label="依赖项"></a></h3>
     <ul>
       <li>文档构建从 Hugo 迁移到 Astro</li>
     </ul>
-    <h2 id="v530">v5.3.0<a class="anchor-link" href="#v530" aria-label="v5.3.0链接"></a></h2>
+    <h2 id="v530">v5.3.0<a class="anchor-link" href="#v530" aria-label="v5.3.0"></a></h2>
     <p>如果你是从 v5.3.0 此前的 alpha 版本迁移而来，请在本节之外一并查阅这些版本中的变更。</p>
-    <h3 id="helpers">辅助类<a class="anchor-link" href="#helpers" aria-label="辅助类链接"></a></h3>
+    <h3 id="helpers">辅助类<a class="anchor-link" href="#helpers" aria-label="辅助类"></a></h3>
     <ul>
       <li><a href="/helpers/colored-links">彩色链接</a> 重新带上了 <code>!important</code>，以便更好地配合我们新增的链接工具类工作。</li>
     </ul>
-    <h3 id="utilities">工具类<a class="anchor-link" href="#utilities" aria-label="工具类链接"></a></h3>
+    <h3 id="utilities">工具类<a class="anchor-link" href="#utilities" aria-label="工具类"></a></h3>
     <ul>
       <li>新增 <code>.d-inline-grid</code> <a href="/utilities/display">显示工具类</a> 。</li>
     </ul>
-    <h2 id="v530-alpha2">v5.3.0-alpha2<a class="anchor-link" href="#v530-alpha2" aria-label="v5.3.0-alpha2链接"></a></h2>
+    <h2 id="v530-alpha2">v5.3.0-alpha2<a class="anchor-link" href="#v530-alpha2" aria-label="v5.3.0-alpha2"></a></h2>
     <p>如果你是从 v5.3.0 此前的 alpha 版本迁移而来，请查阅下列变更。</p>
-    <h3 id="css-variables">CSS 变量<a class="anchor-link" href="#css-variables" aria-label="CSS 变量链接"></a></h3>
+    <h3 id="css-variables">CSS 变量<a class="anchor-link" href="#css-variables" aria-label="CSS 变量"></a></h3>
     <ul>
       <li>移除了一些重复和未使用的根级 CSS 变量。</li>
     </ul>
-    <h3 id="color-modes">色彩模式<a class="anchor-link" href="#color-modes" aria-label="色彩模式链接"></a></h3>
+    <h3 id="color-modes">色彩模式<a class="anchor-link" href="#color-modes" aria-label="色彩模式"></a></h3>
     <ul>
       <li>
         <p>深色模式的颜色现在在 Sass 中由主题色（例如 <code>$primary</code>）派生，而不再使用特定颜色的浅色或深色（例如 <code>$blue-300</code>）。这使得在自定义默认主题色时，可以更自动化地处理深色模式。</p>
@@ -52,11 +52,11 @@
       </li>
       <li><p>改进了浅色和深色模式下文档代码语法配色等效果。</p></li>
     </ul>
-    <h3 id="typography">排版<a class="anchor-link" href="#typography" aria-label="排版链接"></a></h3>
+    <h3 id="typography">排版<a class="anchor-link" href="#typography" aria-label="排版"></a></h3>
     <ul>
       <li>我们不再为深色模式设置 <code>$headings-color-dark</code> 或 <code>--bs-heading-color</code> 的颜色。为避免组件内标题出现颜色错误等多个问题，我们将 Sass 变量设为 <code>null</code>，并像默认浅色模式那样添加了 <code>null</code> 检查。</li>
     </ul>
-    <h3 id="components">组件<a class="anchor-link" href="#components" aria-label="组件链接"></a></h3>
+    <h3 id="components">组件<a class="anchor-link" href="#components" aria-label="组件"></a></h3>
     <ul>
       <li>
         <p>卡片现在设置了 <code>color</code>，以改善在各类色彩模式下的渲染效果。</p>
@@ -68,7 +68,7 @@
         <p>导航现在拥有新的 <code>:focus-visible</code> 样式，与我们自定义的按钮聚焦样式更加匹配。</p>
       </li>
     </ul>
-    <h3 id="helpers-1">辅助类<a class="anchor-link" href="#helpers-1" aria-label="辅助类链接"></a></h3>
+    <h3 id="helpers-1">辅助类<a class="anchor-link" href="#helpers-1" aria-label="辅助类"></a></h3>
     <ul>
       <li>
         <p>新增 <code>.icon-link</code> 辅助类，用于快速将 Bootstrap Icons 放置在文本链接旁并与之对齐。图标链接同样支持我们新增的链接工具类。</p>
@@ -77,7 +77,7 @@
         <p>新增聚焦环辅助类，用于移除默认的 <code>outline</code> 并设置自定义的 <code>box-shadow</code> 聚焦环。</p>
       </li>
     </ul>
-    <h3 id="utilities-1">工具类<a class="anchor-link" href="#utilities-1" aria-label="工具类链接"></a></h3>
+    <h3 id="utilities-1">工具类<a class="anchor-link" href="#utilities-1" aria-label="工具类"></a></h3>
     <ul>
       <li>
         <p>将 Sass 和 CSS 变量 <code>${color}-text</code> 重命名为 <code>${color}-text-emphasis</code>，以与其关联的工具类保持一致。</p>
@@ -98,7 +98,7 @@
         <p><span class="badge text-warning-emphasis bg-warning-subtle">已弃用</span> <code>.text-muted</code> 工具类和 <code>$text-muted</code> Sass 变量已被弃用，并由 <code>.text-body-secondary</code> 和 <code>$body-secondary-color</code> 取代。</p>
       </li>
     </ul>
-    <h3 id="docs">文档<a class="anchor-link" href="#docs" aria-label="文档链接"></a></h3>
+    <h3 id="docs">文档<a class="anchor-link" href="#docs" aria-label="文档"></a></h3>
     <ul>
       <li>
         <p>示例现在会按照我们文档中的设置，以相应的浅色或深色色彩模式显示。每个示例都有独立的色彩模式选择器。</p>
@@ -108,7 +108,7 @@
         <p>在示例页面顶部添加了 <code>twbs/examples</code> 仓库的内容。</p>
       </li>
     </ul>
-    <h3 id="tooling">工具<a class="anchor-link" href="#tooling" aria-label="工具链接"></a></h3>
+    <h3 id="tooling">工具<a class="anchor-link" href="#tooling" aria-label="工具"></a></h3>
     <ul>
       <li><p>通过 True 添加了 SCSS 测试，以帮助测试我们的工具类 API 及其他自定义项。</p></li>
       <li>
@@ -117,9 +117,9 @@
     </ul>
     <hr class="mb-4" />
     <p>如需完整的变更列表，<a href="https://github.com/orgs/twbs/projects/13">请参阅 GitHub 上的 v5.3.0-alpha2 项目</a> 。</p>
-    <h2 id="v530-alpha1">v5.3.0-alpha1<a class="anchor-link" href="#v530-alpha1" aria-label="v5.3.0-alpha1链接"></a></h2>
+    <h2 id="v530-alpha1">v5.3.0-alpha1<a class="anchor-link" href="#v530-alpha1" aria-label="v5.3.0-alpha1"></a></h2>
     <hr class="mb-4" />
-    <h3 id="color-modes-1">色彩模式！<a class="anchor-link" href="#color-modes-1" aria-label="色彩模式！链接"></a></h3>
+    <h3 id="color-modes-1">色彩模式！<a class="anchor-link" href="#color-modes-1" aria-label="色彩模式！"></a></h3>
     <p>阅读新的 <a href="/customize/color-modes">色彩模式文档</a> 以了解更多。</p>
     <ul>
       <li>
@@ -154,7 +154,7 @@ index 8f8296def..449d70487 100644
         />
       </li>
     </ul>
-    <h3 id="css-variables-1">CSS 变量<a class="anchor-link" href="#css-variables-1" aria-label="CSS 变量链接"></a></h3>
+    <h3 id="css-variables-1">CSS 变量<a class="anchor-link" href="#css-variables-1" aria-label="CSS 变量"></a></h3>
     <ul>
       <li>
         <p>恢复了断点相关的 CSS 变量，不过我们并未在媒体查询中使用它们，因为其并不受支持。不过，这些变量在 JavaScript 特定场景中会很有用。</p>
@@ -184,7 +184,7 @@ index 8f8296def..449d70487 100644
         <p>为我们的 <code>box-shadow</code> 新增根级 CSS 变量，包括 <code>--bs-box-shadow</code>、<code>--bs-box-shadow-sm</code>、<code>--bs-box-shadow-lg</code> 和 <code>--bs-box-shadow-inset</code>。</p>
       </li>
     </ul>
-    <h3 id="components-1">组件<a class="anchor-link" href="#components-1" aria-label="组件链接"></a></h3>
+    <h3 id="components-1">组件<a class="anchor-link" href="#components-1" aria-label="组件"></a></h3>
     <h4 id="alert">警示框</h4>
     <ul>
       <li><p>警示框变体现在通过 CSS 变量设置样式。</p></li>
@@ -211,7 +211,7 @@ index 8f8296def..449d70487 100644
     <ul>
       <li><span class="badge text-warning-emphasis bg-warning-subtle">已弃用</span> <code>.navbar-dark</code> 类已弃用，并替换为在导航栏或任意父元素上使用 <code>data-bs-theme=&quot;dark&quot;</code>。 <a href="/components/navbar#color-schemes">查看文档中的更新示例。</a></li>
     </ul>
-    <h3 id="progress-bars">进度条<a class="anchor-link" href="#progress-bars" aria-label="进度条链接"></a></h3>
+    <h3 id="progress-bars">进度条<a class="anchor-link" href="#progress-bars" aria-label="进度条"></a></h3>
     <p>
       <a href="/components/progress">进度条</a> 的标记在 v5.3.0 中已更新。由于 <code>role</code> 和各种 <code>aria-</code> 属性被放在内层的 <code>.progress-bar</code> 元素上，<strong>部分屏幕阅读器无法朗读值为零的进度条</strong>。现在，<code>role=&quot;progressbar&quot;</code> 和相关 <code>aria-*</code> 属性被放在外层的
       <code>.progress</code> 元素上，<code>.progress-bar</code> 仅用于进度条的视觉呈现和可选标签。
@@ -252,7 +252,7 @@ index 8f8296def..449d70487 100644
 &lt;/div&gt;'
       lang="html"
     />
-    <h3 id="forms">表单<a class="anchor-link" href="#forms" aria-label="表单链接"></a></h3>
+    <h3 id="forms">表单<a class="anchor-link" href="#forms" aria-label="表单"></a></h3>
     <ul>
       <li>
         <p><code>.form-control</code> 现在使用 CSS 变量设置样式，以支持色彩模式。这包括新增两个根级 CSS 变量，分别用于默认和禁用状态下的表单控件背景。</p>
@@ -265,7 +265,7 @@ index 8f8296def..449d70487 100644
       </li>
       <li><p>修复了基于 WebKit 的浏览器中日期和时间输入框的显示问题。</p></li>
     </ul>
-    <h3 id="utilities-2">工具类<a class="anchor-link" href="#utilities-2" aria-label="工具类链接"></a></h3>
+    <h3 id="utilities-2">工具类<a class="anchor-link" href="#utilities-2" aria-label="工具类"></a></h3>
     <ul>
       <li>
         <p><span class="badge text-warning-emphasis bg-warning-subtle">已弃用</span> <code>.text-muted</code> 将在 v6 中由 <code>.text-body-secondary</code> 取代。</p>
@@ -290,21 +290,21 @@ index 8f8296def..449d70487 100644
       </li>
     </ul>
     <p>如需完整的变更列表，<a href="https://github.com/twbs/bootstrap/projects/">请参阅 GitHub 上的 v5.3.0 项目</a> 。</p>
-    <h2 id="v520">v5.2.0<a class="anchor-link" href="#v520" aria-label="v5.2.0链接"></a></h2>
+    <h2 id="v520">v5.2.0<a class="anchor-link" href="#v520" aria-label="v5.2.0"></a></h2>
     <hr class="mb-4" />
-    <h3 id="refreshed-design">焕新的设计<a class="anchor-link" href="#refreshed-design" aria-label="焕新的设计链接"></a></h3>
+    <h3 id="refreshed-design">焕新的设计<a class="anchor-link" href="#refreshed-design" aria-label="焕新的设计"></a></h3>
     <p>
       Bootstrap v5.2.0 对项目中部分组件和属性做了细微的设计更新，
       <strong>其中最显著的是优化了按钮和表单控件上的 <code>border-radius</code> 值</strong>。我们的文档也焕然一新：新增了首页，采用更简洁的文档布局（侧边栏的各分区不再折叠），并提供了更醒目的 <a href="https://icons.getbootstrap.com">Bootstrap Icons</a> 示例。
     </p>
-    <h3 id="more-css-variables">更多 CSS 变量<a class="anchor-link" href="#more-css-variables" aria-label="更多 CSS 变量链接"></a></h3>
+    <h3 id="more-css-variables">更多 CSS 变量<a class="anchor-link" href="#more-css-variables" aria-label="更多 CSS 变量"></a></h3>
     <p><strong>我们已将所有组件更新为使用 CSS 变量。</strong>虽然 Sass 仍然支撑着一切，但每个组件都已更新，在组件的基类（例如 <code>.btn</code>）上包含 CSS 变量，从而支持更实时的 Bootstrap 自定义。在后续版本中，我们会继续将 CSS 变量扩展到布局、表单、辅助类和工具类中。请在各组件的文档页面阅读有关 CSS 变量的更多内容。</p>
     <p>
       在 Bootstrap 6 发布之前，我们的 CSS 变量使用会略显不完整。虽然我们希望全面实现这些变量，但它们确实存在导致破坏性变更的风险。例如，如果在源代码中设置
       <code>$alert-border-width: var(--bs-border-width)</code>，而你的代码中恰好有 <code>$alert-border-width * 2</code> 这样的写法，那么你的 Sass 就会被破坏。
     </p>
     <p>因此，在可能的情况下，我们会继续推进更多 CSS 变量的使用，但也请理解我们在 v5 中的实现可能会略有局限。</p>
-    <h3 id="new-mapsscss">新增 <code>_maps.scss</code><a class="anchor-link" href="#new-mapsscss" aria-label="新增 _maps.scss链接"></a></h3>
+    <h3 id="new-mapsscss">新增 <code>_maps.scss</code><a class="anchor-link" href="#new-mapsscss" aria-label="新增 _maps.scss"></a></h3>
     <p>
       <strong>Bootstrap v5.2.0 引入了一个新的 Sass 文件 <code>_maps.scss</code>。</strong>它从 <code>_variables.scss</code> 中提取了若干 Sass 映射，以修复原始映射的更新未能应用到扩展它的次级映射的问题。例如，对 <code>$theme-colors</code> 的更新没有被应用到其他 依赖 <code>$theme-colors</code> 的主题映射，从而破坏了关键的自定义工作流。简而言之，Sass
       存在一个限制：一旦默认变量或映射被<em>使用</em>过，就无法再更新。
@@ -349,7 +349,7 @@ index 8f8296def..449d70487 100644
   // etc'
       lang="diff"
     />
-    <h3 id="new-utilities">新增工具类<a class="anchor-link" href="#new-utilities" aria-label="新增工具类链接"></a></h3>
+    <h3 id="new-utilities">新增工具类<a class="anchor-link" href="#new-utilities" aria-label="新增工具类"></a></h3>
     <ul>
       <li>
         扩展了 <a href="/utilities/text#font-weight-and-italics"><code>font-weight</code> 工具类</a> ，新增用于半粗体字体的 <code>.fw-semibold</code>。
@@ -358,7 +358,7 @@ index 8f8296def..449d70487 100644
         扩展了 <a href="/utilities/borders#sizes"><code>border-radius</code> 工具类</a> ，新增 <code>.rounded-4</code> 和 <code>.rounded-5</code> 两种尺寸，提供更多选择。
       </li>
     </ul>
-    <h3 id="additional-changes">其他变更<a class="anchor-link" href="#additional-changes" aria-label="其他变更链接"></a></h3>
+    <h3 id="additional-changes">其他变更<a class="anchor-link" href="#additional-changes" aria-label="其他变更"></a></h3>
     <ul>
       <li>
         <p>
@@ -395,7 +395,7 @@ index 8f8296def..449d70487 100644
       </li>
     </ul>
     <p>如需完整的变更列表，<a href="https://github.com/twbs/bootstrap/projects/32">请参阅 GitHub 上的 v5.2.0 项目</a> 。</p>
-    <h2 id="v510">v5.1.0<a class="anchor-link" href="#v510" aria-label="v5.1.0链接"></a></h2>
+    <h2 id="v510">v5.1.0<a class="anchor-link" href="#v510" aria-label="v5.1.0"></a></h2>
     <hr class="mb-4" />
     <ul>
       <li>
@@ -452,19 +452,19 @@ index 8f8296def..449d70487 100644
       想了解更多信息？
       <a href="https://blog.getbootstrap.com/2021/08/04/bootstrap-5-1-0/">阅读 v5.1.0 博客文章。</a>
     </p>
-    <h2 id="v500">v5.0.0<a class="anchor-link" href="#v500" aria-label="v5.0.0链接"></a></h2>
+    <h2 id="v500">v5.0.0<a class="anchor-link" href="#v500" aria-label="v5.0.0"></a></h2>
     <hr class="mb-4" />
     <Callout>
       <p><strong>你好！</strong>我们对 Bootstrap 5 首个主要版本 v5.0.0 的变更记录在下方。它们并不反映上面列出的其他变更。</p>
     </Callout>
-    <h3 id="dependencies-1">依赖项<a class="anchor-link" href="#dependencies-1" aria-label="依赖项链接"></a></h3>
+    <h3 id="dependencies-1">依赖项<a class="anchor-link" href="#dependencies-1" aria-label="依赖项"></a></h3>
     <ul>
       <li>移除了 jQuery。</li>
       <li>从 Popper v1.x 升级到 Popper v2.x。</li>
       <li>由于 LibSass 已被弃用，我们将 Sass 编译器从 LibSass 替换为 Dart Sass。</li>
       <li>文档构建从 Jekyll 迁移到 Hugo</li>
     </ul>
-    <h3 id="browser-support">浏览器支持<a class="anchor-link" href="#browser-support" aria-label="浏览器支持链接"></a></h3>
+    <h3 id="browser-support">浏览器支持<a class="anchor-link" href="#browser-support" aria-label="浏览器支持"></a></h3>
     <ul>
       <li>不再支持 Internet Explorer 10 和 11</li>
       <li>不再支持 Microsoft Edge &lt; 16（旧版 Edge）</li>
@@ -474,7 +474,7 @@ index 8f8296def..449d70487 100644
       <li>不再支持 Chrome &lt; 60</li>
     </ul>
     <hr class="my-5" />
-    <h3 id="documentation-changes">文档变更<a class="anchor-link" href="#documentation-changes" aria-label="文档变更链接"></a></h3>
+    <h3 id="documentation-changes">文档变更<a class="anchor-link" href="#documentation-changes" aria-label="文档变更"></a></h3>
     <ul>
       <li>重新设计了首页、文档布局和页脚。</li>
       <li>新增 <a href="/getting-started/parcel">新的 Parcel 指南</a> 。</li>
@@ -489,7 +489,7 @@ index 8f8296def..449d70487 100644
         >。
       </li>
     </ul>
-    <h3 id="sass">Sass<a class="anchor-link" href="#sass" aria-label="Sass链接"></a></h3>
+    <h3 id="sass">Sass<a class="anchor-link" href="#sass" aria-label="Sass"></a></h3>
     <ul>
       <li>
         <p>
@@ -558,7 +558,7 @@ index 8f8296def..449d70487 100644
         <p><code>border-radius()</code> mixin 现在具有默认值。</p>
       </li>
     </ul>
-    <h3 id="color-system">色彩系统<a class="anchor-link" href="#color-system" aria-label="色彩系统链接"></a></h3>
+    <h3 id="color-system">色彩系统<a class="anchor-link" href="#color-system" aria-label="色彩系统"></a></h3>
     <ul>
       <li>
         <p>
@@ -576,7 +576,7 @@ index 8f8296def..449d70487 100644
         <p>为支撑新的色彩系统，我们新增了自定义的 <code>tint-color()</code> 和 <code>shade-color()</code> 函数，以恰当地混合我们的颜色。</p>
       </li>
     </ul>
-    <h3 id="grid-updates">网格更新<a class="anchor-link" href="#grid-updates" aria-label="网格更新链接"></a></h3>
+    <h3 id="grid-updates">网格更新<a class="anchor-link" href="#grid-updates" aria-label="网格更新"></a></h3>
     <ul>
       <li>
         <p><strong>新断点！</strong> 新增 <code>xxl</code> 断点，用于 <code>1400px</code> 及以上。其他所有断点均无变化。</p>
@@ -610,7 +610,7 @@ index 8f8296def..449d70487 100644
         <p>更新了 <code>make-col</code> mixin，在未指定尺寸时默认生成等宽的列。</p>
       </li>
     </ul>
-    <h3 id="content-reboot-etc">内容、Reboot 等<a class="anchor-link" href="#content-reboot-etc" aria-label="内容、Reboot 等链接"></a></h3>
+    <h3 id="content-reboot-etc">内容、Reboot 等<a class="anchor-link" href="#content-reboot-etc" aria-label="内容、Reboot 等"></a></h3>
     <ul>
       <li>
         <p>
@@ -675,14 +675,14 @@ index 8f8296def..449d70487 100644
         </p>
       </li>
     </ul>
-    <h3 id="rtl">RTL<a class="anchor-link" href="#rtl" aria-label="RTL链接"></a></h3>
+    <h3 id="rtl">RTL<a class="anchor-link" href="#rtl" aria-label="RTL"></a></h3>
     <ul>
       <li>
         与水平方向相关的变量、工具类和 mixin 均已重命名，改用逻辑属性，与 flexbox 布局中的做法类似——例如使用
         <code>start</code> 和 <code>end</code> 代替 <code>left</code> 和 <code>right</code>。
       </li>
     </ul>
-    <h3 id="forms-1">表单<a class="anchor-link" href="#forms-1" aria-label="表单链接"></a></h3>
+    <h3 id="forms-1">表单<a class="anchor-link" href="#forms-1" aria-label="表单"></a></h3>
     <ul>
       <li>
         <p>
@@ -738,7 +738,7 @@ index 8f8296def..449d70487 100644
       </li>
     </ul>
     <hr class="my-5" />
-    <h3 id="components-2">组件<a class="anchor-link" href="#components-2" aria-label="组件链接"></a></h3>
+    <h3 id="components-2">组件<a class="anchor-link" href="#components-2" aria-label="组件"></a></h3>
     <ul>
       <li>统一了警示框、面包屑、卡片、下拉菜单、列表组、模态框、弹出框和文字提示的 <code>padding</code> 值，使其基于我们的 <code>$spacer</code> 变量。 <a href="https://github.com/twbs/bootstrap/pull/30564">参见 #30564</a> 。</li>
     </ul>
@@ -950,7 +950,7 @@ index 8f8296def..449d70487 100644
         <p><span class="badge text-bg-danger">破坏性变更</span> 将 <code>whiteList</code> 选项重命名为 <code>allowList</code>。</p>
       </li>
     </ul>
-    <h3 id="utilities-3">工具类<a class="anchor-link" href="#utilities-3" aria-label="工具类链接"></a></h3>
+    <h3 id="utilities-3">工具类<a class="anchor-link" href="#utilities-3" aria-label="工具类"></a></h3>
     <ul>
       <li>
         <p><span class="badge text-bg-danger">破坏性变更</span> 随着 RTL 支持的加入，将若干工具类重命名，用逻辑属性名替代方向性名称：</p>
@@ -1011,7 +1011,7 @@ index 8f8296def..449d70487 100644
         <p>扩展了 <code>.visually-hidden-focusable</code> 辅助类，使其借助 <code>:focus-within</code> 也能作用于容器。</p>
       </li>
     </ul>
-    <h3 id="helpers-2">辅助类<a class="anchor-link" href="#helpers-2" aria-label="辅助类链接"></a></h3>
+    <h3 id="helpers-2">辅助类<a class="anchor-link" href="#helpers-2" aria-label="辅助类"></a></h3>
     <ul>
       <li>
         <p>
@@ -1046,7 +1046,7 @@ index 8f8296def..449d70487 100644
         <p><code>bootstrap-utilities.css</code> 现在也包含我们的辅助类。自定义构建中不再需要单独导入辅助类。</p>
       </li>
     </ul>
-    <h3 id="javascript">JavaScript<a class="anchor-link" href="#javascript" aria-label="JavaScript链接"></a></h3>
+    <h3 id="javascript">JavaScript<a class="anchor-link" href="#javascript" aria-label="JavaScript"></a></h3>
     <ul>
       <li>
         <p><strong>移除了 jQuery 依赖</strong>，并将插件重写为常规 JavaScript。</p>

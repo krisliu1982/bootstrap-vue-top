@@ -3,7 +3,7 @@
     <h1>输入框组</h1>
     <p class="lead">通过在文本输入框、自定义选择框和自定义文件输入框的任意一侧添加文本、按钮或按钮组，轻松扩展表单控件。</p>
 
-    <h2 id="basic-example">基础示例<a class="anchor-link" href="#basic-example" aria-label="基础示例链接"></a></h2>
+    <h2 id="basic-example">基础示例<a class="anchor-link" href="#basic-example" aria-label="基础示例"></a></h2>
     <p>在输入框的任意一侧放置一个附加组件或按钮，也可以在输入框的两侧各放置一个。请记住将 <code>&lt;label&gt;</code> 放在输入框组之外。</p>
     <Example
       code='<div class="input-group mb-3">
@@ -42,7 +42,7 @@
   <textarea class="form-control" aria-label="With textarea"></textarea>
 </div>'
     />
-    <h2 id="wrapping">换行<a class="anchor-link" href="#wrapping" aria-label="换行链接"></a></h2>
+    <h2 id="wrapping">换行<a class="anchor-link" href="#wrapping" aria-label="换行"></a></h2>
     <p>为了容纳输入框组内的自定义表单字段校验，输入框组默认通过 <code>flex-wrap: wrap</code> 换行。你可以使用 <code>.flex-nowrap</code> 禁用换行。</p>
     <Example
       code='<div class="input-group flex-nowrap">
@@ -50,7 +50,7 @@
   <input type="text" class="form-control" placeholder="Username" aria-label="Username" aria-describedby="addon-wrapping">
 </div>'
     />
-    <h2 id="border-radius">圆角<a class="anchor-link" href="#border-radius" aria-label="圆角链接"></a></h2>
+    <h2 id="border-radius">圆角<a class="anchor-link" href="#border-radius" aria-label="圆角"></a></h2>
     <p>由于当时浏览器支持的限制，<code>border-radius</code> 样式只能应用于 <code>.input-group</code> 类中的第一个和最后一个子元素。处于这些位置上的任何不可见元素都会导致输入框组渲染错误。遗憾的是，这很可能要到 v6 才能修复。</p>
     <Example
       code='<div class="input-group">
@@ -59,7 +59,7 @@
   <input type="text" class="form-control d-none" placeholder="Hidden input" aria-label="Hidden input" aria-describedby="visible-addon">
 </div>'
     />
-    <h2 id="sizing">尺寸<a class="anchor-link" href="#sizing" aria-label="尺寸链接"></a></h2>
+    <h2 id="sizing">尺寸<a class="anchor-link" href="#sizing" aria-label="尺寸"></a></h2>
     <p>将相应的表单尺寸类添加到 <code>.input-group</code> 本身，其中的内容便会自动调整尺寸——无需在每个元素上重复表单控件的尺寸类。</p>
     <p><strong>不支持对输入框组中的单个元素设置尺寸。</strong></p>
     <Example
@@ -78,7 +78,7 @@
   <input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-lg">
 </div>'
     />
-    <h2 id="checkboxes-and-radios">复选框与单选按钮<a class="anchor-link" href="#checkboxes-and-radios" aria-label="复选框与单选按钮链接"></a></h2>
+    <h2 id="checkboxes-and-radios">复选框与单选按钮<a class="anchor-link" href="#checkboxes-and-radios" aria-label="复选框与单选按钮"></a></h2>
     <p>可以将任何复选框或单选按钮选项放在输入框组的附加组件中，而不是放置文本。当输入框旁边没有可见文本时，我们建议为 <code>.form-check-input</code> 添加 <code>.mt-0</code>。</p>
     <Example
       code='<div class="input-group mb-3">
@@ -95,7 +95,7 @@
   <input type="text" class="form-control" aria-label="Text input with radio button">
 </div>'
     />
-    <h2 id="multiple-inputs">多个输入框<a class="anchor-link" href="#multiple-inputs" aria-label="多个输入框链接"></a></h2>
+    <h2 id="multiple-inputs">多个输入框<a class="anchor-link" href="#multiple-inputs" aria-label="多个输入框"></a></h2>
     <p>虽然在视觉上支持多个 <code>&lt;input&gt;</code>，但校验样式仅适用于只包含一个 <code>&lt;input&gt;</code> 的输入框组。</p>
     <Example
       code='<div class="input-group">
@@ -104,7 +104,7 @@
   <input type="text" aria-label="Last name" class="form-control">
 </div>'
     />
-    <h2 id="multiple-addons">多个附加组件<a class="anchor-link" href="#multiple-addons" aria-label="多个附加组件链接"></a></h2>
+    <h2 id="multiple-addons">多个附加组件<a class="anchor-link" href="#multiple-addons" aria-label="多个附加组件"></a></h2>
     <p>支持多个附加组件，并可与复选框和单选按钮输入版本混合使用。</p>
     <Example
       code='<div class="input-group mb-3">
@@ -119,7 +119,7 @@
   <span class="input-group-text">0.00</span>
 </div>'
     />
-    <h2 id="button-addons">按钮附加组件<a class="anchor-link" href="#button-addons" aria-label="按钮附加组件链接"></a></h2>
+    <h2 id="button-addons">按钮附加组件<a class="anchor-link" href="#button-addons" aria-label="按钮附加组件"></a></h2>
     <Example
       code='<div class="input-group mb-3">
   <button class="btn btn-outline-secondary" type="button" id="button-addon1">Button</button>
@@ -143,7 +143,7 @@
   <button class="btn btn-outline-secondary" type="button">Button</button>
 </div>'
     />
-    <h2 id="buttons-with-dropdowns">带下拉菜单的按钮<a class="anchor-link" href="#buttons-with-dropdowns" aria-label="带下拉菜单的按钮链接"></a></h2>
+    <h2 id="buttons-with-dropdowns">带下拉菜单的按钮<a class="anchor-link" href="#buttons-with-dropdowns" aria-label="带下拉菜单的按钮"></a></h2>
     <Example
       code='<div class="input-group mb-3">
   <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Dropdown</button>
@@ -189,7 +189,7 @@
   </ul>
 </div>'
     />
-    <h2 id="segmented-buttons">分段按钮<a class="anchor-link" href="#segmented-buttons" aria-label="分段按钮链接"></a></h2>
+    <h2 id="segmented-buttons">分段按钮<a class="anchor-link" href="#segmented-buttons" aria-label="分段按钮"></a></h2>
     <Example
       code='<div class="input-group mb-3">
   <button type="button" class="btn btn-outline-secondary">Action</button>
@@ -221,9 +221,9 @@
   </ul>
 </div>'
     />
-    <h2 id="custom-forms">自定义表单<a class="anchor-link" href="#custom-forms" aria-label="自定义表单链接"></a></h2>
+    <h2 id="custom-forms">自定义表单<a class="anchor-link" href="#custom-forms" aria-label="自定义表单"></a></h2>
     <p>输入框组支持自定义选择框和自定义文件输入框。不支持这些元素的浏览器默认版本。</p>
-    <h3 id="custom-select">自定义选择框<a class="anchor-link" href="#custom-select" aria-label="自定义选择框链接"></a></h3>
+    <h3 id="custom-select">自定义选择框<a class="anchor-link" href="#custom-select" aria-label="自定义选择框"></a></h3>
     <Example
       code='<div class="input-group mb-3">
   <label class="input-group-text" for="inputGroupSelect01">Options</label>
@@ -265,7 +265,7 @@
   <button class="btn btn-outline-secondary" type="button">Button</button>
 </div>'
     />
-    <h3 id="custom-file-input">自定义文件输入框<a class="anchor-link" href="#custom-file-input" aria-label="自定义文件输入框链接"></a></h3>
+    <h3 id="custom-file-input">自定义文件输入框<a class="anchor-link" href="#custom-file-input" aria-label="自定义文件输入框"></a></h3>
     <Example
       code='<div class="input-group mb-3">
   <label class="input-group-text" for="inputGroupFile01">Upload</label>
@@ -287,8 +287,8 @@
   <button class="btn btn-outline-secondary" type="button" id="inputGroupFileAddon04">Button</button>
 </div>'
     />
-    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS 链接"></a></h2>
-    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量链接"></a></h3>
+    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS "></a></h2>
+    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量"></a></h3>
     <ScssDocs name="input-group-variables" file="scss/_variables.scss" />
     <DocsPager />
   </article>

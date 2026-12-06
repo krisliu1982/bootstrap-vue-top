@@ -3,7 +3,7 @@
     <h1>分页</h1>
     <p class="lead">用于展示分页、表示一系列相关内容分布在多个页面上的文档和示例。</p>
 
-    <h2 id="overview">概览<a class="anchor-link" href="#overview" aria-label="概览链接"></a></h2>
+    <h2 id="overview">概览<a class="anchor-link" href="#overview" aria-label="概览"></a></h2>
     <p>
       我们的分页使用一大块相互连接的链接，让链接难以被忽略且易于扩展，同时提供较大的点击区域。分页由 HTML 列表元素构建，因此屏幕阅读器可以播报可用链接的数量。使用包裹的
       <code>&lt;nav&gt;</code> 元素，将其标识为屏幕阅读器和其他辅助技术的导航区域。
@@ -20,7 +20,7 @@
   </ul>
 </nav>'
     />
-    <h2 id="working-with-icons">使用图标<a class="anchor-link" href="#working-with-icons" aria-label="使用图标链接"></a></h2>
+    <h2 id="working-with-icons">使用图标<a class="anchor-link" href="#working-with-icons" aria-label="使用图标"></a></h2>
     <p>想在某些分页链接中用图标或符号代替文字？请务必通过 <code>aria</code> 属性为屏幕阅读器提供适当的支持。</p>
     <Example
       code='<nav aria-label="Page navigation example">
@@ -41,7 +41,7 @@
   </ul>
 </nav>'
     />
-    <h2 id="active">激活状态<a class="anchor-link" href="#active" aria-label="激活状态链接"></a></h2>
+    <h2 id="active">激活状态<a class="anchor-link" href="#active" aria-label="激活状态"></a></h2>
     <p>添加 <code>.active</code> 以指示某个 <code>.page-item</code> 是当前正在查看的项。如果当前页面使用 <code>&lt;a&gt;</code>，则应为辅助技术添加 <code>aria-current=&quot;page&quot;</code>。</p>
     <Example
       code='<nav aria-label="...">
@@ -63,7 +63,7 @@
 &lt;/li&gt;'
       lang="html"
     />
-    <h2 id="disabled">禁用状态<a class="anchor-link" href="#disabled" aria-label="禁用状态链接"></a></h2>
+    <h2 id="disabled">禁用状态<a class="anchor-link" href="#disabled" aria-label="禁用状态"></a></h2>
     <p>为 <code>.page-item</code> 添加 <code>.disabled</code>，使其看起来不可点击。虽然 <code>.disabled</code> 使用 <code>pointer-events: none</code> 来禁用链接的交互性，但该 CSS 属性尚未标准化，并且没有考虑键盘导航。因此，你应始终在禁用的链接上添加 <code>tabindex=&quot;-1&quot;</code>，并使用自定义 JavaScript 完全禁用其功能。</p>
     <Example
       code='<nav aria-label="...">
@@ -89,7 +89,7 @@
 &lt;/li&gt;'
       lang="html"
     />
-    <h2 id="sizing">尺寸<a class="anchor-link" href="#sizing" aria-label="尺寸链接"></a></h2>
+    <h2 id="sizing">尺寸<a class="anchor-link" href="#sizing" aria-label="尺寸"></a></h2>
     <p>想要更大或更小的分页？添加 <code>.pagination-lg</code> 或 <code>.pagination-sm</code> 即可获得其他尺寸。</p>
     <Example
       code='<nav aria-label="...">
@@ -113,7 +113,7 @@
   </ul>
 </nav>'
     />
-    <h2 id="alignment">对齐<a class="anchor-link" href="#alignment" aria-label="对齐链接"></a></h2>
+    <h2 id="alignment">对齐<a class="anchor-link" href="#alignment" aria-label="对齐"></a></h2>
     <p>
       使用
       <a href="/utilities/flex">flexbox 工具类</a> 更改分页组件的对齐方式。例如，使用 <code>.justify-content-center</code>：
@@ -149,17 +149,17 @@
   </ul>
 </nav>'
     />
-    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS 链接"></a></h2>
-    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量链接"></a></h3>
+    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS "></a></h2>
+    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量"></a></h3>
     <AddedIn version="5.2.0" />
     <p>
       作为 Bootstrap 不断演进的 CSS 变量方案的一部分，分页现在在
       <code>.pagination</code> 上使用本地 CSS 变量，以增强实时自定义能力。CSS 变量的值通过 Sass 设置，因此仍然支持 Sass 自定义。
     </p>
     <ScssDocs name="pagination-css-vars" file="scss/_pagination.scss" />
-    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量链接"></a></h3>
+    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量"></a></h3>
     <ScssDocs name="pagination-variables" file="scss/_variables.scss" />
-    <h3 id="sass-mixins">Sass mixin<a class="anchor-link" href="#sass-mixins" aria-label="Sass mixin 链接"></a></h3>
+    <h3 id="sass-mixins">Sass mixin<a class="anchor-link" href="#sass-mixins" aria-label="Sass mixin "></a></h3>
     <ScssDocs name="pagination-mixin" file="scss/mixins/_pagination.scss" />
     <DocsPager />
   </article>

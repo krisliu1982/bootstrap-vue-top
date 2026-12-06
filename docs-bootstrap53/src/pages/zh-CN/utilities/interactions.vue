@@ -3,14 +3,14 @@
     <h1>交互</h1>
     <p class="lead">用于更改用户与网站内容交互方式的工具类。</p>
 
-    <h2 id="text-selection">文本选择<a class="anchor-link" href="#text-selection" aria-label="文本选择链接"></a></h2>
+    <h2 id="text-selection">文本选择<a class="anchor-link" href="#text-selection" aria-label="文本选择"></a></h2>
     <p>更改用户与内容交互时选择内容的方式。</p>
     <Example
       code='<p class="user-select-all">This paragraph will be entirely selected when clicked by the user.</p>
 <p class="user-select-auto">This paragraph has default select behavior.</p>
 <p class="user-select-none">This paragraph will not be selectable when clicked by the user.</p>'
     />
-    <h2 id="pointer-events">指针事件<a class="anchor-link" href="#pointer-events" aria-label="指针事件链接"></a></h2>
+    <h2 id="pointer-events">指针事件<a class="anchor-link" href="#pointer-events" aria-label="指针事件"></a></h2>
     <p>Bootstrap 提供了 <code>.pe-none</code> 和 <code>.pe-auto</code> 类，用于阻止或添加元素交互。</p>
     <Example
       code='<p><a href="#" class="pe-none" tabindex="-1" aria-disabled="true">This link</a> can not be clicked.</p>
@@ -27,7 +27,7 @@
       <li>对于链接，移除 <code>href</code> 属性，使其成为不可交互的锚点或占位链接。</li>
     </ul>
     <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="Link to CSS"></a></h2>
-    <h3 id="sass-utilities-api">Sass 工具类 API<a class="anchor-link" href="#sass-utilities-api" aria-label="Sass 工具类 API链接"></a></h3>
+    <h3 id="sass-utilities-api">Sass 工具类 API<a class="anchor-link" href="#sass-utilities-api" aria-label="Sass 工具类 API"></a></h3>
     <p>
       交互工具类在我们 <code>scss/_utilities.scss</code> 中的工具类 API 里声明。
       <a href="/utilities/api#using-the-api">了解如何使用工具类 API。</a>

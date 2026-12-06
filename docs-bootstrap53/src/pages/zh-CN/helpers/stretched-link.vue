@@ -51,7 +51,7 @@
         </div>
       </div>
     </ExampleCustom>
-    <h2 id="identifying-the-containing-block">识别包含块<a class="anchor-link" href="#identifying-the-containing-block" aria-label="识别包含块链接"></a></h2>
+    <h2 id="identifying-the-containing-block">识别包含块<a class="anchor-link" href="#identifying-the-containing-block" aria-label="识别包含块"></a></h2>
     <p>
       如果拉伸链接似乎不起作用，
       <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Containing_block#Identifying_the_containing_block">包含块</a>

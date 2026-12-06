@@ -9,7 +9,7 @@
         <a href="/migration#improved-markup-for-progress-bars">查看迁移指南中的变更内容。</a>
       </p>
     </Callout>
-    <h2 id="how-it-works">工作原理<a class="anchor-link" href="#how-it-works" aria-label="工作原理链接"></a></h2>
+    <h2 id="how-it-works">工作原理<a class="anchor-link" href="#how-it-works" aria-label="工作原理"></a></h2>
     <p>
       进度条组件由两个 HTML 元素、一些用于设置宽度的 CSS 以及若干属性构建而成。我们不使用
       <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress">HTML5 的 <code>&lt;progress&gt;</code> 元素</a> ，从而确保你可以堆叠进度条、为其添加动画，并在其上方放置文本标签。
@@ -39,15 +39,15 @@
   <div class="progress-bar" style="width: 100%"></div>
 </div>'
     />
-    <h2 id="bar-sizing">条形尺寸<a class="anchor-link" href="#bar-sizing" aria-label="条形尺寸链接"></a></h2>
-    <h3 id="width">宽度<a class="anchor-link" href="#width" aria-label="宽度链接"></a></h3>
+    <h2 id="bar-sizing">条形尺寸<a class="anchor-link" href="#bar-sizing" aria-label="条形尺寸"></a></h2>
+    <h3 id="width">宽度<a class="anchor-link" href="#width" aria-label="宽度"></a></h3>
     <p>Bootstrap 提供了一些 <a href="/utilities/sizing">用于设置宽度的工具类</a> 。根据你的需求，它们可能有助于快速配置 <code>.progress-bar</code> 的宽度。</p>
     <Example
       code='<div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
   <div class="progress-bar w-75"></div>
 </div>'
     />
-    <h3 id="height">高度<a class="anchor-link" href="#height" aria-label="高度链接"></a></h3>
+    <h3 id="height">高度<a class="anchor-link" href="#height" aria-label="高度"></a></h3>
     <p>你只需在 <code>.progress</code> 容器上设置 <code>height</code> 值，因此如果你更改该值，内部的 <code>.progress-bar</code> 会自动相应地调整大小。</p>
     <Example
       code='<div class="progress" role="progressbar" aria-label="Example 1px high" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" style="height: 1px">
@@ -57,14 +57,14 @@
   <div class="progress-bar" style="width: 25%"></div>
 </div>'
     />
-    <h2 id="labels">标签<a class="anchor-link" href="#labels" aria-label="标签链接"></a></h2>
+    <h2 id="labels">标签<a class="anchor-link" href="#labels" aria-label="标签"></a></h2>
     <p>在 <code>.progress-bar</code> 内放置文本，即可为进度条添加标签。</p>
     <Example
       code='<div class="progress" role="progressbar" aria-label="Example with label" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
   <div class="progress-bar" style="width: 25%">25%</div>
 </div>'
     />
-    <h3 id="long-labels">长标签<a class="anchor-link" href="#long-labels" aria-label="长标签链接"></a></h3>
+    <h3 id="long-labels">长标签<a class="anchor-link" href="#long-labels" aria-label="长标签"></a></h3>
     <p>请注意，默认情况下，<code>.progress-bar</code> 内的内容由 <code>overflow: hidden</code> 控制，因此不会溢出条形之外。如果你的进度条比其标签短，内容将被截断，可能变得难以阅读。要更改此行为，你可以使用 <a href="/utilities/overflow">overflow 工具类</a> 中的 <code>.overflow-visible</code>。</p>
     <Callout type="warning">
       <p>
@@ -73,7 +73,7 @@
       </p>
       <p>如果文本可能与进度条重叠，我们通常建议将标签显示在进度条外部，以获得更好的可访问性。</p>
     </Callout>
-    <h2 id="backgrounds">背景<a class="anchor-link" href="#backgrounds" aria-label="背景链接"></a></h2>
+    <h2 id="backgrounds">背景<a class="anchor-link" href="#backgrounds" aria-label="背景"></a></h2>
     <p>使用背景工具类来更改各个进度条的外观。</p>
     <Example
       code='<div class="progress" role="progressbar" aria-label="Success example" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
@@ -108,7 +108,7 @@
   <div class="progress-bar text-bg-danger" style="width: 100%">100%</div>
 </div>'
     />
-    <h2 id="multiple-bars">多个条形<a class="anchor-link" href="#multiple-bars" aria-label="多个条形链接"></a></h2>
+    <h2 id="multiple-bars">多个条形<a class="anchor-link" href="#multiple-bars" aria-label="多个条形"></a></h2>
     <p>你可以在带有 <code>.progress-stacked</code> 的容器中放入多个进度条组件，从而创建一个单个堆叠进度条。请注意，在这种情况下，用于设置进度条可视宽度的样式<em>必须</em>应用于 <code>.progress</code> 元素，而不是 <code>.progress-bar</code>。</p>
     <Example
       code='<div class="progress-stacked">
@@ -123,7 +123,7 @@
   </div>
 </div>'
     />
-    <h2 id="striped">条纹<a class="anchor-link" href="#striped" aria-label="条纹链接"></a></h2>
+    <h2 id="striped">条纹<a class="anchor-link" href="#striped" aria-label="条纹"></a></h2>
     <p>为任意 <code>.progress-bar</code> 添加 <code>.progress-bar-striped</code>，即可通过 CSS 渐变在进度条背景颜色上应用条纹。</p>
     <Example
       code='<div class="progress" role="progressbar" aria-label="Default striped example" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100">
@@ -142,24 +142,24 @@
   <div class="progress-bar progress-bar-striped bg-danger" style="width: 100%"></div>
 </div>'
     />
-    <h2 id="animated-stripes">动画条纹<a class="anchor-link" href="#animated-stripes" aria-label="动画条纹链接"></a></h2>
+    <h2 id="animated-stripes">动画条纹<a class="anchor-link" href="#animated-stripes" aria-label="动画条纹"></a></h2>
     <p>条纹渐变也可以添加动画。为 <code>.progress-bar</code> 添加 <code>.progress-bar-animated</code>，即可通过 CSS3 动画让条纹从右向左移动。</p>
     <Example
       code='<div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
   <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
 </div>'
     />
-    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS 链接"></a></h2>
-    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量链接"></a></h3>
+    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS "></a></h2>
+    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量"></a></h3>
     <AddedIn version="5.2.0" />
     <p>
       作为 Bootstrap 不断演进的 CSS 变量方案的一部分，进度条现在在
       <code>.progress</code> 上使用本地 CSS 变量，以增强实时自定义能力。CSS 变量的值通过 Sass 设置，因此仍然支持 Sass 自定义。
     </p>
     <ScssDocs name="progress-css-vars" file="scss/_progress.scss" />
-    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量链接"></a></h3>
+    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量"></a></h3>
     <ScssDocs name="progress-variables" file="scss/_variables.scss" />
-    <h3 id="keyframes">关键帧<a class="anchor-link" href="#keyframes" aria-label="关键帧链接"></a></h3>
+    <h3 id="keyframes">关键帧<a class="anchor-link" href="#keyframes" aria-label="关键帧"></a></h3>
     <p>用于为 <code>.progress-bar-animated</code> 创建 CSS 动画。包含在 <code>scss/_progress-bar.scss</code> 中。</p>
     <ScssDocs name="progress-keyframes" file="scss/_progress.scss" />
     <DocsPager />

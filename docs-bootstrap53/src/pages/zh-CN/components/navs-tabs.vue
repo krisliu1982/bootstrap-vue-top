@@ -3,7 +3,7 @@
     <h1>导航与标签页</h1>
     <p class="lead">关于如何使用 Bootstrap 内置导航组件的文档与示例。</p>
 
-    <h2 id="base-nav">基础导航<a class="anchor-link" href="#base-nav" aria-label="基础导航链接"></a></h2>
+    <h2 id="base-nav">基础导航<a class="anchor-link" href="#base-nav" aria-label="基础导航"></a></h2>
     <p>Bootstrap 中提供的导航共享通用标记和样式，从基础的 <code>.nav</code> 类到激活和禁用状态皆是如此。切换修饰类即可在每种样式之间切换。</p>
     <p>基础的 <code>.nav</code> 组件基于 flexbox 构建，为构建各类导航组件提供了坚实的基础。它包含一些样式覆盖（用于处理列表）、一些为扩大点击区域而设置的内边距（padding），以及基本的禁用样式。</p>
     <Callout>
@@ -35,9 +35,9 @@
   <a class="nav-link disabled" aria-disabled="true">Disabled</a>
 </nav>'
     />
-    <h2 id="available-styles">可用样式<a class="anchor-link" href="#available-styles" aria-label="可用样式链接"></a></h2>
+    <h2 id="available-styles">可用样式<a class="anchor-link" href="#available-styles" aria-label="可用样式"></a></h2>
     <p>使用修饰类和工具类更改 <code>.nav</code> 组件的样式。根据需要组合搭配，或构建你自己的样式。</p>
-    <h3 id="horizontal-alignment">水平对齐<a class="anchor-link" href="#horizontal-alignment" aria-label="水平对齐链接"></a></h3>
+    <h3 id="horizontal-alignment">水平对齐<a class="anchor-link" href="#horizontal-alignment" aria-label="水平对齐"></a></h3>
     <p>使用 <a href="/utilities/flex#justify-content">弹性盒子工具类</a> 更改导航的水平对齐。默认情况下，导航是左对齐的，但你可以轻松地将其改为居中对齐或右对齐。</p>
     <p>使用 <code>.justify-content-center</code> 居中：</p>
     <Example
@@ -73,7 +73,7 @@
   </li>
 </ul>'
     />
-    <h3 id="vertical">垂直排列<a class="anchor-link" href="#vertical" aria-label="垂直排列链接"></a></h3>
+    <h3 id="vertical">垂直排列<a class="anchor-link" href="#vertical" aria-label="垂直排列"></a></h3>
     <p>使用 <code>.flex-column</code> 工具类更改弹性项目的方向来堆叠导航。需要在某些视口下堆叠而在其他视口下不堆叠？使用响应式版本（例如 <code>.flex-sm-column</code>）。</p>
     <Example
       code='<ul class="nav flex-column">
@@ -100,7 +100,7 @@
   <a class="nav-link disabled" aria-disabled="true">Disabled</a>
 </nav>'
     />
-    <h3 id="tabs">标签页<a class="anchor-link" href="#tabs" aria-label="标签页链接"></a></h3>
+    <h3 id="tabs">标签页<a class="anchor-link" href="#tabs" aria-label="标签页"></a></h3>
     <p>在上面的基础导航基础上添加 <code>.nav-tabs</code> 类，即可生成标签页式的界面。使用我们的 <a href="#javascript-behavior">标签页 JavaScript 插件</a> 创建可切换的区域。</p>
     <Example
       code='<ul class="nav nav-tabs">
@@ -118,7 +118,7 @@
   </li>
 </ul>'
     />
-    <h3 id="pills">胶囊式标签<a class="anchor-link" href="#pills" aria-label="胶囊式标签链接"></a></h3>
+    <h3 id="pills">胶囊式标签<a class="anchor-link" href="#pills" aria-label="胶囊式标签"></a></h3>
     <p>使用相同的 HTML，但改用 <code>.nav-pills</code>：</p>
     <Example
       code='<ul class="nav nav-pills">
@@ -136,7 +136,7 @@
   </li>
 </ul>'
     />
-    <h3 id="underline">下划线<a class="anchor-link" href="#underline" aria-label="下划线链接"></a></h3>
+    <h3 id="underline">下划线<a class="anchor-link" href="#underline" aria-label="下划线"></a></h3>
     <p>使用相同的 HTML，但改用 <code>.nav-underline</code>：</p>
     <Example
       code='<ul class="nav nav-underline">
@@ -154,7 +154,7 @@
   </li>
 </ul>'
     />
-    <h3 id="fill-and-justify">填充与均分<a class="anchor-link" href="#fill-and-justify" aria-label="填充与均分链接"></a></h3>
+    <h3 id="fill-and-justify">填充与均分<a class="anchor-link" href="#fill-and-justify" aria-label="填充与均分"></a></h3>
     <p>通过两个修饰类之一，让你的 <code>.nav</code> 内容占满可用宽度。若要按比例填满所有可用空间，请在你的 <code>.nav-item</code> 上使用 <code>.nav-fill</code>。请注意，所有水平空间都会被占用，但并非每个导航项宽度都相同。</p>
     <Example
       code='<ul class="nav nav-pills nav-fill">

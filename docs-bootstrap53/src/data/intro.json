@@ -347,10 +347,6 @@
     "title": "迁移到 v5",
     "description": "跟踪并查阅 Bootstrap 源文件、文档和组件的变更，以便帮助你从 v4 迁移到 v5。"
   },
-  "/about-this-site": {
-    "title": "关于本站",
-    "description": "了解本站的来源、翻译说明和免责声明。"
-  },
   "/utilities/api": {
     "title": "工具类 API",
     "description": "工具类 API 是一个基于 Sass 的工具，用于生成工具类。"

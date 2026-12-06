@@ -3,7 +3,7 @@
     <h1>警示框</h1>
     <p class="lead">使用少量灵活可用的警告消息，为典型的用户操作提供情境反馈。</p>
 
-    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例链接"></a></h2>
+    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例"></a></h2>
     <p>警示框可容纳任意长度的文本，并可选带有关闭按钮。为了获得正确的样式，请使用八个<strong>必需的</strong>情境类之一（例如 <code>.alert-success</code>）。若需行内关闭，请使用 <a href="#dismissing">警示框 JavaScript 插件</a> 。</p>
     <Callout>
       <p><strong>注意！</strong> 从 v5.3.0 开始，<code>alert-variant()</code> Sass mixin 已被弃用。现在警示框变体通过 <a href="#sass-loops">Sass 循环</a> 覆盖其 CSS 变量。</p>
@@ -20,7 +20,7 @@
       "
     />
     <Callout name="warning-color-assistive-technologies" />
-    <h3 id="live-example">实时示例<a class="anchor-link" href="#live-example" aria-label="实时示例链接"></a></h3>
+    <h3 id="live-example">实时示例<a class="anchor-link" href="#live-example" aria-label="实时示例"></a></h3>
     <p>点击下面的按钮显示一个警示框（初始时通过行内样式隐藏），然后使用内置的关闭按钮将其关闭（并销毁）。</p>
     <Example
       addStackblitzJs
@@ -30,7 +30,7 @@
     <p>我们使用以下 JavaScript 来触发实时警示框演示：</p>
 
     <JsDocs name="live-alert" file="site/src/assets/partials/snippets.js" />
-    <h3 id="link-color">链接颜色<a class="anchor-link" href="#link-color" aria-label="链接颜色链接"></a></h3>
+    <h3 id="link-color">链接颜色<a class="anchor-link" href="#link-color" aria-label="链接颜色"></a></h3>
 
     <p>使用 <code>.alert-link</code> 工具类，可以在任意警示框内快速提供颜色匹配的链接。</p>
 
@@ -46,7 +46,7 @@
       "
     />
 
-    <h3 id="additional-content">附加内容<a class="anchor-link" href="#additional-content" aria-label="附加内容链接"></a></h3>
+    <h3 id="additional-content">附加内容<a class="anchor-link" href="#additional-content" aria-label="附加内容"></a></h3>
     <p>警示框还可以包含其他 HTML 元素，例如标题、段落和分隔线。</p>
     <Example
       code='<div class="alert alert-success" role="alert">
@@ -56,7 +56,7 @@
   <p class="mb-0">Whenever you need to, be sure to use margin utilities to keep things nice and tidy.</p>
 </div>'
     />
-    <h3 id="icons">图标<a class="anchor-link" href="#icons" aria-label="图标链接"></a></h3>
+    <h3 id="icons">图标<a class="anchor-link" href="#icons" aria-label="图标"></a></h3>
     <p>同样，你可以使用 <a href="/utilities/flex">flexbox 工具类</a> 和 <a href="https://icons.getbootstrap.com/">Bootstrap Icons</a> 创建带图标的警示框。根据你的图标和内容，可能需要添加更多工具类或自定义样式。</p>
     <Example
       code='<div class="alert alert-primary d-flex align-items-center" role="alert">
@@ -107,7 +107,7 @@
   </div>
 </div>'
     />
-    <h3 id="dismissing">关闭<a class="anchor-link" href="#dismissing" aria-label="关闭链接"></a></h3>
+    <h3 id="dismissing">关闭<a class="anchor-link" href="#dismissing" aria-label="关闭"></a></h3>
     <p>使用警示框 JavaScript 插件，可以在行内关闭任意警示框。方法如下：</p>
     <ul>
       <li>请确保已加载警示框插件，或已编译的 Bootstrap JavaScript。</li>
@@ -127,23 +127,23 @@
         <code>closed.bs.alert</code> 事件，并以编程方式将 <code>focus()</code> 设置到页面中最合适的位置。如果你打算将焦点移到通常不会获得焦点的非交互元素上，请务必为该元素添加 <code>tabindex=&quot;-1&quot;</code>。
       </p>
     </Callout>
-    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS链接"></a></h2>
-    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量链接"></a></h3>
+    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS"></a></h2>
+    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量"></a></h3>
     <AddedIn version="5.2.0" />
     <p>
       作为 Bootstrap 不断演进的 CSS 变量方案的一部分，警示框现在在
       <code>.alert</code> 上使用本地 CSS 变量，以增强实时自定义能力。CSS 变量的值由 Sass 设置，因此仍然支持 Sass 自定义。
     </p>
     <ScssDocs name="alert-css-vars" file="scss/_alert.scss" />
-    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量链接"></a></h3>
+    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量"></a></h3>
     <ScssDocs name="alert-variables" file="scss/_variables.scss" />
-    <h3 id="sass-mixins">Sass mixin<a class="anchor-link" href="#sass-mixins" aria-label="Sass mixin链接"></a></h3>
+    <h3 id="sass-mixins">Sass mixin<a class="anchor-link" href="#sass-mixins" aria-label="Sass mixin"></a></h3>
     <DeprecatedIn version="5.3.0" /><ScssDocs name="alert-variant-mixin" file="scss/mixins/_alert.scss" removeIndentation="{false}" />
-    <h3 id="sass-loops">Sass 循环<a class="anchor-link" href="#sass-loops" aria-label="Sass 循环链接"></a></h3>
+    <h3 id="sass-loops">Sass 循环<a class="anchor-link" href="#sass-loops" aria-label="Sass 循环"></a></h3>
     <p>生成修饰类并覆盖 CSS 变量的循环。</p>
     <ScssDocs name="alert-modifiers" file="scss/_alert.scss" removeIndentation="{false}" />
-    <h2 id="javascript-behavior">JavaScript 行为<a class="anchor-link" href="#javascript-behavior" aria-label="JavaScript 行为链接"></a></h2>
-    <h3 id="initialize">初始化<a class="anchor-link" href="#initialize" aria-label="初始化链接"></a></h3>
+    <h2 id="javascript-behavior">JavaScript 行为<a class="anchor-link" href="#javascript-behavior" aria-label="JavaScript 行为"></a></h2>
+    <h3 id="initialize">初始化<a class="anchor-link" href="#initialize" aria-label="初始化"></a></h3>
     <p>将元素初始化为警示框</p>
     <CodeWrapper
       code="const alertList = document.querySelectorAll(&#39;.alert&#39;)
@@ -158,10 +158,10 @@ const alerts = [...alertList].map(element =&gt; new bootstrap.Alert(element))
       </p>
       <p>更多细节请参阅 <a href="#triggers">触发器</a> 章节。</p>
     </Callout>
-    <h3 id="triggers">触发器<a class="anchor-link" href="#triggers" aria-label="触发器链接"></a></h3>
+    <h3 id="triggers">触发器<a class="anchor-link" href="#triggers" aria-label="触发器"></a></h3>
     <JsDismiss name="alert" />
     <p><strong>请注意，关闭警示框会将其从 DOM 中移除。</strong></p>
-    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法链接"></a></h3>
+    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法"></a></h3>
     <p>你可以使用警示框构造函数创建一个警示框实例，例如：</p>
     <CodeWrapper
       code="const bsAlert = new bootstrap.Alert(&#39;#myAlert&#39;)
@@ -213,7 +213,7 @@ alert.close()
 "
       lang="javascript"
     />
-    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件链接"></a></h3>
+    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件"></a></h3>
     <p>Bootstrap 的警示框插件暴露了几个事件，用于挂接警示框功能。</p>
     <div class="table-responsive">
       <table class="table">

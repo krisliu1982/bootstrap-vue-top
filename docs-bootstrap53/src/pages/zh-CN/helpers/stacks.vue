@@ -10,7 +10,7 @@
     <Callout type="warning">
       <p><strong>请注意！</strong>在 Safari 14.5 之前的版本中，不支持弹性布局的间隔（gap）工具类，因此请考虑验证目标浏览器的支持情况。网格布局应该没有问题。 <a href="https://caniuse.com/flexbox-gap">了解更多</a> 。</p>
     </Callout>
-    <h2 id="vertical">垂直<a class="anchor-link" href="#vertical" aria-label="垂直链接"></a></h2>
+    <h2 id="vertical">垂直<a class="anchor-link" href="#vertical" aria-label="垂直"></a></h2>
     <p>使用 <code>.vstack</code> 创建垂直布局。堆叠的项目默认占满宽度。使用 <code>.gap-*</code> 工具类在项目之间添加间距。</p>
     <Example
       class="bd-example-flex"
@@ -20,7 +20,7 @@
   <div class="p-2">Third item</div>
 </div>'
     />
-    <h2 id="horizontal">水平<a class="anchor-link" href="#horizontal" aria-label="水平链接"></a></h2>
+    <h2 id="horizontal">水平<a class="anchor-link" href="#horizontal" aria-label="水平"></a></h2>
     <p>使用 <code>.hstack</code> 创建水平布局。堆叠的项目默认垂直居中，且仅占据所需的宽度。使用 <code>.gap-*</code> 工具类在项目之间添加间距。</p>
     <Example
       class="bd-example-flex"
@@ -49,7 +49,7 @@
   <div class="p-2">Third item</div>
 </div>'
     />
-    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例链接"></a></h2>
+    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例"></a></h2>
     <p>使用 <code>.vstack</code> 堆叠按钮和其他元素：</p>
     <Example
       code='<div class="vstack gap-2 col-md-5 mx-auto">

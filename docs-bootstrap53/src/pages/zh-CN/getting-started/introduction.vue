@@ -3,7 +3,7 @@
     <h1>Bootstrap 入门</h1>
     <p class="lead">Bootstrap 是一个功能强大、特性丰富的前端工具包。只需几分钟，你就能构建从原型到生产环境的各种项目。</p>
 
-    <h2 id="quick-start">快速开始<a class="anchor-link" href="#quick-start" aria-label="快速开始链接"></a></h2>
+    <h2 id="quick-start">快速开始<a class="anchor-link" href="#quick-start" aria-label="快速开始"></a></h2>
 
     <p>通过 CDN 引入 Bootstrap 可直接用于生产的 CSS 和 JavaScript 即可开始使用，无需任何构建步骤。你可以通过这个 <a href="https://codepen.io/team/bootstrap/pen/qBamdLj">Bootstrap CodePen 演示</a> 查看实际效果。</p>
 
@@ -59,7 +59,7 @@
       </li>
     </ol>
 
-    <h2 id="cdn-links">CDN 链接<a class="anchor-link" href="#cdn-links" aria-label="CDN 链接"></a></h2>
+    <h2 id="cdn-links">CDN 链接<a class="anchor-link" href="#cdn-links" aria-label="CDN "></a></h2>
 
     <p>作为参考，以下是我们主要的 CDN 链接。</p>
 

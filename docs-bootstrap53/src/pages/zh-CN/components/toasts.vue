@@ -4,15 +4,15 @@
     <p class="lead">使用消息提示向访客推送通知，它是一种轻量且易于自定义的提示消息。</p>
 
     <p>消息提示是一种轻量级通知，旨在模仿移动端和桌面操作系统中流行的推送通知。它们基于 flexbox 构建，因此易于对齐和定位。</p>
-    <h2 id="overview">概览<a class="anchor-link" href="#overview" aria-label="概览链接"></a></h2>
+    <h2 id="overview">概览<a class="anchor-link" href="#overview" aria-label="概览"></a></h2>
     <p>使用消息提示插件时需要注意的事项：</p>
     <ul>
       <li>出于性能考虑，消息提示需要手动启用，因此<strong>你必须自行初始化它们</strong>。</li>
       <li>如果你未指定 <code>autohide: false</code>，消息提示将自动隐藏。</li>
     </ul>
     <Callout name="info-prefersreducedmotion" />
-    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例链接"></a></h2>
-    <h3 id="basic">基本用法<a class="anchor-link" href="#basic" aria-label="基本用法链接"></a></h3>
+    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例"></a></h2>
+    <h3 id="basic">基本用法<a class="anchor-link" href="#basic" aria-label="基本用法"></a></h3>
     <p>
       为了鼓励构建可扩展且可预测的消息提示，我们建议包含头部和正文。消息提示头部使用
       <code>display: flex</code>，借助我们的 margin 和 flexbox 工具类可以轻松对齐内容。
@@ -35,7 +35,7 @@
     <Callout type="warning">
       <p>以前，我们的脚本会动态添加 <code>.hide</code> 类来完全隐藏消息提示（使用 <code>display:none</code>，而不只是 <code>opacity:0</code>）。现在这已不再需要。但是，为了向后兼容，我们的脚本会继续切换该类（尽管实际上并不需要 它），直到下一个主版本。</p>
     </Callout>
-    <h3 id="live-example">实时示例<a class="anchor-link" href="#live-example" aria-label="实时示例链接"></a></h3>
+    <h3 id="live-example">实时示例<a class="anchor-link" href="#live-example" aria-label="实时示例"></a></h3>
     <p>点击下方按钮显示一个消息提示（使用我们的工具类将其定位于右下角），该消息提示默认处于隐藏状态。</p>
     <div class="toast-container position-fixed bottom-0 end-0 p-3">
       <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
@@ -52,7 +52,7 @@
 
     <p>我们使用以下 JavaScript 来触发我们的实时消息提示演示：</p>
     <JsDocs name="live-toast" file="site/src/assets/partials/snippets.js" />
-    <h3 id="translucent">半透明<a class="anchor-link" href="#translucent" aria-label="半透明链接"></a></h3>
+    <h3 id="translucent">半透明<a class="anchor-link" href="#translucent" aria-label="半透明"></a></h3>
     <p>消息提示略微半透明，以便与其下方的元素融为一体。</p>
     <Example
       code='<div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
@@ -68,7 +68,7 @@
 </div>'
       class="bg-dark"
     />
-    <h3 id="stacking">堆叠<a class="anchor-link" href="#stacking" aria-label="堆叠链接"></a></h3>
+    <h3 id="stacking">堆叠<a class="anchor-link" href="#stacking" aria-label="堆叠"></a></h3>
     <p>你可以将消息提示包裹在一个消息提示容器中来实现堆叠，容器会垂直地添加一些间距。</p>
     <Example
       code='<div class="toast-container position-static">
@@ -98,7 +98,7 @@
 </div>'
     />
 
-    <h3 id="custom-content">自定义内容<a class="anchor-link" href="#custom-content" aria-label="自定义内容链接"></a></h3>
+    <h3 id="custom-content">自定义内容<a class="anchor-link" href="#custom-content" aria-label="自定义内容"></a></h3>
     <p>
       你可以通过移除子组件、使用
       <a href="/utilities/api">工具类</a> 进行调整，或添加自己的标记来自定义消息提示。这里，我们通过移除默认的 <code>.toast-header</code>、添加来自 <a href="https://icons.getbootstrap.com/">Bootstrap Icons</a> 的自定义隐藏图标，以及使用一些 <a href="/utilities/flex">flexbox 工具类</a> 调整布局，创建了一个更简洁的消息提示。
@@ -125,7 +125,7 @@
   </div>
 </div>'
     />
-    <h3 id="color-schemes">配色方案<a class="anchor-link" href="#color-schemes" aria-label="配色方案链接"></a></h3>
+    <h3 id="color-schemes">配色方案<a class="anchor-link" href="#color-schemes" aria-label="配色方案"></a></h3>
     <p>
       在上面的示例基础上，你可以使用我们的
       <a href="/utilities/colors">颜色</a> 和 <a href="/utilities/background">背景</a> 工具类创建不同的消息提示配色方案。这里，我们为 <code>.toast</code> 添加了 <code>.text-bg-primary</code>，然后为关闭按钮添加了 <code>.btn-close-white</code>。为了获得清晰的边缘，我们使用 <code>.border-0</code> 移除了默认边框。
@@ -140,7 +140,7 @@
   </div>
 </div>'
     />
-    <h2 id="placement">位置<a class="anchor-link" href="#placement" aria-label="位置链接"></a></h2>
+    <h2 id="placement">位置<a class="anchor-link" href="#placement" aria-label="位置"></a></h2>
     <p>
       你可以按需使用自定义 CSS 放置消息提示。右上角常用于显示通知，顶部居中也不例外。如果你一次只会显示一个消息提示，可直接将定位样式写在
       <code>.toast</code> 上。
@@ -236,7 +236,7 @@
   </div>
 </div>'
     />
-    <h2 id="accessibility">无障碍访问<a class="anchor-link" href="#accessibility" aria-label="无障碍访问链接"></a></h2>
+    <h2 id="accessibility">无障碍访问<a class="anchor-link" href="#accessibility" aria-label="无障碍访问"></a></h2>
     <p>
       消息提示旨在对你的访客或用户造成较小的打断，因此，为了帮助使用屏幕阅读器和类似辅助技术的用户，你应将消息提示包裹在一个
       <a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Live_Regions"><code>aria-live</code> 区域</a> 中。实时区域的变更（例如注入或更新消息提示组件）将由屏幕阅读器自动播报，无需移动用户的焦点或以其他方式打断用户。此外，请包含
@@ -272,17 +272,17 @@
       虽然从技术上讲，你可以在消息提示中添加可聚焦或可操作的控件（例如额外的按钮或链接），但应避免在自动隐藏的消息提示中这样做。即便你为消息提示设置了较长的
       <a href="#options"><code>delay</code> 超时时间</a> ，键盘用户和辅助技术用户也可能难以在限定时间内抵达消息提示进行操作（因为消息提示显示时不会获得焦点）。如果你确实需要更多控件，我们建议使用带有 <code>autohide: false</code> 的消息提示。
     </p>
-    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS 链接"></a></h2>
-    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量链接"></a></h3>
+    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS "></a></h2>
+    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量"></a></h3>
     <AddedIn version="5.2.0" />
     <p>
       作为 Bootstrap 不断演进的 CSS 变量方案的一部分，消息提示现在在
       <code>.toast</code> 上使用本地 CSS 变量，以增强实时自定义能力。CSS 变量的值通过 Sass 设置，因此仍然支持 Sass 自定义。
     </p>
     <ScssDocs name="toast-css-vars" file="scss/_toasts.scss" />
-    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量链接"></a></h3>
+    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量"></a></h3>
     <ScssDocs name="toast-variables" file="scss/_variables.scss" />
-    <h2 id="usage">用法<a class="anchor-link" href="#usage" aria-label="用法链接"></a></h2>
+    <h2 id="usage">用法<a class="anchor-link" href="#usage" aria-label="用法"></a></h2>
     <p>通过 JavaScript 初始化消息提示：</p>
     <CodeWrapper
       code="const toastElList = document.querySelectorAll(&#39;.toast&#39;)
@@ -290,9 +290,9 @@ const toastList = [...toastElList].map(toastEl =&gt; new bootstrap.Toast(toastEl
 "
       lang="javascript"
     />
-    <h3 id="triggers">触发器<a class="anchor-link" href="#triggers" aria-label="触发器链接"></a></h3>
+    <h3 id="triggers">触发器<a class="anchor-link" href="#triggers" aria-label="触发器"></a></h3>
     <JsDismiss name="toast" />
-    <h3 id="options">选项<a class="anchor-link" href="#options" aria-label="选项链接"></a></h3>
+    <h3 id="options">选项<a class="anchor-link" href="#options" aria-label="选项"></a></h3>
     <JsDataAttributes />
     <div class="table-responsive">
       <table class="table">
@@ -326,7 +326,7 @@ const toastList = [...toastElList].map(toastEl =&gt; new bootstrap.Toast(toastEl
         </tbody>
       </table>
     </div>
-    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法链接"></a></h3>
+    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法"></a></h3>
     <Callout name="danger-async-methods" type="danger" />
     <div class="table-responsive">
       <table class="table">
@@ -373,7 +373,7 @@ const toastList = [...toastElList].map(toastEl =&gt; new bootstrap.Toast(toastEl
         </tbody>
       </table>
     </div>
-    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件链接"></a></h3>
+    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件"></a></h3>
     <div class="table-responsive">
       <table class="table">
         <thead>

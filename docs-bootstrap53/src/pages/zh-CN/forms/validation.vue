@@ -6,7 +6,7 @@
     <Callout type="warning">
       <p>我们知道，目前客户端自定义校验样式和文字提示尚不具备无障碍性，因为它们未暴露给辅助技术。在我们寻求解决方案的同时，建议你使用服务端方案或浏览器默认校验方式。</p>
     </Callout>
-    <h2 id="how-it-works">工作原理<a class="anchor-link" href="#how-it-works" aria-label="工作原理链接"></a></h2>
+    <h2 id="how-it-works">工作原理<a class="anchor-link" href="#how-it-works" aria-label="工作原理"></a></h2>
     <p>Bootstrap 的表单校验工作原理如下：</p>
     <ul>
       <li>HTML 表单校验通过 CSS 的两个伪类 <code>:invalid</code> 和 <code>:valid</code> 应用，作用于 <code>&lt;input&gt;</code>、<code>&lt;select&gt;</code> 和 <code>&lt;textarea&gt;</code> 元素。</li>
@@ -19,7 +19,7 @@
       <li>你可以在 JavaScript 中使用 <code>setCustomValidity</code> 提供自定义的有效性消息。</li>
     </ul>
     <p>基于以上说明，请查看下面关于我们的自定义表单校验样式、可选的服务端类和浏览器默认样式的演示。</p>
-    <h2 id="custom-styles">自定义样式<a class="anchor-link" href="#custom-styles" aria-label="自定义样式链接"></a></h2>
+    <h2 id="custom-styles">自定义样式<a class="anchor-link" href="#custom-styles" aria-label="自定义样式"></a></h2>
     <p>
       要使用 Bootstrap 自定义表单校验消息，你需要为 <code>&lt;form&gt;</code> 添加 <code>novalidate</code> 布尔属性。这会禁用浏览器默认的反馈文字提示，但仍可通过 JavaScript 访问表单校验 API。请尝试提交下面的表单，我们的 JavaScript 会拦截提交按钮并将反馈传达给你。尝试提交时，你会看到 <code>:invalid</code> 和
       <code>:valid</code> 样式应用到表单控件上。
@@ -113,7 +113,7 @@
 })()"
       lang="javascript"
     />
-    <h2 id="browser-defaults">浏览器默认样式<a class="anchor-link" href="#browser-defaults" aria-label="浏览器默认样式链接"></a></h2>
+    <h2 id="browser-defaults">浏览器默认样式<a class="anchor-link" href="#browser-defaults" aria-label="浏览器默认样式"></a></h2>
     <p>不想使用自定义校验反馈消息，也不想编写 JavaScript 来改变表单行为？完全没问题，你可以使用浏览器默认样式。请尝试提交下面的表单。根据浏览器和操作系统的不同，你会看到略有差异的反馈样式。</p>
     <p>虽然这些反馈样式无法通过 CSS 设置，但你仍然可以通过 JavaScript 自定义反馈文本。</p>
     <Example
@@ -161,7 +161,7 @@
   </div>
 </form>'
     />
-    <h2 id="server-side">服务端<a class="anchor-link" href="#server-side" aria-label="服务端链接"></a></h2>
+    <h2 id="server-side">服务端<a class="anchor-link" href="#server-side" aria-label="服务端"></a></h2>
     <p>我们推荐使用客户端校验，但如果你需要服务端校验，可以使用 <code>.is-invalid</code> 和 <code>.is-valid</code> 来标记无效和有效的表单字段。请注意，这些类同样支持 <code>.invalid-feedback</code>。</p>
     <p>对于无效字段，请使用 <code>aria-describedby</code> 确保无效反馈/错误消息与相关表单字段关联（注意，该属性允许引用多个 <code>id</code>，以防该字段已指向其他表单文本）。</p>
     <p>为了解决 <a href="https://github.com/twbs/bootstrap/issues/25110">圆角问题</a> ，输入框组需要额外添加 <code>.has-validation</code> 类。</p>
@@ -231,7 +231,7 @@
   </div>
 </form>'
     />
-    <h2 id="supported-elements">支持的元素<a class="anchor-link" href="#supported-elements" aria-label="支持的元素链接"></a></h2>
+    <h2 id="supported-elements">支持的元素<a class="anchor-link" href="#supported-elements" aria-label="支持的元素"></a></h2>
     <p>以下表单控件和组件支持校验样式：</p>
     <ul>
       <li>带有 <code>.form-control</code> 的 <code>&lt;input&gt;</code> 和 <code>&lt;textarea&gt;</code>（包括输入框组中最多一个 <code>.form-control</code>）</li>
@@ -284,7 +284,7 @@
   </div>
 </form>'
     />
-    <h2 id="tooltips">文字提示<a class="anchor-link" href="#tooltips" aria-label="文字提示链接"></a></h2>
+    <h2 id="tooltips">文字提示<a class="anchor-link" href="#tooltips" aria-label="文字提示"></a></h2>
     <p>如果表单布局允许，你可以将 <code>.{valid|invalid}-feedback</code> 类换成 <code>.{valid|invalid}-tooltip</code> 类，以样式化的文字提示显示校验反馈。请确保其父元素设置了 <code>position: relative</code>，以便定位文字提示。在下面的示例中，我们的列类已经具备此属性，但你的项目可能需要其他设置。</p>
     <Example
       code='<form class="row g-3 needs-validation" novalidate>
@@ -341,25 +341,25 @@
   </div>
 </form>'
     />
-    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS 链接"></a></h2>
-    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量链接"></a></h3>
+    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS "></a></h2>
+    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量"></a></h3>
     <AddedIn version="5.3.0" />
     <p>作为 Bootstrap 不断演进的 CSS 变量方案的一部分，表单现在使用局部 CSS 变量进行校验，以增强实时自定义能力。CSS 变量的值通过 Sass 设置，因此仍然支持 Sass 自定义。</p>
     <ScssDocs name="root-form-validation-variables" file="scss/_root.scss" />
     <p>这些变量还会自适应颜色模式，即在深色模式下会改变颜色。</p>
-    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量链接"></a></h3>
+    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量"></a></h3>
     <ScssDocs name="form-feedback-variables" file="scss/_variables.scss" /><ScssDocs name="form-validation-colors" file="scss/_variables.scss" /><ScssDocs name="form-validation-colors-dark" file="scss/_variables-dark.scss" />
-    <h3 id="sass-mixins">Sass mixin<a class="anchor-link" href="#sass-mixins" aria-label="Sass mixin 链接"></a></h3>
+    <h3 id="sass-mixins">Sass mixin<a class="anchor-link" href="#sass-mixins" aria-label="Sass mixin "></a></h3>
     <p>两个 mixin 通过我们的 <a href="#sass-loops">循环</a> 组合起来，用于生成表单校验反馈样式。</p>
     <ScssDocs name="form-validation-mixins" file="scss/mixins/_forms.scss" />
-    <h3 id="sass-maps">Sass map<a class="anchor-link" href="#sass-maps" aria-label="Sass map 链接"></a></h3>
+    <h3 id="sass-maps">Sass map<a class="anchor-link" href="#sass-maps" aria-label="Sass map "></a></h3>
     <p>这是来自 <code>_variables.scss</code> 的校验 Sass map。覆盖或扩展它即可生成不同或额外的状态。</p>
     <ScssDocs name="form-validation-states" file="scss/_variables.scss" />
     <p><code>$form-validation-states</code> 的 map 可以包含三个可选参数，用于覆盖文字提示和聚焦样式。</p>
-    <h3 id="sass-loops">Sass 循环<a class="anchor-link" href="#sass-loops" aria-label="Sass 循环链接"></a></h3>
+    <h3 id="sass-loops">Sass 循环<a class="anchor-link" href="#sass-loops" aria-label="Sass 循环"></a></h3>
     <p>用于遍历 <code>$form-validation-states</code> map 的值来生成校验样式。对上述 Sass map 的任何修改都会通过此循环反映到你编译后的 CSS 中。</p>
     <ScssDocs name="form-validation-states-loop" file="scss/forms/_validation.scss" />
-    <h3 id="customizing">自定义<a class="anchor-link" href="#customizing" aria-label="自定义链接"></a></h3>
+    <h3 id="customizing">自定义<a class="anchor-link" href="#customizing" aria-label="自定义"></a></h3>
     <p>
       可以通过 Sass 使用 <code>$form-validation-states</code> map 自定义校验状态。该 Sass map 位于我们的 <code>_variables.scss</code> 文件中，我们正是通过它生成默认的 <code>valid</code>/<code>invalid</code> 校验状态。其中包含一个嵌套
       map，用于自定义每个状态的颜色、图标、文字提示颜色和聚焦阴影。虽然浏览器不支持其他状态，但使用自定义样式的人可以轻松添加更复杂的表单反馈。

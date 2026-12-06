@@ -3,7 +3,7 @@
     <h1>间距（Gutters）</h1>
     <p class="lead">间距是列与列之间的内边距，用于在 Bootstrap 网格系统中以响应式的方式分隔和对齐内容。</p>
 
-    <h2 id="how-they-work">工作原理<a class="anchor-link" href="#how-they-work" aria-label="工作原理链接"></a></h2>
+    <h2 id="how-they-work">工作原理<a class="anchor-link" href="#how-they-work" aria-label="工作原理"></a></h2>
     <ul>
       <li>
         <p>
@@ -19,7 +19,7 @@
         <p><strong>间距可以按响应式进行调整。</strong> 使用特定断点的间距类来修改水平间距、垂直间距以及所有间距。</p>
       </li>
     </ul>
-    <h2 id="horizontal-gutters">水平间距<a class="anchor-link" href="#horizontal-gutters" aria-label="水平间距链接"></a></h2>
+    <h2 id="horizontal-gutters">水平间距<a class="anchor-link" href="#horizontal-gutters" aria-label="水平间距"></a></h2>
     <p>可以使用 <code>.gx-*</code> 类来控制水平间距的宽度。如果使用了较大的间距，可能还需要使用匹配的内边距工具类来调整父级 <code>.container</code> 或 <code>.container-fluid</code>，以避免不必要的溢出。例如，在下面的示例中，我们使用 <code>.px-4</code> 增加了内边距：</p>
     <Example
       class="bd-example-cols"
@@ -48,7 +48,7 @@
   </div>
 </div>'
     />
-    <h2 id="vertical-gutters">垂直间距<a class="anchor-link" href="#vertical-gutters" aria-label="垂直间距链接"></a></h2>
+    <h2 id="vertical-gutters">垂直间距<a class="anchor-link" href="#vertical-gutters" aria-label="垂直间距"></a></h2>
     <p>当列换行到新的一行时，可以使用 <code>.gy-*</code> 类来控制行内的垂直间距宽度。与水平间距类似，垂直间距可能会导致页面底部的 <code>.row</code> 下方出现一些溢出。如果发生这种情况，请为 <code>.row</code> 添加一个带有 <code>.overflow-hidden</code> 类的包裹元素：</p>
     <Example
       class="bd-example-cols"
@@ -69,7 +69,7 @@
   </div>
 </div>'
     />
-    <h2 id="horizontal-vertical-gutters">水平与垂直间距<a class="anchor-link" href="#horizontal-vertical-gutters" aria-label="水平与垂直间距链接"></a></h2>
+    <h2 id="horizontal-vertical-gutters">水平与垂直间距<a class="anchor-link" href="#horizontal-vertical-gutters" aria-label="水平与垂直间距"></a></h2>
     <p>使用 <code>.g-*</code> 类来控制水平和垂直网格间距。在下面的示例中，我们使用了较小的间距宽度，因此不需要 <code>.overflow-hidden</code> 包裹类。</p>
     <Example
       class="bd-example-cols"
@@ -90,7 +90,7 @@
   </div>
 </div>'
     />
-    <h2 id="row-columns-gutters">行内列间距<a class="anchor-link" href="#row-columns-gutters" aria-label="行内列间距链接"></a></h2>
+    <h2 id="row-columns-gutters">行内列间距<a class="anchor-link" href="#row-columns-gutters" aria-label="行内列间距"></a></h2>
     <p>间距类也可以添加到 <a href="/layout/grid#row-columns">行内列（row columns）</a> 上。在下面的示例中，我们使用了响应式行内列和响应式间距类。</p>
     <Example
       class="bd-example-cols"
@@ -129,7 +129,7 @@
   </div>
 </div>'
     />
-    <h2 id="no-gutters">无间距<a class="anchor-link" href="#no-gutters" aria-label="无间距链接"></a></h2>
+    <h2 id="no-gutters">无间距<a class="anchor-link" href="#no-gutters" aria-label="无间距"></a></h2>
     <p>使用 <code>.g-0</code> 可以移除预定义网格类中列与列之间的间距。这会移除 <code>.row</code> 上的负 <code>margin</code> 以及所有直接子列上的水平 <code>padding</code>。</p>
     <p><strong>需要边到边的设计？</strong> 去掉父级 <code>.container</code> 或 <code>.container-fluid</code>，并为 <code>.row</code> 添加 <code>.mx-0</code> 以防止溢出。</p>
     <p>实际效果如下。请注意，你仍然可以将其与所有其他预定义网格类一起使用（包括列宽、响应式层级、重新排序等）。</p>
@@ -140,7 +140,7 @@
   <div class="col-6 col-md-4">.col-6 .col-md-4</div>
 </div>'
     />
-    <h2 id="change-the-gutters">修改间距<a class="anchor-link" href="#change-the-gutters" aria-label="修改间距链接"></a></h2>
+    <h2 id="change-the-gutters">修改间距<a class="anchor-link" href="#change-the-gutters" aria-label="修改间距"></a></h2>
     <p>这些类基于 <code>$gutters</code> Sass map 构建，它继承自 <code>$spacers</code> Sass map。</p>
     <CodeWrapper
       code="$grid-gutter-width: 1.5rem;

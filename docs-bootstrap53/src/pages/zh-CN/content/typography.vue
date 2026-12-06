@@ -3,7 +3,7 @@
     <h1>排版</h1>
     <p class="lead">关于 Bootstrap 排版的文档和示例，包括全局设置、标题、正文文本、列表等。</p>
 
-    <h2 id="global-settings">全局设置<a class="anchor-link" href="#global-settings" aria-label="全局设置链接"></a></h2>
+    <h2 id="global-settings">全局设置<a class="anchor-link" href="#global-settings" aria-label="全局设置"></a></h2>
     <p>
       Bootstrap 设置了基本的全局显示、排版和链接样式。当需要更多控制时，请查看
       <a href="/utilities/text">文本工具类</a> 。
@@ -19,7 +19,7 @@
       <li>使用 <code>$body-bg</code> 为 <code>&lt;body&gt;</code> 设置 <code>background-color</code>（默认为 <code>#fff</code>）。</li>
     </ul>
     <p>这些样式可以在 <code>_reboot.scss</code> 中找到，全局变量定义在 <code>_variables.scss</code> 中。请确保以 <code>rem</code> 为单位设置 <code>$font-size-base</code>。</p>
-    <h2 id="headings">标题<a class="anchor-link" href="#headings" aria-label="标题链接"></a></h2>
+    <h2 id="headings">标题<a class="anchor-link" href="#headings" aria-label="标题"></a></h2>
     <p>所有 HTML 标题，从 <code>&lt;h1&gt;</code> 到 <code>&lt;h6&gt;</code>，均可用。</p>
     <div class="table-responsive">
       <table class="table">
@@ -75,7 +75,7 @@
 <p class="h5">h5. Bootstrap heading</p>
 <p class="h6">h6. Bootstrap heading</p>'
     />
-    <h3 id="customizing-headings">自定义标题<a class="anchor-link" href="#customizing-headings" aria-label="自定义标题链接"></a></h3>
+    <h3 id="customizing-headings">自定义标题<a class="anchor-link" href="#customizing-headings" aria-label="自定义标题"></a></h3>
     <p>使用内置的工具类重新创建 Bootstrap 3 中的小型次要标题文本。</p>
     <Example
       code='<h3>
@@ -83,7 +83,7 @@
   <small class="text-body-secondary">With faded secondary text</small>
 </h3>'
     />
-    <h2 id="display-headings">显示标题<a class="anchor-link" href="#display-headings" aria-label="显示标题链接"></a></h2>
+    <h2 id="display-headings">显示标题<a class="anchor-link" href="#display-headings" aria-label="显示标题"></a></h2>
     <p>
       传统标题元素旨在最适合用于页面内容的主体部分。当你需要标题脱颖而出时，可以考虑使用
       <strong>显示标题</strong>——一种更大、略带主观看法的标题样式。
@@ -109,14 +109,14 @@
     <p>显示标题通过 <code>$display-font-sizes</code> Sass map 以及两个变量 <code>$display-font-weight</code> 和 <code>$display-line-height</code> 进行配置。</p>
     <p>显示标题可通过两个变量 <code>$display-font-family</code> 和 <code>$display-font-style</code> 进行自定义。</p>
     <ScssDocs name="display-headings" file="scss/_variables.scss" />
-    <h2 id="lead">导语<a class="anchor-link" href="#lead" aria-label="导语链接"></a></h2>
+    <h2 id="lead">导语<a class="anchor-link" href="#lead" aria-label="导语"></a></h2>
     <p>通过添加 <code>.lead</code> 让段落脱颖而出。</p>
     <Example
       code='<p class="lead">
   This is a lead paragraph. It stands out from regular paragraphs.
 </p>'
     />
-    <h2 id="inline-text-elements">内联文本元素<a class="anchor-link" href="#inline-text-elements" aria-label="内联文本元素链接"></a></h2>
+    <h2 id="inline-text-elements">内联文本元素<a class="anchor-link" href="#inline-text-elements" aria-label="内联文本元素"></a></h2>
     <p>常见内联 HTML5 元素的样式。</p>
     <Example
       code="<p>You can use the mark tag to <mark>highlight</mark> text.</p>
@@ -143,16 +143,16 @@
       <li><code>.text-decoration-line-through</code> 将应用与 <code>&lt;s&gt;</code> 相同的样式。</li>
     </ul>
     <p>虽然上面没有展示，但请随意在 HTML5 中使用 <code>&lt;b&gt;</code> 和 <code>&lt;i&gt;</code>。<code>&lt;b&gt;</code> 用于突出显示单词或短语而不传达额外的重要性，而 <code>&lt;i&gt;</code> 主要用于语音、技术术语等。</p>
-    <h2 id="text-utilities">文本工具类<a class="anchor-link" href="#text-utilities" aria-label="文本工具类链接"></a></h2>
+    <h2 id="text-utilities">文本工具类<a class="anchor-link" href="#text-utilities" aria-label="文本工具类"></a></h2>
     <p>使用我们的 <a href="/utilities/text">文本工具类</a> 和 <a href="/utilities/colors">颜色工具类</a> 来更改文本对齐、变换、样式、粗细、行高、装饰和颜色。</p>
-    <h2 id="abbreviations">缩写<a class="anchor-link" href="#abbreviations" aria-label="缩写链接"></a></h2>
+    <h2 id="abbreviations">缩写<a class="anchor-link" href="#abbreviations" aria-label="缩写"></a></h2>
     <p>HTML 的 <code>&lt;abbr&gt;</code> 元素用于缩写和首字母缩略词的风格化实现，可在悬停时显示展开版本。缩写默认带有下划线，并获得帮助光标，以便在悬停时为辅助技术的用户提供额外的上下文。</p>
     <p>为缩写添加 <code>.initialism</code>，以获得稍小的字号。</p>
     <Example
       code='<p><abbr title="attribute">attr</abbr></p>
 <p><abbr title="HyperText Markup Language" class="initialism">HTML</abbr></p>'
     />
-    <h2 id="blockquotes">块引用<a class="anchor-link" href="#blockquotes" aria-label="块引用链接"></a></h2>
+    <h2 id="blockquotes">块引用<a class="anchor-link" href="#blockquotes" aria-label="块引用"></a></h2>
     <p>
       用于在文档中引用来自其他来源的内容块。将
       <code>&lt;blockquote class=&quot;blockquote&quot;&gt;</code> 包裹在任意 HTML 内容周围作为引用。
@@ -162,7 +162,7 @@
   <p>A well-known quote, contained in a blockquote element.</p>
 </blockquote>'
     />
-    <h3 id="naming-a-source">标注来源<a class="anchor-link" href="#naming-a-source" aria-label="标注来源链接"></a></h3>
+    <h3 id="naming-a-source">标注来源<a class="anchor-link" href="#naming-a-source" aria-label="标注来源"></a></h3>
     <p>
       HTML 规范要求将块引用的出处放在 <code>&lt;blockquote&gt;</code> 之外。在提供出处时，请将 <code>&lt;blockquote&gt;</code> 包裹在 <code>&lt;figure&gt;</code> 中，并使用带有 <code>.blockquote-footer</code> 类的 <code>&lt;figcaption&gt;</code> 或块级元素（例如 <code>&lt;p&gt;</code>）。还请务必用 <code>&lt;cite&gt;</code> 包裹来源作品的名称。
     </p>
@@ -176,7 +176,7 @@
   </figcaption>
 </figure>'
     />
-    <h3 id="alignment">对齐<a class="anchor-link" href="#alignment" aria-label="对齐链接"></a></h3>
+    <h3 id="alignment">对齐<a class="anchor-link" href="#alignment" aria-label="对齐"></a></h3>
     <p>根据需要，使用文本工具类来更改块引用的对齐方式。</p>
     <Example
       code='<figure class="text-center">
@@ -197,8 +197,8 @@
   </figcaption>
 </figure>'
     />
-    <h2 id="lists">列表<a class="anchor-link" href="#lists" aria-label="列表链接"></a></h2>
-    <h3 id="unstyled">无样式<a class="anchor-link" href="#unstyled" aria-label="无样式链接"></a></h3>
+    <h2 id="lists">列表<a class="anchor-link" href="#lists" aria-label="列表"></a></h2>
+    <h3 id="unstyled">无样式<a class="anchor-link" href="#unstyled" aria-label="无样式"></a></h3>
     <p>移除列表项的默认 <code>list-style</code> 和左侧外边距（仅限直接子元素）。<strong>这仅适用于直接子列表项</strong>，这意味着对于任何嵌套列表，你也需要添加该类。</p>
     <Example
       code='<ul class="list-unstyled">
@@ -216,7 +216,7 @@
   <li>This may still come in handy in some situations.</li>
 </ul>'
     />
-    <h3 id="inline">内联<a class="anchor-link" href="#inline" aria-label="内联链接"></a></h3>
+    <h3 id="inline">内联<a class="anchor-link" href="#inline" aria-label="内联"></a></h3>
     <p>结合使用 <code>.list-inline</code> 和 <code>.list-inline-item</code> 两个类，移除列表的项目符号并应用一些轻微的 <code>margin</code>。</p>
     <Example
       code='<ul class="list-inline">
@@ -225,7 +225,7 @@
   <li class="list-inline-item">But they’re displayed inline.</li>
 </ul>'
     />
-    <h3 id="description-list-alignment">描述列表对齐<a class="anchor-link" href="#description-list-alignment" aria-label="描述列表对齐链接"></a></h3>
+    <h3 id="description-list-alignment">描述列表对齐<a class="anchor-link" href="#description-list-alignment" aria-label="描述列表对齐"></a></h3>
     <p>
       使用网格系统的预定义类（或语义 mixin）将术语和描述水平对齐。对于较长的术语，你可以选择添加
       <code>.text-truncate</code> 类，用省略号截断文本。
@@ -256,18 +256,18 @@
   </dd>
 </dl>'
     />
-    <h2 id="responsive-font-sizes">响应式字号<a class="anchor-link" href="#responsive-font-sizes" aria-label="响应式字号链接"></a></h2>
+    <h2 id="responsive-font-sizes">响应式字号<a class="anchor-link" href="#responsive-font-sizes" aria-label="响应式字号"></a></h2>
     <p>
       在 Bootstrap 5 中，我们默认启用了响应式字号，使文本可以在不同的设备和视口尺寸下更自然地缩放。请查看
       <a href="/getting-started/rfs">RFS 页面</a> 了解其工作原理。
     </p>
-    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS 链接"></a></h2>
-    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量链接"></a></h3>
+    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS "></a></h2>
+    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量"></a></h3>
     <p>标题有一些专用于尺寸和间距的变量。</p>
     <ScssDocs name="headings-variables" file="scss/_variables.scss" />
     <p>此处以及 <a href="/content/reboot">重启动</a> 中介绍的其他排版元素也有专用变量。</p>
     <ScssDocs name="type-variables" file="scss/_variables.scss" />
-    <h3 id="sass-mixins">Sass mixin<a class="anchor-link" href="#sass-mixins" aria-label="Sass mixin 链接"></a></h3>
+    <h3 id="sass-mixins">Sass mixin<a class="anchor-link" href="#sass-mixins" aria-label="Sass mixin "></a></h3>
     <p>
       排版没有专用的 mixin，但 Bootstrap 确实使用了
       <a href="/getting-started/rfs">响应式字号（RFS）</a> 。

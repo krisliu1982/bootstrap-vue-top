@@ -3,7 +3,7 @@
     <h1>导航栏</h1>
     <p class="lead">Bootstrap 强大且响应式的导航头部——导航栏的文档与示例。包含对品牌、导航等内容的支持，也包括对我们折叠插件的支持。</p>
 
-    <h2 id="how-it-works">工作原理<a class="anchor-link" href="#how-it-works" aria-label="工作原理链接"></a></h2>
+    <h2 id="how-it-works">工作原理<a class="anchor-link" href="#how-it-works" aria-label="工作原理"></a></h2>
     <p>以下是开始使用导航栏之前你需要了解的内容：</p>
     <ul>
       <li>导航栏需要一个包裹的 <code>.navbar</code>，并配合 <code>.navbar-expand{-sm|-md|-lg|-xl|-xxl}</code> 以实现响应式折叠，以及 <a href="#color-schemes">配色方案</a> 类。</li>
@@ -15,7 +15,7 @@
       <li><strong>v5.2.0 新增：</strong>导航栏可以使用限定在 <code>.navbar</code> 基类上的 CSS 变量进行主题设置。<code>.navbar-light</code> 已弃用，<code>.navbar-dark</code> 已被重写为覆盖 CSS 变量，而不是添加额外样式。</li>
     </ul>
     <Callout name="info-prefersreducedmotion" />
-    <h2 id="supported-content">支持的内容<a class="anchor-link" href="#supported-content" aria-label="支持的内容链接"></a></h2>
+    <h2 id="supported-content">支持的内容<a class="anchor-link" href="#supported-content" aria-label="支持的内容"></a></h2>
     <p>导航栏内置支持若干子组件。根据需要从以下内容中选择：</p>
     <ul>
       <li><code>.navbar-brand</code> 用于你的公司、产品或项目名称。</li>
@@ -69,7 +69,7 @@
       此示例使用了
       <a href="/utilities/background">背景</a> （<code>bg-body-tertiary</code>）和 <a href="/utilities/spacing">间距</a> （<code>me-auto</code>、<code>mb-2</code>、<code>mb-lg-0</code>、<code>me-2</code>）工具类。
     </p>
-    <h3 id="brand">品牌<a class="anchor-link" href="#brand" aria-label="品牌链接"></a></h3>
+    <h3 id="brand">品牌<a class="anchor-link" href="#brand" aria-label="品牌"></a></h3>
     <p><code>.navbar-brand</code> 可应用于大多数元素，但锚点（anchor）效果最佳，因为有些元素可能需要工具类或自定义样式。</p>
     <h4 id="text">文本</h4>
     <p>在带有 <code>.navbar-brand</code> 类的元素中添加你的文本。</p>
@@ -111,7 +111,7 @@
   </div>
 </nav>'
     />
-    <h3 id="nav">导航<a class="anchor-link" href="#nav" aria-label="导航链接"></a></h3>
+    <h3 id="nav">导航<a class="anchor-link" href="#nav" aria-label="导航"></a></h3>
     <p>导航栏导航链接基于我们的 <code>.nav</code> 选项，具有自己的修饰类，并需要使用 <a href="#toggler">切换器类</a> 才能获得正确的响应式样式。<strong>导航栏中的导航还会增长以占据尽可能多的水平空间</strong>，以使你的导航栏内容保持紧密对齐。</p>
     <p>在 <code>.nav-link</code> 上添加 <code>.active</code> 类以指示当前页面。</p>
     <p>请注意，你还应在激活的 <code>.nav-link</code> 上添加 <code>aria-current</code> 属性。</p>
@@ -197,7 +197,7 @@
   </div>
 </nav>'
     />
-    <h3 id="forms">表单<a class="anchor-link" href="#forms" aria-label="表单链接"></a></h3>
+    <h3 id="forms">表单<a class="anchor-link" href="#forms" aria-label="表单"></a></h3>
     <p>在导航栏中放置各种表单控件和组件：</p>
     <Example
       code='<nav class="navbar bg-body-tertiary">
@@ -244,7 +244,7 @@
   </form>
 </nav>'
     />
-    <h3 id="text-1">文本<a class="anchor-link" href="#text-1" aria-label="文本链接"></a></h3>
+    <h3 id="text-1">文本<a class="anchor-link" href="#text-1" aria-label="文本"></a></h3>
     <p>借助 <code>.navbar-text</code>，导航栏可以包含一些文本片段。该类会调整文本字符串的垂直对齐和水平间距。</p>
     <Example
       code='<nav class="navbar bg-body-tertiary">
@@ -282,7 +282,7 @@
   </div>
 </nav>'
     />
-    <h2 id="color-schemes">配色方案<a class="anchor-link" href="#color-schemes" aria-label="配色方案链接"></a></h2>
+    <h2 id="color-schemes">配色方案<a class="anchor-link" href="#color-schemes" aria-label="配色方案"></a></h2>
     <Callout type="warning">
       <p>
         <strong>v5.3.0 新增深色导航栏——</strong>我们已弃用 <code>.navbar-dark</code>，改用新的 <code>data-bs-theme=&quot;dark&quot;</code>。将 <code>data-bs-theme=&quot;dark&quot;</code> 添加到 <code>.navbar</code> 即可启用组件特定的颜色模式。
@@ -399,7 +399,7 @@
 &lt;/nav&gt;'
       lang="html"
     />
-    <h2 id="containers">容器<a class="anchor-link" href="#containers" aria-label="容器链接"></a></h2>
+    <h2 id="containers">容器<a class="anchor-link" href="#containers" aria-label="容器"></a></h2>
     <p>虽然不是必需的，但你可以将导航栏包裹在 <code>.container</code> 中以在页面上居中——不过请注意仍然需要内部的容器。或者，你可以在 <code>.navbar</code> 内部添加容器，仅使 <a href="#placement">固定或静态顶部导航栏</a> 的内容居中。</p>
     <Example
       code='<div class="container">
@@ -418,7 +418,7 @@
   </div>
 </nav>'
     />
-    <h2 id="placement">定位<a class="anchor-link" href="#placement" aria-label="定位链接"></a></h2>
+    <h2 id="placement">定位<a class="anchor-link" href="#placement" aria-label="定位"></a></h2>
     <p>使用我们的 <a href="/utilities/position">定位工具类</a> 将导航栏放置在非静态位置。可从固定顶部、固定底部、粘性顶部（随页面滚动直到到达顶部，然后停留在那里）或粘性底部（随页面滚动直到到达底部，然后停留在那里）中选择。</p>
     <p>固定导航栏使用 <code>position: fixed</code>，这意味着它们会脱离 DOM 的正常文档流，可能需要自定义 CSS（例如在 <code>&lt;body&gt;</code> 上设置 <code>padding-top</code>）以防止与其他元素重叠。</p>
     <Example
@@ -452,7 +452,7 @@
   </div>
 </nav>'
     />
-    <h2 id="scrolling">滚动<a class="anchor-link" href="#scrolling" aria-label="滚动链接"></a></h2>
+    <h2 id="scrolling">滚动<a class="anchor-link" href="#scrolling" aria-label="滚动"></a></h2>
     <p>
       为 <code>.navbar-nav</code>（或其他导航栏子组件）添加 <code>.navbar-nav-scroll</code>，以在折叠导航栏的可切换内容中启用垂直滚动。默认情况下，当高度达到 <code>75vh</code>（即视口高度的 75%）时开始滚动，但你可以通过本地 CSS 自定义属性
       <code>--bs-navbar-height</code> 或自定义样式来覆盖它。在导航栏展开的较大视口中，内容将像在默认导航栏中一样显示。
@@ -497,10 +497,10 @@
   </div>
 </nav>'
     />
-    <h2 id="responsive-behaviors">响应式行为<a class="anchor-link" href="#responsive-behaviors" aria-label="响应式行为链接"></a></h2>
+    <h2 id="responsive-behaviors">响应式行为<a class="anchor-link" href="#responsive-behaviors" aria-label="响应式行为"></a></h2>
     <p>导航栏可以使用 <code>.navbar-toggler</code>、<code>.navbar-collapse</code> 和 <code>.navbar-expand{-sm|-md|-lg|-xl|-xxl}</code> 类来决定其内容何时折叠到按钮之后。结合其他工具类，你可以轻松选择何时显示或隐藏特定元素。</p>
     <p>对于永不折叠的导航栏，请在导航栏上添加 <code>.navbar-expand</code> 类。对于始终折叠的导航栏，请不要添加任何 <code>.navbar-expand</code> 类。</p>
-    <h3 id="toggler">切换器<a class="anchor-link" href="#toggler" aria-label="切换器链接"></a></h3>
+    <h3 id="toggler">切换器<a class="anchor-link" href="#toggler" aria-label="切换器"></a></h3>
     <p>
       导航栏切换器默认左对齐，但如果它们跟在诸如
       <code>.navbar-brand</code> 的兄弟元素之后，则会自动靠右对齐。反转标记将反转切换器的位置。以下是不同切换样式的示例。
@@ -589,7 +589,7 @@
   </div>
 </nav>'
     />
-    <h3 id="external-content">外部内容<a class="anchor-link" href="#external-content" aria-label="外部内容链接"></a></h3>
+    <h3 id="external-content">外部内容<a class="anchor-link" href="#external-content" aria-label="外部内容"></a></h3>
     <p>有时你想使用折叠插件来触发一个在结构上位于 <code>.navbar</code> 之外的容器元素。由于我们的插件基于 <code>id</code> 和 <code>data-bs-target</code> 的匹配工作，这很容易做到！</p>
     <Example
       code='<div class="collapse" id="navbarToggleExternalContent" data-bs-theme="dark">
@@ -610,7 +610,7 @@
       这样做时，我们建议加入额外的 JavaScript，在容器打开时以编程方式将焦点移动到容器上。否则，键盘用户和辅助技术用户可能很难找到新显示的内容——特别是当打开的容器在文档结构中位于切换器<em>之前</em>时。我们还建议确保切换器具有 <code>aria-controls</code> 属性，指向内容容器的
       <code>id</code>。理论上，这允许辅助技术用户直接从切换器跳转到它所控制的容器——但目前对此的支持还相当不完善。
     </p>
-    <h3 id="offcanvas">抽屉<a class="anchor-link" href="#offcanvas" aria-label="抽屉链接"></a></h3>
+    <h3 id="offcanvas">抽屉<a class="anchor-link" href="#offcanvas" aria-label="抽屉"></a></h3>
     <p>使用 <a href="/components/offcanvas">抽屉组件</a> 将你展开和折叠的导航栏转换为画布外抽屉。我们既扩展了抽屉的默认样式，又使用 <code>.navbar-expand-*</code> 类来创建动态且灵活的导航侧边栏。</p>
     <p>
       在下面的示例中，要创建一个在所有断点下都始终折叠的画布外导航栏，请完全省略
@@ -719,8 +719,8 @@
   </div>
 </nav>'
     />
-    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS 链接"></a></h2>
-    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量链接"></a></h3>
+    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS "></a></h2>
+    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量"></a></h3>
     <AddedIn version="5.2.0" />
     <p>
       作为 Bootstrap 不断演进的 CSS 变量方案的一部分，导航栏现在在
@@ -731,12 +731,12 @@
     <ScssDocs name="navbar-nav-css-vars" file="scss/_navbar.scss" />
     <p>通过 CSS 变量进行自定义的方式可以在 <code>.navbar-dark</code> 类中看到，其中我们在不添加重复 CSS 选择器的情况下覆盖了特定值。</p>
     <ScssDocs name="navbar-dark-css-vars" file="scss/_navbar.scss" />
-    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量链接"></a></h3>
+    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量"></a></h3>
     <p>所有导航栏的变量：</p>
     <ScssDocs name="navbar-variables" file="scss/_variables.scss" />
     <p><a href="#color-schemes">深色导航栏</a> 的变量：</p>
     <ScssDocs name="navbar-dark-variables" file="scss/_variables.scss" />
-    <h3 id="sass-loops">Sass 循环<a class="anchor-link" href="#sass-loops" aria-label="Sass 循环链接"></a></h3>
+    <h3 id="sass-loops">Sass 循环<a class="anchor-link" href="#sass-loops" aria-label="Sass 循环"></a></h3>
     <p><a href="#responsive-behaviors">响应式导航栏展开/折叠类</a> （例如 <code>.navbar-expand-lg</code>）与 <code>$breakpoints</code> 映射结合，并通过 <code>scss/_navbar.scss</code> 中的一个循环生成。</p>
     <ScssDocs name="navbar-expand-loop" file="scss/_navbar.scss" />
     <DocsPager />

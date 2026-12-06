@@ -3,7 +3,7 @@
     <h1>网格系统</h1>
     <p class="lead">借助十二列系统、六个默认响应式层级、Sass 变量和 mixin 以及数十个预定义类，使用我们强大的移动优先 flexbox 网格来构建各种形状和大小的布局。</p>
 
-    <h2 id="example">示例<a class="anchor-link" href="#example" aria-label="示例链接"></a></h2>
+    <h2 id="example">示例<a class="anchor-link" href="#example" aria-label="示例"></a></h2>
     <p>
       Bootstrap 的网格系统使用一系列容器、行和列来布局和对齐内容。它使用
       <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Basic_Concepts_of_Flexbox">flexbox</a>
@@ -35,7 +35,7 @@
       上面的示例使用我们预定义的网格类，在所有设备和视口上创建了三个等宽的列。这些列通过父级
       <code>.container</code> 在页面中居中。
     </p>
-    <h2 id="how-it-works">工作原理<a class="anchor-link" href="#how-it-works" aria-label="工作原理链接"></a></h2>
+    <h2 id="how-it-works">工作原理<a class="anchor-link" href="#how-it-works" aria-label="工作原理"></a></h2>
     <p>将它拆解开来，网格系统是这样组合而成的：</p>
     <ul>
       <li>
@@ -64,7 +64,7 @@
       </li>
     </ul>
     <p>请注意 flexbox 的局限性和 <a href="https://github.com/philipwalton/flexbugs">相关缺陷</a> ，例如 <a href="https://github.com/philipwalton/flexbugs#flexbug-9">无法将某些 HTML 元素用作 flex 容器</a> 。</p>
-    <h2 id="grid-options">网格选项<a class="anchor-link" href="#grid-options" aria-label="网格选项链接"></a></h2>
+    <h2 id="grid-options">网格选项<a class="anchor-link" href="#grid-options" aria-label="网格选项"></a></h2>
     <p>Bootstrap 的网格系统可以适应所有六个默认断点以及你自定义的任何断点。六个默认网格层级如下：</p>
     <ul>
       <li>超小（xs）</li>
@@ -130,12 +130,12 @@
         </tbody>
       </table>
     </div>
-    <h2 id="auto-layout-columns">自动布局列<a class="anchor-link" href="#auto-layout-columns" aria-label="自动布局列链接"></a></h2>
+    <h2 id="auto-layout-columns">自动布局列<a class="anchor-link" href="#auto-layout-columns" aria-label="自动布局列"></a></h2>
     <p>
       利用特定断点的列类，无需像
       <code>.col-sm-6</code> 这样显式的带数字类，即可轻松设置列尺寸。
     </p>
-    <h3 id="equal-width">等宽<a class="anchor-link" href="#equal-width" aria-label="等宽链接"></a></h3>
+    <h3 id="equal-width">等宽<a class="anchor-link" href="#equal-width" aria-label="等宽"></a></h3>
     <p>例如，以下两个网格布局适用于从 <code>xs</code> 到 <code>xxl</code> 的每台设备和每个视口。为所需的每个断点添加任意数量的无单位类，每一列都将具有相同的宽度。</p>
     <Example
       class="bd-example-row"
@@ -161,7 +161,7 @@
   </div>
 </div>'
     />
-    <h3 id="setting-one-column-width">设置单列宽度<a class="anchor-link" href="#setting-one-column-width" aria-label="设置单列宽度链接"></a></h3>
+    <h3 id="setting-one-column-width">设置单列宽度<a class="anchor-link" href="#setting-one-column-width" aria-label="设置单列宽度"></a></h3>
     <p>flexbox 网格列的自动布局还意味着你可以设置一列的宽度，并让相邻的列围绕它自动调整尺寸。你可以使用预定义的网格类（如下所示）、网格 mixin 或内联宽度。请注意，无论中间列的宽度如何，其他列都会调整尺寸。</p>
     <Example
       class="bd-example-row"
@@ -190,7 +190,7 @@
   </div>
 </div>'
     />
-    <h3 id="variable-width-content">可变宽度内容<a class="anchor-link" href="#variable-width-content" aria-label="可变宽度内容链接"></a></h3>
+    <h3 id="variable-width-content">可变宽度内容<a class="anchor-link" href="#variable-width-content" aria-label="可变宽度内容"></a></h3>
     <p>使用 <code>.col-auto</code> 和 <code>col-{breakpoint}-auto</code> 类，根据内容在各视口下或在特定断点处的自然宽度来确定列的尺寸。</p>
     <Example
       class="bd-example-row"
@@ -219,9 +219,9 @@
   </div>
 </div>'
     />
-    <h2 id="responsive-classes">响应式类<a class="anchor-link" href="#responsive-classes" aria-label="响应式类链接"></a></h2>
+    <h2 id="responsive-classes">响应式类<a class="anchor-link" href="#responsive-classes" aria-label="响应式类"></a></h2>
     <p>Bootstrap 的网格包含六个层级的预定义类，用于构建复杂的响应式布局。你可以在超小、小、中、大或超大设备上随意自定义列的尺寸。</p>
-    <h3 id="all-breakpoints">所有断点<a class="anchor-link" href="#all-breakpoints" aria-label="所有断点链接"></a></h3>
+    <h3 id="all-breakpoints">所有断点<a class="anchor-link" href="#all-breakpoints" aria-label="所有断点"></a></h3>
     <p>对于从最小的设备到最大的设备都相同的网格，请使用 <code>.col</code> 和 <code>.col-*</code> 类。当你需要特定尺寸的列时，请指定带数字的类；否则，尽可以使用 <code>.col</code>。</p>
     <Example
       class="bd-example-row"
@@ -238,7 +238,7 @@
   </div>
 </div>'
     />
-    <h3 id="stacked-to-horizontal">从堆叠到水平<a class="anchor-link" href="#stacked-to-horizontal" aria-label="从堆叠到水平链接"></a></h3>
+    <h3 id="stacked-to-horizontal">从堆叠到水平<a class="anchor-link" href="#stacked-to-horizontal" aria-label="从堆叠到水平"></a></h3>
     <p>使用一组 <code>.col-sm-*</code> 类，你可以创建一个基本的网格系统，它一开始是堆叠的，在小断点（<code>sm</code>）处变为水平排列。</p>
     <Example
       class="bd-example-row"
@@ -254,7 +254,7 @@
   </div>
 </div>'
     />
-    <h3 id="mix-and-match">混合匹配<a class="anchor-link" href="#mix-and-match" aria-label="混合匹配链接"></a></h3>
+    <h3 id="mix-and-match">混合匹配<a class="anchor-link" href="#mix-and-match" aria-label="混合匹配"></a></h3>
     <p>不想让你的列在某些网格层级中只是简单堆叠？根据需要对每个层级使用不同类的组合。查看下面的示例，更好地了解整体的工作方式。</p>
     <Example
       class="bd-example-row"
@@ -279,7 +279,7 @@
   </div>
 </div>'
     />
-    <h3 id="row-columns">行内列（Row columns）<a class="anchor-link" href="#row-columns" aria-label="行内列链接"></a></h3>
+    <h3 id="row-columns">行内列（Row columns）<a class="anchor-link" href="#row-columns" aria-label="行内列"></a></h3>
     <p>使用响应式 <code>.row-cols-*</code> 类，快速设置最能呈现你的内容和布局的列数。普通的 <code>.col-*</code> 类应用于单个列（例如 <code>.col-md-4</code>），而行内列类则作为快捷方式设置在父级 <code>.row</code> 上。使用 <code>.row-cols-auto</code> 可以让列采用其自然宽度。</p>
     <p>使用这些行内列类可以快速创建基本的网格布局，或控制你的卡片布局。</p>
     <Example
@@ -357,7 +357,7 @@
 "
       lang="scss"
     />
-    <h2 id="nesting">嵌套<a class="anchor-link" href="#nesting" aria-label="嵌套链接"></a></h2>
+    <h2 id="nesting">嵌套<a class="anchor-link" href="#nesting" aria-label="嵌套"></a></h2>
     <p>要使用默认网格嵌套内容，请在现有的 <code>.col-sm-*</code> 列中添加一个新的 <code>.row</code> 和一组 <code>.col-sm-*</code> 列。嵌套行应包含一组加起来不超过 12 的列（并不要求你使用全部 12 个可用列）。</p>
     <Example
       class="bd-example-row"
@@ -379,9 +379,9 @@
   </div>
 </div>'
     />
-    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS 链接"></a></h2>
+    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS "></a></h2>
     <p>使用 Bootstrap 的 Sass 源文件时，你可以选择使用 Sass 变量和 mixin 来创建自定义、语义化且响应式的页面布局。我们预定义的网格类使用这些相同的变量和 mixin，提供了一整套现成的类，用于快速构建响应式布局。</p>
-    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量链接"></a></h3>
+    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量"></a></h3>
     <p>变量和 map 决定列数、间距宽度，以及开始浮动列的媒体查询点。我们使用它们来生成上面记录的预定义网格类，以及下面列出的自定义 mixin。</p>
     <CodeWrapper
       code="$grid-columns:      12;
@@ -391,7 +391,7 @@ $grid-row-columns:  6;
       lang="scss"
     />
     <ScssDocs name="grid-breakpoints" file="scss/_variables.scss" /><ScssDocs name="container-max-widths" file="scss/_variables.scss" />
-    <h3 id="sass-mixins">Sass mixin<a class="anchor-link" href="#sass-mixins" aria-label="Sass mixin 链接"></a></h3>
+    <h3 id="sass-mixins">Sass mixin<a class="anchor-link" href="#sass-mixins" aria-label="Sass mixin "></a></h3>
     <p>Mixin 与网格变量结合使用，为各个网格列生成语义化的 CSS。</p>
     <CodeWrapper
       code="// Creates a wrapper for a series of columns
@@ -409,7 +409,7 @@ $grid-row-columns:  6;
 "
       lang="scss"
     />
-    <h3 id="example-usage">用法示例<a class="anchor-link" href="#example-usage" aria-label="用法示例链接"></a></h3>
+    <h3 id="example-usage">用法示例<a class="anchor-link" href="#example-usage" aria-label="用法示例"></a></h3>
     <p>你可以将变量修改为自己自定义的值，或者直接使用带有默认值的 mixin。下面是一个使用默认设置创建带间隙的两列布局的示例。</p>
     <CodeWrapper
       code=".example-container {
@@ -455,9 +455,9 @@ $grid-row-columns:  6;
   </div>
 </div>'
     />
-    <h2 id="customizing-the-grid">自定义网格<a class="anchor-link" href="#customizing-the-grid" aria-label="自定义网格链接"></a></h2>
+    <h2 id="customizing-the-grid">自定义网格<a class="anchor-link" href="#customizing-the-grid" aria-label="自定义网格"></a></h2>
     <p>使用我们内置的网格 Sass 变量和 map，你可以完全自定义预定义的网格类。更改层级数量、媒体查询尺寸和容器宽度——然后重新编译。</p>
-    <h3 id="columns-and-gutters">列与间距<a class="anchor-link" href="#columns-and-gutters" aria-label="列与间距链接"></a></h3>
+    <h3 id="columns-and-gutters">列与间距<a class="anchor-link" href="#columns-and-gutters" aria-label="列与间距"></a></h3>
     <p>网格列数可以通过 Sass 变量修改。<code>$grid-columns</code> 用于生成每个单独列的宽度（以百分比表示），而 <code>$grid-gutter-width</code> 设置列间距的宽度。<code>$grid-row-columns</code> 用于设置 <code>.row-cols-*</code> 的最大列数，超过此限制的任何数字都将被忽略。</p>
     <CodeWrapper
       code="$grid-columns: 12 !default;
@@ -466,7 +466,7 @@ $grid-row-columns: 6 !default;
 "
       lang="scss"
     />
-    <h3 id="grid-tiers">网格层级<a class="anchor-link" href="#grid-tiers" aria-label="网格层级链接"></a></h3>
+    <h3 id="grid-tiers">网格层级<a class="anchor-link" href="#grid-tiers" aria-label="网格层级"></a></h3>
     <p>除了列本身，你还可以自定义网格层级的数量。如果你只想要四个网格层级，可以将 <code>$grid-breakpoints</code> 和 <code>$container-max-widths</code> 更新为类似下面的内容：</p>
     <CodeWrapper
       code="$grid-breakpoints: (

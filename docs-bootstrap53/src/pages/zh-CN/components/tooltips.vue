@@ -3,7 +3,7 @@
     <h1>文字提示</h1>
     <p class="lead">如何使用 CSS 和 JavaScript 添加自定义 Bootstrap 文字提示的文档和示例，其中使用 CSS3 实现动画，并使用 data-bs-* 属性实现本地标题存储。</p>
 
-    <h2 id="overview">概览<a class="anchor-link" href="#overview" aria-label="概览链接"></a></h2>
+    <h2 id="overview">概览<a class="anchor-link" href="#overview" aria-label="概览"></a></h2>
     <p>使用文字提示插件时需要了解的事项：</p>
     <ul>
       <li>文字提示依赖第三方库 <a href="https://github.com/floating-ui/popper-docs/blob/main/docs/v2/index.md">Popper</a> 进行定位。你必须在 <code>bootstrap.js</code> 之前引入 <a href="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js">popper.min.js</a> ，或者使用包含 Popper 的 <code>bootstrap.bundle.min.js</code>。</li>
@@ -19,8 +19,8 @@
     <p>都了解了吗？很好，让我们通过一些示例来看看它们是如何工作的。</p>
     <Callout name="info-sanitizer" />
     <Callout name="info-prefersreducedmotion" />
-    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例链接"></a></h2>
-    <h3 id="enable-tooltips">启用文字提示<a class="anchor-link" href="#enable-tooltips" aria-label="启用文字提示链接"></a></h3>
+    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例"></a></h2>
+    <h3 id="enable-tooltips">启用文字提示<a class="anchor-link" href="#enable-tooltips" aria-label="启用文字提示"></a></h3>
     <p>
       如上所述，你必须先初始化文字提示才能使用它们。在页面上初始化所有文字提示的一种方法是根据它们的
       <code>data-bs-toggle</code> 属性来选择它们，如下所示：
@@ -31,7 +31,7 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl =&gt; new boots
 '
       lang="javascript"
     />
-    <h3 id="tooltips-on-links">链接上的文字提示<a class="anchor-link" href="#tooltips-on-links" aria-label="链接上的文字提示链接"></a></h3>
+    <h3 id="tooltips-on-links">链接上的文字提示<a class="anchor-link" href="#tooltips-on-links" aria-label="链接上的文字提示"></a></h3>
     <p>将鼠标悬停在下面的链接上即可查看文字提示：</p>
     <Example
       addStackblitzJs
@@ -39,7 +39,7 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl =&gt; new boots
       code='<p class="muted">Placeholder text to demonstrate some <a href="#" data-bs-toggle="tooltip" data-bs-title="Default tooltip">inline links</a> with tooltips. This is now just filler, no killer. Content placed here just to mimic the presence of <a href="#" data-bs-toggle="tooltip" data-bs-title="Another tooltip">real text</a>. And all that just to give you an idea of how tooltips would look when used in real-world situations. So hopefully you’ve now seen how <a href="#" data-bs-toggle="tooltip" data-bs-title="Another one here too">these tooltips on links</a> can work in practice, once you use them on <a href="#" data-bs-toggle="tooltip" data-bs-title="The last tip!">your own</a> site or project.</p>'
     />
     <Callout name="warning-data-bs-title-vs-title" type="warning" />
-    <h3 id="custom-tooltips">自定义文字提示<a class="anchor-link" href="#custom-tooltips" aria-label="自定义文字提示链接"></a></h3>
+    <h3 id="custom-tooltips">自定义文字提示<a class="anchor-link" href="#custom-tooltips" aria-label="自定义文字提示"></a></h3>
     <AddedIn version="5.2.0" />
     <p>你可以使用 <a href="#variables">CSS 变量</a> 来自定义文字提示的外观。我们通过 <code>data-bs-custom-class=&quot;custom-tooltip&quot;</code> 设置一个自定义类，以限定自定义外观的作用范围，并用它来覆盖一个本地 CSS 变量。</p>
     <ScssDocs name="custom-tooltip" file="site/src/scss/_component-examples.scss" />
@@ -53,7 +53,7 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl =&gt; new boots
   Custom tooltip
 </button>'
     />
-    <h3 id="directions">方向<a class="anchor-link" href="#directions" aria-label="方向链接"></a></h3>
+    <h3 id="directions">方向<a class="anchor-link" href="#directions" aria-label="方向"></a></h3>
     <p>将鼠标悬停在下面的按钮上即可查看四个文字提示方向：上、右、下和左。在 RTL 中使用 Bootstrap 时，方向会镜像反转。</p>
     <Example
       addStackblitzJs
@@ -80,17 +80,17 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl =&gt; new boots
       class="tooltip-demo"
       code='<a href="#" class="d-inline-block" data-bs-toggle="tooltip" data-bs-title="Default tooltip" aria-label="Hover or focus to see default tooltip"><svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 100 100" aria-hidden="true"><rect width="100%" height="100%" fill="#563d7c"></rect><circle cx="50" cy="50" r="30" fill="#007bff"></circle></svg></a>'
     />
-    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS 链接"></a></h2>
-    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量链接"></a></h3>
+    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS "></a></h2>
+    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量"></a></h3>
     <AddedIn version="5.2.0" />
     <p>
       作为 Bootstrap 不断演进的 CSS 变量方案的一部分，文字提示现在在
       <code>.tooltip</code> 上使用本地 CSS 变量，以增强实时自定义能力。CSS 变量的值通过 Sass 设置，因此仍然支持 Sass 自定义。
     </p>
     <ScssDocs name="tooltip-css-vars" file="scss/_tooltip.scss" />
-    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量链接"></a></h3>
+    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量"></a></h3>
     <ScssDocs name="tooltip-variables" file="scss/_variables.scss" />
-    <h2 id="usage">用法<a class="anchor-link" href="#usage" aria-label="用法链接"></a></h2>
+    <h2 id="usage">用法<a class="anchor-link" href="#usage" aria-label="用法"></a></h2>
     <p>文字提示插件按需生成内容和标记，默认情况下将文字提示放置在触发元素之后。通过 JavaScript 触发文字提示：</p>
     <CodeWrapper
       code="const exampleEl = document.getElementById(&#39;example&#39;)
@@ -111,7 +111,7 @@ const tooltip = new bootstrap.Tooltip(exampleEl, options)
         lang="javascript"
       />
     </Callout>
-    <h3 id="markup">标记<a class="anchor-link" href="#markup" aria-label="标记链接"></a></h3>
+    <h3 id="markup">标记<a class="anchor-link" href="#markup" aria-label="标记"></a></h3>
     <p>文字提示所需的标记仅仅是你希望具有文字提示的 HTML 元素上的一个 <code>data</code> 属性和 <code>title</code>。文字提示生成的标记相当简单，不过它确实需要一个位置（默认情况下由插件设置为 <code>top</code>）。</p>
     <Callout type="warning">
       <p>
@@ -132,7 +132,7 @@ const tooltip = new bootstrap.Tooltip(exampleEl, options)
 &lt;/div&gt;'
       lang="html"
     />
-    <h3 id="disabled-elements">禁用元素<a class="anchor-link" href="#disabled-elements" aria-label="禁用元素链接"></a></h3>
+    <h3 id="disabled-elements">禁用元素<a class="anchor-link" href="#disabled-elements" aria-label="禁用元素"></a></h3>
     <p>带有 <code>disabled</code> 属性的元素不可交互，这意味着用户无法通过聚焦、悬停或点击它们来触发文字提示（或弹出框）。作为变通方法，你可以从包裹的 <code>&lt;div&gt;</code> 或 <code>&lt;span&gt;</code> 触发文字提示，最好使用 <code>tabindex=&quot;0&quot;</code> 使其可被键盘聚焦。</p>
     <Example
       class="tooltip-demo"
@@ -140,7 +140,7 @@ const tooltip = new bootstrap.Tooltip(exampleEl, options)
   <button class="btn btn-primary" type="button" disabled>Disabled button</button>
 </span>'
     />
-    <h3 id="options">选项<a class="anchor-link" href="#options" aria-label="选项链接"></a></h3>
+    <h3 id="options">选项<a class="anchor-link" href="#options" aria-label="选项"></a></h3>
     <JsDataAttributes />
     <Callout type="warning">
       <p>请注意，出于安全原因，<code>sanitize</code>、<code>sanitizeFn</code> 和 <code>allowList</code> 选项不能通过数据属性提供。</p>
@@ -313,7 +313,7 @@ const tooltip = new bootstrap.Tooltip(exampleEl, options)
 "
       lang="javascript"
     />
-    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法链接"></a></h3>
+    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法"></a></h3>
     <Callout name="danger-async-methods" type="danger" />
     <div class="table-responsive">
       <table class="table">
@@ -397,7 +397,7 @@ tooltip.setContent({ &#39;.tooltip-inner&#39;: &#39;another title&#39; })
         <code>null</code>
       </p>
     </Callout>
-    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件链接"></a></h3>
+    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件"></a></h3>
     <div class="table-responsive">
       <table class="table">
         <thead>

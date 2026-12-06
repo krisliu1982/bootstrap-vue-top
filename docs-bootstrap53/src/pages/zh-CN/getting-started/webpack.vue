@@ -10,9 +10,9 @@
         进行实时编辑。
       </p>
     </Callout>
-    <h2 id="what-is-webpack">什么是 Webpack？<a class="anchor-link" href="#what-is-webpack" aria-label="什么是 Webpack？链接"></a></h2>
+    <h2 id="what-is-webpack">什么是 Webpack？<a class="anchor-link" href="#what-is-webpack" aria-label="什么是 Webpack？"></a></h2>
     <p><a href="https://webpack.js.org/">Webpack</a> 是一个 JavaScript 模块打包工具，它处理模块及其依赖以生成静态资源。它简化了对包含多个文件和依赖的复杂 Web 应用的管理。</p>
-    <h2 id="setup">准备工作<a class="anchor-link" href="#setup" aria-label="准备工作链接"></a></h2>
+    <h2 id="setup">准备工作<a class="anchor-link" href="#setup" aria-label="准备工作"></a></h2>
     <p>我们将从头开始构建一个使用 Bootstrap 的 Webpack 项目，因此在真正开始之前有一些前提条件和前期步骤。本指南要求你已安装 Node.js，并熟悉终端操作。</p>
     <ol>
       <li>
@@ -53,7 +53,7 @@ npm init -y
       </li>
     </ol>
     <p>现在所有必要的依赖都已安装完毕，我们可以着手创建项目文件并导入 Bootstrap 了。</p>
-    <h2 id="project-structure">项目结构<a class="anchor-link" href="#project-structure" aria-label="项目结构链接"></a></h2>
+    <h2 id="project-structure">项目结构<a class="anchor-link" href="#project-structure" aria-label="项目结构"></a></h2>
     <p>我们已经创建了 <code>my-project</code> 文件夹并初始化了 npm。现在我们将再创建 <code>src</code> 和 <code>dist</code> 文件夹，以完善项目结构。在 <code>my-project</code> 中运行以下命令，或按下面所示手动创建文件夹和文件结构。</p>
     <CodeWrapper
       code="mkdir {src,src/js,src/scss}
@@ -80,7 +80,7 @@ touch src/index.html src/js/main.js src/scss/styles.scss webpack.config.js
       至此，一切都在正确的位置上，但 Webpack 无法运行，因为我们还没有填写
       <code>webpack.config.js</code>。
     </p>
-    <h2 id="configure-webpack">配置 Webpack<a class="anchor-link" href="#configure-webpack" aria-label="配置 Webpack 链接"></a></h2>
+    <h2 id="configure-webpack">配置 Webpack<a class="anchor-link" href="#configure-webpack" aria-label="配置 Webpack "></a></h2>
     <p>依赖已安装，项目文件夹也已准备好开始编码，现在我们可以配置 Webpack 并在本地运行项目了。</p>
     <ol>
       <li>
@@ -166,7 +166,7 @@ module.exports = {
       </li>
     </ol>
     <p>在本指南接下来的最后一节中，我们将配置 Webpack 加载器，并导入 Bootstrap 的所有 CSS 和 JavaScript。</p>
-    <h2 id="import-bootstrap">导入 Bootstrap<a class="anchor-link" href="#import-bootstrap" aria-label="导入 Bootstrap 链接"></a></h2>
+    <h2 id="import-bootstrap">导入 Bootstrap<a class="anchor-link" href="#import-bootstrap" aria-label="导入 Bootstrap "></a></h2>
     <p>将 Bootstrap 导入 Webpack 需要用到我们在第一节中安装的加载器。我们已经通过 npm 安装了它们，但现在还需要配置 Webpack 来使用它们。</p>
     <ol>
       <li>
@@ -293,12 +293,12 @@ import { Tooltip, Toast, Popover } from &#39;bootstrap&#39;
         </p>
       </li>
     </ol>
-    <h2 id="production-optimizations">生产环境优化<a class="anchor-link" href="#production-optimizations" aria-label="生产环境优化链接"></a></h2>
+    <h2 id="production-optimizations">生产环境优化<a class="anchor-link" href="#production-optimizations" aria-label="生产环境优化"></a></h2>
     <p>
       根据你的配置，你可能希望实施一些额外的安全性和速度优化，以便在生产环境中运行项目。请注意，这些优化并未应用于
       <a href="https://github.com/twbs/examples/tree/main/webpack">Webpack 示例项目</a> ，需由你自行实施。
     </p>
-    <h3 id="extracting-css">提取 CSS<a class="anchor-link" href="#extracting-css" aria-label="提取 CSS 链接"></a></h3>
+    <h3 id="extracting-css">提取 CSS<a class="anchor-link" href="#extracting-css" aria-label="提取 CSS "></a></h3>
     <p>我们上面配置的 <code>style-loader</code> 会方便地将 CSS 输出到打包文件中，因此无需在 <code>dist/index.html</code> 中手动加载 CSS 文件。不过，这种方式可能无法与严格的内容安全策略（CSP）配合使用，而且由于打包体积较大，它可能会成为应用程序的瓶颈。</p>
     <p>要将 CSS 分离出来，以便直接从 <code>dist/index.html</code> 中加载，请使用 <code>mini-css-extract-loader</code> Webpack 插件。</p>
     <p>首先，安装该插件：</p>
@@ -357,7 +357,7 @@ import { Tooltip, Toast, Popover } from &#39;bootstrap&#39;
 '
       lang="diff"
     />
-    <h3 id="extracting-svg-files">提取 SVG 文件<a class="anchor-link" href="#extracting-svg-files" aria-label="提取 SVG 文件链接"></a></h3>
+    <h3 id="extracting-svg-files">提取 SVG 文件<a class="anchor-link" href="#extracting-svg-files" aria-label="提取 SVG 文件"></a></h3>
     <p>Bootstrap 的 CSS 通过内联的 <code>data:</code> URI 多次引用了 SVG 文件。如果你为项目定义了阻止图片使用 <code>data:</code> URI 的内容安全策略，那么这些 SVG 文件将无法加载。你可以使用 Webpack 的资源模块（asset modules）功能提取这些内联 SVG 文件，从而解决此问题。</p>
     <p>像下面这样配置 Webpack 来提取内联 SVG 文件：</p>
     <CodeWrapper

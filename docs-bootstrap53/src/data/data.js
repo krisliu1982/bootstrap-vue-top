@@ -198,11 +198,6 @@ const sidebar = [
     title: 'Migration',
     slug: 'migration',
     'zh-CN': '迁移'
-  },
-  {
-    title: 'About this site',
-    slug: 'about-this-site',
-    'zh-CN': '关于本站'
   }
 ];
 

@@ -3,7 +3,7 @@
     <h1>下载</h1>
     <p class="lead">下载 Bootstrap 即可获取编译后的 CSS 和 JavaScript、源代码，或将其与你喜爱的包管理器（如 npm、RubyGems 等）一起使用。</p>
 
-    <h2 id="compiled-css-and-js">编译后的 CSS 和 JS<a class="anchor-link" href="#compiled-css-and-js" aria-label="编译后的 CSS 和 JS 链接"></a></h2>
+    <h2 id="compiled-css-and-js">编译后的 CSS 和 JS<a class="anchor-link" href="#compiled-css-and-js" aria-label="编译后的 CSS 和 JS "></a></h2>
     <p>下载 <strong>Bootstrap v5.3.9</strong> 可直接使用的编译代码，轻松放入你的项目中，其中包含：</p>
     <ul>
       <li>编译并压缩的 CSS 包（参见 <a href="/getting-started/contents#css-files">CSS 文件对比</a> ）</li>
@@ -13,7 +13,7 @@
     <p>
       <a href="https://github.com/twbs/bootstrap/releases/download/v5.3.9/bootstrap-5.3.9-dist.zip" class="btn btn-bd-primary">下载</a>
     </p>
-    <h2 id="source-files">源文件<a class="anchor-link" href="#source-files" aria-label="源文件链接"></a></h2>
+    <h2 id="source-files">源文件<a class="anchor-link" href="#source-files" aria-label="源文件"></a></h2>
     <p>下载我们的 Sass、JavaScript 源代码和文档文件，即可使用自己的资源处理流程编译 Bootstrap。此选项需要一些额外的工具：</p>
     <ul>
       <li><a href="/getting-started/contribute#sass">Sass 编译器</a> ，用于将 Sass 源文件编译为 CSS 文件</li>
@@ -23,12 +23,12 @@
     <p>
       <a href="https://github.com/twbs/bootstrap/archive/v5.3.9.zip" class="btn btn-bd-primary">下载源代码</a>
     </p>
-    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例链接"></a></h2>
+    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例"></a></h2>
     <p>如果你想下载并查看我们的 <a href="https://getbootstrap.com/docs/5.3/examples">示例</a> ，可以获取已构建好的示例：</p>
     <p>
       <a href="https://github.com/twbs/bootstrap/releases/download/v5.3.9/bootstrap-5.3.9-examples.zip" class="btn btn-bd-primary">下载示例</a>
     </p>
-    <h2 id="cdn-via-jsdelivr">通过 jsDelivr 使用 CDN<a class="anchor-link" href="#cdn-via-jsdelivr" aria-label="通过 jsDelivr 使用 CDN 链接"></a></h2>
+    <h2 id="cdn-via-jsdelivr">通过 jsDelivr 使用 CDN<a class="anchor-link" href="#cdn-via-jsdelivr" aria-label="通过 jsDelivr 使用 CDN "></a></h2>
     <p>使用 <a href="https://www.jsdelivr.com/">jsDelivr</a> 免去下载步骤，为你的项目提供 Bootstrap 编译后 CSS 和 JS 的缓存版本。</p>
     <CodeWrapper
       code='<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
@@ -41,7 +41,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>'
       lang="html"
     />
-    <h3 id="alternative-cdns">其他 CDN<a class="anchor-link" href="#alternative-cdns" aria-label="其他 CDN 链接"></a></h3>
+    <h3 id="alternative-cdns">其他 CDN<a class="anchor-link" href="#alternative-cdns" aria-label="其他 CDN "></a></h3>
     <p>我们推荐 <a href="https://www.jsdelivr.com/">jsDelivr</a> ，并在自己的文档中使用它。但在某些情况下——例如在某些特定国家或环境中——你可能需要使用其他 CDN 提供商，如 <a href="https://cdnjs.com/">cdnjs</a> 或 <a href="https://unpkg.com/">unpkg</a> 。</p>
     <p>在这些 CDN 提供商上你也能找到相同的文件，只是 URL 不同。使用 cdnjs 时，你可以通过 <a href="https://cdnjs.com/libraries/bootstrap">这个 Bootstrap 软件包直链</a> ，复制粘贴任意版本 Bootstrap 中各个 dist 文件的现成 HTML 片段。</p>
     <Callout type="warning">
@@ -55,11 +55,11 @@
 "
       lang="shell"
     />
-    <h2 id="package-managers">包管理器<a class="anchor-link" href="#package-managers" aria-label="包管理器链接"></a></h2>
+    <h2 id="package-managers">包管理器<a class="anchor-link" href="#package-managers" aria-label="包管理器"></a></h2>
     <p>
       使用一些最流行的包管理器，将 Bootstrap 的<strong>源文件</strong>引入几乎任何项目。无论使用哪种包管理器，要使配置与我们的官方编译版本一致，Bootstrap 都<strong>需要 <a href="/getting-started/contribute#sass">Sass 编译器</a> 和 <a href="https://github.com/postcss/autoprefixer">Autoprefixer</a> </strong>。
     </p>
-    <h3 id="npm">npm<a class="anchor-link" href="#npm" aria-label="npm 链接"></a></h3>
+    <h3 id="npm">npm<a class="anchor-link" href="#npm" aria-label="npm "></a></h3>
     <p>使用 <a href="https://www.npmjs.com/package/bootstrap">npm 包</a> 在你的 Node.js 应用中安装 Bootstrap：</p>
     <CodeWrapper
       code="npm install bootstrap@5.3.9
@@ -73,7 +73,7 @@
       <li><code>style</code> - 使用默认设置（无自定义）编译的 Bootstrap 未压缩 CSS 的路径</li>
     </ul>
     <Callout name="info-npm-starter" />
-    <h3 id="yarn">yarn<a class="anchor-link" href="#yarn" aria-label="yarn 链接"></a></h3>
+    <h3 id="yarn">yarn<a class="anchor-link" href="#yarn" aria-label="yarn "></a></h3>
     <p>使用 <a href="https://yarnpkg.com/en/package/bootstrap">yarn 包</a> 在你的 Node.js 应用中安装 Bootstrap：</p>
     <CodeWrapper
       code="yarn add bootstrap@5.3.9
@@ -93,14 +93,14 @@ yarn start # Start the project
         lang="shell"
       />
     </Callout>
-    <h3 id="bun">Bun<a class="anchor-link" href="#bun" aria-label="Bun 链接"></a></h3>
+    <h3 id="bun">Bun<a class="anchor-link" href="#bun" aria-label="Bun "></a></h3>
     <p>使用 <a href="https://bun.sh/">Bun CLI</a> 在你的 Bun 或 Node.js 应用中安装 Bootstrap：</p>
     <CodeWrapper
       code="bun add bootstrap@5.3.9
 "
       lang="shell"
     />
-    <h3 id="rubygems">RubyGems<a class="anchor-link" href="#rubygems" aria-label="RubyGems 链接"></a></h3>
+    <h3 id="rubygems">RubyGems<a class="anchor-link" href="#rubygems" aria-label="RubyGems "></a></h3>
     <p>
       使用 <a href="https://bundler.io/">Bundler</a> （<strong>推荐</strong>）和 <a href="https://rubygems.org/">RubyGems</a> ，将下面这行添加到你的 <a href="https://bundler.io/guides/gemfile.html"><code>Gemfile</code></a
       >中，即可在你的 Ruby 应用中安装 Bootstrap：
@@ -113,14 +113,14 @@ yarn start # Start the project
       lang="shell"
     />
     <p>更多详情请参阅 <a href="https://github.com/twbs/bootstrap-rubygem/blob/main/README.md">该 gem 的 README</a> 。</p>
-    <h3 id="composer">Composer<a class="anchor-link" href="#composer" aria-label="Composer 链接"></a></h3>
+    <h3 id="composer">Composer<a class="anchor-link" href="#composer" aria-label="Composer "></a></h3>
     <p>你还可以使用 <a href="https://getcomposer.org/">Composer</a> 安装和管理 Bootstrap 的 Sass 和 JavaScript：</p>
     <CodeWrapper
       code="composer require twbs/bootstrap:5.3.9
 "
       lang="shell"
     />
-    <h3 id="nuget">NuGet<a class="anchor-link" href="#nuget" aria-label="NuGet 链接"></a></h3>
+    <h3 id="nuget">NuGet<a class="anchor-link" href="#nuget" aria-label="NuGet "></a></h3>
     <p>
       如果你使用 .NET Framework 开发，也可以使用 <a href="https://www.nuget.org/">NuGet</a> 安装和管理 Bootstrap 的 <a href="https://www.nuget.org/packages/bootstrap/">CSS</a> 或 <a href="https://www.nuget.org/packages/bootstrap.sass/">Sass</a> 以及 JavaScript。较新的项目应使用
       <a href="https://learn.microsoft.com/en-us/aspnet/core/client-side/libman/">libman</a>或其他方式，因为 NuGet 是为编译代码而非前端资源设计的。
@@ -135,7 +135,7 @@ yarn start # Start the project
 "
       lang="powershell"
     />
-    <h2 id="intellisense-extension">IntelliSense 扩展<a class="anchor-link" href="#intellisense-extension" aria-label="IntelliSense 扩展链接"></a></h2>
+    <h2 id="intellisense-extension">IntelliSense 扩展<a class="anchor-link" href="#intellisense-extension" aria-label="IntelliSense 扩展"></a></h2>
     <img class="d-block mb-4 img-fluid rounded-3" src="https://getbootstrap.com/docs/5.3/assets/img/bootstrap-intellisense-autocomplete.png" width="573" height="332" alt="" />
     <p>安装社区维护的 Visual Studio Code <a href="https://marketplace.visualstudio.com/items?itemName=hossaini.bootstrap-intellisense">IntelliSense 扩展</a> ，即可获得 Bootstrap 类的 IntelliSense 自动补全。</p>
     <p>

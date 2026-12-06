@@ -3,7 +3,7 @@
     <h1>定位</h1>
     <p class="lead">使用这些简写工具类可以快速配置元素的位置。</p>
 
-    <h2 id="position-values">定位值<a class="anchor-link" href="#position-values" aria-label="定位值链接"></a></h2>
+    <h2 id="position-values">定位值<a class="anchor-link" href="#position-values" aria-label="定位值"></a></h2>
     <p>提供了快速定位的类，不过它们不是响应式的。</p>
     <CodeWrapper
       code='&lt;div class="position-static"&gt;...&lt;/div&gt;
@@ -13,7 +13,7 @@
 &lt;div class="position-sticky"&gt;...&lt;/div&gt;'
       lang="html"
     />
-    <h2 id="arrange-elements">排列元素<a class="anchor-link" href="#arrange-elements" aria-label="排列元素链接"></a></h2>
+    <h2 id="arrange-elements">排列元素<a class="anchor-link" href="#arrange-elements" aria-label="排列元素"></a></h2>
     <p>使用边缘定位工具类可以轻松排列元素。格式为 <code>{property}-{position}</code>。</p>
     <p>其中 <em>property</em> 为以下之一：</p>
     <ul>
@@ -40,7 +40,7 @@
   <div class="position-absolute bottom-0 end-0"></div>
 </div>'
     />
-    <h2 id="center-elements">居中元素<a class="anchor-link" href="#center-elements" aria-label="居中元素链接"></a></h2>
+    <h2 id="center-elements">居中元素<a class="anchor-link" href="#center-elements" aria-label="居中元素"></a></h2>
     <p>此外，你还可以使用 transform 工具类 <code>.translate-middle</code> 来居中元素。</p>
     <p>该类会对元素应用 <code>translateX(-50%)</code> 和 <code>translateY(-50%)</code> 变换，结合边缘定位工具类，即可将元素绝对居中。</p>
     <Example
@@ -72,7 +72,7 @@
   <div class="position-absolute bottom-0 end-0"></div>
 </div>'
     />
-    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例链接"></a></h2>
+    <h2 id="examples">示例<a class="anchor-link" href="#examples" aria-label="示例"></a></h2>
     <p>以下是一些这些类的实际应用示例：</p>
     <Example
       class="bd-example-position-examples d-flex justify-content-around align-items-center"
@@ -101,10 +101,10 @@
 </div>'
     />
     <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="Link to CSS"></a></h2>
-    <h3 id="sass-maps">Sass 映射<a class="anchor-link" href="#sass-maps" aria-label="Sass 映射链接"></a></h3>
+    <h3 id="sass-maps">Sass 映射<a class="anchor-link" href="#sass-maps" aria-label="Sass 映射"></a></h3>
     <p>默认的定位工具类取值在 Sass 映射中声明，然后用于生成我们的工具类。</p>
     <ScssDocs name="position-map" file="scss/_variables.scss" />
-    <h3 id="sass-utilities-api">Sass 工具类 API<a class="anchor-link" href="#sass-utilities-api" aria-label="Sass 工具类 API链接"></a></h3>
+    <h3 id="sass-utilities-api">Sass 工具类 API<a class="anchor-link" href="#sass-utilities-api" aria-label="Sass 工具类 API"></a></h3>
     <p>
       定位工具类在我们 <code>scss/_utilities.scss</code> 中的工具类 API 里声明。
       <a href="/utilities/api#using-the-api">了解如何使用工具类 API。</a>

@@ -3,13 +3,13 @@
     <h1>从右到左（RTL）</h1>
     <p class="lead">了解如何在 Bootstrap 的布局、组件和工具类中启用从右到左的文字支持。</p>
 
-    <h2 id="get-familiar">熟悉基础<a class="anchor-link" href="#get-familiar" aria-label="熟悉基础链接"></a></h2>
+    <h2 id="get-familiar">熟悉基础<a class="anchor-link" href="#get-familiar" aria-label="熟悉基础"></a></h2>
     <p>我们建议先阅读 <a href="/getting-started/introduction">入门中的介绍页面</a> 来熟悉 Bootstrap。阅读完毕之后，再继续阅读下面的内容，了解如何启用 RTL。</p>
     <p>你可能还想了解一下 <a href="https://rtlcss.com/">RTLCSS 项目</a> ，因为它是我们实现 RTL 方案的基础。</p>
     <Callout type="warning">
       <p><strong>Bootstrap 的 RTL 特性仍处于实验阶段</strong>，并将根据用户反馈不断演进。发现问题或有改进建议？欢迎 <a href="https://github.com/twbs/bootstrap/issues/new/choose">提交 issue</a> ，我们非常期待你的见解。</p>
     </Callout>
-    <h2 id="required-html">必需的 HTML<a class="anchor-link" href="#required-html" aria-label="必需的 HTML 链接"></a></h2>
+    <h2 id="required-html">必需的 HTML<a class="anchor-link" href="#required-html" aria-label="必需的 HTML "></a></h2>
     <p>要在由 Bootstrap 驱动的页面中启用 RTL，有两个严格的要求。</p>
     <ol>
       <li>在 <code>&lt;html&gt;</code> 元素上设置 <code>dir=&quot;rtl&quot;</code>。</li>
@@ -17,7 +17,7 @@
     </ol>
     <p>接下来，你需要引入我们 CSS 的 RTL 版本。例如，下面是启用了 RTL 的编译并压缩后的 CSS 样式表：</p>
     <CodeWrapper code='&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css" integrity="sha384-CfCrinSRH2IR6a4e6fy2q6ioOX7O6Mtm1L9vRvFZ1trBncWmMePhzvafv7oIcWiW" crossorigin="anonymous"&gt;' lang="html" />
-    <h3 id="starter-template">入门模板<a class="anchor-link" href="#starter-template" aria-label="入门模板链接"></a></h3>
+    <h3 id="starter-template">入门模板<a class="anchor-link" href="#starter-template" aria-label="入门模板"></a></h3>
     <p>你可以在下面这个修改过的 RTL 入门模板中看到上述要求的体现。</p>
     <CodeWrapper
       code='&lt;!doctype html&gt;
@@ -49,9 +49,9 @@
 &lt;/html&gt;'
       lang="html"
     />
-    <h3 id="rtl-examples">RTL 示例<a class="anchor-link" href="#rtl-examples" aria-label="RTL 示例链接"></a></h3>
+    <h3 id="rtl-examples">RTL 示例<a class="anchor-link" href="#rtl-examples" aria-label="RTL 示例"></a></h3>
     <p>从我们的多个 <a href="https://getbootstrap.com/docs/5.3/examples/#rtl">RTL 示例</a> 中选择一个开始吧。</p>
-    <h2 id="approach">实现方式<a class="anchor-link" href="#approach" aria-label="实现方式链接"></a></h2>
+    <h2 id="approach">实现方式<a class="anchor-link" href="#approach" aria-label="实现方式"></a></h2>
     <p>我们在 Bootstrap 中构建 RTL 支持的方式包含两个重要决定，它们会影响我们编写和使用 CSS 的方式：</p>
     <ol>
       <li>
@@ -65,9 +65,9 @@
     </ol>
     <p>例如，将用于 <code>margin-left</code> 的 <code>.ml-3</code> 替换为 <code>.ms-3</code>。</p>
     <p>不过，无论通过我们的 Sass 源码还是编译后的 CSS 使用 RTL，都不应与默认的 LTR 有太大差别。</p>
-    <h2 id="customize-from-source">从源码自定义<a class="anchor-link" href="#customize-from-source" aria-label="从源码自定义链接"></a></h2>
+    <h2 id="customize-from-source">从源码自定义<a class="anchor-link" href="#customize-from-source" aria-label="从源码自定义"></a></h2>
     <p>谈到 <a href="/customize/sass">自定义</a> ，首选方式是借助变量、map 和 mixin。得益于 <a href="https://rtlcss.com/learn/getting-started/why-rtlcss/">RTLCSS 的工作方式</a> ，即使 RTL 是基于编译后的文件进行后处理生成的，这种方式对 RTL 同样适用。</p>
-    <h3 id="custom-rtl-values">自定义 RTL 值<a class="anchor-link" href="#custom-rtl-values" aria-label="自定义 RTL 值链接"></a></h3>
+    <h3 id="custom-rtl-values">自定义 RTL 值<a class="anchor-link" href="#custom-rtl-values" aria-label="自定义 RTL 值"></a></h3>
     <p>使用 <a href="https://rtlcss.com/learn/usage-guide/value-directives/">RTLCSS 值指令</a> ，可以让某个变量在 RTL 下输出不同的值。例如，要在整个代码库中降低 <code>$font-weight-bold</code> 的粗细，可以使用 <code>/*rtl: {value}*/</code> 语法：</p>
     <CodeWrapper
       code="$font-weight-bold: 700 #{/* rtl:600 */} !default;
@@ -87,7 +87,7 @@ dt {
 }"
       lang="css"
     />
-    <h3 id="alternative-font-stack">替代字体栈<a class="anchor-link" href="#alternative-font-stack" aria-label="替代字体栈链接"></a></h3>
+    <h3 id="alternative-font-stack">替代字体栈<a class="anchor-link" href="#alternative-font-stack" aria-label="替代字体栈"></a></h3>
     <p>如果你使用自定义字体，请注意并非所有字体都支持非拉丁字母。要从泛欧字体家族切换到阿拉伯语字体家族，你可能需要在字体栈中使用 <code>/*rtl:insert: {value}*/</code> 来修改字体家族的名称。</p>
     <p>例如，要将 LTR 下的 <code>Helvetica Neue</code> 字体切换为 RTL 下的 <code>Helvetica Neue Arabic</code>，你的 Sass 代码可以这样写：</p>
     <CodeWrapper
@@ -113,7 +113,7 @@ dt {
   "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji" !default;'
       lang="scss"
     />
-    <h3 id="ltr-and-rtl-at-the-same-time">同时使用 LTR 和 RTL<a class="anchor-link" href="#ltr-and-rtl-at-the-same-time" aria-label="同时使用 LTR 和 RTL 链接"></a></h3>
+    <h3 id="ltr-and-rtl-at-the-same-time">同时使用 LTR 和 RTL<a class="anchor-link" href="#ltr-and-rtl-at-the-same-time" aria-label="同时使用 LTR 和 RTL "></a></h3>
     <p>需要在同一页面上同时使用 LTR 和 RTL？借助 <a href="https://rtlcss.com/learn/usage-guide/string-map/">RTLCSS 字符串映射</a> ，这非常直接。用一个类包裹你的 <code>@import</code>，并为 RTLCSS 设置自定义的重命名规则：</p>
     <CodeWrapper
       code='/* rtl:begin:options: {
@@ -160,9 +160,9 @@ dt {
         </li>
       </ol>
     </Callout>
-    <h2 id="the-breadcrumb-case">面包屑的特殊情况<a class="anchor-link" href="#the-breadcrumb-case" aria-label="面包屑的特殊情况链接"></a></h2>
+    <h2 id="the-breadcrumb-case">面包屑的特殊情况<a class="anchor-link" href="#the-breadcrumb-case" aria-label="面包屑的特殊情况"></a></h2>
     <p><a href="/components/breadcrumb#dividers">面包屑分隔符</a> 是唯一需要专属全新变量的情况——即 <code>$breadcrumb-divider-flipped</code>——其默认值为 <code>$breadcrumb-divider</code>。</p>
-    <h2 id="additional-resources">其他资源<a class="anchor-link" href="#additional-resources" aria-label="其他资源链接"></a></h2>
+    <h2 id="additional-resources">其他资源<a class="anchor-link" href="#additional-resources" aria-label="其他资源"></a></h2>
     <ul>
       <li><a href="https://rtlcss.com/">RTLCSS</a></li>
       <li><a href="https://rtlstyling.com/posts/rtl-styling">RTL 样式入门</a></li>

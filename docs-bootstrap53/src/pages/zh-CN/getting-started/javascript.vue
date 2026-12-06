@@ -3,10 +3,10 @@
     <h1>JavaScript</h1>
     <p class="lead">使用我们可选的 JavaScript 插件，让 Bootstrap 生动起来。了解每个插件、我们的数据 API 与编程式 API 选项等内容。</p>
 
-    <h2 id="individual-or-compiled">单独引入或编译版本<a class="anchor-link" href="#individual-or-compiled" aria-label="单独引入或编译版本链接"></a></h2>
+    <h2 id="individual-or-compiled">单独引入或编译版本<a class="anchor-link" href="#individual-or-compiled" aria-label="单独引入或编译版本"></a></h2>
     <p>插件可以单独引入（使用 Bootstrap 各自的 <code>js/dist/*.js</code>），也可以通过 <code>bootstrap.js</code> 或压缩版 <code>bootstrap.min.js</code> 一次性全部引入（不要同时引入两者）。</p>
     <p>如果你使用打包工具（Webpack、Parcel、Vite……），可以使用已支持 UMD 的 <code>/js/dist/*.js</code> 文件。</p>
-    <h2 id="usage-with-javascript-frameworks">与 JavaScript 框架一起使用<a class="anchor-link" href="#usage-with-javascript-frameworks" aria-label="与 JavaScript 框架一起使用链接"></a></h2>
+    <h2 id="usage-with-javascript-frameworks">与 JavaScript 框架一起使用<a class="anchor-link" href="#usage-with-javascript-frameworks" aria-label="与 JavaScript 框架一起使用"></a></h2>
     <p>
       虽然 Bootstrap CSS 可用于任何框架，但
       <strong>Bootstrap JavaScript 与 React、Vue 和 Angular 等 JavaScript 框架并不完全兼容</strong>，因为这些框架假定自己有对 DOM 的完整掌控权。Bootstrap 和框架都可能尝试修改同一个 DOM 元素，从而导致诸如下拉菜单卡在"打开"位置之类的问题。
@@ -30,7 +30,7 @@
         <a href="https://valor-software.com/ngx-bootstrap">ngx-bootstrap</a>
       </li>
     </ul>
-    <h2 id="using-bootstrap-as-a-module">将 Bootstrap 作为模块使用<a class="anchor-link" href="#using-bootstrap-as-a-module" aria-label="将 Bootstrap 作为模块使用链接"></a></h2>
+    <h2 id="using-bootstrap-as-a-module">将 Bootstrap 作为模块使用<a class="anchor-link" href="#using-bootstrap-as-a-module" aria-label="将 Bootstrap 作为模块使用"></a></h2>
     <Callout>
       <p><strong>亲自试一试吧！</strong>从 <a href="https://github.com/twbs/examples/tree/main/sass-js-esm">twbs/examples 仓库</a> 下载将 Bootstrap 作为 ES 模块使用的源码和可运行演示。你也可以 <a href="https://stackblitz.com/github/twbs/examples/tree/main/sass-js-esm?file=index.html">在 StackBlitz 中打开该示例</a> 。</p>
     </Callout>
@@ -91,18 +91,18 @@
 </html>'
       lang="html"
     />
-    <h2 id="dependencies">依赖<a class="anchor-link" href="#dependencies" aria-label="依赖链接"></a></h2>
+    <h2 id="dependencies">依赖<a class="anchor-link" href="#dependencies" aria-label="依赖"></a></h2>
     <p>部分插件和 CSS 组件依赖于其他插件。如果你单独引入插件，请务必在文档中查看这些依赖关系。</p>
     <p>我们的下拉菜单、弹出框和文字提示还依赖于 <a href="https://github.com/floating-ui/popper-docs/blob/main/docs/v2/index.md">Popper</a> 。</p>
-    <h2 id="data-attributes">数据属性<a class="anchor-link" href="#data-attributes" aria-label="数据属性链接"></a></h2>
+    <h2 id="data-attributes">数据属性<a class="anchor-link" href="#data-attributes" aria-label="数据属性"></a></h2>
     <p>
       几乎所有 Bootstrap 插件都可以仅通过 HTML 和 data 数据属性来启用和配置（这是我们认为使用 JavaScript 功能的首选方式）。请务必
       <strong>只在单个元素上使用一组数据属性</strong>（例如，你无法用同一个按钮同时触发文字提示和模态框。）
     </p>
     <JsDataAttributes />
-    <h2 id="selectors">选择器<a class="anchor-link" href="#selectors" aria-label="选择器链接"></a></h2>
+    <h2 id="selectors">选择器<a class="anchor-link" href="#selectors" aria-label="选择器"></a></h2>
     <p>出于性能考虑，我们使用原生的 <code>querySelector</code> 和 <code>querySelectorAll</code> 方法来查询 DOM 元素，因此你必须使用 <a href="https://www.w3.org/TR/CSS21/syndata.html#value-def-identifier">有效的选择器</a> 。如果你使用 <code>collapse:Example</code> 这类特殊选择器，请务必对其进行转义。</p>
-    <h2 id="events">事件<a class="anchor-link" href="#events" aria-label="事件链接"></a></h2>
+    <h2 id="events">事件<a class="anchor-link" href="#events" aria-label="事件"></a></h2>
     <p>
       Bootstrap 为大多数插件的独有操作提供了自定义事件。通常，这些事件以不定式和过去分词两种形式出现——其中不定式（例如
       <code>show</code>）在事件开始时触发，其过去分词形式（例如 <code>shown</code>）在操作完成时触发。
@@ -121,7 +121,7 @@ myModal.addEventListener(&#39;show.bs.modal&#39;, event =&gt; {
 "
       lang="javascript"
     />
-    <h2 id="programmatic-api">编程式 API<a class="anchor-link" href="#programmatic-api" aria-label="编程式 API 链接"></a></h2>
+    <h2 id="programmatic-api">编程式 API<a class="anchor-link" href="#programmatic-api" aria-label="编程式 API "></a></h2>
     <p>所有构造函数都接受一个可选的选项对象，或什么都不传（这将以默认行为初始化插件）：</p>
     <CodeWrapper
       code="const myModalEl = document.querySelector(&#39;#myModal&#39;)
@@ -146,7 +146,7 @@ const modal1 = new bootstrap.Modal(myModalEl, configObject) // initialized with 
       lang="javascript"
     />
     <p>如果实例尚未初始化，它还可以接受并使用一个可选的配置对象作为第二个参数。</p>
-    <h3 id="css-selectors-in-constructors">构造函数中的 CSS 选择器<a class="anchor-link" href="#css-selectors-in-constructors" aria-label="构造函数中的 CSS 选择器链接"></a></h3>
+    <h3 id="css-selectors-in-constructors">构造函数中的 CSS 选择器<a class="anchor-link" href="#css-selectors-in-constructors" aria-label="构造函数中的 CSS 选择器"></a></h3>
     <p>除了 <code>getInstance</code> 和 <code>getOrCreateInstance</code> 方法之外，所有插件构造函数都接受 DOM 元素或有效的 <a href="#selectors">CSS 选择器</a> 作为第一个参数。由于我们的插件仅支持单个元素，因此插件元素通过 <code>querySelector</code> 方法查找。</p>
     <CodeWrapper
       code='const modal = new bootstrap.Modal(&#39;#myModal&#39;)
@@ -156,7 +156,7 @@ const alert = bootstrap.Alert.getOrCreateInstance(&#39;#myAlert&#39;)
 '
       lang="javascript"
     />
-    <h3 id="asynchronous-functions-and-transitions">异步函数和过渡<a class="anchor-link" href="#asynchronous-functions-and-transitions" aria-label="异步函数和过渡链接"></a></h3>
+    <h3 id="asynchronous-functions-and-transitions">异步函数和过渡<a class="anchor-link" href="#asynchronous-functions-and-transitions" aria-label="异步函数和过渡"></a></h3>
     <p>所有编程式 API 方法都是<strong>异步的</strong>，它们在过渡开始时（但在<strong>过渡结束之前</strong>）就返回给调用者。如果要在过渡完成后执行某个操作，你可以监听相应的事件。</p>
     <CodeWrapper
       code="const myCollapseEl = document.querySelector(&#39;#myCollapse&#39;)
@@ -195,7 +195,7 @@ myModalEl.addEventListener('hidden.bs.modal', event => {
 "
       lang="javascript"
     />
-    <h3 id="default-settings">默认设置<a class="anchor-link" href="#default-settings" aria-label="默认设置链接"></a></h3>
+    <h3 id="default-settings">默认设置<a class="anchor-link" href="#default-settings" aria-label="默认设置"></a></h3>
     <p>
       你可以通过修改插件的
       <code>Constructor.Default</code> 对象来更改插件的默认设置：
@@ -206,7 +206,7 @@ bootstrap.Modal.Default.keyboard = false
 "
       lang="javascript"
     />
-    <h2 id="methods-and-properties">方法和属性<a class="anchor-link" href="#methods-and-properties" aria-label="方法和属性链接"></a></h2>
+    <h2 id="methods-and-properties">方法和属性<a class="anchor-link" href="#methods-and-properties" aria-label="方法和属性"></a></h2>
     <p>每个 Bootstrap 插件都暴露以下方法和静态属性。</p>
     <div class="table-responsive">
       <table class="table">
@@ -252,7 +252,7 @@ bootstrap.Modal.Default.keyboard = false
         </tbody>
       </table>
     </div>
-    <h2 id="sanitizer">清理器<a class="anchor-link" href="#sanitizer" aria-label="清理器链接"></a></h2>
+    <h2 id="sanitizer">清理器<a class="anchor-link" href="#sanitizer" aria-label="清理器"></a></h2>
     <p>如果进行了相应配置，我们的文字提示和弹出框组件可以在页面上渲染任意 HTML。为防止跨站脚本（XSS）攻击，这些组件会在将接受 HTML 的选项渲染到页面之前，使用内置的内容清理器对其进行清理。内容清理默认启用。</p>
     <p>默认允许的标签和属性如下。任何未显式允许的标签或属性都会在清理过程中被移除：</p>
     <JsDocs name="allow-list" file="js/sanitizer.js" /><Callout type="warning">
@@ -289,7 +289,7 @@ const tooltip = new bootstrap.Tooltip(yourTooltipEl, {
 "
       lang="javascript"
     />
-    <h2 id="optionally-using-jquery">可选地使用 jQuery<a class="anchor-link" href="#optionally-using-jquery" aria-label="可选地使用 jQuery 链接"></a></h2>
+    <h2 id="optionally-using-jquery">可选地使用 jQuery<a class="anchor-link" href="#optionally-using-jquery" aria-label="可选地使用 jQuery "></a></h2>
     <p><strong>在 Bootstrap 5 中你不需要 jQuery</strong>，但仍然可以将我们的组件与 jQuery 一起使用。如果 Bootstrap 在 <code>window</code> 对象中检测到 <code>jQuery</code>，它就会将所有组件添加到 jQuery 的插件系统中。这让你可以执行以下操作：</p>
     <CodeWrapper
       code='// to enable tooltips with the default configuration
@@ -307,7 +307,7 @@ $(&#39;#myTooltip&#39;).tooltip(&#39;show&#39;)
       lang="javascript"
     />
     <p>我们的其他组件也是如此。</p>
-    <h3 id="no-conflict">避免冲突<a class="anchor-link" href="#no-conflict" aria-label="避免冲突链接"></a></h3>
+    <h3 id="no-conflict">避免冲突<a class="anchor-link" href="#no-conflict" aria-label="避免冲突"></a></h3>
     <p>有时需要将 Bootstrap 插件与其他 UI 框架一起使用。在这种情况下，偶尔会出现命名空间冲突。如果发生这种情况，你可以调用希望还原值的插件上的 <code>.noConflict</code>。</p>
     <CodeWrapper
       code="const bootstrapButton = $.fn.button.noConflict() // return $.fn.button to previously assigned value
@@ -319,7 +319,7 @@ $.fn.bootstrapBtn = bootstrapButton // give $().bootstrapBtn the Bootstrap funct
       Bootstrap 官方并不支持 Prototype 或 jQuery UI 等第三方 JavaScript 库。尽管有
       <code>.noConflict</code> 和命名空间事件，仍可能存在你需要自行修复的兼容性问题。
     </p>
-    <h3 id="jquery-events">jQuery 事件<a class="anchor-link" href="#jquery-events" aria-label="jQuery 事件链接"></a></h3>
+    <h3 id="jquery-events">jQuery 事件<a class="anchor-link" href="#jquery-events" aria-label="jQuery 事件"></a></h3>
     <p>
       如果 <code>window</code> 对象中存在 <code>jQuery</code>，且 <code>&lt;body&gt;</code> 上没有设置 <code>data-bs-no-jquery</code> 属性，Bootstrap 就会检测到 jQuery。如果找到 jQuery，Bootstrap 会借助 jQuery 的事件系统来触发事件。因此，如果你想监听 Bootstrap 的事件，必须使用 jQuery 方法（<code>.on</code>、<code>.one</code>）而不是
       <code>addEventListener</code>。
@@ -331,7 +331,7 @@ $.fn.bootstrapBtn = bootstrapButton // give $().bootstrapBtn the Bootstrap funct
 "
       lang="javascript"
     />
-    <h2 id="disabled-javascript">禁用 JavaScript 时<a class="anchor-link" href="#disabled-javascript" aria-label="禁用 JavaScript 时链接"></a></h2>
+    <h2 id="disabled-javascript">禁用 JavaScript 时<a class="anchor-link" href="#disabled-javascript" aria-label="禁用 JavaScript 时"></a></h2>
     <p>
       当 JavaScript 被禁用时，Bootstrap 的插件没有特殊的降级方案。如果你在意这种情况下的用户体验，可以使用
       <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/noscript"><code>&lt;noscript&gt;</code></a

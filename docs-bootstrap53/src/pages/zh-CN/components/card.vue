@@ -3,9 +3,9 @@
     <h1>卡片</h1>
     <p class="lead">Bootstrap 的卡片提供了一个灵活且可扩展的内容容器，并带有多种变体和选项。</p>
 
-    <h2 id="about">关于<a class="anchor-link" href="#about" aria-label="关于链接"></a></h2>
+    <h2 id="about">关于<a class="anchor-link" href="#about" aria-label="关于"></a></h2>
     <p><strong>卡片</strong>是一个灵活且可扩展的内容容器。它包含页眉和页脚、丰富多样的内容、情境背景色以及强大的显示选项。如果你熟悉 Bootstrap 3，卡片取代了我们的旧版面板（panels）、井（wells）和缩略图（thumbnails）。这些组件的类似功能可作为卡片的修饰类使用。</p>
-    <h2 id="example">示例<a class="anchor-link" href="#example" aria-label="示例链接"></a></h2>
+    <h2 id="example">示例<a class="anchor-link" href="#example" aria-label="示例"></a></h2>
     <p>卡片以尽可能少的标记和样式构建，但仍能提供大量控制和自定义能力。它们基于 flexbox 构建，提供简便的对齐方式，并能与其他 Bootstrap 组件良好配合。它们默认没有 <code>margin</code>，因此可根据需要使用 <a href="/utilities/spacing">间距工具类</a> 。</p>
     <p>
       下面是一个具有混合内容和固定宽度的基本卡片示例。卡片初始没有固定宽度，因此会自然填满其父元素的全部宽度。可以通过我们的各种
@@ -29,9 +29,9 @@
         </div>
       </div></ExampleCustom
     >
-    <h2 id="content-types">内容类型<a class="anchor-link" href="#content-types" aria-label="内容类型链接"></a></h2>
+    <h2 id="content-types">内容类型<a class="anchor-link" href="#content-types" aria-label="内容类型"></a></h2>
     <p>卡片支持多种内容类型，包括图片、文本、列表组、链接等。以下是支持内容的示例。</p>
-    <h3 id="body">主体<a class="anchor-link" href="#body" aria-label="主体链接"></a></h3>
+    <h3 id="body">主体<a class="anchor-link" href="#body" aria-label="主体"></a></h3>
     <p>卡片的基本构成部分是 <code>.card-body</code>。当你需要在卡片内使用带内边距的区域时，就可以使用它。</p>
     <Example
       code='<div class="card">
@@ -40,7 +40,7 @@
   </div>
 </div>'
     />
-    <h3 id="titles-text-and-links">标题、文本和链接<a class="anchor-link" href="#titles-text-and-links" aria-label="标题、文本和链接"></a></h3>
+    <h3 id="titles-text-and-links">标题、文本和链接<a class="anchor-link" href="#titles-text-and-links" aria-label="标题、文本和"></a></h3>
     <p>通过在 <code>&lt;h*&gt;</code> 标签上添加 <code>.card-title</code> 即可使用卡片标题。同样，在 <code>&lt;a&gt;</code> 标签上添加 <code>.card-link</code> 即可添加链接并将它们并排放置。</p>
     <p>通过在 <code>&lt;h*&gt;</code> 标签上添加 <code>.card-subtitle</code> 即可使用副标题。如果将 <code>.card-title</code> 和 <code>.card-subtitle</code> 项放在 <code>.card-body</code> 项中，卡片标题和副标题将很好地对齐。</p>
     <Example
@@ -54,7 +54,7 @@
   </div>
 </div>'
     />
-    <h3 id="images">图片<a class="anchor-link" href="#images" aria-label="图片链接"></a></h3>
+    <h3 id="images">图片<a class="anchor-link" href="#images" aria-label="图片"></a></h3>
     <p><code>.card-img-top</code> 和 <code>.card-img-bottom</code> 分别将顶部和底部的圆角设置为与卡片边框相匹配。使用 <code>.card-text</code> 可以向卡片添加文本。<code>.card-text</code> 内的文本也可以使用标准 HTML 标签进行样式设置。</p>
     <ExampleCustom
       code='<div class="card" style="width: 18rem;">
@@ -70,7 +70,7 @@
         </div>
       </div></ExampleCustom
     >
-    <h3 id="list-groups">列表组<a class="anchor-link" href="#list-groups" aria-label="列表组链接"></a></h3>
+    <h3 id="list-groups">列表组<a class="anchor-link" href="#list-groups" aria-label="列表组"></a></h3>
     <p>使用无边框的列表组在卡片中创建内容列表。</p>
     <Example
       code='<div class="card" style="width: 18rem;">
@@ -103,7 +103,7 @@
   </div>
 </div>'
     />
-    <h3 id="kitchen-sink">综合示例<a class="anchor-link" href="#kitchen-sink" aria-label="综合示例链接"></a></h3>
+    <h3 id="kitchen-sink">综合示例<a class="anchor-link" href="#kitchen-sink" aria-label="综合示例"></a></h3>
     <p>混合搭配多种内容类型，创建你所需的卡片，或者把所有内容都放进去。下面展示了图片样式、块、文本样式和一个列表组——全部包裹在一个固定宽度的卡片中。</p>
     <ExampleCustom
       code='<div class="card" style="width: 18rem;">
@@ -139,7 +139,7 @@
         </div>
       </div></ExampleCustom
     >
-    <h3 id="header-and-footer">页眉和页脚<a class="anchor-link" href="#header-and-footer" aria-label="页眉和页脚链接"></a></h3>
+    <h3 id="header-and-footer">页眉和页脚<a class="anchor-link" href="#header-and-footer" aria-label="页眉和页脚"></a></h3>
     <p>在卡片内添加可选的页眉和/或页脚。</p>
     <Example
       code='<div class="card">
@@ -194,9 +194,9 @@
   </div>
 </div>'
     />
-    <h2 id="sizing">尺寸<a class="anchor-link" href="#sizing" aria-label="尺寸链接"></a></h2>
+    <h2 id="sizing">尺寸<a class="anchor-link" href="#sizing" aria-label="尺寸"></a></h2>
     <p>卡片初始不假设特定的 <code>width</code>，因此除非另有说明，它们将是 100% 宽。你可以根据需要使用自定义 CSS、网格类、网格 Sass mixin 或工具类来更改它。</p>
-    <h3 id="using-grid-markup">使用网格标记<a class="anchor-link" href="#using-grid-markup" aria-label="使用网格标记链接"></a></h3>
+    <h3 id="using-grid-markup">使用网格标记<a class="anchor-link" href="#using-grid-markup" aria-label="使用网格标记"></a></h3>
     <p>使用网格系统，根据需要将卡片包裹在列和行中。</p>
     <Example
       code='<div class="row">
@@ -220,7 +220,7 @@
   </div>
 </div>'
     />
-    <h3 id="using-utilities">使用工具类<a class="anchor-link" href="#using-utilities" aria-label="使用工具类链接"></a></h3>
+    <h3 id="using-utilities">使用工具类<a class="anchor-link" href="#using-utilities" aria-label="使用工具类"></a></h3>
     <p>使用我们提供的这些 <a href="/utilities/sizing">可用尺寸工具类</a> 即可快速设置卡片宽度。</p>
     <Example
       code='<div class="card w-75 mb-3">
@@ -239,7 +239,7 @@
   </div>
 </div>'
     />
-    <h3 id="using-custom-css">使用自定义 CSS<a class="anchor-link" href="#using-custom-css" aria-label="使用自定义 CSS链接"></a></h3>
+    <h3 id="using-custom-css">使用自定义 CSS<a class="anchor-link" href="#using-custom-css" aria-label="使用自定义 CSS"></a></h3>
     <p>在样式表中使用自定义 CSS 或作为内联样式来设置宽度。</p>
     <Example
       code='<div class="card" style="width: 18rem;">
@@ -250,7 +250,7 @@
   </div>
 </div>'
     />
-    <h2 id="text-alignment">文本对齐<a class="anchor-link" href="#text-alignment" aria-label="文本对齐链接"></a></h2>
+    <h2 id="text-alignment">文本对齐<a class="anchor-link" href="#text-alignment" aria-label="文本对齐"></a></h2>
     <p>
       你可以使用我们的
       <a href="/utilities/text#text-alignment">文本对齐类</a> 快速更改任意卡片的文本对齐方式——无论是整体还是特定部分。
@@ -280,7 +280,7 @@
   </div>
 </div>'
     />
-    <h2 id="navigation">导航<a class="anchor-link" href="#navigation" aria-label="导航链接"></a></h2>
+    <h2 id="navigation">导航<a class="anchor-link" href="#navigation" aria-label="导航"></a></h2>
     <p>
       使用 Bootstrap 的
       <a href="/components/navs-tabs">导航组件</a> 为卡片的页眉（或块）添加一些导航。
@@ -328,9 +328,9 @@
   </div>
 </div>'
     />
-    <h2 id="images-1">图片<a class="anchor-link" href="#images-1" aria-label="图片链接"></a></h2>
+    <h2 id="images-1">图片<a class="anchor-link" href="#images-1" aria-label="图片"></a></h2>
     <p>卡片包含几个处理图片的选项。你可以选择在卡片任一端附加“图片封面”、将图片与卡片内容叠加，或直接将图片嵌入卡片中。</p>
-    <h3 id="image-caps">图片封面<a class="anchor-link" href="#image-caps" aria-label="图片封面链接"></a></h3>
+    <h3 id="image-caps">图片封面<a class="anchor-link" href="#image-caps" aria-label="图片封面"></a></h3>
     <p>与页眉和页脚类似，卡片可以包含顶部和底部“图片封面”——即位于卡片顶部或底部的图片。</p>
     <ExampleCustom
       code='<div class="card mb-3">
@@ -365,7 +365,7 @@
         </div>
         <Placeholder width="100%" height="180" class="card-img-bottom" text="Image cap" /></div
     ></ExampleCustom>
-    <h3 id="image-overlays">图片叠加<a class="anchor-link" href="#image-overlays" aria-label="图片叠加链接"></a></h3>
+    <h3 id="image-overlays">图片叠加<a class="anchor-link" href="#image-overlays" aria-label="图片叠加"></a></h3>
     <p>将图片设为卡片背景，并将卡片文本叠加其上。根据图片的不同，你可能需要也可能不需要额外的样式或工具类。</p>
     <ExampleCustom
       code='<div class="card text-bg-dark">
@@ -388,7 +388,7 @@
     <Callout>
       <p>请注意，内容不应大于图片的高度。如果内容大于图片，内容将显示在图片之外。</p>
     </Callout>
-    <h2 id="horizontal">水平排列<a class="anchor-link" href="#horizontal" aria-label="水平排列链接"></a></h2>
+    <h2 id="horizontal">水平排列<a class="anchor-link" href="#horizontal" aria-label="水平排列"></a></h2>
     <p>
       结合使用网格和工具类，可以让卡片以适配移动端的响应式方式水平排列。在下面的示例中，我们使用
       <code>.g-0</code> 移除网格间距，并使用 <code>.col-md-*</code> 类使卡片在 <code>md</code> 断点处水平排列。根据卡片内容的不同，可能还需要进一步调整。
@@ -423,9 +423,9 @@
         </div>
       </div></ExampleCustom
     >
-    <h2 id="card-styles">卡片样式<a class="anchor-link" href="#card-styles" aria-label="卡片样式链接"></a></h2>
+    <h2 id="card-styles">卡片样式<a class="anchor-link" href="#card-styles" aria-label="卡片样式"></a></h2>
     <p>卡片提供了多种选项来自定义其背景、边框和颜色。</p>
-    <h3 id="background-and-color">背景和颜色<a class="anchor-link" href="#background-and-color" aria-label="背景和颜色链接"></a></h3>
+    <h3 id="background-and-color">背景和颜色<a class="anchor-link" href="#background-and-color" aria-label="背景和颜色"></a></h3>
     <AddedIn version="5.2.0" />
     <p>
       使用 <a href="helpers/color-background">我们的 <code>.text-bg-{color}</code> 辅助类</a> 设置具有对比前景 <code>color</code> 的 <code>background-color</code>。以前需要手动搭配所选的 <a href="/utilities/colors"><code>.text-{color}</code></a
@@ -448,7 +448,7 @@
       "
     />
     <Callout name="warning-color-assistive-technologies" />
-    <h3 id="border">边框<a class="anchor-link" href="#border" aria-label="边框链接"></a></h3>
+    <h3 id="border">边框<a class="anchor-link" href="#border" aria-label="边框"></a></h3>
     <p>使用 <a href="/utilities/borders">边框工具类</a> 仅更改卡片的 <code>border-color</code>。请注意，你可以将 <code>.text-{color}</code> 类放在父级 <code>.card</code> 上，或放在卡片内容的一部分上，如下所示。</p>
     <Example
       :code="
@@ -465,7 +465,7 @@
           .join('\n')
       "
     />
-    <h3 id="mixins-utilities">Mixin 工具类<a class="anchor-link" href="#mixins-utilities" aria-label="Mixin 工具类链接"></a></h3>
+    <h3 id="mixins-utilities">Mixin 工具类<a class="anchor-link" href="#mixins-utilities" aria-label="Mixin 工具类"></a></h3>
     <p>你还可以根据需要更改卡片页眉和页脚的边框，甚至使用 <code>.bg-transparent</code> 移除它们的 <code>background-color</code>。</p>
     <Example
       code='<div class="card border-success mb-3" style="max-width: 18rem;">
@@ -477,12 +477,12 @@
   <div class="card-footer bg-transparent border-success">Footer</div>
 </div>'
     />
-    <h2 id="card-layout">卡片布局<a class="anchor-link" href="#card-layout" aria-label="卡片布局链接"></a></h2>
+    <h2 id="card-layout">卡片布局<a class="anchor-link" href="#card-layout" aria-label="卡片布局"></a></h2>
     <p>
       除了为卡片内的内容设置样式外，Bootstrap 还提供了几个用于布局一系列卡片的选项。目前，
       <strong>这些布局选项尚不具备响应式能力</strong>。
     </p>
-    <h3 id="card-groups">卡片组<a class="anchor-link" href="#card-groups" aria-label="卡片组链接"></a></h3>
+    <h3 id="card-groups">卡片组<a class="anchor-link" href="#card-groups" aria-label="卡片组"></a></h3>
     <p>使用卡片组可将卡片渲染为具有相同宽度和高度列的单一相连元素。卡片组一开始是堆叠的，从 <code>sm</code> 断点开始使用 <code>display: flex;</code> 变为具有统一尺寸的相连元素。</p>
     <ExampleCustom
       code='<div class="card-group">
@@ -605,7 +605,7 @@
         </div>
       </div></ExampleCustom
     >
-    <h3 id="grid-cards">网格卡片<a class="anchor-link" href="#grid-cards" aria-label="网格卡片链接"></a></h3>
+    <h3 id="grid-cards">网格卡片<a class="anchor-link" href="#grid-cards" aria-label="网格卡片"></a></h3>
     <p>
       使用 Bootstrap 网格系统及其
       <a href="/layout/grid#row-columns"><code>.row-cols</code> 类</a> 来控制每行显示的网格列数（包裹卡片）。例如，这里的 <code>.row-cols-1</code> 将卡片排成一列，而 <code>.row-cols-md-2</code> 在中型断点及以上将四张卡片分成等宽的多行。
@@ -925,21 +925,21 @@
         </div>
       </div></ExampleCustom
     >
-    <h3 id="masonry">瀑布流（Masonry）<a class="anchor-link" href="#masonry" aria-label="瀑布流（Masonry）链接"></a></h3>
+    <h3 id="masonry">瀑布流（Masonry）<a class="anchor-link" href="#masonry" aria-label="瀑布流（Masonry）"></a></h3>
     <p>
       在 <code>v4</code> 中，我们使用仅靠 CSS 的技巧来模拟 <a href="https://masonry.desandro.com/">瀑布流（Masonry）</a> 式列布局，但这种技巧带来了许多令人不快的 <a href="https://github.com/twbs/bootstrap/pull/28922">副作用</a> 。如果你希望在 <code>v5</code> 中使用这种布局，可以直接使用 瀑布流（Masonry）插件。<strong
         >Masonry 并不包含在 Bootstrap 中</strong
       >，但我们提供了一个 <a href="https://getbootstrap.com/docs/5.3/examples/masonry">演示示例</a> 帮助你入门。
     </p>
-    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS链接"></a></h2>
-    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量链接"></a></h3>
+    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS"></a></h2>
+    <h3 id="variables">变量<a class="anchor-link" href="#variables" aria-label="变量"></a></h3>
     <AddedIn version="5.2.0" />
     <p>
       作为 Bootstrap 不断演进的 CSS 变量方案的一部分，卡片现在在
       <code>.card</code> 上使用局部 CSS 变量，以便更好地进行实时自定义。CSS 变量的值通过 Sass 设置，因此仍然支持 Sass 自定义。
     </p>
     <ScssDocs name="card-css-vars" file="scss/_card.scss" />
-    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量链接"></a></h3>
+    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量"></a></h3>
     <ScssDocs name="card-variables" file="scss/_variables.scss" />
     <DocsPager />
   </article>

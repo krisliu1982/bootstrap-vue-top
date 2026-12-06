@@ -3,7 +3,7 @@
     <h1>轮播</h1>
     <p class="lead">用于在元素（图像或文本幻灯片）之间循环切换的幻灯片组件，就像轮播一样。</p>
 
-    <h2 id="how-it-works">工作原理<a class="anchor-link" href="#how-it-works" aria-label="工作原理链接"></a></h2>
+    <h2 id="how-it-works">工作原理<a class="anchor-link" href="#how-it-works" aria-label="工作原理"></a></h2>
     <ul>
       <li>
         <p>轮播是一个用于循环展示一系列内容的幻灯片组件，基于 CSS 3D 变换和少量 JavaScript 构建。它适用于一系列图像、文本或自定义标记，同时支持上一页/下一页控件和指示器。</p>
@@ -20,7 +20,7 @@
       </li>
     </ul>
     <Callout name="info-prefersreducedmotion" />
-    <h2 id="basic-examples">基本示例<a class="anchor-link" href="#basic-examples" aria-label="基本示例链接"></a></h2>
+    <h2 id="basic-examples">基本示例<a class="anchor-link" href="#basic-examples" aria-label="基本示例"></a></h2>
     <p>
       下面是一个包含三张幻灯片的基本轮播示例。请注意上一页/下一页控件。我们推荐使用
       <code>&lt;button&gt;</code> 元素，但你也可以使用带有 <code>role=&quot;button&quot;</code> 的 <code>&lt;a&gt;</code> 元素。
@@ -74,7 +74,7 @@
       <strong>你必须为其中一张幻灯片添加 <code>.active</code> 类</strong>，否则轮播将不可见。另外，请确保为 <code>.carousel</code> 设置唯一的 <code>id</code>，以便使用可选控件，尤其是在单个页面上使用多个轮播时。控件和指示器元素必须具有与 <code>.carousel</code> 元素的 <code>id</code> 匹配的 <code>data-bs-target</code> 属性（链接则为
       <code>href</code>）。
     </p>
-    <h3 id="indicators">指示器<a class="anchor-link" href="#indicators" aria-label="指示器链接"></a></h3>
+    <h3 id="indicators">指示器<a class="anchor-link" href="#indicators" aria-label="指示器"></a></h3>
     <p>你可以为轮播添加指示器，与上一页/下一页控件并列。指示器允许用户直接跳转到特定的幻灯片。</p>
     <ExampleCustom
       code='<div id="carouselExampleIndicators" class="carousel slide">
@@ -130,7 +130,7 @@
         </button>
       </div></ExampleCustom
     >
-    <h3 id="captions">字幕<a class="anchor-link" href="#captions" aria-label="字幕链接"></a></h3>
+    <h3 id="captions">字幕<a class="anchor-link" href="#captions" aria-label="字幕"></a></h3>
     <p>你可以在任意 <code>.carousel-item</code> 中使用 <code>.carousel-caption</code> 元素为幻灯片添加字幕。如下图所示，通过可选的 <a href="/utilities/display">显示工具类</a> ，可以轻松地在较小视口中隐藏它们。我们首先使用 <code>.d-none</code> 隐藏它们，然后在中等尺寸 设备上使用 <code>.d-md-block</code> 重新显示。</p>
     <ExampleCustom
       code='<div id="carouselExampleCaptions" class="carousel slide">
@@ -210,7 +210,7 @@
         </button>
       </div></ExampleCustom
     >
-    <h3 id="crossfade">交叉淡入<a class="anchor-link" href="#crossfade" aria-label="交叉淡入链接"></a></h3>
+    <h3 id="crossfade">交叉淡入<a class="anchor-link" href="#crossfade" aria-label="交叉淡入"></a></h3>
     <p>为轮播添加 <code>.carousel-fade</code>，以淡入过渡代替滑动来为幻灯片添加动画。根据轮播内容（例如纯文本幻灯片），你可能需要为 <code>.carousel-item</code> 添加 <code>.bg-body</code> 或一些自定义 CSS，以实现正确的交叉淡入效果。</p>
     <ExampleCustom
       code='<div id="carouselExampleFade" class="carousel slide carousel-fade">
@@ -256,7 +256,7 @@
         </button>
       </div></ExampleCustom
     >
-    <h2 id="autoplaying-carousels">自动播放轮播<a class="anchor-link" href="#autoplaying-carousels" aria-label="自动播放轮播链接"></a></h2>
+    <h2 id="autoplaying-carousels">自动播放轮播<a class="anchor-link" href="#autoplaying-carousels" aria-label="自动播放轮播"></a></h2>
     <p>
       将 <code>ride</code> 选项设置为 <code>carousel</code>，即可让轮播在页面加载时自动播放。自动播放的轮播在鼠标悬停时会自动暂停。此行为可以通过 <code>pause</code> 选项进行控制。在支持
       <a href="https://www.w3.org/TR/page-visibility/">Page Visibility API</a> 的浏览器中，当网页对用户不可见时（例如浏览器标签页处于非活动状态，或浏览器窗口被最小化时），轮播将停止循环。
@@ -357,7 +357,7 @@
         </button>
       </div></ExampleCustom
     >
-    <h3 id="individual-carousel-item-interval">单独的 <code>.carousel-item</code> 间隔<a class="anchor-link" href="#individual-carousel-item-interval" aria-label="单独的 .carousel-item 间隔链接"></a></h3>
+    <h3 id="individual-carousel-item-interval">单独的 <code>.carousel-item</code> 间隔<a class="anchor-link" href="#individual-carousel-item-interval" aria-label="单独的 .carousel-item 间隔"></a></h3>
     <p>为 <code>.carousel-item</code> 添加 <code>data-bs-interval=&quot;&quot;</code>，以更改自动循环到下一项之间的延迟时间。</p>
     <ExampleCustom
       code='<div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
@@ -403,7 +403,7 @@
         </button>
       </div></ExampleCustom
     >
-    <h3 id="autoplaying-carousels-without-controls">不带控件的自动播放轮播<a class="anchor-link" href="#autoplaying-carousels-without-controls" aria-label="不带控件的自动播放轮播链接"></a></h3>
+    <h3 id="autoplaying-carousels-without-controls">不带控件的自动播放轮播<a class="anchor-link" href="#autoplaying-carousels-without-controls" aria-label="不带控件的自动播放轮播"></a></h3>
     <p>下面是一个仅包含幻灯片的轮播。请注意轮播图像上的 <code>.d-block</code> 和 <code>.w-100</code>，它们用于防止浏览器默认的图像对齐方式。</p>
     <ExampleCustom
       code='<div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel">
@@ -432,7 +432,7 @@
           </div>
         </div></div
     ></ExampleCustom>
-    <h2 id="disable-touch-swiping">禁用触摸滑动<a class="anchor-link" href="#disable-touch-swiping" aria-label="禁用触摸滑动链接"></a></h2>
+    <h2 id="disable-touch-swiping">禁用触摸滑动<a class="anchor-link" href="#disable-touch-swiping" aria-label="禁用触摸滑动"></a></h2>
     <p>轮播支持在触摸屏设备上左右滑动以在幻灯片之间切换。将 <code>touch</code> 选项设置为 <code>false</code> 即可禁用此功能。</p>
     <ExampleCustom
       code='<div id="carouselExampleControlsNoTouching" class="carousel slide" data-bs-touch="false">
@@ -478,7 +478,7 @@
         </button>
       </div></ExampleCustom
     >
-    <h2 id="dark-variant">深色变体<a class="anchor-link" href="#dark-variant" aria-label="深色变体链接"></a></h2>
+    <h2 id="dark-variant">深色变体<a class="anchor-link" href="#dark-variant" aria-label="深色变体"></a></h2>
     <DeprecatedIn version="5.3.0" />
     <p>为 <code>.carousel</code> 添加 <code>.carousel-dark</code>，以获得更深的控件、指示器和字幕。控件通过 <code>filter</code> CSS 属性相对于其默认的白色填充进行反转。字幕和控件具有额外的 Sass 变量，用于自定义 <code>color</code> 和 <code>background-color</code>。</p>
     <CalloutDeprecatedDarkVariants component="carousel" />
@@ -560,25 +560,25 @@
         </button>
       </div></ExampleCustom
     >
-    <h2 id="custom-transition">自定义过渡<a class="anchor-link" href="#custom-transition" aria-label="自定义过渡链接"></a></h2>
+    <h2 id="custom-transition">自定义过渡<a class="anchor-link" href="#custom-transition" aria-label="自定义过渡"></a></h2>
     <p><code>.carousel-item</code> 的过渡时长可以在编译前通过 <code>$carousel-transition-duration</code> Sass 变量更改，或者在使用已编译的 CSS 时通过自定义样式更改。如果应用了多个过渡，请确保首先定义 transform 过渡（例如 <code>transition: transform 2s ease, opacity .5s ease-out</code>）。</p>
-    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS 链接"></a></h2>
-    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量链接"></a></h3>
+    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS "></a></h2>
+    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量"></a></h3>
     <p>所有轮播的变量：</p>
     <ScssDocs name="carousel-variables" file="scss/_variables.scss" />
     <p><a href="#dark-variant">深色轮播</a> 的变量：</p>
     <ScssDocs name="carousel-dark-variables" file="scss/_variables.scss" />
-    <h2 id="usage">用法<a class="anchor-link" href="#usage" aria-label="用法链接"></a></h2>
-    <h3 id="via-data-attributes">通过 data 属性<a class="anchor-link" href="#via-data-attributes" aria-label="通过 data 属性链接"></a></h3>
+    <h2 id="usage">用法<a class="anchor-link" href="#usage" aria-label="用法"></a></h2>
+    <h3 id="via-data-attributes">通过 data 属性<a class="anchor-link" href="#via-data-attributes" aria-label="通过 data 属性"></a></h3>
     <p>使用 data 属性可以轻松控制轮播的位置。<code>data-bs-slide</code> 接受关键字 <code>prev</code> 或 <code>next</code>，这会相对于幻灯片的当前位置改变其位置。或者，使用 <code>data-bs-slide-to</code> 向轮播传递原始幻灯片索引 <code>data-bs-slide-to=&quot;2&quot;</code>，这会将幻灯片位置移动到从 <code>0</code> 开始的特定索引。</p>
-    <h3 id="via-javascript">通过 JavaScript<a class="anchor-link" href="#via-javascript" aria-label="通过 JavaScript 链接"></a></h3>
+    <h3 id="via-javascript">通过 JavaScript<a class="anchor-link" href="#via-javascript" aria-label="通过 JavaScript "></a></h3>
     <p>手动调用轮播：</p>
     <CodeWrapper
       code="const carousel = new bootstrap.Carousel(&#39;#myCarousel&#39;)
 "
       lang="javascript"
     />
-    <h3 id="options">选项<a class="anchor-link" href="#options" aria-label="选项链接"></a></h3>
+    <h3 id="options">选项<a class="anchor-link" href="#options" aria-label="选项"></a></h3>
     <JsDataAttributes />
     <div class="table-responsive">
       <table class="table">
@@ -633,7 +633,7 @@
         </tbody>
       </table>
     </div>
-    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法链接"></a></h3>
+    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法"></a></h3>
     <Callout name="danger-async-methods" type="danger" />
     <p>
       你可以使用轮播构造函数创建轮播实例，并传入任何附加选项。例如，要手动初始化一个具有特定间隔且禁用触摸支持的自动播放轮播（假设你没有在标记中使用
@@ -712,7 +712,7 @@ const carousel = new bootstrap.Carousel(myCarouselElement, {
         </tbody>
       </table>
     </div>
-    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件链接"></a></h3>
+    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件"></a></h3>
     <p>Bootstrap 的轮播类公开了两个事件，用于挂钩到轮播功能。这两个事件都具有以下附加属性：</p>
     <ul>
       <li><code>direction</code>：轮播滑动的方向（<code>&quot;left&quot;</code> 或 <code>&quot;right&quot;</code>）。</li>

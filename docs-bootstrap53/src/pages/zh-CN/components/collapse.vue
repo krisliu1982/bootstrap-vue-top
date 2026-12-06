@@ -3,10 +3,10 @@
     <h1>折叠</h1>
     <p class="lead">使用少量类和我们的 JavaScript 插件，即可在整个项目中切换内容的可见性。</p>
 
-    <h2 id="how-it-works">工作原理<a class="anchor-link" href="#how-it-works" aria-label="工作原理链接"></a></h2>
+    <h2 id="how-it-works">工作原理<a class="anchor-link" href="#how-it-works" aria-label="工作原理"></a></h2>
     <p>折叠 JavaScript 插件用于显示和隐藏内容。按钮或锚点用作触发器，并映射到你要切换的特定元素。折叠元素时，会将 <code>height</code> 从其当前值动画过渡到 <code>0</code>。鉴于 CSS 处理动画的方式，你不能在 <code>.collapse</code> 元素上使用 <code>padding</code>。相反，应将该类用作独立的包装元素。</p>
     <Callout name="info-prefersreducedmotion" />
-    <h2 id="example">示例<a class="anchor-link" href="#example" aria-label="示例链接"></a></h2>
+    <h2 id="example">示例<a class="anchor-link" href="#example" aria-label="示例"></a></h2>
     <p>点击下面的按钮，通过类更改来显示和隐藏另一个元素：</p>
     <ul>
       <li><code>.collapse</code> 隐藏内容</li>
@@ -29,7 +29,7 @@
   </div>
 </div>'
     />
-    <h2 id="horizontal">水平方向<a class="anchor-link" href="#horizontal" aria-label="水平方向链接"></a></h2>
+    <h2 id="horizontal">水平方向<a class="anchor-link" href="#horizontal" aria-label="水平方向"></a></h2>
     <p>折叠插件支持水平折叠。添加 <code>.collapse-horizontal</code> 修饰类，以过渡 <code>width</code> 而不是 <code>height</code>，并在直接子元素上设置 <code>width</code>。你可以随意编写自己的自定义 Sass、使用内联样式，或使用我们的 <a href="/utilities/sizing">宽度工具类</a> 。</p>
     <Callout>
       <p>
@@ -50,7 +50,7 @@
   </div>
 </div>'
     />
-    <h2 id="multiple-toggles-and-targets">多个切换器和目标<a class="anchor-link" href="#multiple-toggles-and-targets" aria-label="多个切换器和目标链接"></a></h2>
+    <h2 id="multiple-toggles-and-targets">多个切换器和目标<a class="anchor-link" href="#multiple-toggles-and-targets" aria-label="多个切换器和目标"></a></h2>
     <p>
       <code>&lt;button&gt;</code> 或 <code>&lt;a&gt;</code> 元素可以通过在其 <code>data-bs-target</code> 或 <code>href</code> 属性中使用选择器引用多个元素，从而显示和隐藏这些元素。反之，多个 <code>&lt;button&gt;</code> 或 <code>&lt;a&gt;</code> 元素如果各自通过其 <code>data-bs-target</code> 或 <code>href</code> 属性引用同一元素，
       也可以显示和隐藏该元素。
@@ -105,7 +105,7 @@
 </div>'
     />
 
-    <h2 id="accessibility">无障碍访问<a class="anchor-link" href="#accessibility" aria-label="无障碍访问链接"></a></h2>
+    <h2 id="accessibility">无障碍访问<a class="anchor-link" href="#accessibility" aria-label="无障碍访问"></a></h2>
     <p>
       请务必为控件元素添加 <code>aria-expanded</code>。该属性向屏幕阅读器和类似的辅助技术明确传达与该控件关联的折叠元素的当前状态。如果折叠元素默认处于关闭状态，则控件元素上的该属性应具有 <code>aria-expanded=&quot;false&quot;</code> 的值。如果你使用 <code>show</code> 类将折叠元素设置为默认打开，则应在控件上设置
       <code>aria-expanded=&quot;true&quot;</code>。插件将根据折叠元素是否已打开或关闭，自动切换控件上的此属性 （通过 JavaScript，或由于用户触发了另一个同样关联到相同折叠元素的控件元素）。如果控件元素的 HTML 元素不是按钮（例如 <code>&lt;a&gt;</code> 或 <code>&lt;div&gt;</code>），则应为该元素添加 <code>role=&quot;button&quot;</code> 属性。
@@ -116,13 +116,13 @@
       <a href="https://www.w3.org/WAI/ARIA/apg/patterns/accordion/">ARIA Authoring Practices Guide 折叠面板模式</a>
       中描述的各种<em>可选</em>键盘交互，你需要使用自定义 JavaScript 自行实现这些交互。
     </p>
-    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS 链接"></a></h2>
-    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量链接"></a></h3>
+    <h2 id="css">CSS<a class="anchor-link" href="#css" aria-label="CSS "></a></h2>
+    <h3 id="sass-variables">Sass 变量<a class="anchor-link" href="#sass-variables" aria-label="Sass 变量"></a></h3>
     <ScssDocs name="collapse-transition" file="scss/_variables.scss" />
-    <h3 id="classes">类<a class="anchor-link" href="#classes" aria-label="类链接"></a></h3>
+    <h3 id="classes">类<a class="anchor-link" href="#classes" aria-label="类"></a></h3>
     <p>折叠过渡类可以在 <code>scss/_transitions.scss</code> 中找到，因为这些类在多个组件（折叠和折叠面板）之间共享。</p>
     <ScssDocs name="collapse-classes" file="scss/_transitions.scss" />
-    <h2 id="usage">用法<a class="anchor-link" href="#usage" aria-label="用法链接"></a></h2>
+    <h2 id="usage">用法<a class="anchor-link" href="#usage" aria-label="用法"></a></h2>
     <p>折叠插件利用了几个类来处理繁重的工作：</p>
     <ul>
       <li><code>.collapse</code> 隐藏内容</li>
@@ -130,13 +130,13 @@
       <li><code>.collapsing</code> 在过渡开始时添加，在过渡结束时移除</li>
     </ul>
     <p>这些类可以在 <code>_transitions.scss</code> 中找到。</p>
-    <h3 id="via-data-attributes">通过 data 属性<a class="anchor-link" href="#via-data-attributes" aria-label="通过 data 属性链接"></a></h3>
+    <h3 id="via-data-attributes">通过 data 属性<a class="anchor-link" href="#via-data-attributes" aria-label="通过 data 属性"></a></h3>
     <p>只需为元素添加 <code>data-bs-toggle=&quot;collapse&quot;</code> 和一个 <code>data-bs-target</code>，即可自动将一个或多个折叠元素的控制权分配给该元素。<code>data-bs-target</code> 属性接受一个 CSS 选择器，以应用折叠效果。请确保为折叠元素添加 <code>collapse</code> 类。如果你希望它默认打开，请添加额外的 <code>show</code> 类。</p>
     <p>
       要为可折叠区域添加类似折叠面板的分组管理，请添加 data 属性
       <code>data-bs-parent=&quot;#selector&quot;</code>。有关更多信息，请参阅 <a href="/components/accordion">折叠面板页面</a> 。
     </p>
-    <h3 id="via-javascript">通过 JavaScript<a class="anchor-link" href="#via-javascript" aria-label="通过 JavaScript 链接"></a></h3>
+    <h3 id="via-javascript">通过 JavaScript<a class="anchor-link" href="#via-javascript" aria-label="通过 JavaScript "></a></h3>
     <p>手动启用：</p>
     <CodeWrapper
       code="const collapseElementList = document.querySelectorAll(&#39;.collapse&#39;)
@@ -144,7 +144,7 @@ const collapseList = [...collapseElementList].map(collapseEl =&gt; new bootstrap
 "
       lang="javascript"
     />
-    <h3 id="options">选项<a class="anchor-link" href="#options" aria-label="选项链接"></a></h3>
+    <h3 id="options">选项<a class="anchor-link" href="#options" aria-label="选项"></a></h3>
     <JsDataAttributes />
     <div class="table-responsive">
       <table class="table">
@@ -172,7 +172,7 @@ const collapseList = [...collapseElementList].map(collapseEl =&gt; new bootstrap
         </tbody>
       </table>
     </div>
-    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法链接"></a></h3>
+    <h3 id="methods">方法<a class="anchor-link" href="#methods" aria-label="方法"></a></h3>
     <Callout name="danger-async-methods" type="danger" />
     <p>将你的内容激活为折叠元素。接受一个可选的选项 <code>object</code>。</p>
     <p>你可以使用构造函数创建折叠实例，例如：</p>
@@ -235,7 +235,7 @@ const collapseList = [...collapseElementList].map(collapseEl =&gt; new bootstrap
         </tbody>
       </table>
     </div>
-    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件链接"></a></h3>
+    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="事件"></a></h3>
     <p>Bootstrap 的折叠类公开了几个事件，用于挂钩到折叠功能。</p>
     <div class="table-responsive">
       <table class="table">
