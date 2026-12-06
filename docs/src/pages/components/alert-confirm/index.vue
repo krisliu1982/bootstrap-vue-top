@@ -1,6 +1,6 @@
 <template>
   <article class="docs-content">
-    <h1>AlertConfirm 警示确认窗</h1>
+    <h1>AlertConfirm 警示确认</h1>
     <p class="lead">模拟浏览器原生 confirm 确认提示框而实现的弹窗组件, 用于重要信息确认。</p>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
