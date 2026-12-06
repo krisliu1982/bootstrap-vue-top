@@ -15,20 +15,20 @@
     <nav aria-label="Bootstrap 文档链接">
       <h2 class="h5">以下是 Bootstrap 文档</h2>
       <ul class="ps-3">
-        <li class="py-1">
-          <a href="https://bs60.bootstrap-vue.top" target="_blank" rel="noopener noreferrer">Bootstrap v6.0 中文文档<span
+        <li>
+          <a href="https://bs60.bootstrap-vue.top" class="d-inline-block py-1" target="_blank" rel="noopener noreferrer">Bootstrap v6.0 中文文档<span
             class="badge text-bg-info ms-2">new</span></a>
         </li>
-        <li class="py-1">
-          <a href="https://getbootstrap.com/docs/6.0" target="_blank" rel="noopener noreferrer">Bootstrap v6.0
+        <li>
+          <a href="https://getbootstrap.com/docs/6.0" class="d-inline-block py-1" target="_blank" rel="noopener noreferrer">Bootstrap v6.0
             官方文档（英文）<span
             class="badge text-bg-info ms-2">new</span></a>
         </li>
-        <li class="py-1">
-          <a href="https://bs53.bootstrap-vue.top" target="_blank" rel="noopener noreferrer">Bootstrap v5.3 中文文档</a>
+        <li>
+          <a href="https://bs53.bootstrap-vue.top" class="d-inline-block py-1" target="_blank" rel="noopener noreferrer">Bootstrap v5.3 中文文档</a>
         </li>
-        <li class="py-1">
-          <a href="https://getbootstrap.com/docs/5.3" target="_blank" rel="noopener noreferrer">Bootstrap v5.3
+        <li>
+          <a href="https://getbootstrap.com/docs/5.3" class="d-inline-block py-1" target="_blank" rel="noopener noreferrer">Bootstrap v5.3
             官方文档（英文）</a>
         </li>
       </ul>
