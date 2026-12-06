@@ -47,7 +47,7 @@
 </html>'
           lang="html"
         />
-        <p>你也可以分别引入 <a href="https://github.com/floating-ui/popper-docs/blob/main/docs/v2/index.md">Popper</a> 和我们的 JS。如果你不打算使用下拉菜单、弹出框或文字提示，可以不引入 Popper 以节省一些 千字节。</p>
+        <p>你也可以分别引入 <a href="https://github.com/floating-ui/popper-docs/blob/main/docs/v2/index.md">Popper</a> 和我们的 JS。如果你不打算使用下拉菜单、弹出框和文字提示，可以不引入 Popper 以节省一些字节。</p>
         <CodeWrapper
           code='<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>'
