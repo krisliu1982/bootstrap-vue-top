@@ -1,6 +1,6 @@
 <template>
   <article class="docs-content">
-    <h1>Introduction 简介</h1>
+    <h1>简介 Introduction</h1>
     <p class="fs-4 fw-light">BootstrapVueTop 是一个针对 Bootstrap 的 Vue 扩展。</p>
 
     <h2 id="features">主要特点<a class="anchor-link" href="#features" aria-label="主要特点"></a></h2>
@@ -146,3 +146,14 @@
     </ul>
   </nav>
 </template>
+
+<script setup>
+import { useSeoMeta } from '@unhead/vue';
+
+useSeoMeta({
+  title: '简介 Introduction - BootstrapVueTop v1.2',
+  description: 'BootstrapVueTop 是一个针对 Bootstrap 的 Vue 扩展。',
+  ogTitle: '简介 Introduction - BootstrapVueTop v1.2',
+  ogDescription: 'BootstrapVueTop 是一个针对 Bootstrap 的 Vue 扩展。'
+});
+</script>

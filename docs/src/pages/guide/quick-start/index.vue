@@ -1,6 +1,6 @@
 <template>
   <article class="docs-content">
-    <h1>Quick start 快速开始</h1>
+    <h1>快速开始 Quick start</h1>
     <p class="lead">本节将介绍如何在项目中使用 BootstrapVueTop。</p>
 
     <h2 id="vite">使用 Vite 开发<a class="anchor-link" href="#vite" aria-label="使用 Vite 开发"></a></h2>
@@ -106,4 +106,12 @@
 import MainJSCode from './main.js?raw';
 import AppCode from './App.vue?raw';
 import CdnHTMLCode from './cdn-example.html?raw';
+
+import { useSeoMeta } from '@unhead/vue';
+useSeoMeta({
+  title: '快速开始 Quick Start - BootstrapVueTop v1.2',
+  description: '本节将介绍如何在项目中使用 BootstrapVueTop。',
+  ogTitle: '快速开始 Quick Start - BootstrapVueTop v1.2',
+  ogDescription: '本节将介绍如何在项目中使用 BootstrapVueTop。'
+});
 </script>
