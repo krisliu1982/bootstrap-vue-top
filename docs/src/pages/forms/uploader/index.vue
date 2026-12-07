@@ -1,15 +1,7 @@
 <template>
   <article class="docs-content">
-    <h1>Uploader 上传器</h1>
+    <h1>上传器 Uploader</h1>
     <p class="lead">上传文件。</p>
-
-    <h2 id="file-upolad">文件上传<a class="anchor-link" href="#file-upolad" aria-label="文件上传"></a></h2>
-    <p>
-      通过 <code>file-list</code> 属性设置已上传文件信息, 通过 <code>multiple</code> 属性设置是否多文件上传，默认为 <code>false</code>。监听
-      <code>file-change</code> 事件进行文件列表变化后的相关操作，例如验证，上传等逻辑。监听 <code>file-remove</code> 事件进行文件删除后的相关操作。
-    </p>
-    <div class="docs-example"><FileUpolad /></div>
-    <CodeWrapper :code="FileUpoladCode" />
 
     <h2 id="image-one-upload">单图片上传<a class="anchor-link" href="#image-one-upload" aria-label="单图片上传"></a></h2>
     <p>
@@ -28,14 +20,22 @@
     </p>
     <div class="docs-example"><ImageManyUpload /></div>
     <CodeWrapper :code="ImageManyUploadCode" />
+
+    <h2 id="file-upolad">文件上传<a class="anchor-link" href="#file-upolad" aria-label="文件上传"></a></h2>
+    <p>
+      通过 <code>file-list</code> 属性设置已上传文件信息, 通过 <code>multiple</code> 属性设置是否多文件上传，默认为 <code>false</code>。监听
+      <code>file-change</code> 事件进行文件列表变化后的相关操作，例如验证，上传等逻辑。监听 <code>file-remove</code> 事件进行文件删除后的相关操作。
+    </p>
+    <div class="docs-example"><FileUpolad /></div>
+    <CodeWrapper :code="FileUpoladCode" />
     <DocsPager />
   </article>
 
   <nav v-scrollspy class="docs-toc" aria-label="本页目录">
     <ul>
-      <li><a href="#file-upolad">文件上传</a></li>
       <li><a href="#image-one-upload">单图片上传</a></li>
       <li><a href="#image-many-upload">多图片上传</a></li>
+      <li><a href="#file-upolad">文件上传</a></li>
     </ul>
   </nav>
 </template>
@@ -48,4 +48,12 @@ import ImageOneUpload from './image-one-upload.vue';
 import FileUpoladCode from './file-upolad.vue?raw';
 import ImageManyUploadCode from './image-many-upload.vue?raw';
 import ImageOneUploadCode from './image-one-upload.vue?raw';
+
+import { useSeoMeta } from '@unhead/vue';
+useSeoMeta({
+  title: '上传器 Uploader - BootstrapVueTop v1.2',
+  description: '上传文件。',
+  ogTitle: '上传器 Uploader - BootstrapVueTop v1.2',
+  ogDescription: '上传文件。'
+});
 </script>

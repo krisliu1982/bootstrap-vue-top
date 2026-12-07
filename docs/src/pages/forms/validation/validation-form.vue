@@ -106,7 +106,7 @@
             <button type="button" class="btn btn-outline-primary">点击上传</button>
           </template>
           <template #tip>
-            <div class="form-text">jpg/jpeg files with a size less than 2MB.</div>
+            <div class="form-text">请上传小于 2MB 的文件。</div>
           </template>
         </BvFileUploader>
       </div>

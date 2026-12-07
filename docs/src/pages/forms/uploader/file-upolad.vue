@@ -1,12 +1,12 @@
 <template>
-  <BvFileUploader :file-list="fileList" multiple @file-change="handleFileChange" @file-remove="handleFileRemove" @file-preview="handleFilePreview">
+  <bv-file-uploader :file-list="fileList" multiple @file-change="handleFileChange" @file-remove="handleFileRemove" @file-preview="handleFilePreview">
     <template #trigger>
-      <button type="button" class="btn btn-primary">点击上传</button>
+      <button type="button" class="btn btn-outline-primary">点击上传</button>
     </template>
     <template #tip>
-      <div class="form-text">jpg/jpeg files with a size less than 2MB.</div>
+      <div class="form-text">请上传小于 2MB 的文件。</div>
     </template>
-  </BvFileUploader>
+  </bv-file-uploader>
 </template>
 
 <script setup>

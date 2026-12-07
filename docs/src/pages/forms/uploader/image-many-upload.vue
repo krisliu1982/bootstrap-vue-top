@@ -1,9 +1,9 @@
 <template>
-  <BvImageManyUploader width="160px" height="160px" :img-urls="imageUrls" sortable @file-change="handleImageManyChange" @file-remove="handleImageManyRemove" @file-preview="handleImageManyPreview">
+  <bv-image-many-uploader width="160px" height="160px" :img-urls="imageUrls" sortable @file-change="handleImageManyChange" @file-remove="handleImageManyRemove" @file-preview="handleImageManyPreview">
     <template #tip>
-      <div class="form-text">jpg/jpeg files with a size less than 2MB.</div>
+      <div class="form-text">请上传小于 2MB 的 jpg/jpeg 文件。</div>
     </template>
-  </BvImageManyUploader>
+  </bv-image-many-uploader>
 </template>
 
 <script setup>

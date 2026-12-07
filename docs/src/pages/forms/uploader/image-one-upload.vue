@@ -1,9 +1,9 @@
 <template>
-  <BvImageOneUploader width="160px" height="160px" :img-url="imageUrl" @file-change="handleImageOneChange" @file-remove="handleImageOneRemove" @file-preview="handleImageOnePreview">
+  <bv-image-one-uploader width="160px" height="160px" :img-url="imageUrl" @file-change="handleImageOneChange" @file-remove="handleImageOneRemove" @file-preview="handleImageOnePreview">
     <template #tip>
-      <div class="form-text">jpg/jpeg files with a size less than 2MB.</div>
+      <div class="form-text">请上传小于 2MB 的 jpg/jpeg 文件。</div>
     </template>
-  </BvImageOneUploader>
+  </bv-image-one-uploader>
 </template>
 
 <script setup>
