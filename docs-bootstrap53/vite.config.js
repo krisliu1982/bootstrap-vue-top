@@ -5,6 +5,7 @@ import vue from '@vitejs/plugin-vue'
 import Icons from 'unplugin-icons/vite'
 import IconsResolver from 'unplugin-icons/resolver'
 import Components from 'unplugin-vue-components/vite'
+import generateSitemap from 'vite-ssg-sitemap'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -38,5 +39,15 @@ export default defineConfig({
   },
   build: {
     target: 'es2015'
-  }
+  },
+  ssgOptions: {
+    onFinished() {
+      generateSitemap({
+        hostname: 'https://bs53.bootstrap-vue.top',// 网站域名
+        // 可选配置：
+        // exclude: ['/admin', '/private'], // 排除不需要收录的页面
+        // dynamicRoutes: ['/users/1', '/users/2'], // 手动补充动态路由
+      })
+    },
+  },
 })
