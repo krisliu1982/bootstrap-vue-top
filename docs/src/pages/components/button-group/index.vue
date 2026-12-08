@@ -5,7 +5,7 @@
 
     <p class="lead">我们对按钮组没有提供扩展，其官方 API 可直接使用。了解更多请阅读 <a href="https://bs53.bootstrap-vue.top/components/button-group">Bootstrap ButtonGroup</a>。</p>
     <div class="docs-example">
-      <Example /> 
+      <Example />
     </div>
     <CodeWrapper :code="ExampleCode" />
     <DocsPager />
