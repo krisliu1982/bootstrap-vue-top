@@ -19,8 +19,6 @@ import ExampleCode from './example.vue?raw';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '选择框 Select - BootstrapVueTop v1.2',
-  description: '使用自定义 CSS 定制原生 `&lt;select&gt;`，改变元素的初始外观。',
-  ogTitle: '选择框 Select - BootstrapVueTop v1.2',
-  ogDescription: '使用自定义 CSS 定制原生 `&lt;select&gt;`，改变元素的初始外观。'
+  description: '使用自定义 CSS 定制原生 `&lt;select&gt;`，改变元素的初始外观。'
 });
 </script>

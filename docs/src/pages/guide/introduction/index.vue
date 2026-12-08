@@ -152,8 +152,6 @@ import { useSeoMeta } from '@unhead/vue';
 
 useSeoMeta({
   title: '简介 Introduction - BootstrapVueTop v1.2',
-  description: 'BootstrapVueTop 是一个针对 Bootstrap 的 Vue 扩展。',
-  ogTitle: '简介 Introduction - BootstrapVueTop v1.2',
-  ogDescription: 'BootstrapVueTop 是一个针对 Bootstrap 的 Vue 扩展。'
+  description: 'BootstrapVueTop 是一个针对 Bootstrap 的 Vue 扩展。'
 });
 </script>

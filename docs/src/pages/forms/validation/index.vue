@@ -51,8 +51,6 @@ import ValidationFormCode from './validation-form.vue?raw';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '表单校验 Validation - BootstrapVueTop v1.2',
-  description: '通过浏览器默认行为，或自定义样式与 JavaScript，利用 HTML5 表单校验为你的用户提供有价值且可操作的反馈。',
-  ogTitle: '表单校验 Validation - BootstrapVueTop v1.2',
-  ogDescription: '通过浏览器默认行为，或自定义样式与 JavaScript，利用 HTML5 表单校验为你的用户提供有价值且可操作的反馈。'
+  description: '通过浏览器默认行为，或自定义样式与 JavaScript，利用 HTML5 表单校验为你的用户提供有价值且可操作的反馈。'
 });
 </script>

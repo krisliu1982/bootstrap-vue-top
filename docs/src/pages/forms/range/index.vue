@@ -19,8 +19,6 @@ import ExampleCode from './example.vue?raw';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '范围滑块 Range - BootstrapVueTop v1.2',
-  description: '使用我们自定义的范围输入框，获得一致的跨浏览器样式和内置的自定义能力。',
-  ogTitle: '范围滑块 Range - BootstrapVueTop v1.2',
-  ogDescription: '使用我们自定义的范围输入框，获得一致的跨浏览器样式和内置的自定义能力。'
+  description: '使用我们自定义的范围输入框，获得一致的跨浏览器样式和内置的自定义能力。'
 });
 </script>

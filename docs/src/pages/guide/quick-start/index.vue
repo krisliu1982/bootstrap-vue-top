@@ -110,8 +110,6 @@ import CdnHTMLCode from './cdn-example.html?raw';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '快速开始 Quick Start - BootstrapVueTop v1.2',
-  description: '本节将介绍如何在项目中使用 BootstrapVueTop。',
-  ogTitle: '快速开始 Quick Start - BootstrapVueTop v1.2',
-  ogDescription: '本节将介绍如何在项目中使用 BootstrapVueTop。'
+  description: '本节将介绍如何在项目中使用 BootstrapVueTop。'
 });
 </script>

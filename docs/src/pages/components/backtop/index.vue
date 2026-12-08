@@ -1,6 +1,6 @@
 <template>
   <article class="docs-content">
-    <h1>Backtop 回到顶部</h1>
+    <h1>回到顶部 Backtop</h1>
     <p class="lead">回到页面顶部。</p>
 
     <h2>基础用法</h2>
@@ -24,4 +24,10 @@
 <script setup>
 import BasicUsage from './basic-usage.vue';
 import BasicUsageCode from './basic-usage.vue?raw';
+
+import { useSeoMeta } from '@unhead/vue';
+useSeoMeta({
+  title: '回到顶部 Backtop - BootstrapVueTop v1.2',
+  description: '回到页面顶部。'
+});
 </script>

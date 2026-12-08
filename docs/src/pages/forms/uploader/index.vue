@@ -52,8 +52,6 @@ import ImageOneUploadCode from './image-one-upload.vue?raw';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '上传器 Uploader - BootstrapVueTop v1.2',
-  description: '上传文件。',
-  ogTitle: '上传器 Uploader - BootstrapVueTop v1.2',
-  ogDescription: '上传文件。'
+  description: '上传文件。'
 });
 </script>

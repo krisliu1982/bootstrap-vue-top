@@ -18,8 +18,6 @@ import ExampleCode from './example.vue?raw';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '浮动标签 FloatingLabel - BootstrapVueTop v1.2',
-  description: '创建简洁美观、浮动在输入框上方的表单标签。',
-  ogTitle: '浮动标签 FloatingLabel - BootstrapVueTop v1.2',
-  ogDescription: '创建简洁美观、浮动在输入框上方的表单标签。'
+  description: '创建简洁美观、浮动在输入框上方的表单标签。'
 });
 </script>

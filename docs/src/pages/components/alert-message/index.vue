@@ -1,6 +1,6 @@
 <template>
   <article class="docs-content">
-    <h1>AlertMessage 警示消息</h1>
+    <h1>警示消息 AlertMessage</h1>
     <p class="lead">常用于主动操作后的反馈提示。通常在操作强度较大的场景中使用（如管理后台）。</p>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
@@ -39,4 +39,10 @@ import ShowTime from './show-time.vue';
 import BasicUsageCode from './basic-usage.vue?raw';
 import OptionalStyleCode from './optional-style.vue?raw';
 import ShowTimeCode from './show-time.vue?raw';
+
+import { useSeoMeta } from '@unhead/vue';
+useSeoMeta({
+  title: '警示消息 AlertMessage - BootstrapVueTop v1.2',
+  description: '常用于主动操作后的反馈提示。通常在操作强度较大的场景中使用（如管理后台）。'
+});
 </script>
