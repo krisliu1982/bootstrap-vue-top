@@ -1,9 +1,7 @@
 <template>
   <article class="docs-content">
     <h1>导航栏</h1>
-    <p class="lead">
-      Bootstrap 强大且响应式的导航头部——导航栏的文档与示例。包含对品牌、导航等内容的支持，也包括对我们折叠插件的支持。
-    </p>
+    <p class="lead">Bootstrap 强大且响应式的导航头部——导航栏的文档与示例。包含对品牌、导航等内容的支持，也包括对我们折叠插件的支持。</p>
 
     <p class="lead">
       我们对导航栏没有提供扩展，其官方 API 可直接使用。以下是部分示例，了解更多请阅读

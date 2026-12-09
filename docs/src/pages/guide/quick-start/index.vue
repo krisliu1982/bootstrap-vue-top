@@ -59,16 +59,16 @@
     <p>直接通过浏览器的 HTML 标签导入 Bootstrap 和 BootstrapVueTop，然后就可以使用全局变量 BootstrapVueTop。</p>
     <p>根据不同的 CDN 提供商有不同的引入方式，我们在这里以 jsDelivr 举例。你也可以使用其它的 CDN 供应商。</p>
     <CodeWrapper
-      code='<head>
+      :code='`<head>
   <!-- 导入 Vue 3 -->
   <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
   <!-- 导入 Bootstrap -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@${data.bsVersion}/dist/js/bootstrap.bundle.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@${data.bsVersion}/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- 导入 BootstrapVueTop -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap-vue-top@1.2.7/dist/bootstrap-vue-top.umd.js"></script>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-vue-top@1.2.7/dist/bootstrap-vue-top.css" rel="stylesheet">
-</head>'
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap-vue-top@${data.version}/dist/bootstrap-vue-top.umd.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-vue-top@${data.version}/dist/bootstrap-vue-top.css" rel="stylesheet">
+</head>`'
       lang="html"
     />
     <div class="border-start border-5 border-info-subtle p-2 bg-info-subtle mb-3">
@@ -106,6 +106,8 @@
 import MainJSCode from './main.js?raw';
 import AppCode from './App.vue?raw';
 import CdnHTMLCode from './cdn-example.html?raw';
+
+import data from '@/assets/data.js';
 
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({

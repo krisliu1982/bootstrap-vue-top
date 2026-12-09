@@ -1,6 +1,6 @@
 <template>
   <article class="docs-content">
-    <h1>Tree 树形结构</h1>
+    <h1>树形结构</h1>
     <p class="lead">用于层级结构展示信息，可展开或折叠。</p>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
@@ -49,4 +49,10 @@ import BasicUsageCode from './basic-usage.vue?raw';
 import CheckboxNodeCode from './checkbox-node.vue?raw';
 import ExpandLevelCode from './expand-level.vue?raw';
 import RadioNodeCode from './radio-node.vue?raw';
+
+import { useSeoMeta } from '@unhead/vue';
+useSeoMeta({
+  title: '树形结构 - BootstrapVueTop v1.2',
+  description: '用于层级结构展示信息，可展开或折叠。'
+});
 </script>

@@ -3,7 +3,7 @@
     <div class="container-xxl">
       <div class="d-flex align-items-center" style="height: 3rem">
         <a href="/"><img src="/favicon.svg" alt="bootstrap-vue-top" width="24" height="24" /></a>
-        <span class="ms-2">v1.2</span>
+        <span class="ms-2">v{{ data.docVersion }}</span>
         <div class="d-none d-lg-block ms-auto">
           <div class="d-flex align-items-center gap-3">
             <a class="link-body-emphasis text-decoration-none" href="https://getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap</a>

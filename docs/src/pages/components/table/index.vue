@@ -1,7 +1,8 @@
 <template>
   <article class="docs-content">
-    <h1>Table 表格</h1>
-    <p class="lead">用于展示表格数据。了解更多请阅读 <a href="https://bs53.bootstrap-vue.top/content/tables">Bootstrap Table</a>。</p>
+    <h1>表格</h1>
+    <p class="lead">用于展示表格数据。可对数据进行排序、内容截断、扩展行或其他自定义操作。</p>
+    <p class="lead">了解 Bootstrap Table CSS 组件请阅读 <a href="https://bs53.bootstrap-vue.top/content/tables">Bootstrap Table</a>。</p>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
     <p>
@@ -191,4 +192,10 @@ import TheadFixedCode from './thead-fixed.vue?raw';
 import VerticalAlignCode from './vertical-align.vue?raw';
 import XAutoCode from './x-auto.vue?raw';
 import OptionalColorCode from './optional-color.vue?raw';
+
+import { useSeoMeta } from '@unhead/vue';
+useSeoMeta({
+  title: '表格 - BootstrapVueTop v1.2',
+  description: '用于展示表格数据。可对数据进行排序、内容截断、扩展行或其他自定义操作。'
+});
 </script>

@@ -1,6 +1,6 @@
 <template>
   <article class="docs-content">
-    <h1>Tree table 树形表格结构</h1>
+    <h1>树形表格结构</h1>
     <p class="lead">以表格样式, 展示层级结构信息，可展开或折叠。</p>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
@@ -23,4 +23,11 @@
 
 <script setup>
 import BasicUsage from './basic-usage.vue';
+import BasicUsageCode from './basic-usage.vue?raw';
+
+import { useSeoMeta } from '@unhead/vue';
+useSeoMeta({
+  title: '树形表格结构 - BootstrapVueTop v1.2',
+  description: '以表格样式, 展示层级结构信息，可展开或折叠。'
+});
 </script>

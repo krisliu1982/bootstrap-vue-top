@@ -157,7 +157,9 @@ const offDraggable = () => {
   if (props.destroy) {
     resetPosition();
   } else {
-    headerRef.value.removeEventListener('mousedown', handleMousedown);
+    if (headerRef.value) {
+      headerRef.value.removeEventListener('mousedown', handleMousedown);
+    }
   }
   window.removeEventListener('resize', resetPosition);
 };

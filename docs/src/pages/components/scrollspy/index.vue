@@ -1,10 +1,8 @@
 <template>
   <article class="docs-content">
-    <h1>Scrollspy 滚动监听</h1>
-    <p class="lead">
-      根据滚动位置自动更新导航或列表组组件，以指示视口中当前处于活动状态的链接。了解更多请阅读
-      <a href="https://bs53.bootstrap-vue.top/components/scrollspy">Bootstrap Scrollspy</a>。
-    </p>
+    <h1>滚动监听</h1>
+    <p class="lead">根据滚动位置自动更新导航或列表组组件，以指示视口中当前处于活动状态的链接。</p>
+    <p class="lead">了解 Bootstrap Scrollspy JS 组件请阅读 <a href="https://bs53.bootstrap-vue.top/components/scrollspy">Bootstrap Scrollspy</a>。</p>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
     <p>
@@ -56,4 +54,10 @@
 <script setup>
 import BasicUsage from './basic-usage.vue';
 import BasicUsageCode from './basic-usage.vue?raw';
+
+import { useSeoMeta } from '@unhead/vue';
+useSeoMeta({
+  title: '滚动监听 - BootstrapVueTop v1.2',
+  description: '根据滚动位置自动更新导航或列表组组件，以指示视口中当前处于活动状态的链接。'
+});
 </script>
