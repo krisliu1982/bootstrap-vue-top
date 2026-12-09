@@ -1,9 +1,9 @@
 <template>
   <article class="docs-content">
-    <h1>按钮 Button</h1>
+    <h1>按钮</h1>
     <p class="lead">使用 Bootstrap 的自定义按钮样式，为表单、对话框等中的操作提供支持，并支持多种尺寸、状态等。</p>
 
-    <p class="lead">我们对按钮没有提供扩展，其官方 API 可直接使用。了解更多请阅读 <a href="https://bs53.bootstrap-vue.top/components/buttons">Bootstrap Button</a>。</p>
+    <p class="lead">我们对按钮没有提供扩展，其官方 API 可直接使用。以下是部分示例，了解更多请阅读 <a href="https://bs53.bootstrap-vue.top/components/buttons">Bootstrap Button</a>。</p>
     <div class="docs-example">
       <Example />
     </div>
@@ -18,7 +18,7 @@ import ExampleCode from './example.vue?raw';
 
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
-  title: '按钮 Button - BootstrapVueTop v1.2',
+  title: '按钮 - BootstrapVueTop v1.2',
   description: '使用 Bootstrap 的自定义按钮样式，为表单、对话框等中的操作提供支持，并支持多种尺寸、状态等。'
 });
 </script>

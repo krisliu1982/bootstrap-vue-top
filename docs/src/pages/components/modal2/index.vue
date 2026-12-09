@@ -1,6 +1,6 @@
 <template>
   <article class="docs-content">
-    <h1>Modal2 模态框2</h1>
+    <h1>模态框2</h1>
     <p class="lead">支持打开多个模态框和拖动。适合桌面端复杂操作的需要。</p>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
@@ -207,4 +207,10 @@ import LongContentCode from './long-content.vue?raw';
 import OpenManyCode from './open-many.vue?raw';
 import OptionalSizeCode from './optional-size.vue?raw';
 import StaticBackgroundCode from './static-background.vue?raw';
+
+import { useSeoMeta } from '@unhead/vue';
+useSeoMeta({
+  title: '模态框2 - BootstrapVueTop v1.2',
+  description: '支持打开多个模态框和拖动。适合桌面端复杂操作的需要。'
+});
 </script>

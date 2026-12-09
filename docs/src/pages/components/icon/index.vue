@@ -1,6 +1,6 @@
 <template>
   <article class="docs-content">
-    <h1>Icon 图标</h1>
+    <h1>图标</h1>
     <p class="lead">Bootstrap Icons 是一个不断丰富的 SVG 图标库。就像 Bootstrap 一样，我们的图标集基于 MIT 许可，向所有人开放。</p>
 
     <h2 id="usage">如何使用<a class="anchor-link" href="#basic-usage" aria-label="如何使用"></a></h2>
@@ -38,7 +38,7 @@
           <Usage />
         </div>
         <CodeWrapper :code="UsageCode" />
-        <p>更多图标请阅读 <a href="https://icons.getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap Icons</a>。</p>
+        <p class="lead">以上是部分图标，更多图标请阅读 <a href="https://icons.getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap Icons</a>。</p>
       </li>
     </ol>
 
@@ -57,4 +57,10 @@ import ViteConfigJSCode from './vite.config.js?raw';
 
 import Usage from './usage.vue';
 import UsageCode from './usage.vue?raw';
+
+import { useSeoMeta } from '@unhead/vue';
+useSeoMeta({
+  title: '图标 - BootstrapVueTop v1.2',
+  description: 'Bootstrap Icons 是一个不断丰富的 SVG 图标库。就像 Bootstrap 一样，我们的图标集基于 MIT 许可，向所有人开放。'
+});
 </script>

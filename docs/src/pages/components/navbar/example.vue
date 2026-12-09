@@ -1,4 +1,6 @@
 <template>
+        <section class="mb-4">
+    <p class="fw-bold">————— 基本示例 —————</p>
   <nav class="navbar navbar-expand-lg bg-body-tertiary">
     <div class="container-fluid">
       <a class="navbar-brand" href="#">Navbar</a>
@@ -41,4 +43,5 @@
       </div>
     </div>
   </nav>
+  </section>
 </template>

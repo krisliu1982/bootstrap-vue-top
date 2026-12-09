@@ -1,6 +1,6 @@
 <template>
   <article class="docs-content">
-    <h1>ImagePreview 图片预览</h1>
+    <h1>图片预览</h1>
     <p class="lead">用于预览大图。</p>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
@@ -22,4 +22,10 @@
 <script setup>
 import BasicUsage from './basic-usage.vue';
 import BasicUsageCode from './basic-usage.vue?raw';
+
+import { useSeoMeta } from '@unhead/vue';
+useSeoMeta({
+  title: '图片预览 - BootstrapVueTop v1.2',
+  description: '用于预览大图。'
+});
 </script>

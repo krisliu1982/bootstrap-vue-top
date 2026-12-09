@@ -1,6 +1,6 @@
 <template>
   <article class="docs-content">
-    <h1>上传器 Uploader</h1>
+    <h1>上传器</h1>
     <p class="lead">上传文件。</p>
 
     <h2 id="image-one-upload">单图片上传<a class="anchor-link" href="#image-one-upload" aria-label="单图片上传"></a></h2>
@@ -51,7 +51,7 @@ import ImageOneUploadCode from './image-one-upload.vue?raw';
 
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
-  title: '上传器 Uploader - BootstrapVueTop v1.2',
+  title: '上传器 - BootstrapVueTop v1.2',
   description: '上传文件。'
 });
 </script>

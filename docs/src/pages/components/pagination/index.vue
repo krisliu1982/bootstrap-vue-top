@@ -1,7 +1,8 @@
 <template>
   <article class="docs-content">
-    <h1>Pagination 分页</h1>
-    <p class="lead">用于展示分页、表示一系列相关内容分布在多个页面上的文档和示例。了解更多请阅读 <a href="https://bs53.bootstrap-vue.top/components/pagination">Bootstrap Pagination</a>。</p>
+    <h1>分页</h1>
+    <p class="lead">用于展示分页、表示一系列相关内容分布在多个页面上的文档和示例。</p>
+    <p class="lead">了解 Bootstrap Pagination CSS 组件请阅读 <a href="https://bs53.bootstrap-vue.top/components/pagination">Bootstrap Pagination</a>。</p>
 
     <h2 id="base-mode">基础模式<a class="anchor-link" href="#base-mode" aria-label="基础模式"></a></h2>
     <p>设置 <code>mode="base"</code>。</p>
@@ -61,4 +62,10 @@ import FullModeCode from './full-mode.vue?raw';
 import SimpleModeCode from './simple-mode.vue?raw';
 import OptionalSizeCode from './optional-size.vue?raw';
 import OptionalPagerCountCode from './optional-pager-count.vue?raw';
+
+import { useSeoMeta } from '@unhead/vue';
+useSeoMeta({
+  title: '分页 - BootstrapVueTop v1.2',
+  description: '用于展示分页、表示一系列相关内容分布在多个页面上的文档和示例。'
+});
 </script>

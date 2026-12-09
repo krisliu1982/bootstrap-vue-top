@@ -35,14 +35,14 @@
 
   <section class="mb-4">
     <p class="fw-bold">————— 按钮工具栏 —————</p>
-    <div class="btn-toolbar" role="toolbar" aria-label="Toolbar with button groups">
-      <div class="btn-group me-2" role="group" aria-label="First group">
+    <div class="btn-toolbar gap-2" role="toolbar" aria-label="Toolbar with button groups">
+      <div class="btn-group" role="group" aria-label="First group">
         <button type="button" class="btn btn-primary">1</button>
         <button type="button" class="btn btn-primary">2</button>
         <button type="button" class="btn btn-primary">3</button>
         <button type="button" class="btn btn-primary">4</button>
       </div>
-      <div class="btn-group me-2" role="group" aria-label="Second group">
+      <div class="btn-group" role="group" aria-label="Second group">
         <button type="button" class="btn btn-secondary">5</button>
         <button type="button" class="btn btn-secondary">6</button>
         <button type="button" class="btn btn-secondary">7</button>
@@ -52,8 +52,8 @@
       </div>
     </div>
     <br />
-    <div class="btn-toolbar mb-3" role="toolbar" aria-label="Toolbar with button groups">
-      <div class="btn-group me-2" role="group" aria-label="First group">
+    <div class="btn-toolbar gap-2 mb-3" role="toolbar" aria-label="Toolbar with button groups">
+      <div class="btn-group" role="group" aria-label="First group">
         <button type="button" class="btn btn-outline-secondary">1</button>
         <button type="button" class="btn btn-outline-secondary">2</button>
         <button type="button" class="btn btn-outline-secondary">3</button>
@@ -62,18 +62,6 @@
       <div class="input-group">
         <div class="input-group-text" id="btnGroupAddon">@</div>
         <input type="text" class="form-control" placeholder="Input group example" aria-label="Input group example" aria-describedby="btnGroupAddon" />
-      </div>
-    </div>
-    <div class="btn-toolbar justify-content-between" role="toolbar" aria-label="Toolbar with button groups">
-      <div class="btn-group" role="group" aria-label="First group">
-        <button type="button" class="btn btn-outline-secondary">1</button>
-        <button type="button" class="btn btn-outline-secondary">2</button>
-        <button type="button" class="btn btn-outline-secondary">3</button>
-        <button type="button" class="btn btn-outline-secondary">4</button>
-      </div>
-      <div class="input-group">
-        <div class="input-group-text" id="btnGroupAddon2">@</div>
-        <input type="text" class="form-control" placeholder="Input group example" aria-label="Input group example" aria-describedby="btnGroupAddon2" />
       </div>
     </div>
   </section>

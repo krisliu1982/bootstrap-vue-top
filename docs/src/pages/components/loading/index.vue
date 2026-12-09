@@ -1,6 +1,6 @@
 <template>
   <article class="docs-content">
-    <h1>Loading 加载</h1>
+    <h1>加载</h1>
     <p class="lead">加载数据时显示动效。</p>
 
     <h2 id="fullscreen-load">全屏加载<a class="anchor-link" href="#fullscreen-load" aria-label="全屏加载"></a></h2>
@@ -29,4 +29,10 @@ import AreaLoad from './area-load.vue';
 
 import FullscreenLoadCode from './fullscreen-load.vue?raw';
 import AreaLoadCode from './area-load.vue?raw';
+
+import { useSeoMeta } from '@unhead/vue';
+useSeoMeta({
+  title: '加载 - BootstrapVueTop v1.2',
+  description: '加载数据时显示动效。'
+});
 </script>

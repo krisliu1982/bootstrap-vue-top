@@ -1,7 +1,8 @@
 <template>
   <article class="docs-content">
-    <h1>Modal 模态框</h1>
-    <p class="lead">为你的站点添加对话框，用于灯箱、用户通知或完全自定义的内容。了解更多请阅读 <a href="https://bs53.bootstrap-vue.top/components/modal">Bootstrap Modal</a>。</p>
+    <h1>模态框</h1>
+    <p class="lead">为你的站点添加对话框，用于灯箱、用户通知或完全自定义的内容。</p>
+    <p class="lead">了解 Bootstrap Modal JS 组件请阅读 <a href="https://bs53.bootstrap-vue.top/components/modal">Bootstrap Modal</a>。</p>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
     <p>调用组件 <code>toggle</code> 方法来切换一个模态框。</p>
@@ -187,4 +188,10 @@ import LongContentScrollableCode from './long-content-scrollable.vue?raw';
 import LongContentCode from './long-content.vue?raw';
 import OptionalSizeCode from './optional-size.vue?raw';
 import StaticBackgroundCode from './static-background.vue?raw';
+
+import { useSeoMeta } from '@unhead/vue';
+useSeoMeta({
+  title: '模态框 - BootstrapVueTop v1.2',
+  description: '为你的站点添加对话框，用于灯箱、用户通知或完全自定义的内容。'
+});
 </script>
