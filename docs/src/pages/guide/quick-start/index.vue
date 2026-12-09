@@ -26,11 +26,11 @@
         <p><strong>安装前置依赖</strong></p>
         <p>支持 <strong>Vue</strong> 的 <span class="badge text-bg-primary">3.5.x</span> 版本。上一步已经将 Vue 安装好了，所以这里不需要再安装 Vue。</p>
         <p>支持 <strong>Bootstrap</strong> 的 <span class="badge text-bg-primary">5.3.x</span> 版本。</p>
-        <CodeWrapper code="npm i bootstrap@~5.3.9" lang="shell" />
+        <CodeWrapper :code="`npm i bootstrap@~${data.bsVersion}`" lang="shell" />
       </li>
       <li>
         <p><strong>安装 BootstrapVueTop</strong></p>
-        <CodeWrapper code="npm i bootstrap-vue-top@~1.2.7" lang="shell" />
+        <CodeWrapper :code="`npm i bootstrap-vue-top@~${data.version}`" lang="shell" />
       </li>
       <li>
         <p>
@@ -59,16 +59,16 @@
     <p>直接通过浏览器的 HTML 标签导入 Bootstrap 和 BootstrapVueTop，然后就可以使用全局变量 BootstrapVueTop。</p>
     <p>根据不同的 CDN 提供商有不同的引入方式，我们在这里以 jsDelivr 举例。你也可以使用其它的 CDN 供应商。</p>
     <CodeWrapper
-      :code='`<head>
+      :code="`<head>
   <!-- 导入 Vue 3 -->
-  <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+  <script src=&quot;https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js&quot;></script>
   <!-- 导入 Bootstrap -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@${data.bsVersion}/dist/js/bootstrap.bundle.min.js"></script>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@${data.bsVersion}/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@${data.bsVersion}/dist/js/bootstrap.bundle.min.js&quot;></script>
+  <link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@${data.bsVersion}/dist/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;>
   <!-- 导入 BootstrapVueTop -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap-vue-top@${data.version}/dist/bootstrap-vue-top.umd.js"></script>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-vue-top@${data.version}/dist/bootstrap-vue-top.css" rel="stylesheet">
-</head>`'
+  <script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap-vue-top@${data.version}/dist/bootstrap-vue-top.umd.js&quot;></script>
+  <link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap-vue-top@${data.version}/dist/bootstrap-vue-top.css&quot; rel=&quot;stylesheet&quot;>
+</head>`"
       lang="html"
     />
     <div class="border-start border-5 border-info-subtle p-2 bg-info-subtle mb-3">

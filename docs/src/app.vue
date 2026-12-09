@@ -71,7 +71,7 @@
                 <RouterLink :to="`/${t.slug}/${tt.slug}`" class="docs-sidebar-link small d-flex align-items-center" exact-active-class="active"
                   ><span>{{ tt['zh-CN'] }}</span
                   ><span class="small ms-1">{{ tt.title }}</span
-                  ><span class="text-info ms-auto" v-if="tt.vue">vue</span></RouterLink
+                  ><span class="text-success ms-auto" v-if="tt.vue">vue</span></RouterLink
                 >
               </li>
             </ul>

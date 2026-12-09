@@ -22,7 +22,7 @@ const sidebar = [
       { title: 'Range', slug: 'range', 'zh-CN': '范围滑块', vue: false },
       { title: 'Uploader', slug: 'uploader', 'zh-CN': '上传器', vue: true },
       { title: 'Layout', slug: 'layout', 'zh-CN': '布局', vue: false },
-      { title: 'Validation', slug: 'validation', 'zh-CN': '校验', vue: true }
+      { title: 'Validation', slug: 'validation', 'zh-CN': '校验', vue: false }
     ]
   },
   {
