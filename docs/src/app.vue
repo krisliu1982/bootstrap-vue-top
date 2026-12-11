@@ -6,54 +6,40 @@
         <span class="ms-2">v{{ data.docVersion }}</span>
         <div class="d-none d-lg-block ms-auto">
           <div class="d-flex align-items-center gap-3">
-            <a class="link-body-emphasis text-decoration-none" href="https://getbootstrap.com/" target="_blank"
-              rel="noopener noreferrer">Bootstrap</a>
-            <a class="link-body-emphasis text-decoration-none" href="https://cn.vuejs.org/" target="_blank"
-              rel="noopener noreferrer">Vue</a>
+            <a class="link-body-emphasis text-decoration-none" href="https://getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap</a>
+            <a class="link-body-emphasis text-decoration-none" href="https://cn.vuejs.org/" target="_blank" rel="noopener noreferrer">Vue</a>
             <div class="vr"></div>
-            <a class="link-body-emphasis text-decoration-none" href="https://gitee.com/asdfghjkl012345/bootstrap-vue"
-              target="_blank" rel="noopener noreferrer">Gitee</a>
-            <a class="link-body-emphasis text-decoration-none" href="https://github.com/krisliu1982/bootstrap-vue-top"
-              target="_blank" rel="noopener noreferrer">Github</a>
+            <a class="link-body-emphasis text-decoration-none" href="https://gitee.com/asdfghjkl012345/bootstrap-vue" target="_blank" rel="noopener noreferrer">Gitee</a>
+            <a class="link-body-emphasis text-decoration-none" href="https://github.com/krisliu1982/bootstrap-vue-top" target="_blank" rel="noopener noreferrer">Github</a>
             <div class="vr"></div>
             <div class="dropdown">
-              <a data-bs-toggle="dropdown" class="link-body-emphasis text-decoration-none dropdown-toggle" title="布局大小"
-                href="#" role="button" aria-expanded="false">
+              <a data-bs-toggle="dropdown" class="link-body-emphasis text-decoration-none dropdown-toggle" title="布局大小" href="#" role="button" aria-expanded="false">
                 <template v-if="fontSize === 'sm'">小型布局</template>
                 <template v-else-if="fontSize === 'md'">中型布局</template>
                 <template v-else-if="fontSize === 'lg'">大型布局</template>
               </a>
               <ul class="dropdown-menu">
-                <li><button class="dropdown-item" type="button" @click="handleFontSizeChange('sm')"
-                    :disabled="fontSize === 'sm'">小型布局</button></li>
-                <li><button class="dropdown-item" type="button" @click="handleFontSizeChange('md')"
-                    :disabled="fontSize === 'md'">中型布局</button></li>
-                <li><button class="dropdown-item" type="button" @click="handleFontSizeChange('lg')"
-                    :disabled="fontSize === 'lg'">大型布局</button></li>
+                <li><button class="dropdown-item" type="button" @click="handleFontSizeChange('sm')" :disabled="fontSize === 'sm'">小型布局</button></li>
+                <li><button class="dropdown-item" type="button" @click="handleFontSizeChange('md')" :disabled="fontSize === 'md'">中型布局</button></li>
+                <li><button class="dropdown-item" type="button" @click="handleFontSizeChange('lg')" :disabled="fontSize === 'lg'">大型布局</button></li>
               </ul>
             </div>
-            <a v-if="theme === 'light'" href="#" role="button" class="link-body-emphasis text-decoration-none"
-              title="切换到暗黑" @click.prevent="handleThemeChange('dark')">
+            <a v-if="theme === 'light'" href="#" role="button" class="link-body-emphasis text-decoration-none" title="切换到暗黑" @click.prevent="handleThemeChange('dark')">
               <bi-sun />
             </a>
-            <a v-else href="#" role="button" class="link-body-emphasis text-decoration-none" title="切换到明亮"
-              @click.prevent="handleThemeChange('light')">
+            <a v-else href="#" role="button" class="link-body-emphasis text-decoration-none" title="切换到明亮" @click.prevent="handleThemeChange('light')">
               <bi-moon />
             </a>
           </div>
         </div>
         <div class="d-lg-none ms-auto">
           <div class="d-flex gap-3">
-            <a class="link-body-emphasis text-decoration-none" href="https://getbootstrap.com/" target="_blank"
-              rel="noopener noreferrer">Bootstrap</a>
-            <a class="link-body-emphasis text-decoration-none" href="https://cn.vuejs.org/" target="_blank"
-              rel="noopener noreferrer">Vue</a>
-            <a v-if="theme === 'light'" href="#" role="button" class="link-body-emphasis text-decoration-none"
-              title="切换到暗黑" @click.prevent="handleThemeChange('dark')">
+            <a class="link-body-emphasis text-decoration-none" href="https://getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap</a>
+            <a class="link-body-emphasis text-decoration-none" href="https://cn.vuejs.org/" target="_blank" rel="noopener noreferrer">Vue</a>
+            <a v-if="theme === 'light'" href="#" role="button" class="link-body-emphasis text-decoration-none" title="切换到暗黑" @click.prevent="handleThemeChange('dark')">
               <bi-sun />
             </a>
-            <a v-else href="#" role="button" class="link-body-emphasis text-decoration-none" title="切换到明亮"
-              @click.prevent="handleThemeChange('light')">
+            <a v-else href="#" role="button" class="link-body-emphasis text-decoration-none" title="切换到明亮" @click.prevent="handleThemeChange('light')">
               <bi-moon />
             </a>
           </div>

@@ -9,7 +9,7 @@ import { flatDocPages } from '@/assets/data.js';
 const routes = [
   {
     path: '/',
-    component: () => import('@/home.vue'),
+    component: () => import('@/home.vue')
   }
 ];
 
@@ -17,13 +17,13 @@ const docsRoute = {
   path: '/docs',
   component: () => import('@/docs.vue'),
   children: [
-      {
-    path: '',
-    component: () => import(`@/docs/${flatDocPages[0].groupSlug}/${flatDocPages[0].pageSlug}/index.vue`)
-  }
+    {
+      path: '',
+      component: () => import(`@/docs/${flatDocPages[0].groupSlug}/${flatDocPages[0].pageSlug}/index.vue`)
+    }
   ]
-}
-routes.push(docsRoute)
+};
+routes.push(docsRoute);
 
 flatDocPages.forEach((page) => {
   docsRoute.children.push({
