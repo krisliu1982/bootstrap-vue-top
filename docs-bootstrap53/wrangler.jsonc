@@ -1,7 +1,0 @@
-{
-  "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "bs53",
-  "assets": {
-    "directory": "./dist"
-  }
-}
