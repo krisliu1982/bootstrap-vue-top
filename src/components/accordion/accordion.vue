@@ -7,10 +7,10 @@
           <button
             type="button"
             class="accordion-button"
-            :class="{ collapsed: !props.activeIndex.includes(index) }"
+            :class="{ 'collapsed': !isInitActive(index) }"
             data-bs-toggle="collapse"
             :data-bs-target="`#${item.keyId}`"
-            :aria-expanded="props.activeIndex.includes(index)"
+            :aria-expanded="isInitActive(index)"
             :aria-controls="item.keyId"
           >
             {{ item.header }}
@@ -19,7 +19,7 @@
         <div
           :id="item.keyId"
           class="accordion-collapse collapse"
-          :class="{ show: props.activeIndex.includes(index) }"
+          :class="{ 'show': isInitActive(index) }"
           :data-bs-parent="props.always ? null : `#${id}`"
         >
           <div class="accordion-body">
@@ -44,9 +44,9 @@ const props = defineProps({
     type: Boolean,
     default: false
   },
-  activeIndex: {
+  defaultActiveIndex: {
     type: Array,
-    default: []
+    default: () => []
   }
 });
 
@@ -54,4 +54,9 @@ const id = useId();
 
 const items = reactive([]);
 provide(items_injection_key, items);
+
+const initialActiveIndex = new Set(props.defaultActiveIndex)
+function isInitActive(index) {
+  return initialActiveIndex.has(index)
+}
 </script>

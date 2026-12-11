@@ -6,12 +6,12 @@
         v-for="(pane, index) in panes"
         type="button"
         class="nav-link"
-        :class="{ active: index === props.activeIndex }"
+        :class="{ 'active': index === props.defaultActiveIndex }"
         :id="`${pane.keyId}-tab`"
         :data-bs-target="`#${pane.keyId}`"
         role="tab"
         :aria-controls="pane.keyId"
-        :aria-selected="index === props.activeIndex ? 'true' : 'false'"
+        :aria-selected="index === props.defaultActiveIndex ? 'true' : 'false'"
         :disabled="pane.disabled"
         @click="handleTabClick(pane, index)"
       >
@@ -22,7 +22,7 @@
       <div
         v-for="(pane, index) in panes"
         class="tab-pane fade"
-        :class="{ 'show active': index === props.activeIndex }"
+        :class="{ 'show active': index === props.defaultActiveIndex }"
         :id="pane.keyId"
         role="tabpanel"
         :aria-labelledby="`${pane.keyId}-tab`"
@@ -37,7 +37,7 @@
       <div
         v-for="(pane, index) in panes"
         class="tab-pane fade"
-        :class="{ 'show active': index === props.activeIndex }"
+        :class="{ 'show active': index === props.defaultActiveIndex }"
         :id="pane.keyId"
         role="tabpanel"
         :aria-labelledby="`${pane.keyId}-tab`"
@@ -51,12 +51,12 @@
         v-for="(pane, index) in panes"
         type="button"
         class="nav-link"
-        :class="{ active: index === props.activeIndex }"
+        :class="{ 'active': index === props.defaultActiveIndex }"
         :id="`${pane.keyId}-tab`"
         :data-bs-target="`#${pane.keyId}`"
         role="tab"
         :aria-controls="pane.keyId"
-        :aria-selected="index === props.activeIndex ? 'true' : 'false'"
+        :aria-selected="index === props.defaultActiveIndex ? 'true' : 'false'"
         :disabled="pane.disabled"
         @click="handleTabClick(pane, index)"
       >
@@ -77,12 +77,12 @@
           v-for="(pane, index) in panes"
           type="button"
           class="nav-link"
-          :class="{ active: index === props.activeIndex }"
+          :class="{ 'active': index === props.defaultActiveIndex }"
           :id="`${pane.keyId}-tab`"
           :data-bs-target="`#${pane.keyId}`"
           role="tab"
           :aria-controls="pane.keyId"
-          :aria-selected="index === props.activeIndex ? 'true' : 'false'"
+          :aria-selected="index === props.defaultActiveIndex ? 'true' : 'false'"
           :disabled="pane.disabled"
           @click="handleTabClick(pane, index)"
         >
@@ -93,7 +93,7 @@
         <div
           v-for="(pane, index) in panes"
           class="tab-pane fade"
-          :class="{ 'show active': index === props.activeIndex }"
+          :class="{ 'show active': index === props.defaultActiveIndex }"
           :id="pane.keyId"
           role="tabpanel"
           :aria-labelledby="`${pane.keyId}-tab`"
@@ -110,7 +110,7 @@
         <div
           v-for="(pane, index) in panes"
           class="tab-pane fade"
-          :class="{ 'show active': index === props.activeIndex }"
+          :class="{ 'show active': index === props.defaultActiveIndex }"
           :id="pane.keyId"
           role="tabpanel"
           :aria-labelledby="`${pane.keyId}-tab`"
@@ -130,12 +130,12 @@
           v-for="(pane, index) in panes"
           type="button"
           class="nav-link"
-          :class="{ active: index === props.activeIndex }"
+          :class="{ 'active': index === props.defaultActiveIndex }"
           :id="`${pane.keyId}-tab`"
           :data-bs-target="`#${pane.keyId}`"
           role="tab"
           :aria-controls="pane.keyId"
-          :aria-selected="index === props.activeIndex ? 'true' : 'false'"
+          :aria-selected="index === props.defaultActiveIndex ? 'true' : 'false'"
           :disabled="pane.disabled"
           @click="handleTabClick(pane, index)"
         >
@@ -160,7 +160,7 @@ const props = defineProps({
     type: String,
     default: null
   },
-  activeIndex: {
+  defaultdefaultActiveIndex: {
     type: Number,
     default: 0
   },
@@ -177,7 +177,7 @@ const panes = reactive([]);
 provide(panes_injection_key, panes);
 
 onMounted(() => {
-  const activePane = panes[props.activeIndex];
+  const activePane = panes[props.defaultActiveIndex];
   if (activePane) activePane.lazy = false;
 });
 
