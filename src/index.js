@@ -57,7 +57,7 @@ export {
   BvTreetableCol,
   BvImageOneUploader,
   BvImageManyUploader,
-  BvFileUploader,
+  BvFileUploader
 };
 
 // —— 按需导出：指令 ——

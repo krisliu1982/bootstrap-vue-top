@@ -7,7 +7,7 @@
           <button
             type="button"
             class="accordion-button"
-            :class="{ 'collapsed': !isInitActive(index) }"
+            :class="{ collapsed: !isInitActive(index) }"
             data-bs-toggle="collapse"
             :data-bs-target="`#${item.keyId}`"
             :aria-expanded="isInitActive(index)"
@@ -19,7 +19,7 @@
         <div
           :id="item.keyId"
           class="accordion-collapse collapse"
-          :class="{ 'show': isInitActive(index) }"
+          :class="{ show: isInitActive(index) }"
           :data-bs-parent="props.always ? null : `#${id}`"
         >
           <div class="accordion-body">
@@ -55,8 +55,8 @@ const id = useId();
 const items = reactive([]);
 provide(items_injection_key, items);
 
-const initialActiveIndex = new Set(props.defaultActiveIndex)
+const initialActiveIndex = new Set(props.defaultActiveIndex);
 function isInitActive(index) {
-  return initialActiveIndex.has(index)
+  return initialActiveIndex.has(index);
 }
 </script>

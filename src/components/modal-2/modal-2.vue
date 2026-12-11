@@ -127,7 +127,10 @@ function close() {
   document.removeEventListener('keydown', handleKeyDown);
   document.removeEventListener('mousemove', handleMousemove);
   document.removeEventListener('mouseup', handleMouseup);
-  if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+  if (rafId !== null) {
+    cancelAnimationFrame(rafId);
+    rafId = null;
+  }
   if (removeWillChangeTimeout !== null) {
     clearTimeout(removeWillChangeTimeout);
     removeWillChangeTimeout = null;
@@ -237,11 +240,7 @@ onMounted(() => {
       if (event.target === elementRef.value) {
         if (contentRef.value) {
           contentRef.value.animate(
-            [
-              { transform: 'scale(1)' },
-              { transform: 'scale(1.02)' },
-              { transform: 'scale(1)' }
-            ],
+            [{ transform: 'scale(1)' }, { transform: 'scale(1.02)' }, { transform: 'scale(1)' }],
             { duration: 500, easing: 'ease-out' }
           );
         }
