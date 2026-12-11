@@ -9,12 +9,12 @@
 
 <script setup>
 import { useRoute } from 'vue-router';
-import { flatPages } from '@/assets/data.js';
+import { flatDocPages } from '@/assets/data.js';
 
 const route = useRoute();
 
-const currentIndex = flatPages.findIndex((page) => page.path === route.path);
+const currentIndex = flatDocPages.findIndex((page) => page.path === route.path);
 
-const prev = currentIndex > 0 ? flatPages[currentIndex - 1] : null;
-const next = currentIndex !== -1 && currentIndex < flatPages.length - 1 ? flatPages[currentIndex + 1] : null;
+const prev = currentIndex > 0 ? flatDocPages[currentIndex - 1] : null;
+const next = currentIndex !== -1 && currentIndex < flatDocPages.length - 1 ? flatDocPages[currentIndex + 1] : null;
 </script>

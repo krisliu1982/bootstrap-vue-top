@@ -4,19 +4,31 @@ import 'nprogress/nprogress.css';
 
 NProgress.configure({ showSpinner: false });
 
-import { flatPages } from '@/assets/data.js';
+import { flatDocPages } from '@/assets/data.js';
 
 const routes = [
   {
     path: '/',
-    redirect: `${flatPages[0].path}`
+    component: () => import('@/home.vue'),
   }
 ];
 
-flatPages.forEach((page) => {
-  routes.push({
+const docsRoute = {
+  path: '/docs',
+  component: () => import('@/docs.vue'),
+  children: [
+      {
+    path: '',
+    component: () => import(`@/docs/${flatDocPages[0].groupSlug}/${flatDocPages[0].pageSlug}/index.vue`)
+  }
+  ]
+}
+routes.push(docsRoute)
+
+flatDocPages.forEach((page) => {
+  docsRoute.children.push({
     path: page.path,
-    component: () => import(`@/pages/${page.groupSlug}/${page.pageSlug}/index.vue`)
+    component: () => import(`@/docs/${page.groupSlug}/${page.pageSlug}/index.vue`)
   });
 });
 

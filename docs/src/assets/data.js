@@ -1,4 +1,4 @@
-const sidebar = [
+const docSidebar = [
   {
     title: 'Guide',
     'zh-CN': '开发指南',
@@ -70,7 +70,7 @@ const sidebar = [
 ];
 
 // 按侧边栏顺序展开所有文档页，供路由与上下页导航共用
-const flatPages = sidebar.flatMap((group) => {
+const flatDocPages = docSidebar.flatMap((group) => {
   const groupTitle = group['zh-CN'] || group.title;
   if (!group.pages)
     return [
@@ -79,7 +79,7 @@ const flatPages = sidebar.flatMap((group) => {
         groupTitle,
         pageSlug: null,
         title: groupTitle,
-        path: `/${group.slug}`
+        path: `/docs/${group.slug}`
       }
     ];
   return group.pages.map((item) => ({
@@ -87,15 +87,15 @@ const flatPages = sidebar.flatMap((group) => {
     groupTitle,
     pageSlug: item.slug,
     title: item['zh-CN'] || item.title,
-    path: `/${group.slug}/${item.slug}`
+    path: `/docs/${group.slug}/${item.slug}`
   }));
 });
 
-export { flatPages };
+export { flatDocPages };
 
 export default {
   version: '1.2.9',
   docVersion: '1.2',
   bsVersion: '5.3.9',
-  sidebar
+  docSidebar
 };

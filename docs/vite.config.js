@@ -5,11 +5,6 @@ import vue from '@vitejs/plugin-vue'
 import Icons from 'unplugin-icons/vite'
 import IconsResolver from 'unplugin-icons/resolver'
 import Components from 'unplugin-vue-components/vite'
-import Sitemap from 'vite-plugin-sitemap'
-
-import { flatPages } from './src/assets/data.js';
-
-const dynamicRoutes = flatPages.map(page => `${page.path}`)
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -22,10 +17,7 @@ export default defineConfig({
     }),
     Components({
       resolvers: [IconsResolver({ prefix: false, enabledCollections: ['bi'] })]
-    }),
-    Sitemap({
-      hostname: 'https://v12.bootstrap-vue.top', dynamicRoutes
-    }),
+    })
   ],
   base: '/',
   resolve: {
