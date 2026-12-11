@@ -2,7 +2,7 @@
   <article class="docs-content">
     <h1>消息提示</h1>
     <p class="lead">通过弹出提示的方式向您的访客发送通知，这是一种简洁且易于自定义的提醒信息。</p>
-    <p class="lead">了解 Bootstrap Toasts JS 组件请阅读 <a href="https://bs53.bootstrap-vue.top/components/toasts">Bootstrap Toasts</a>。</p>
+    <p class="lead">了解 Bootstrap Toasts JS 组件请阅读 <a href="https://bootstrap-zh.cn/docs/5.3/components/toasts">Bootstrap Toasts</a>。</p>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
     <p>

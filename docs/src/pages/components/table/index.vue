@@ -2,7 +2,7 @@
   <article class="docs-content">
     <h1>表格</h1>
     <p class="lead">用于展示表格数据。可对数据进行排序、内容截断、扩展行或其他自定义操作。</p>
-    <p class="lead">了解 Bootstrap Table CSS 组件请阅读 <a href="https://bs53.bootstrap-vue.top/content/tables">Bootstrap Table</a>。</p>
+    <p class="lead">了解 Bootstrap Table CSS 组件请阅读 <a href="https://bootstrap-zh.cn/docs/5.3/content/tables">Bootstrap Table</a>。</p>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
     <p>
@@ -52,7 +52,7 @@
     <p>使用 <code>.table-bordered</code> 样式类为表格单元格的四周添加边框。</p>
     <div class="docs-example"><Bordered /></div>
     <CodeWrapper :code="BorderedCode" />
-    <p><a href="https://bs53.bootstrap-vue.top/utilities/borders#border-color">Border color utilities</a> 工具类可用于更改边框颜色:</p>
+    <p><a href="https://bootstrap-zh.cn/docs/5.3/utilities/borders#border-color">Border color utilities</a> 工具类可用于更改边框颜色:</p>
     <div class="docs-example"><BorderedColor /></div>
     <CodeWrapper :code="BorderedColorCode" />
 
@@ -82,7 +82,7 @@
     <CodeWrapper :code="ExpandRowCode" />
 
     <h2 id="content-truncate">内容截断<a class="anchor-link" href="#content-truncate" aria-label="内容截断"></a></h2>
-    <p>添加 <a href="https://bs53.bootstrap-vue.top/helpers/text-truncation">.text-truncate</a> 样式类 。截断内容可以使用 <code>v-tooltip</code> 指令显示完整内容。</p>
+    <p>添加 <a href="https://bootstrap-zh.cn/docs/5.3/helpers/text-truncation">.text-truncate</a> 样式类 。截断内容可以使用 <code>v-tooltip</code> 指令显示完整内容。</p>
     <div class="docs-example"><ContentTruncate /></div>
     <CodeWrapper :code="ContentTruncateCode" />
 
@@ -118,7 +118,7 @@
     <h2 id="vertical-align">垂直对齐<a class="anchor-link" href="#vertical-align" aria-label="垂直对齐"></a></h2>
     <p>
       添加 <code>.align-middle</code> 样式类到 <code>table-class</code> 属性上。 如有需要，可使用
-      <a href="https://bs53.bootstrap-vue.top/utilities/vertical-align">vertical-align</a> 工具类来重新对齐。
+      <a href="https://bootstrap-zh.cn/docs/5.3/utilities/vertical-align">vertical-align</a> 工具类来重新对齐。
     </p>
     <div class="docs-example"><VerticalAlign /></div>
     <CodeWrapper :code="VerticalAlignCode" />

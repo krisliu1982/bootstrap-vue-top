@@ -2,7 +2,7 @@
   <article class="docs-content">
     <h1>抽屉</h1>
     <p class="lead">在项目中构建用于导航、购物车等的隐藏抽屉。</p>
-    <p class="lead">了解 Bootstrap Offcanvas JS 组件请阅读 <a href="https://bs53.bootstrap-vue.top/components/offcanvas">Bootstrap Offcanvas</a>。</p>
+    <p class="lead">了解 Bootstrap Offcanvas JS 组件请阅读 <a href="https://bootstrap-zh.cn/docs/5.3/components/offcanvas">Bootstrap Offcanvas</a>。</p>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
     <p>调用组件 <code>toggle</code> 方法来打开一个抽屉。</p>

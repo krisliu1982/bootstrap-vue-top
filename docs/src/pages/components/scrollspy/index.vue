@@ -2,13 +2,13 @@
   <article class="docs-content">
     <h1>滚动监听</h1>
     <p class="lead">根据滚动位置自动更新导航或列表组组件，以指示视口中当前处于活动状态的链接。</p>
-    <p class="lead">了解 Bootstrap Scrollspy JS 组件请阅读 <a href="https://bs53.bootstrap-vue.top/components/scrollspy">Bootstrap Scrollspy</a>。</p>
+    <p class="lead">了解 Bootstrap Scrollspy JS 组件请阅读 <a href="https://bootstrap-zh.cn/docs/5.3/components/scrollspy">Bootstrap Scrollspy</a>。</p>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
     <p>
       当锚点的 <code>href</code> 所引用的 <code>id</code> 对应元素滚动进入视图时，滚动监听会切换锚点（<code>&lt;a&gt;</code>）元素上的 <code>.active</code> 类。滚动监听最适合与 Bootstrap 的
-      <a href="https://bs53.bootstrap-vue.top/components/navs-tabs">导航组件</a> 或
-      <a href="https://bs53.bootstrap-vue.top/components/list-group">列表组</a>
+      <a href="https://bootstrap-zh.cn/docs/5.3/components/navs-tabs">导航组件</a> 或
+      <a href="https://bootstrap-zh.cn/docs/5.3/components/list-group">列表组</a>
       配合使用，但它也可用于当前页面中的任何锚点元素。它的工作方式如下。
     </p>
     <ul class="ps-3">

@@ -3,7 +3,7 @@
     <h1>关闭按钮</h1>
     <p class="lead">一个通用的关闭按钮，用于关闭模态框和警示框等内容。</p>
 
-    <p class="lead">我们对关闭按钮没有提供扩展，其官方 API 可直接使用。以下是部分示例，了解更多请阅读 <a href="https://bs53.bootstrap-vue.top/components/close-button">Bootstrap CloseButton</a>。</p>
+    <p class="lead">我们对关闭按钮没有提供扩展，其官方 API 可直接使用。以下是部分示例，了解更多请阅读 <a href="https://bootstrap-zh.cn/docs/5.3/components/close-button">Bootstrap CloseButton</a>。</p>
     <div class="docs-example">
       <Example />
     </div>

@@ -3,7 +3,7 @@
     <h1>表单校验</h1>
     <p class="lead">通过浏览器默认行为，或自定义样式与 JavaScript，利用 HTML5 表单校验为你的用户提供有价值且可操作的反馈。</p>
 
-    <p class="lead">我们对表单校验没有提供扩展，其官方 API 可直接使用。以下是部分示例，了解更多请阅读 <a href="https://bs53.bootstrap-vue.top/forms/validation">Bootstrap Validation</a>。</p>
+    <p class="lead">我们对表单校验没有提供扩展，其官方 API 可直接使用。以下是部分示例，了解更多请阅读 <a href="https://bootstrap-zh.cn/docs/5.3/forms/validation">Bootstrap Validation</a>。</p>
 
     <p>
       尽管 Bootstrap 提供浏览器原生的校验方式。但对于更为灵活的校验场景很难满足其要求，我们这里给出一种参考方案处理更为灵活的场景。可以使用

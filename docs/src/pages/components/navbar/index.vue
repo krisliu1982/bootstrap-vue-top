@@ -5,7 +5,7 @@
 
     <p class="lead">
       我们对导航栏没有提供扩展，其官方 API 可直接使用。以下是部分示例，了解更多请阅读
-      <a href="https://bs53.bootstrap-vue.top/components/navbar">Bootstrap Navbar</a>。
+      <a href="https://bootstrap-zh.cn/docs/5.3/components/navbar">Bootstrap Navbar</a>。
     </p>
     <div class="docs-example"><Example /></div>
     <CodeWrapper :code="ExampleCode" />

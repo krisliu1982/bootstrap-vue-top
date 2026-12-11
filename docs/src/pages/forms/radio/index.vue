@@ -3,7 +3,7 @@
     <h1>单选框</h1>
     <p class="lead">使用 Bootstrap 完全重写的单选框组件，创建跨浏览器、跨设备且外观一致的单选框。</p>
 
-    <p class="lead">我们对单选框没有提供扩展，其官方 API 可直接使用。以下是部分示例，了解更多请阅读 <a href="https://bs53.bootstrap-vue.top/forms/checks-radios">Bootstrap Checks & Radios</a>。</p>
+    <p class="lead">我们对单选框没有提供扩展，其官方 API 可直接使用。以下是部分示例，了解更多请阅读 <a href="https://bootstrap-zh.cn/docs/5.3/forms/checks-radios">Bootstrap Checks & Radios</a>。</p>
     <div class="docs-example">
       <Example />
     </div>

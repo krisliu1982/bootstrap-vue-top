@@ -3,7 +3,7 @@
     <h1>下拉菜单</h1>
     <p class="lead">使用 Bootstrap 下拉菜单插件切换上下文浮层，以显示链接列表等内容。</p>
 
-    <p class="lead">我们对下拉菜单没有提供扩展，其官方 API 可直接使用。以下是部分示例，了解更多请阅读 <a href="https://bs53.bootstrap-vue.top/components/dropdowns">Bootstrap Dropdown</a>。</p>
+    <p class="lead">我们对下拉菜单没有提供扩展，其官方 API 可直接使用。以下是部分示例，了解更多请阅读 <a href="https://bootstrap-zh.cn/docs/5.3/components/dropdowns">Bootstrap Dropdown</a>。</p>
     <div class="docs-example">
       <Example />
     </div>
