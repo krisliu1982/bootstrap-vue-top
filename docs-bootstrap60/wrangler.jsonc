@@ -1,7 +1,0 @@
-{
-  "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "bs60",
-  "assets": {
-    "directory": "./_site"
-  }
-}

@@ -1,1 +1,0 @@
-**用于显示或隐藏组件的方法会返回一个 promise。** 该 promise 在过渡结束时 resolve，因此 `await` 会在与 shown.bs.* 或 hidden.bs.* 监听器触发的同一时刻继续执行。这些方法仍会立即返回，绝不会阻塞调用方。对正处于过渡中的组件进行调用不会产生任何效果，并会立即 resolve。[在我们的 JavaScript 文档中了解更多。](/docs/[[config:docs_version]]/getting-started/javascript/#promises-and-transitions)
