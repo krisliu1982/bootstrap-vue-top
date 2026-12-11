@@ -20,16 +20,7 @@
             class="badge text-bg-info ms-2">new</span></a>
         </li>
         <li>
-          <a href="https://getbootstrap.com/docs/6.0" class="d-inline-block py-1" target="_blank" rel="noopener noreferrer">Bootstrap v6.0
-            官方文档（英文）<span
-            class="badge text-bg-info ms-2">new</span></a>
-        </li>
-        <li>
-          <a href="https://bs53.bootstrap-vue.top" class="d-inline-block py-1" target="_blank" rel="noopener noreferrer">Bootstrap v5.3 中文文档</a>
-        </li>
-        <li>
-          <a href="https://getbootstrap.com/docs/5.3" class="d-inline-block py-1" target="_blank" rel="noopener noreferrer">Bootstrap v5.3
-            官方文档（英文）</a>
+          <a href="https://bootstrap-zh.cn" class="d-inline-block py-1" target="_blank" rel="noopener noreferrer">Bootstrap v5.3 中文文档</a>
         </li>
       </ul>
     </nav>
