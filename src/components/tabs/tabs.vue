@@ -160,7 +160,7 @@ const props = defineProps({
     type: String,
     default: null
   },
-  defaultdefaultActiveIndex: {
+  defaultActiveIndex: {
     type: Number,
     default: 0
   },
