@@ -46,7 +46,7 @@ const props = defineProps({
   },
   defaultActiveIndex: {
     type: Array,
-    default: () => []
+    default: []
   }
 });
 

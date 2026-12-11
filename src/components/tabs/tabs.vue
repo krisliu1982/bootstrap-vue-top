@@ -6,12 +6,12 @@
         v-for="(pane, index) in panes"
         type="button"
         class="nav-link"
-        :class="{ 'active': index === props.defaultActiveIndex }"
+        :class="{ 'active': index === initActiveIndex }"
         :id="`${pane.keyId}-tab`"
         :data-bs-target="`#${pane.keyId}`"
         role="tab"
         :aria-controls="pane.keyId"
-        :aria-selected="index === props.defaultActiveIndex ? 'true' : 'false'"
+        :aria-selected="index === initActiveIndex ? 'true' : 'false'"
         :disabled="pane.disabled"
         @click="handleTabClick(pane, index)"
       >
@@ -22,7 +22,7 @@
       <div
         v-for="(pane, index) in panes"
         class="tab-pane fade"
-        :class="{ 'show active': index === props.defaultActiveIndex }"
+        :class="{ 'show active': index === initActiveIndex }"
         :id="pane.keyId"
         role="tabpanel"
         :aria-labelledby="`${pane.keyId}-tab`"
@@ -37,7 +37,7 @@
       <div
         v-for="(pane, index) in panes"
         class="tab-pane fade"
-        :class="{ 'show active': index === props.defaultActiveIndex }"
+        :class="{ 'show active': index === initActiveIndex }"
         :id="pane.keyId"
         role="tabpanel"
         :aria-labelledby="`${pane.keyId}-tab`"
@@ -51,12 +51,12 @@
         v-for="(pane, index) in panes"
         type="button"
         class="nav-link"
-        :class="{ 'active': index === props.defaultActiveIndex }"
+        :class="{ 'active': index === initActiveIndex }"
         :id="`${pane.keyId}-tab`"
         :data-bs-target="`#${pane.keyId}`"
         role="tab"
         :aria-controls="pane.keyId"
-        :aria-selected="index === props.defaultActiveIndex ? 'true' : 'false'"
+        :aria-selected="index === initActiveIndex ? 'true' : 'false'"
         :disabled="pane.disabled"
         @click="handleTabClick(pane, index)"
       >
@@ -77,12 +77,12 @@
           v-for="(pane, index) in panes"
           type="button"
           class="nav-link"
-          :class="{ 'active': index === props.defaultActiveIndex }"
+          :class="{ 'active': index === initActiveIndex }"
           :id="`${pane.keyId}-tab`"
           :data-bs-target="`#${pane.keyId}`"
           role="tab"
           :aria-controls="pane.keyId"
-          :aria-selected="index === props.defaultActiveIndex ? 'true' : 'false'"
+          :aria-selected="index === initActiveIndex ? 'true' : 'false'"
           :disabled="pane.disabled"
           @click="handleTabClick(pane, index)"
         >
@@ -93,7 +93,7 @@
         <div
           v-for="(pane, index) in panes"
           class="tab-pane fade"
-          :class="{ 'show active': index === props.defaultActiveIndex }"
+          :class="{ 'show active': index === initActiveIndex }"
           :id="pane.keyId"
           role="tabpanel"
           :aria-labelledby="`${pane.keyId}-tab`"
@@ -110,7 +110,7 @@
         <div
           v-for="(pane, index) in panes"
           class="tab-pane fade"
-          :class="{ 'show active': index === props.defaultActiveIndex }"
+          :class="{ 'show active': index === initActiveIndex }"
           :id="pane.keyId"
           role="tabpanel"
           :aria-labelledby="`${pane.keyId}-tab`"
@@ -130,12 +130,12 @@
           v-for="(pane, index) in panes"
           type="button"
           class="nav-link"
-          :class="{ 'active': index === props.defaultActiveIndex }"
+          :class="{ 'active': index === initActiveIndex }"
           :id="`${pane.keyId}-tab`"
           :data-bs-target="`#${pane.keyId}`"
           role="tab"
           :aria-controls="pane.keyId"
-          :aria-selected="index === props.defaultActiveIndex ? 'true' : 'false'"
+          :aria-selected="index === initActiveIndex ? 'true' : 'false'"
           :disabled="pane.disabled"
           @click="handleTabClick(pane, index)"
         >
@@ -147,7 +147,7 @@
 </template>
 
 <script setup>
-import { provide, reactive, onMounted } from 'vue';
+import { provide, reactive, onMounted, ref } from 'vue';
 import { panes_injection_key } from './tabs-keys.js';
 import { Tab } from 'bootstrap';
 
@@ -176,8 +176,10 @@ const props = defineProps({
 const panes = reactive([]);
 provide(panes_injection_key, panes);
 
+const initActiveIndex = ref(props.defaultActiveIndex);
+
 onMounted(() => {
-  const activePane = panes[props.defaultActiveIndex];
+  const activePane = panes[initActiveIndex];
   if (activePane) activePane.lazy = false;
 });
 
