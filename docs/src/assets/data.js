@@ -94,7 +94,7 @@ const flatPages = sidebar.flatMap((group) => {
 export { flatPages };
 
 export default {
-  version: '1.2.8',
+  version: '1.2.9',
   docVersion: '1.2',
   bsVersion: '5.3.9',
   sidebar

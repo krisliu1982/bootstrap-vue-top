@@ -1,5 +1,5 @@
 <template>
-  <bv-accordion :active-index="[0]">
+  <bv-accordion :default-active-index="[0]">
     <bv-accordion-item header="Accordion Item #1">
       <div class="display-1">Accordion Item #1</div>
     </bv-accordion-item>

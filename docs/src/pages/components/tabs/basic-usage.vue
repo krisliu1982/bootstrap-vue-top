@@ -1,5 +1,5 @@
 <template>
-  <bv-tabs :active-index="0">
+  <bv-tabs :default-active-index="0">
     <bv-tab-pane label="Home">
       <div class="display-1 py-3">Home Tab</div>
     </bv-tab-pane>
