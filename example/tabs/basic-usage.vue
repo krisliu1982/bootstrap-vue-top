@@ -1,5 +1,5 @@
 <template>
-  <bv-tabs :active-index="0">
+  <bv-tabs :default-active-index="0">
     <bv-tab-pane label="Home">
       <p class="py-3">
         This is some placeholder content the Home tab’s associated content. Clicking another tab will toggle the visibility of this one for the next. The tab JavaScript swaps classes to control the
