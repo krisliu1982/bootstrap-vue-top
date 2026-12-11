@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "v12",
+  "name": "bootstrap-vue-top",
   "main": "server/index.js",
   "compatibility_date": "2026-11-29",
   "assets": {
@@ -12,9 +12,7 @@
       "!/assets/*",
       "!/favicon-96x96.png",
       "!/favicon.ico",
-      "!/favicon.svg",
-      "!/sitemap.xml",
-      "!/robots.txt"
+      "!/favicon.svg"
     ]
   },
   "observability": {
