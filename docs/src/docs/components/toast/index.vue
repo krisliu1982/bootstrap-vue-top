@@ -52,6 +52,8 @@ import HtmlContentCode from './html-content.vue?raw';
 import OptionalPositionCode from './optional-position.vue?raw';
 import OptionalTypeCode from './optional-type.vue?raw';
 
+import CodeWrapper from '@/components/CodeWrapper.vue';
+import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '消息提示 - BootstrapVueTop v1.2',

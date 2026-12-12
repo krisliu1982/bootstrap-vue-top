@@ -16,6 +16,8 @@
 import Example from './example.vue';
 import ExampleCode from './example.vue?raw';
 
+import CodeWrapper from '@/components/CodeWrapper.vue';
+import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '表单布局 - BootstrapVueTop v1.2',

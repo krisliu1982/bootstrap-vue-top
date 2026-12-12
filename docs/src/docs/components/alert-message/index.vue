@@ -40,6 +40,8 @@ import BasicUsageCode from './basic-usage.vue?raw';
 import OptionalStyleCode from './optional-style.vue?raw';
 import ShowTimeCode from './show-time.vue?raw';
 
+import CodeWrapper from '@/components/CodeWrapper.vue';
+import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '警示消息 - BootstrapVueTop v1.2',

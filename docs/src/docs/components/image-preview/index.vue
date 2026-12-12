@@ -23,6 +23,8 @@
 import BasicUsage from './basic-usage.vue';
 import BasicUsageCode from './basic-usage.vue?raw';
 
+import CodeWrapper from '@/components/CodeWrapper.vue';
+import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '图片预览 - BootstrapVueTop v1.2',

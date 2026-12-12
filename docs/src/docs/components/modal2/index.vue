@@ -208,6 +208,8 @@ import OpenManyCode from './open-many.vue?raw';
 import OptionalSizeCode from './optional-size.vue?raw';
 import StaticBackgroundCode from './static-background.vue?raw';
 
+import CodeWrapper from '@/components/CodeWrapper.vue';
+import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '模态框2 - BootstrapVueTop v1.2',

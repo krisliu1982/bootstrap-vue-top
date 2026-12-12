@@ -91,6 +91,8 @@ import JustifiedStyleCode from './justified-style.vue?raw';
 import PositionChangeCode from './position-change.vue?raw';
 import LazyRenderCode from './lazy-render.vue?raw';
 
+import CodeWrapper from '@/components/CodeWrapper.vue';
+import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '标签页 - BootstrapVueTop v1.2',

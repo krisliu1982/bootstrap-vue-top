@@ -3,7 +3,10 @@ import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
 
 const highlighterPromise = createHighlighterCore({
   themes: [import('@shikijs/themes/github-dark')],
-  langs: [import('@shikijs/langs/html'), import('@shikijs/langs/javascript'), import('@shikijs/langs/shell')],
+  langs: [
+    import('@shikijs/langs/html'), 
+    import('@shikijs/langs/javascript'), 
+    import('@shikijs/langs/shell')],
   engine: createJavaScriptRegexEngine()
 });
 

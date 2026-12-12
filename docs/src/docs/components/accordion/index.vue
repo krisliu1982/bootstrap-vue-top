@@ -39,6 +39,8 @@ import AlwaysOpenCode from './always-open.vue?raw';
 import BasicUsageCode from './basic-usage.vue?raw';
 import FlushStyleCode from './flush-style.vue?raw';
 
+import CodeWrapper from '@/components/CodeWrapper.vue';
+import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '折叠面板 - BootstrapVueTop v1.2',

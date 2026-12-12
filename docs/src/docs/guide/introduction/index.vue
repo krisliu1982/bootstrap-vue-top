@@ -154,6 +154,8 @@
 </template>
 
 <script setup>
+import CodeWrapper from '@/components/CodeWrapper.vue';
+import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 
 useSeoMeta({

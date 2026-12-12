@@ -30,6 +30,8 @@ import AreaLoad from './area-load.vue';
 import FullscreenLoadCode from './fullscreen-load.vue?raw';
 import AreaLoadCode from './area-load.vue?raw';
 
+import CodeWrapper from '@/components/CodeWrapper.vue';
+import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '加载 - BootstrapVueTop v1.2',

@@ -53,6 +53,8 @@ import BasicUsageCode from './basic-usage.vue?raw';
 import FadeInOutCode from './fade-in-out.vue?raw';
 import TouchStopCode from './touch-stop.vue?raw';
 
+import CodeWrapper from '@/components/CodeWrapper.vue';
+import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '轮播图 - BootstrapVueTop v1.2',

@@ -50,6 +50,8 @@ import CheckboxNodeCode from './checkbox-node.vue?raw';
 import ExpandLevelCode from './expand-level.vue?raw';
 import RadioNodeCode from './radio-node.vue?raw';
 
+import CodeWrapper from '@/components/CodeWrapper.vue';
+import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '树形结构 - BootstrapVueTop v1.2',

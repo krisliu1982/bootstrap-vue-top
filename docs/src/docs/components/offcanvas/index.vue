@@ -65,6 +65,8 @@ import EventListenerCode from './event-listener.vue?raw';
 import PlacementSizeCode from './placement-size.vue?raw';
 import StaticBackgroundCode from './static-background.vue?raw';
 
+import CodeWrapper from '@/components/CodeWrapper.vue';
+import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '抽屉 - BootstrapVueTop v1.2',

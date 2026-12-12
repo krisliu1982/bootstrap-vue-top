@@ -48,6 +48,8 @@ import ValidationForm from './validation-form.vue';
 import ValidationFieldCode from './validation-field.vue?raw';
 import ValidationFormCode from './validation-form.vue?raw';
 
+import CodeWrapper from '@/components/CodeWrapper.vue';
+import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '表单校验 - BootstrapVueTop v1.2',

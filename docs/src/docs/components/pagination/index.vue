@@ -63,6 +63,8 @@ import SimpleModeCode from './simple-mode.vue?raw';
 import OptionalSizeCode from './optional-size.vue?raw';
 import OptionalPagerCountCode from './optional-pager-count.vue?raw';
 
+import CodeWrapper from '@/components/CodeWrapper.vue';
+import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '分页 - BootstrapVueTop v1.2',

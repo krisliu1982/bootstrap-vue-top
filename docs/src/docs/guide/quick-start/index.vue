@@ -109,6 +109,8 @@ import CdnHTMLCode from './cdn-example.html?raw';
 
 import data from '@/assets/data.js';
 
+import CodeWrapper from '@/components/CodeWrapper.vue';
+import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '快速开始 Quick Start - BootstrapVueTop v1.2',

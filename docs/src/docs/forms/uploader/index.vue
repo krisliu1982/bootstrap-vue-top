@@ -49,6 +49,8 @@ import FileUpoladCode from './file-upolad.vue?raw';
 import ImageManyUploadCode from './image-many-upload.vue?raw';
 import ImageOneUploadCode from './image-one-upload.vue?raw';
 
+import CodeWrapper from '@/components/CodeWrapper.vue';
+import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '上传器 - BootstrapVueTop v1.2',

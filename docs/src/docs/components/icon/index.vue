@@ -58,6 +58,8 @@ import ViteConfigJSCode from './vite.config.js?raw';
 import Usage from './usage.vue';
 import UsageCode from './usage.vue?raw';
 
+import CodeWrapper from '@/components/CodeWrapper.vue';
+import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '图标 - BootstrapVueTop v1.2',

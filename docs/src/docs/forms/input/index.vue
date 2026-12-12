@@ -15,6 +15,8 @@
 import Example from './example.vue';
 import ExampleCode from './example.vue?raw';
 
+import CodeWrapper from '@/components/CodeWrapper.vue';
+import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '输入框 - BootstrapVueTop v1.2',

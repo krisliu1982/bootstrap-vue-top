@@ -193,6 +193,8 @@ import VerticalAlignCode from './vertical-align.vue?raw';
 import XAutoCode from './x-auto.vue?raw';
 import OptionalColorCode from './optional-color.vue?raw';
 
+import CodeWrapper from '@/components/CodeWrapper.vue';
+import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 useSeoMeta({
   title: '表格 - BootstrapVueTop v1.2',
