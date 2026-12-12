@@ -1,25 +1,11 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "bootstrap-vue-top",
-  "main": "server/index.js",
   "compatibility_date": "2026-11-29",
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
-    "run_worker_first": [
-      "/*",
-      "!/assets/*",
-      "!/favicon-96x96.png",
-      "!/favicon.ico",
-      "!/favicon.svg"
-    ]
   },
   "observability": {
-    "enabled": true,
-    "logs": {
-      "invocation_logs": true,
-      "head_sampling_rate": 1
-    }
+    "enabled": true
   }
 }

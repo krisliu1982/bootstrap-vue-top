@@ -22,7 +22,7 @@
       </li>
     </ul>
 
-    <h2 id="supported-browsers">支持的浏览器<a class="anchor-link" href="#supported-browsers" aria-label="支持的浏览器"></a></h2>
+    <h2 id="支持-browsers">支持的浏览器<a class="anchor-link" href="#支持-browsers" aria-label="支持的浏览器"></a></h2>
     <p>支持所有主流浏览器和平台的最新稳定版本。具体涵盖：</p>
     <div class="table-responsive">
       <table class="table">
@@ -65,16 +65,16 @@
         <tbody>
           <tr>
             <td><strong>Android</strong></td>
-            <td>Supported</td>
-            <td>Supported</td>
+            <td>支持</td>
+            <td>支持</td>
             <td><span class="text-body-secondary">—</span></td>
             <td>v6.0+</td>
           </tr>
           <tr>
             <td><strong>iOS</strong></td>
-            <td>Supported</td>
-            <td>Supported</td>
-            <td>Supported</td>
+            <td>支持</td>
+            <td>支持</td>
+            <td>支持</td>
             <td><span class="text-body-secondary">—</span></td>
           </tr>
           <tr>
@@ -104,18 +104,18 @@
         <tbody>
           <tr>
             <td><strong>Mac</strong></td>
-            <td>Supported</td>
-            <td>Supported</td>
-            <td>Supported</td>
-            <td>Supported</td>
-            <td>Supported</td>
+            <td>支持</td>
+            <td>支持</td>
+            <td>支持</td>
+            <td>支持</td>
+            <td>支持</td>
           </tr>
           <tr>
             <td><strong>Windows</strong></td>
-            <td>Supported</td>
-            <td>Supported</td>
-            <td>Supported</td>
-            <td>Supported</td>
+            <td>支持</td>
+            <td>支持</td>
+            <td>支持</td>
+            <td>支持</td>
             <td><span class="text-body-secondary">—</span></td>
           </tr>
           <tr>
@@ -141,7 +141,7 @@
     <ul>
       <li><a href="#features">主要特点</a></li>
       <li>
-        <a href="#supported-browsers">支持的浏览器</a>
+        <a href="#支持-browsers">支持的浏览器</a>
         <ul>
           <li><a href="#mobile-devices">移动设备</a></li>
           <li><a href="#desktop-browsers">桌面浏览器</a></li>
