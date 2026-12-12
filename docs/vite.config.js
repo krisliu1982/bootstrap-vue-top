@@ -6,6 +6,8 @@ import Icons from 'unplugin-icons/vite'
 import IconsResolver from 'unplugin-icons/resolver'
 import Components from 'unplugin-vue-components/vite'
 
+import { cloudflare } from "@cloudflare/vite-plugin";
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [vue(), Icons({
@@ -14,7 +16,7 @@ export default defineConfig({
     defaultClass: 'bi' // 默认 class
   }), Components({
     resolvers: [IconsResolver({ prefix: false, enabledCollections: ['bi'] })]
-  })],
+  }), cloudflare()],
   base: '/',
   resolve: {
     alias: {
