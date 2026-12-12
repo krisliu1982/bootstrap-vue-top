@@ -8,17 +8,13 @@ import Components from 'unplugin-vue-components/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [
-    vue(),
-    Icons({
-      compiler: 'vue3',
-      scale: 1, // SVG缩放比例
-      defaultClass: 'bi' // 默认 class
-    }),
-    Components({
-      resolvers: [IconsResolver({ prefix: false, enabledCollections: ['bi'] })]
-    })
-  ],
+  plugins: [vue(), Icons({
+    compiler: 'vue3',
+    scale: 1, // SVG缩放比例
+    defaultClass: 'bi' // 默认 class
+  }), Components({
+    resolvers: [IconsResolver({ prefix: false, enabledCollections: ['bi'] })]
+  })],
   base: '/',
   resolve: {
     alias: {

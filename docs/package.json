@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "deploy": "vite build && wrangler deploy",
+    "deploy": "vite build && cf deploy",
     "format": "prettier --write \"src/**/*.{js,vue,ts,json}\"",
     "lint": "eslint --ext .js,.vue src"
   },
@@ -26,13 +26,14 @@
     "@iconify-json/bi": "^1.2.7",
     "@vitejs/plugin-vue": "^6.1.1",
     "autoprefixer": "^10.7.1",
+    "cf": "^1.1.0",
     "eslint": "^10.17.0",
     "eslint-plugin-vue": "^10.13.0",
     "globals": "^17.15.0",
     "prettier": "^3.10.2",
+    "typescript": "^7.0.2",
     "unplugin-icons": "^22.5.0",
     "unplugin-vue-components": "^30.0.0",
-    "vite": "^8.4.2",
-    "wrangler": "^4.173.1"
+    "vite": "^8.4.2"
   }
 }
