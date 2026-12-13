@@ -8,6 +8,7 @@ import vTooltip from './components/tooltip/tooltip.js';
 // 组件
 import BvAccordion from './components/accordion/accordion.vue';
 import BvAccordionItem from './components/accordion/accordion-item.vue';
+import BvAutocompleteSelect from './components/autocomplete-select/autocomplete-select.vue';
 import BvBacktop from './components/backtop/backtop.vue';
 import BvCarousel from './components/carousel/carousel.vue';
 import BvLoading from './components/loading/loading.vue';
@@ -70,6 +71,8 @@ export default {
     app.directive('tooltip', vTooltip);
 
     app.component('BvAccordion', BvAccordion).component('BvAccordionItem', BvAccordionItem);
+        app.component('BvAutocompleteSelect', BvAutocompleteSelect);
+
     app.component('BvBacktop', BvBacktop);
     app.component('BvCarousel', BvCarousel);
     app.component('BvLoading', BvLoading);

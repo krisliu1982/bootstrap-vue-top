@@ -21,6 +21,7 @@ import Alert from './alert/index.vue';
 import AlertBox from './alert-box/index.vue';
 import AlertConfirm from './alert-confirm/index.vue';
 import AlertMessage from './alert-message/index.vue';
+import AutocompleteSelect from './autocomplete-select/index.vue';
 import Backtop from './backtop/index.vue';
 import Carousel from './carousel/index.vue';
 import Dropdown from './dropdown/index.vue';
@@ -60,6 +61,10 @@ const tabs = [
   {
     name: 'AlertMessage',
     component: AlertMessage
+  },
+    {
+    name: 'AutocompleteSelect',
+    component: AutocompleteSelect
   },
   {
     name: 'Backtop',
