@@ -3,7 +3,7 @@
   <p class="lead">分隔内容上有关联但属于不同类别的数据集合。</p>
 
   <h2>基础用法</h2>
-  <p>组件默认激活第一个标签页，通过 <code>active-index</code> 属性来指定当前激活的标签页。</p>
+  <p>组件默认激活第一个标签页，通过 <code>default-active-index</code> 属性来指定当前激活的标签页。</p>
   <BasicUsage />
 
   <h2>水平对齐</h2>
