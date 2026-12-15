@@ -8,11 +8,11 @@
                 </button>
             </span>
             <input ref="inputRef" v-model="keyword" type="text" class="border-0 flex-grow-1"
-                style="min-width: 6rem;outline: none;" @focus="open = true" @keydown="onKeydown" />
+                style="min-width: 6rem;outline: none;" @keydown="onKeydown" />
         </div>
     </div>
     <div ref="optionsRef" v-show="open" class="dropdown-menu" style="max-height: 240px; overflow-y: auto;">
-        <button v-for="item, index in props.options" :key="item[props.attrKey]" type="button"
+        <button v-for="(item, index) in props.options" :key="item[props.attrKey]" type="button"
             class="dropdown-item d-flex justify-content-between" :class="{ 'active': highlight === index }"
             @click="handleClickOption(item)">
             <span>{{ item[props.attrLabel] }}</span>
@@ -46,14 +46,9 @@ const props = defineProps({
         type: String,
         required: true
     },
-    focus: {
-        type: Boolean,
-        default: false
-    },
-    loading: {
-        type: Boolean,
-        default: false
-    },
+    placeholder: { type: String, default: '搜索...' },
+    focus: { type: Boolean, default: false },
+    loading: { type: Boolean, default: false },
     filterMethod: {
         type: Function,
         required: true
@@ -61,22 +56,33 @@ const props = defineProps({
 });
 
 const rootRef = ref(null)
-const inputRef = ref(null);
-const optionsRef = ref(null);
+const inputRef = ref(null)
+const optionsRef = ref(null)
 
-const keyword = ref(null);
-
-const open = ref(true);
-const highlight = ref(-1);        // -1 表示无高亮
+const keyword = ref('')
+const open = ref(false);
+const highlight = ref(-1)        // -1 表示无高亮
 
 let popperInstance = null
 onMounted(() => {
     popperInstance = createPopper(inputRef.value, optionsRef.value, {
-        placement: 'bottom', // 可选：top, bottom, left, right 等
+        placement: 'bottom-start',
         modifiers: [
             {
                 name: 'offset',
-                options: { offset: [8, 8] }, // 偏移量 [x, y]
+                options: { offset: [0, 8] }, // 偏移量 [x, y]
+            }, {
+                name: 'flip',
+                options: {
+                    fallbackPlacements: ['bottom-start', 'top--start']
+                }
+            },
+            {
+                name: 'preventOverflow',
+                options: {
+                    boundary: 'viewport', // 以视口为边界，也可传 DOM 元素
+                    padding: 8
+                }
             },
         ],
     });
@@ -84,6 +90,8 @@ onMounted(() => {
     if (props.focus) {
         inputRef.value.focus();
     }
+
+    document.addEventListener('click', onDocClick);
 })
 
 onBeforeUnmount(() => {
@@ -91,10 +99,16 @@ onBeforeUnmount(() => {
 })
 
 const _debounce = debounce(queryBykeyword, 500);
+
 watch(
     keyword,
     (val) => {
-        _debounce()
+        if (val) {
+            open.value = true
+            _debounce()
+        } else {
+            reset()
+        }
     }
 )
 
@@ -105,14 +119,14 @@ function queryBykeyword() {
 
 function handleClickOption(_item) {
     const index = data.value.findIndex((item) => item[props.attrKey] == _item[props.attrKey])
-  if (index > -1) {
-    data.value.splice(index, 1);
-  } else {
-    data.value.push(_item);
-  }
-  // 选中后保持高亮原位，便于连续操作；若希望清空关键词可取消下面注释
-  // keyword.value = null;
-  // open.value = false;
+    if (index > -1) {
+        data.value.splice(index, 1);
+    } else {
+        data.value.push(_item);
+    }
+
+    reset()
+
 }
 
 function handleRemoveItem(_item) {
@@ -146,12 +160,12 @@ function onKeydown(e) {
 
     if (e.key === 'Enter' && props.options[highlight.value]) {
         e.preventDefault();
-        const exist = data.value.some(item => item[props.attrKey] == _item[props.attrKey])
+        const exist = data.value.some(item => item[props.attrKey] == props.options[highlight.value][props.attrKey])
         if (!exist) {
-            data.value.push(_item)
+            data.value.push(props.options[highlight.value])
         }
 
-        keyword.value = null;
+        reset()
     }
 
     if (e.key === 'Backspace' && !keyword.value && data.value.length) {
@@ -161,16 +175,21 @@ function onKeydown(e) {
     }
 
     if (e.key === 'Escape') {
-        open.value = false;
+        reset()
     }
 }
 
 /* ---------- 点击外部关闭 ---------- */
 function onDocClick(e) {
     if (!rootRef.value?.contains(e.target)) {
-        open.value = false;
+        reset()
     }
 }
-onMounted(() => document.addEventListener('click', onDocClick));
-onBeforeUnmount(() => document.removeEventListener('click', onDocClick));
+
+
+function reset() {
+    keyword.value = ''
+    open.value = false
+    highlight.value = -1
+}
 </script>
