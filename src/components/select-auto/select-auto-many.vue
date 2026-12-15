@@ -10,9 +10,7 @@
             </span>
             <input ref="inputRef" v-model="keyword" type="text" class="border-0 flex-grow-1"
                 style="min-width: 6rem;outline: none;" @keydown="onKeydown" :placeholder="props.placeholder"/>
-        </div>
-    </div>
-    <div ref="optionsRef" class="dropdown-menu" :class="{ 'show': open }" style="max-height: min(240px, 50vh); overflow-y: auto;">
+                <div ref="optionsRef" class="dropdown-menu" :class="{ 'show': open }" style="max-height: min(240px, 50vh); overflow-y: auto;">
         <div v-if="props.loading" class="spinner-border ms-3" role="status">
             <span class="visually-hidden">Loading...</span>
         </div>
@@ -24,6 +22,8 @@
             </button>
             <div v-if="props.options.length === 0" class="text-body-secondary px-3">无匹配项</div>
         </template>
+    </div>
+        </div>
     </div>
 </template>
 
@@ -62,12 +62,27 @@ const optionsRef = ref(null)
 
 const keyword = ref('')
 const open = ref(false);
-const highlight = ref(-1)        // -1 表示无高亮
+const highlight = ref(-1)  // -1 表示无高亮
 
+let _debounce = null
 let popperInstance = null
 onMounted(() => {
+    _debounce = debounce(queryBykeyword, 500);
+
     popperInstance = createPopper(inputRef.value, optionsRef.value, {
-        placement: 'auto-start'
+        placement: 'auto-start',
+        
+    modifiers: [
+        { name: 'offset', options: { offset: [0, 2] } },
+        {
+            name: 'flip',
+            options: { fallbackPlacements: ['top-start', 'bottom-start'] }
+        },
+        {
+            name: 'preventOverflow',
+            options: { boundary: 'viewport', padding: 8, altAxis: true }
+        }
+    ]
     });
 
     if (props.focus) {
@@ -78,11 +93,10 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+    _debounce.cancel()
     popperInstance.destroy()
     document.removeEventListener('click', onDocClick);
 })
-
-const _debounce = debounce(queryBykeyword, 500);
 
 watch(
     keyword,
@@ -125,6 +139,9 @@ function handleRemoveItem(_item) {
     if (index != -1) {
         data.value.splice(index, 1)
     }
+
+    inputRef.value.focus()
+    reset()
 }
 
 function focusInput(e) {
@@ -170,8 +187,7 @@ function onKeydown(e) {
             data.value.push(props.options[highlight.value])
         }
         inputRef.value.focus()
-        reset()
-        
+        reset()        
     }
 
     if (e.key === 'Backspace' && !keyword.value && data.value.length > 0) {
@@ -185,7 +201,7 @@ data.value.pop();
 
 /* ---------- 点击外部关闭 ---------- */
 function onDocClick(e) {
-    if (!rootRef.value.contains(e.target)) {
+    if (!rootRef.value?.contains(e.target)) {
         reset()
     }
 }
