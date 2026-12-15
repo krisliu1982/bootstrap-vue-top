@@ -5,10 +5,13 @@ import vPopover from './components/popover/popover.js';
 import vScrollspy from './components/scrollspy/scrollspy.js';
 import vTooltip from './components/tooltip/tooltip.js';
 
+// 表单
+import BvSelectAutoMany from './components/select-auto/select-auto-many.vue';
+import BvSelectAutoOne from './components/select-auto/select-auto-one.vue';
+
 // 组件
 import BvAccordion from './components/accordion/accordion.vue';
 import BvAccordionItem from './components/accordion/accordion-item.vue';
-import BvAutocompleteSelect from './components/autocomplete-select/autocomplete-select.vue';
 import BvBacktop from './components/backtop/backtop.vue';
 import BvCarousel from './components/carousel/carousel.vue';
 import BvLoading from './components/loading/loading.vue';
@@ -58,6 +61,8 @@ export {
   BvTreetableCol,
   BvImageOneUploader,
   BvImageManyUploader,
+  BvSelectAutoMany,
+  BvSelectAutoOne,
   BvFileUploader
 };
 
@@ -70,9 +75,9 @@ export default {
     app.directive('scrollspy', vScrollspy);
     app.directive('tooltip', vTooltip);
 
+    app.component('BvSelectAutoMany', BvSelectAutoMany);
+        app.component('BvSelectAutoOne', BvSelectAutoOne);
     app.component('BvAccordion', BvAccordion).component('BvAccordionItem', BvAccordionItem);
-        app.component('BvAutocompleteSelect', BvAutocompleteSelect);
-
     app.component('BvBacktop', BvBacktop);
     app.component('BvCarousel', BvCarousel);
     app.component('BvLoading', BvLoading);

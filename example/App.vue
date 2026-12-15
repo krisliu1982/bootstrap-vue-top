@@ -21,7 +21,6 @@ import Alert from './alert/index.vue';
 import AlertBox from './alert-box/index.vue';
 import AlertConfirm from './alert-confirm/index.vue';
 import AlertMessage from './alert-message/index.vue';
-import AutocompleteSelect from './autocomplete-select/index.vue';
 import Backtop from './backtop/index.vue';
 import Carousel from './carousel/index.vue';
 import Dropdown from './dropdown/index.vue';
@@ -38,6 +37,8 @@ import Toast from './toast/index.vue';
 import Tooltip from './tooltip/index.vue';
 import Tree from './tree/index.vue';
 import TreeTable from './tree-table/index.vue';
+
+import SelectAuto from './select-auto/index.vue';
 import Uploader from './uploader/index.vue';
 
 const currentTab = ref(0);
@@ -61,10 +62,6 @@ const tabs = [
   {
     name: 'AlertMessage',
     component: AlertMessage
-  },
-    {
-    name: 'AutocompleteSelect',
-    component: AutocompleteSelect
   },
   {
     name: 'Backtop',
@@ -129,6 +126,10 @@ const tabs = [
   {
     name: 'TreeTable',
     component: TreeTable
+  },
+  {
+    name: 'SelectAuto',
+    component: SelectAuto
   },
   {
     name: 'Uploader',
