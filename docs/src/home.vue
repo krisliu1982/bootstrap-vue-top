@@ -13,12 +13,8 @@
       <h2 class="h5">以下是 Bootstrap 文档</h2>
       <ul class="ps-3">
         <li>
-          <a href="https://bs60.bootstrap-vue.top" class="d-inline-block py-1" target="_blank"
-            rel="noopener noreferrer">Bootstrap v6.0 中文文档<span class="badge text-bg-info ms-2">内测</span></a>
-        </li>
-        <li>
           <a href="https://bootstrap-zh.cn" class="d-inline-block py-1" target="_blank"
-            rel="noopener noreferrer">Bootstrap v5.3 中文文档</a>
+            rel="noopener noreferrer">Bootstrap 中文文档</a>
         </li>
       </ul>
     </nav>
