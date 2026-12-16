@@ -19,8 +19,9 @@ import ExampleCode from './example.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '按钮 - BootstrapVueTop v1.2',
+  title: `按钮 - BootstrapVueTop v${data.docVersion}`,
   description: '使用 Bootstrap 的自定义按钮样式，为表单、对话框等中的操作提供支持，并支持多种尺寸、状态等。'
 });
 </script>

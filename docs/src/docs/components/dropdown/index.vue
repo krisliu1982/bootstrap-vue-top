@@ -19,8 +19,9 @@ import ExampleCode from './example.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '下拉菜单 - BootstrapVueTop v1.2',
+  title: `下拉菜单 - BootstrapVueTop v${data.docVersion}`,
   description: '使用 Bootstrap 下拉菜单插件切换上下文浮层，以显示链接列表等内容。'
 });
 </script>

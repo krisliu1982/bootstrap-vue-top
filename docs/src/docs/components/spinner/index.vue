@@ -20,8 +20,9 @@ import ExampleCode from './example.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '加载动画 - BootstrapVueTop v1.2',
+  title: `加载动画 - BootstrapVueTop v${data.docVersion}`,
   description: '使用 Bootstrap 加载动画指示组件或页面的加载状态，完全由 HTML 和 CSS 构建，无需 JavaScript。'
 });
 </script>

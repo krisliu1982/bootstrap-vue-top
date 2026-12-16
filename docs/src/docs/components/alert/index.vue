@@ -19,8 +19,9 @@ import ExampleCode from './example.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '警示框 - BootstrapVueTop v1.2',
+  title: `警示框 - BootstrapVueTop v${data.docVersion}`,
   description: '使用少量灵活可用的警告消息，为典型的用户操作提供情境反馈。'
 });
 </script>

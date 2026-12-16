@@ -18,8 +18,9 @@ import ExampleCode from './example.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '浮动标签 - BootstrapVueTop v1.2',
+  title: `浮动标签 - BootstrapVueTop v${data.docVersion}`,
   description: '创建简洁美观、浮动在输入框上方的表单标签。'
 });
 </script>

@@ -19,8 +19,9 @@ import ExampleCode from './example.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '面包屑导航 - BootstrapVueTop v1.2',
+  title: `面包屑导航 - BootstrapVueTop v${data.docVersion}`,
   description: '在导航层级中指示当前页面的位置，并通过 CSS 自动添加分隔符。'
 });
 </script>

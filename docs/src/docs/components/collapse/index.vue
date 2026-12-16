@@ -19,8 +19,9 @@ import ExampleCode from './example.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '折叠 - BootstrapVueTop v1.2',
+  title: `折叠 - BootstrapVueTop v${data.docVersion}`,
   description: '使用少量类和我们的 JavaScript 插件，即可在整个项目中切换内容的可见性。'
 });
 </script>

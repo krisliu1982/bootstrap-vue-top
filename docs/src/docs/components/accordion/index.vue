@@ -42,8 +42,9 @@ import FlushStyleCode from './flush-style.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '折叠面板 - BootstrapVueTop v1.2',
+  title: `折叠面板 - BootstrapVueTop v${data.docVersion}`,
   description: '结合 Bootstrap 的折叠 JavaScript 插件，创建可垂直折叠的折叠面板。'
 });
 </script>

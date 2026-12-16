@@ -19,8 +19,9 @@ import ExampleCode from './example.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '关闭按钮 - BootstrapVueTop v1.2',
+  title: `关闭按钮 - BootstrapVueTop v${data.docVersion}`,
   description: '一个通用的关闭按钮，用于关闭模态框和警示框等内容。'
 });
 </script>

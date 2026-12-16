@@ -19,8 +19,9 @@ import ExampleCode from './example.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '复选框 - BootstrapVueTop v1.2',
+  title: `复选框 - BootstrapVueTop v${data.docVersion}`,
   description: '使用 Bootstrap 完全重写的复选框组件，创建跨浏览器、跨设备且外观一致的复选框。'
 });
 </script>

@@ -33,8 +33,9 @@ import AreaLoadCode from './area-load.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '加载 - BootstrapVueTop v1.2',
+  title: `加载 - BootstrapVueTop v${data.docVersion}`,
   description: '加载数据时显示动效。'
 });
 </script>

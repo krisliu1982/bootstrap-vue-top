@@ -19,8 +19,9 @@ import ExampleCode from './example.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '范围滑块 - BootstrapVueTop v1.2',
+  title: `范围滑块 - BootstrapVueTop v${data.docVersion}`,
   description: '使用我们自定义的范围输入框，获得一致的跨浏览器样式和内置的自定义能力。'
 });
 </script>

@@ -43,8 +43,9 @@ import ShowTimeCode from './show-time.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '警示消息 - BootstrapVueTop v1.2',
+  title: `警示消息 - BootstrapVueTop v${data.docVersion}`,
   description: '常用于主动操作后的反馈提示。通常在操作强度较大的场景中使用（如管理后台）。'
 });
 </script>

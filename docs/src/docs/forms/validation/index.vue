@@ -51,8 +51,9 @@ import ValidationFormCode from './validation-form.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '表单校验 - BootstrapVueTop v1.2',
+  title: `表单校验 - BootstrapVueTop v${data.docVersion}`,
   description: '通过浏览器默认行为，或自定义样式与 JavaScript，利用 HTML5 表单校验为你的用户提供有价值且可操作的反馈。'
 });
 </script>

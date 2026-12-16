@@ -61,8 +61,9 @@ import UsageCode from './usage.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '图标 - BootstrapVueTop v1.2',
+  title: `图标 - BootstrapVueTop v${data.docVersion}`,
   description: 'Bootstrap Icons 是一个不断丰富的 SVG 图标库。就像 Bootstrap 一样，我们的图标集基于 MIT 许可，向所有人开放。'
 });
 </script>

@@ -52,8 +52,9 @@ import ImageOneUploadCode from './image-one-upload.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '上传器 - BootstrapVueTop v1.2',
+  title: `上传器 - BootstrapVueTop v${data.docVersion}`,
   description: '上传文件。'
 });
 </script>

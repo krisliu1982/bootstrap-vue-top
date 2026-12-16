@@ -66,8 +66,9 @@ import OptionalPagerCountCode from './optional-pager-count.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '分页 - BootstrapVueTop v1.2',
+  title: `分页 - BootstrapVueTop v${data.docVersion}`,
   description: '用于展示分页、表示一系列相关内容分布在多个页面上的文档和示例。'
 });
 </script>

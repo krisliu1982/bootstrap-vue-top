@@ -28,8 +28,9 @@ import BasicUsageCode from './basic-usage.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '回到顶部 - BootstrapVueTop v1.2',
+  title: `回到顶部 - BootstrapVueTop v${data.docVersion}`,
   description: '回到页面顶部。'
 });
 </script>

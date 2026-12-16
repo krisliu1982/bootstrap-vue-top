@@ -58,8 +58,9 @@ import BasicUsageCode from './basic-usage.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '滚动监听 - BootstrapVueTop v1.2',
+  title: `滚动监听 - BootstrapVueTop v${data.docVersion}`,
   description: '根据滚动位置自动更新导航或列表组组件，以指示视口中当前处于活动状态的链接。'
 });
 </script>

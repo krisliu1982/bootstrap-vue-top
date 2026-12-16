@@ -196,8 +196,9 @@ import OptionalColorCode from './optional-color.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '表格 - BootstrapVueTop v1.2',
+  title: `表格 - BootstrapVueTop v${data.docVersion}`,
   description: '用于展示表格数据。可对数据进行排序、内容截断、扩展行或其他自定义操作。'
 });
 </script>

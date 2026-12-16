@@ -211,8 +211,9 @@ import StaticBackgroundCode from './static-background.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '模态框2 - BootstrapVueTop v1.2',
+  title: `模态框2 - BootstrapVueTop v${data.docVersion}`,
   description: '支持打开多个模态框和拖动。适合桌面端复杂操作的需要。'
 });
 </script>

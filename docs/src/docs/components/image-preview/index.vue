@@ -26,8 +26,9 @@ import BasicUsageCode from './basic-usage.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '图片预览 - BootstrapVueTop v1.2',
+  title: `图片预览 - BootstrapVueTop v${data.docVersion}`,
   description: '用于预览大图。'
 });
 </script>

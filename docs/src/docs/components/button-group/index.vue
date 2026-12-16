@@ -19,8 +19,9 @@ import ExampleCode from './example.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '按钮组 - BootstrapVueTop v1.2',
+  title: `按钮组 - BootstrapVueTop v${data.docVersion}`,
   description: '将一系列按钮组合在同一行中，或将它们堆叠成一列。'
 });
 </script>

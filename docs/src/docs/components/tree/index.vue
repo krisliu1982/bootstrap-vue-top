@@ -53,8 +53,9 @@ import RadioNodeCode from './radio-node.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '树形结构 - BootstrapVueTop v1.2',
+  title: `树形结构 - BootstrapVueTop v${data.docVersion}`,
   description: '用于层级结构展示信息，可展开或折叠。'
 });
 </script>

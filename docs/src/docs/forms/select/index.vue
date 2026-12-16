@@ -19,8 +19,9 @@ import ExampleCode from './example.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '选择框 - BootstrapVueTop v1.2',
+  title: `选择框 - BootstrapVueTop v${data.docVersion}`,
   description: '使用自定义 CSS 定制原生 `&lt;select&gt;`，改变元素的初始外观。'
 });
 </script>

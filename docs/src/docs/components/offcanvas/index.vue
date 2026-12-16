@@ -68,8 +68,9 @@ import StaticBackgroundCode from './static-background.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '抽屉 - BootstrapVueTop v1.2',
+  title: `抽屉 - BootstrapVueTop v${data.docVersion}`,
   description: '在项目中构建用于导航、购物车等的隐藏抽屉。'
 });
 </script>

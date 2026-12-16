@@ -157,9 +157,10 @@
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 
 useSeoMeta({
-  title: '简介 Introduction - BootstrapVueTop v1.2',
+  title: `简介 Introduction - BootstrapVueTop v${data.docVersion}`,
   description: 'BootstrapVueTop 是一个针对 Bootstrap 的 Vue 扩展。'
 });
 </script>

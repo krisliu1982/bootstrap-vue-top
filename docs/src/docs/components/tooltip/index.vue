@@ -19,8 +19,9 @@ import ExampleCode from './example.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '文字提示 - BootstrapVueTop v1.2',
+  title: `文字提示 - BootstrapVueTop v${data.docVersion}`,
   description: '如何使用 CSS 和 JavaScript 添加自定义 Bootstrap 文字提示的文档和示例，其中使用 CSS3 实现动画，并使用 data-bs-* 属性实现本地标题存储。'
 });
 </script>

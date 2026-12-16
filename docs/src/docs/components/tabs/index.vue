@@ -94,8 +94,9 @@ import LazyRenderCode from './lazy-render.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '标签页 - BootstrapVueTop v1.2',
+  title: `标签页 - BootstrapVueTop v${data.docVersion}`,
   description: '分隔内容上有关联但属于不同类别的数据集合。'
 });
 </script>

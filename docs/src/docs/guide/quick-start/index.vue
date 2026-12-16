@@ -107,13 +107,12 @@ import MainJSCode from './main.js?raw';
 import AppCode from './App.vue?raw';
 import CdnHTMLCode from './cdn-example.html?raw';
 
-import data from '@/assets/data.js';
-
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '快速开始 Quick Start - BootstrapVueTop v1.2',
+  title: `快速开始 Quick Start - BootstrapVueTop v${data.docVersion}`,
   description: '本节将介绍如何在项目中使用 BootstrapVueTop。'
 });
 </script>

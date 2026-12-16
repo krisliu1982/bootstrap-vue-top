@@ -55,8 +55,9 @@ import OptionalTypeCode from './optional-type.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '消息提示 - BootstrapVueTop v1.2',
+  title: `消息提示 - BootstrapVueTop v${data.docVersion}`,
   description: '通过弹出提示的方式向您的访客发送通知，这是一种简洁且易于自定义的提醒信息。'
 });
 </script>

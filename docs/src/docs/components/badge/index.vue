@@ -19,8 +19,9 @@ import ExampleCode from './example.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '徽章 - BootstrapVueTop v1.2',
+  title: `徽章 - BootstrapVueTop v${data.docVersion}`,
   description: '徽章的文档和示例，这是我们用于计数和标记的小型组件。'
 });
 </script>

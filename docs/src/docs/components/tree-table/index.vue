@@ -28,8 +28,9 @@ import BasicUsageCode from './basic-usage.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '树形表格结构 - BootstrapVueTop v1.2',
+  title: `树形表格结构 - BootstrapVueTop v${data.docVersion}`,
   description: '以表格样式, 展示层级结构信息，可展开或折叠。'
 });
 </script>

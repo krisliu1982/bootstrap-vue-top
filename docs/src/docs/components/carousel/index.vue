@@ -56,8 +56,9 @@ import TouchStopCode from './touch-stop.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '轮播图 - BootstrapVueTop v1.2',
+  title: `轮播图 - BootstrapVueTop v${data.docVersion}`,
   description: '用于在元素（图像或文本幻灯片）之间循环切换的幻灯片组件，就像轮播图一样。'
 });
 </script>

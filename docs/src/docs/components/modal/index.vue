@@ -192,8 +192,9 @@ import StaticBackgroundCode from './static-background.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '模态框 - BootstrapVueTop v1.2',
+  title: `模态框 - BootstrapVueTop v${data.docVersion}`,
   description: '为你的站点添加对话框，用于灯箱、用户通知或完全自定义的内容。'
 });
 </script>

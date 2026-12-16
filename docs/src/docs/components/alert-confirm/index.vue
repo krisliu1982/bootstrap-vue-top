@@ -26,8 +26,9 @@ import BasicUsageCode from './basic-usage.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '警示确认 - BootstrapVueTop v1.2',
+  title: `警示确认 - BootstrapVueTop v${data.docVersion}`,
   description: '模拟浏览器原生 alert 消息提示框而实现的弹窗组件, 用于重要信息提示。'
 });
 </script>

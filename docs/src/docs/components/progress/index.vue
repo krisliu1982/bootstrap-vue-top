@@ -20,8 +20,9 @@ import ExampleCode from './example.vue?raw';
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
+import data from '@/assets/data.js';
 useSeoMeta({
-  title: '进度条 - BootstrapVueTop v1.2',
+  title: `进度条 - BootstrapVueTop v${data.docVersion}`,
   description: '使用 Bootstrap 自定义进度条的文档和示例，包括对堆叠条形、动画背景和文本标签的支持。'
 });
 </script>
