@@ -17,7 +17,6 @@ const docSidebar = [
       { title: 'InputGroup', slug: 'input-group', 'zh-CN': '输入框组' },
       { title: 'FloatingLabel', slug: 'floating-label', 'zh-CN': '浮动标签' },
       { title: 'Select', slug: 'select', 'zh-CN': '选择框' },
-      { title: 'SelectAuto', slug: 'select-auto', 'zh-CN': '自动完成选择框' },
       { title: 'Checkbox', slug: 'checkbox', 'zh-CN': '复选框' },
       { title: 'Radio', slug: 'radio', 'zh-CN': '单选框' },
       { title: 'Range', slug: 'range', 'zh-CN': '范围滑块' },
@@ -95,7 +94,7 @@ const flatDocPages = docSidebar.flatMap((group) => {
 export { flatDocPages };
 
 export default {
-  version: '1.3.0',
+  version: '1.3.0-alpha.1',
   docVersion: '1.3',
   bsVersion: '5.3.9',
   docSidebar
