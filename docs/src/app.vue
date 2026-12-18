@@ -31,6 +31,8 @@
         </div>
         <div class="d-lg-none ms-auto">
           <div class="d-flex gap-3">
+            <a class="link-body-emphasis text-decoration-none" href="https://gitee.com/asdfghjkl012345/bootstrap-vue" target="_blank" rel="noopener noreferrer">Gitee</a>
+            <a class="link-body-emphasis text-decoration-none" href="https://github.com/krisliu1982/bootstrap-vue-top" target="_blank" rel="noopener noreferrer">Github</a>
             <a v-if="theme === 'light'" href="#" role="button" class="link-body-emphasis text-decoration-none" title="切换到暗黑" @click.prevent="handleThemeChange('dark')">
               <bi-sun />
             </a>
