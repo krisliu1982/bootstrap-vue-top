@@ -21,8 +21,7 @@
               <li v-for="tt in t.pages">
                 <RouterLink :to="`/docs/${t.slug}/${tt.slug}`" class="docs-sidebar-link small d-flex align-items-center" exact-active-class="active"
                   ><span>{{ tt['zh-CN'] }}</span
-                  ><span class="small ms-1">{{ tt.title }}</span
-                  ><span class="text-success ms-auto" v-if="tt.vue">vue</span>
+                  ><span class="small ms-1">{{ tt.title }}</span>
                 </RouterLink>
               </li>
             </ul>
