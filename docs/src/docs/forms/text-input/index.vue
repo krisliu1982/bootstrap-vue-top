@@ -56,18 +56,44 @@
     <CodeWrapper :code="ReadonlyTextCode" />
     
     <h2 id="group">组合型输入框<a class="anchor-link" href="#group" aria-label="组合型输入框"></a></h2>
+    <p>通过在文本输入框的任意一侧添加文本、按钮或按钮组，轻松扩展文本输入框。</p>
+        <h3 id="group-text">文本附加项<a class="anchor-link" href="#group-text" aria-label="文本附加项"></a></h3>
+    <p>在输入框的任一侧放置一个文本。你也可以在输入框的两侧各放置一个。</p>
             <div class="docs-example">
-      <Group />
+      <GroupText />
     </div>
-    <CodeWrapper :code="GroupCode" />
-    
-    <h2 id="format">格式化显示<a class="anchor-link" href="#format" aria-label="格式化显示"></a></h2>
+    <CodeWrapper :code="GroupTextCode" />
+            <h3 id="group-button">按钮附加项<a class="anchor-link" href="#group-button" aria-label="按钮附加项"></a></h3>
             <div class="docs-example">
-      <Format />
+      <GroupButton />
     </div>
-    <CodeWrapper :code="FormatCode" />
+    <CodeWrapper :code="GroupButtonCode" />
+                <h3 id="group-many">多个输入框<a class="anchor-link" href="#group-many" aria-label="多个输入框"></a></h3>
+            <div class="docs-example">
+      <GroupMany />
+    </div>
+    <CodeWrapper :code="GroupManyCode" />
+                <h3 id="group-dropdown">下拉菜单附加项<a class="anchor-link" href="#group-dropdown" aria-label="下拉菜单附加项"></a></h3>
+            <div class="docs-example">
+      <GroupDropdown />
+    </div>
+    <CodeWrapper :code="GroupDropdownCode" />
+                    <h3 id="group-check-radio">复选框和单选框<a class="anchor-link" href="#group-check-radio" aria-label="复选框和单选框"></a></h3>
+            <p>在输入框组的附加项中放置任意复选框或单选框选项，而不是文本。当输入框旁边没有可见文本时，我们建议为 <code>.form-check-input</code> 添加 <code>.mt-0</code>。</p>
+                    <div class="docs-example">
+      <GroupCheckRadio />
+    </div>
+    <CodeWrapper :code="GroupCheckRadioCode" />
+                        <h3 id="group-size">尺寸<a class="anchor-link" href="#group-size" aria-label="尺寸"></a></h3>
+<p>将输入框组尺寸类添加到 <code>.input-group</code> 本身，其中的内容将自动调整尺寸——无需在每个元素上重复输入框组尺寸类。</p>
+<p><strong>不支持对单个输入框组元素设置尺寸。</strong></p>
+                    <div class="docs-example">
+      <GroupSize />
+    </div>
+    <CodeWrapper :code="GroupSizeCode" />
     
 <h2 id="input-len-limit">输入长度限制<a class="anchor-link" href="#input-len-limit" aria-label="输入长度限制"></a></h2>
+<p>通过 <code>maxlength</code> 属性设置最大输入长度。</p>
         <div class="docs-example">
       <InputLenLimit />
     </div>
@@ -91,8 +117,17 @@
       <li><a href="#disabled-status">禁用状态</a></li>
       <li><a href="#readonly-status">只读状态</a></li>
       <li><a href="#readonly-text">只读纯文本</a></li>
-      <li><a href="#group">组合型输入框</a></li>
-      <li><a href="#format">格式化显示</a></li>
+      <li>
+        <a href="#group">组合型输入框</a>
+        <ul>
+          <li><a href="#group-text">文本附加项</a></li>
+          <li><a href="#group-button">按钮附加项</a></li>
+          <li><a href="#group-many">多个输入框</a></li>
+          <li><a href="#group-dropdown">下拉菜单附加项</a></li>
+          <li><a href="#group-check-radio">复选框和单选框</a></li>
+          <li><a href="#group-size">尺寸</a></li>
+        </ul>
+      </li>
       <li><a href="#input-len-limit">输入长度限制</a></li>
       <li><a href="#datalist">从 datalist 选择</a></li>
     </ul>
@@ -107,8 +142,12 @@ import TextTip from './text-tip.vue';
 import DisabledStatus from './disabled-status.vue';
 import ReadonlyStatus from './readonly-status.vue';
 import ReadonlyText from './readonly-text.vue';
-import Group from './group.vue';
-import Format from './format.vue';
+import GroupText from './group-text.vue';
+import GroupButton from './group-button.vue';
+import GroupMany from './group-many.vue';
+import GroupDropdown from './group-dropdown.vue';
+import GroupCheckRadio from './group-check-radio.vue';
+import GroupSize from './group-size.vue';
 import InputLenLimit from './input-len-limit.vue';
 
 
@@ -119,8 +158,12 @@ import TextTipCode from './text-tip.vue?raw';
 import DisabledStatusCode from './disabled-status.vue?raw';
 import ReadonlyStatusCode from './readonly-status.vue?raw';
 import ReadonlyTextCode from './readonly-text.vue?raw';
-import GroupCode from './group.vue?raw';
-import FormatCode from './format.vue?raw';
+import GroupTextCode from './group-text.vue?raw';
+import GroupButtonCode from './group-button.vue?raw';
+import GroupManyCode from './group-many.vue?raw';
+import GroupDropdownCode from './group-dropdown.vue?raw';
+import GroupCheckRadioCode from './group-check-radio.vue?raw';
+import GroupSizeCode from './group-size.vue?raw';
 import InputLenLimitCode from './input-len-limit.vue?raw';
 
 import CodeWrapper from '@/components/CodeWrapper.vue';

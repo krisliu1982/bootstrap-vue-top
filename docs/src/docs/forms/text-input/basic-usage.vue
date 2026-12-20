@@ -1,9 +1,9 @@
 <template>
-<input type="text" class="form-control" placeholder="Please input" v-model="name"/>
+<input type="text" class="form-control" placeholder="Please input" v-model="username"/>
 </template>
 
 <script setup>
 import {ref} from 'vue'
 
-const name = ref('')
+const username = ref('')
 </script>

@@ -1,10 +1,10 @@
 <template>
-    <label for="name" class="form-label">Name</label>
-    <input id="name" type="text" class="form-control" placeholder="Please input name" v-model="name" />
+    <label for="username" class="form-label">Username</label>
+    <input id="username" type="text" class="form-control" placeholder="Please input name" v-model="username" />
 </template>
 
 <script setup>
 import { ref } from 'vue'
 
-const name = ref('')
+const username = ref('')
 </script>
