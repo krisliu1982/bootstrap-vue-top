@@ -12,7 +12,7 @@
     </div>
     <CodeWrapper :code="BasicUsageCode" />
 
-    <h2 id="with-label">带标签<a class="anchor-link" href="#with-label" aria-label="带标签"></a></h2>
+    <h2 id="with-label">普通标签<a class="anchor-link" href="#with-label" aria-label="普通标签"></a></h2>
     <p>用 <code>label</code> 关联 <code>input</code> 可提升可访问性，点击标签也能聚焦输入框。</p>
     <div class="docs-example">
       <WithLabel />
@@ -130,7 +130,7 @@
   <nav v-scrollspy class="docs-toc" aria-label="本页目录">
     <ul>
       <li><a href="#basic-usage">基础用法</a></li>
-      <li><a href="#with-label">带标签</a></li>
+      <li><a href="#with-label">普通标签</a></li>
       <li><a href="#float-label">浮动标签</a></li>
       <li><a href="#size">尺寸</a></li>
       <li><a href="#text-tip">文本提示</a></li>
