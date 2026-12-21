@@ -14,7 +14,6 @@ const docSidebar = [
     'zh-CN': '表单',
     pages: [
       { title: 'TextInput', slug: 'text-input', 'zh-CN': '文本输入框' },
-      { title: 'TextInputAuto', slug: 'text-input-auto', 'zh-CN': '自动补全输入框' },
       { title: 'Textarea', slug: 'textarea', 'zh-CN': '文本域' },
       { title: 'NumberInput', slug: 'number-input', 'zh-CN': '数字输入框' },
       { title: 'EmailInput', slug: 'email-input', 'zh-CN': '邮件输入框' },
@@ -23,7 +22,6 @@ const docSidebar = [
       { title: 'TimeSelect', slug: 'time-select', 'zh-CN': '时间选择框' },
       { title: 'ColorSelect', slug: 'color-select', 'zh-CN': '颜色选择框' },
       { title: 'Select', slug: 'select', 'zh-CN': '选择框' },
-      { title: 'SelectAuto', slug: 'select-auto', 'zh-CN': '自动补全选择框' },
       { title: 'Checkbox', slug: 'checkbox', 'zh-CN': '复选框' },
       { title: 'Radio', slug: 'radio', 'zh-CN': '单选框' },
       { title: 'Range', slug: 'range', 'zh-CN': '范围滑块' },

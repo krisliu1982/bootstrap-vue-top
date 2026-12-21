@@ -42,6 +42,7 @@ declare module 'vue' {
     BiSun: typeof import('~icons/bi/sun')['default']
     BiThreeDots: typeof import('~icons/bi/three-dots')['default']
     BiTrash: typeof import('~icons/bi/trash')['default']
+    BiX: typeof import('~icons/bi/x')['default']
     BiXCircle: typeof import('~icons/bi/x-circle')['default']
     BiXCircleFill: typeof import('~icons/bi/x-circle-fill')['default']
     BiXLg: typeof import('~icons/bi/x-lg')['default']
