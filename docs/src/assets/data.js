@@ -13,10 +13,17 @@ const docSidebar = [
     slug: 'forms',
     'zh-CN': '表单',
     pages: [
-      { title: 'Input', slug: 'input', 'zh-CN': '输入框' },
-      { title: 'InputGroup', slug: 'input-group', 'zh-CN': '输入框组' },
-      { title: 'FloatingLabel', slug: 'floating-label', 'zh-CN': '浮动标签' },
+      { title: 'TextInput', slug: 'text-input', 'zh-CN': '文本输入框' },
+      { title: 'TextInputAuto', slug: 'text-input-auto', 'zh-CN': '自动补全输入框' },
+      { title: 'Textarea', slug: 'textarea', 'zh-CN': '文本域' },
+      { title: 'NumberInput', slug: 'number-input', 'zh-CN': '数字输入框' },
+      { title: 'EmailInput', slug: 'email-input', 'zh-CN': '邮件输入框' },
+      { title: 'PasswordInput', slug: 'password-input', 'zh-CN': '密码输入框' },
+      { title: 'DateSelect', slug: 'date-select', 'zh-CN': '日期选择框' },
+      { title: 'TimeSelect', slug: 'time-select', 'zh-CN': '时间选择框' },
+      { title: 'ColorSelect', slug: 'color-select', 'zh-CN': '颜色选择框' },
       { title: 'Select', slug: 'select', 'zh-CN': '选择框' },
+      { title: 'SelectAuto', slug: 'select-auto', 'zh-CN': '自动补全选择框' },
       { title: 'Checkbox', slug: 'checkbox', 'zh-CN': '复选框' },
       { title: 'Radio', slug: 'radio', 'zh-CN': '单选框' },
       { title: 'Range', slug: 'range', 'zh-CN': '范围滑块' },
@@ -94,8 +101,8 @@ const flatDocPages = docSidebar.flatMap((group) => {
 export { flatDocPages };
 
 export default {
-  version: '1.3.0-alpha.1',
-  docVersion: '1.3',
+  version: '1.2.9',
+  docVersion: '1.2',
   bsVersion: '5.3.9',
   docSidebar
 };
