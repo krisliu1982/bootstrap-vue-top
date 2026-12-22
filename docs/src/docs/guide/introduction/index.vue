@@ -6,7 +6,10 @@
     <h2 id="features">主要特点<a class="anchor-link" href="#features" aria-label="主要特点"></a></h2>
     <ul class="ps-3">
       <li>
-        <p><strong>只扩展、不改变</strong>：对 Bootstrap 做 Vue 扩展，不改动 Bootstrap 本身。你既能继续用 Bootstrap 快速设计、定制移动优先的响应式网站，又能借助扩展提升开发效率。</p>
+        <p>
+          <strong>只扩展、不改变</strong>：对 Bootstrap 做 Vue 扩展，不改动 Bootstrap 本身。你既能继续用 Bootstrap
+          快速设计、定制移动优先的响应式网站，又能借助扩展提升开发效率。
+        </p>
       </li>
       <li>
         <p><strong>样式自定义系统保持不变</strong>：可通过 Sass 和 CSS 变量设计自己喜欢的主题。</p>
@@ -80,8 +83,8 @@
           <tr>
             <td><strong>国产手机系统</strong></td>
             <td colspan="4">
-              非官方支持。实际兼容性取决于系统浏览器或 WebView 的 Chromium 内核版本。 HarmonyOS、澎湃OS 等近年主流版本的内核通常满足 Bootstrap 5 最低要求（Chrome ≥ 60），
-              但厂商定制可能导致渲染差异，老机型或长期未更新的内置浏览器需自行验证。
+              非官方支持。实际兼容性取决于系统浏览器或 WebView 的 Chromium 内核版本。 HarmonyOS、澎湃OS 等近年主流版本的内核通常满足 Bootstrap 5
+              最低要求（Chrome ≥ 60）， 但厂商定制可能导致渲染差异，老机型或长期未更新的内置浏览器需自行验证。
             </td>
           </tr>
         </tbody>
@@ -128,7 +131,8 @@
 
     <h2 id="issues">意见反馈<a class="anchor-link" href="#issues" aria-label="意见反馈"></a></h2>
     <p>
-      请优先通过 <a href="https://gitee.com/asdfghjkl012345/bootstrap-vue/issues/new" target="_blank" rel="noopener noreferrer">Gitee Issue</a> 反馈意见；也可发送邮件至
+      请优先通过
+      <a href="https://gitee.com/asdfghjkl012345/bootstrap-vue/issues/new" target="_blank" rel="noopener noreferrer">Gitee Issue</a> 反馈意见；也可发送邮件至
       <a href="mailto:394178500@qq.com">394178500@qq.com</a>。
     </p>
 

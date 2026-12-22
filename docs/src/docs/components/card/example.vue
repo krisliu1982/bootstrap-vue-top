@@ -131,14 +131,18 @@
       <img src="https://picsum.photos/id/112/800/400" class="card-img-top" alt="picsum image" />
       <div class="card-body">
         <h5 class="card-title">Card title</h5>
-        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+        <p class="card-text">
+          This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+        </p>
         <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
       </div>
     </div>
     <div class="card">
       <div class="card-body">
         <h5 class="card-title">Card title</h5>
-        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+        <p class="card-text">
+          This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+        </p>
         <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
       </div>
       <img src="https://picsum.photos/id/112/800/400" class="card-img-bottom" alt="picsum image" />
@@ -151,7 +155,9 @@
       <img src="https://picsum.photos/id/112/800/400" class="card-img" alt="picsum image" />
       <div class="card-img-overlay">
         <h5 class="card-title">Card title</h5>
-        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+        <p class="card-text">
+          This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+        </p>
         <p class="card-text"><small>Last updated 3 mins ago</small></p>
       </div>
     </div>
@@ -167,7 +173,9 @@
         <div class="col-md-8">
           <div class="card-body">
             <h5 class="card-title">Card title</h5>
-            <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+            <p class="card-text">
+              This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+            </p>
             <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
           </div>
         </div>
@@ -315,7 +323,9 @@
         <img src="https://picsum.photos/id/110/400/200" class="card-img-top" alt="picsum image" />
         <div class="card-body">
           <h5 class="card-title">Card title</h5>
-          <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+          <p class="card-text">
+            This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+          </p>
         </div>
         <div class="card-footer">
           <small class="text-body-secondary">Last updated 3 mins ago</small>
@@ -336,7 +346,8 @@
         <div class="card-body">
           <h5 class="card-title">Card title</h5>
           <p class="card-text">
-            This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.
+            This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show
+            that equal height action.
           </p>
         </div>
         <div class="card-footer">
@@ -354,7 +365,9 @@
           <img src="https://picsum.photos/id/110/400/200" class="card-img-top" alt="picsum image" />
           <div class="card-body">
             <h5 class="card-title">Card title</h5>
-            <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+            <p class="card-text">
+              This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+            </p>
           </div>
         </div>
       </div>
@@ -363,7 +376,9 @@
           <img src="https://picsum.photos/id/110/400/200" class="card-img-top" alt="picsum image" />
           <div class="card-body">
             <h5 class="card-title">Card title</h5>
-            <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+            <p class="card-text">
+              This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+            </p>
           </div>
         </div>
       </div>
@@ -381,7 +396,9 @@
           <img src="https://picsum.photos/id/110/400/200" class="card-img-top" alt="picsum image" />
           <div class="card-body">
             <h5 class="card-title">Card title</h5>
-            <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+            <p class="card-text">
+              This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+            </p>
           </div>
         </div>
       </div>
@@ -396,7 +413,9 @@
           <img src="https://picsum.photos/id/110/400/200" class="card-img-top" alt="picsum image" />
           <div class="card-body">
             <h5 class="card-title">Card title</h5>
-            <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+            <p class="card-text">
+              This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+            </p>
           </div>
         </div>
       </div>
@@ -423,7 +442,9 @@
           <img src="https://picsum.photos/id/110/400/200" class="card-img-top" alt="picsum image" />
           <div class="card-body">
             <h5 class="card-title">Card title</h5>
-            <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+            <p class="card-text">
+              This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.
+            </p>
           </div>
         </div>
       </div>

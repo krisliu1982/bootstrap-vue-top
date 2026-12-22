@@ -13,7 +13,12 @@
 
   <div class="container-xxl">
     <div class="docs-layout">
-      <bv-offcanvas ref="offcanvasSidebarRef" title="文档菜单" offcanvas-class="offcanvas-lg offcanvas-start docs-sidebar" offcanvas-style="--bs-offcanvas-width: 75vw;">
+      <bv-offcanvas
+        ref="offcanvasSidebarRef"
+        title="文档菜单"
+        offcanvas-class="offcanvas-lg offcanvas-start docs-sidebar"
+        offcanvas-style="--bs-offcanvas-width: 75vw;"
+      >
         <ul ref="sidebarRef" class="list-unstyled">
           <li v-for="t in data.docSidebar" class="mb-4">
             <h6 class="fw-bold ms-1">{{ t['zh-CN'] }}</h6>

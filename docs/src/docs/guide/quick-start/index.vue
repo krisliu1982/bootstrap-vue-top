@@ -34,8 +34,8 @@
       </li>
       <li>
         <p>
-          <strong>安装 Sass</strong>。如果你<strong>完全不需要定制</strong>，只想直接使用 Bootstrap 默认样式，确实可以跳过安装 Sass，改为直接在 HTML 中引入编译好的 CSS 文件或使用
-          CDN。但一旦涉及主题定制或源文件打包，Sass 就是必需的前置依赖。
+          <strong>安装 Sass</strong>。如果你<strong>完全不需要定制</strong>，只想直接使用 Bootstrap 默认样式，确实可以跳过安装 Sass，改为直接在 HTML
+          中引入编译好的 CSS 文件或使用 CDN。但一旦涉及主题定制或源文件打包，Sass 就是必需的前置依赖。
         </p>
         <CodeWrapper code="npm i sass@~1.78.0 -D" lang="shell" />
       </li>
@@ -49,8 +49,8 @@
       </li>
       <li>
         <p>
-          <strong>最后，我们可以启动 Vite 了</strong>。在终端中进入 <code>my-project</code> 文件夹，运行 <code>npm run dev</code>，Vite 会启动一个本地开发服务器，默认地址为
-          <code>http://localhost:5173</code>。在浏览器中打开该地址，即可看到我们的应用程序。
+          <strong>最后，我们可以启动 Vite 了</strong>。在终端中进入 <code>my-project</code> 文件夹，运行 <code>npm run dev</code>，Vite
+          会启动一个本地开发服务器，默认地址为 <code>http://localhost:5173</code>。在浏览器中打开该地址，即可看到我们的应用程序。
         </p>
       </li>
     </ol>

@@ -9,7 +9,14 @@
     </div>
     <div class="mb-3">
       <label for="id-password" class="col-form-label"> Password <strong class="text-danger">*</strong> </label>
-      <input type="password" class="form-control" id="id-password" v-model="data.password" :class="{ 'is-invalid': errors.password }" @change="validateField('password')" />
+      <input
+        type="password"
+        class="form-control"
+        id="id-password"
+        v-model="data.password"
+        :class="{ 'is-invalid': errors.password }"
+        @change="validateField('password')"
+      />
       <div class="invalid-feedback">
         {{ errors.password }}
       </div>
@@ -30,7 +37,13 @@
             <tr v-for="(item, index) in data.details">
               <td>{{ index + 1 }}</td>
               <td>
-                <input type="text" class="form-control" v-model="item.name" :class="{ 'is-invalid': errors[`details[${index}].name`] }" @change="validateField(`details[${index}].name`)" />
+                <input
+                  type="text"
+                  class="form-control"
+                  v-model="item.name"
+                  :class="{ 'is-invalid': errors[`details[${index}].name`] }"
+                  @change="validateField(`details[${index}].name`)"
+                />
                 <div class="invalid-feedback">
                   {{ errors[`details[${index}].name`] }}
                 </div>

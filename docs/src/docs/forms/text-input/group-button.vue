@@ -5,8 +5,8 @@
   </div>
 
   <div class="input-group mb-3">
-    <input type="text" class="form-control" aria-label="Recipient’s username" aria-describedby="addon2" v-model="inputVal" />
-    <button class="btn btn-outline-primary" type="button" id="addon2" @click="inputVal = ''"><bi-x-lg /></button>
+    <input type="text" class="form-control" aria-label="Recipient’s username" v-model="inputVal" />
+    <button class="btn btn-outline-primary" type="button" @click="inputVal = ''"><bi-x-lg /></button>
   </div>
 
   <div class="input-group mb-3">

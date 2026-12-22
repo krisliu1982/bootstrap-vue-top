@@ -38,7 +38,9 @@
           <Usage />
         </div>
         <CodeWrapper :code="UsageCode" />
-        <p class="lead">以上是部分图标，更多图标请阅读 <a href="https://icons.getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap Icons</a>。</p>
+        <p class="lead">
+          以上是部分图标，更多图标请阅读 <a href="https://icons.getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap Icons</a>。
+        </p>
       </li>
     </ol>
 

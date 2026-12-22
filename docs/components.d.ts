@@ -37,6 +37,7 @@ declare module 'vue' {
     BiList: typeof import('~icons/bi/list')['default']
     BiMoon: typeof import('~icons/bi/moon')['default']
     BiPlusLg: typeof import('~icons/bi/plus-lg')['default']
+    BiSearch: typeof import('~icons/bi/search')['default']
     BiSortDown: typeof import('~icons/bi/sort-down')['default']
     BiSortUpAlt: typeof import('~icons/bi/sort-up-alt')['default']
     BiSun: typeof import('~icons/bi/sun')['default']

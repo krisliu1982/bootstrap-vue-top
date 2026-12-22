@@ -13,8 +13,8 @@ const docSidebar = [
     slug: 'forms',
     'zh-CN': '表单',
     pages: [
-      { title: 'TextInput', slug: 'text-input', 'zh-CN': '单行文本输入框' },
-      { title: 'Textarea', slug: 'textarea', 'zh-CN': '多行文本输入框' },
+      { title: 'TextInput', slug: 'text-input', 'zh-CN': '单行输入框' },
+      { title: 'Textarea', slug: 'textarea', 'zh-CN': '多行输入框' },
       { title: 'NumberInput', slug: 'number-input', 'zh-CN': '数字输入框' },
       { title: 'EmailInput', slug: 'email-input', 'zh-CN': '邮件输入框' },
       { title: 'PasswordInput', slug: 'password-input', 'zh-CN': '密码输入框' },

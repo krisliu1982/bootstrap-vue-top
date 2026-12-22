@@ -103,7 +103,7 @@
 
 .docs-toc a {
   display: block;
-  padding: 3px 0.5rem;
+  padding: 2px 0.5rem;
   color: var(--bs-secondary-color);
   text-decoration: none;
   border-left: 1px solid transparent;

@@ -29,8 +29,8 @@
 
     <h2 id="underline-style">下划线样式<a class="anchor-link" href="#underline-style" aria-label="下划线样式"></a></h2>
     <p>
-      添加 <code>.nav-underline</code> 样式类到 <code>tabs-class</code> 属性上，会展现下划线样式。默认标签项间距为 <code>1rem</code>，添加 <code>--bs-nav-underline-gap</code> CSS 变量到
-      <code>tabs-style</code> 属性上来改变标签项间距。
+      添加 <code>.nav-underline</code> 样式类到 <code>tabs-class</code> 属性上，会展现下划线样式。默认标签项间距为 <code>1rem</code>，添加
+      <code>--bs-nav-underline-gap</code> CSS 变量到 <code>tabs-style</code> 属性上来改变标签项间距。
     </p>
     <div class="docs-example"><UnderlineStyle /></div>
     <CodeWrapper :code="UnderlineStyleCode" />

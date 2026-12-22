@@ -3,7 +3,14 @@
     <div class="row mb-3">
       <label for="id-mobile" class="col-sm-3 col-form-label"><strong class="text-danger">*</strong><span class="ms-1">Mobile</span></label>
       <div class="col-sm-9">
-        <input type="tel" class="form-control" id="id-mobile" v-model="data.mobile" :class="{ 'is-invalid': errors.mobile }" @change="validateField('mobile')" />
+        <input
+          type="tel"
+          class="form-control"
+          id="id-mobile"
+          v-model="data.mobile"
+          :class="{ 'is-invalid': errors.mobile }"
+          @change="validateField('mobile')"
+        />
         <div class="invalid-feedback">
           {{ errors.mobile }}
         </div>
@@ -13,7 +20,14 @@
       <label for="id-verification" class="col-sm-3 col-form-label"><strong class="text-danger">*</strong><span class="ms-1">Verification code</span></label>
       <div class="col-sm-9">
         <div class="input-group has-validation">
-          <input type="text" class="form-control" :class="{ 'is-invalid': errors.verification }" id="id-verification" v-model="data.verification" @change="validateField('verification')" />
+          <input
+            type="text"
+            class="form-control"
+            :class="{ 'is-invalid': errors.verification }"
+            id="id-verification"
+            v-model="data.verification"
+            @change="validateField('verification')"
+          />
           <button class="btn btn-outline-primary" type="button" @click="validateField('mobile')">Send Verification code</button>
           <div class="invalid-feedback">
             {{ errors.verification }}
