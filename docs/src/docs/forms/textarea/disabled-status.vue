@@ -1,13 +1,13 @@
 <template>
   <div class="vstack gap-3">
-    <input class="form-control" type="text" placeholder="Please input" disabled v-model="inputVal1" />
-    <input class="form-control" type="text" placeholder="Please input" disabled readonly v-model="inputVal2" />
+    <textarea class="form-control" placeholder="Please input" disabled v-model="message1"></textarea>
+    <textarea class="form-control" placeholder="Please input" disabled readonly v-model="message2"></textarea>
   </div>
 </template>
 
 <script setup>
 import { ref } from 'vue';
 
-const inputVal1 = ref('Disabled input');
-const inputVal2 = ref('Disabled readonly input');
+const message1 = ref('Disabled textarea');
+const message2 = ref('Disabled readonly textarea');
 </script>

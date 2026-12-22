@@ -1,11 +1,11 @@
 <template>
-  <label for="inputPassword" class="form-label">Password</label>
-  <input type="password" id="inputPassword" class="form-control" aria-describedby="passwordHelpBlock" v-model="password" />
-  <div id="passwordHelpBlock" class="form-text">Your password must be 8-20 characters long, contain letters and numbers, and must not contain spaces, special characters, or emoji.</div>
+  <label for="message" class="form-label">Message</label>
+  <textarea type="message" id="message" class="form-control" placeholder="Please input" aria-describedby="messageHelpBlock" v-model="message"></textarea>
+  <div id="messageHelpBlock" class="form-text">帮助文本提示</div>
 </template>
 
 <script setup>
 import { ref } from 'vue';
 
-const password = ref('');
+const message = ref('');
 </script>

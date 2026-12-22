@@ -1,13 +1,13 @@
 <template>
   <div class="vstack gap-3">
-    <input class="form-control form-control-lg" type="text" placeholder=".form-control-lg" v-model="name" />
-    <input class="form-control" type="text" placeholder="Default input" v-model="name" />
-    <input class="form-control form-control-sm" type="text" placeholder=".form-control-sm" v-model="name" />
+    <textarea class="form-control form-control-lg" placeholder=".form-control-lg" v-model="message"></textarea>
+    <textarea class="form-control" placeholder="Default input" v-model="message"></textarea>
+    <textarea class="form-control form-control-sm" placeholder=".form-control-sm" v-model="message"></textarea>
   </div>
 </template>
 
 <script setup>
 import { ref } from 'vue';
 
-const name = ref('');
+const message = ref('');
 </script>

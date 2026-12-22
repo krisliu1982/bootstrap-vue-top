@@ -3,7 +3,7 @@
     <h1>{{ title }}</h1>
     <p class="lead">{{ description }}</p>
 
-    <p class="fw-bold">文本输入框是基于 <a href="https://bootstrap-zh.cn/docs/5.3/forms/form-control">Bootstrap 表单控件</a> 做了一些 Vue 示例，其官方 API 可直接使用。</p>
+    <p class="fw-bold">单行文本输入框是基于 <a href="https://bootstrap-zh.cn/docs/5.3/forms/form-control">Bootstrap 表单控件</a> 做了一些 Vue 示例，其官方 API 可直接使用。</p>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
     <p>HTML 原生实现方式 <code>&lt;input type="text"&gt;</code>。</p>
@@ -21,8 +21,8 @@
 
     <h2 id="float-label">浮动标签<a class="anchor-link" href="#float-label" aria-label="浮动标签"></a></h2>
     <p>
-      每个 <code>&lt;input&gt;</code> 都必须具有非空的 <code>placeholder</code> 属性。<strong>另外请注意</strong>，<code>&lt;input&gt;</code> 必须放在前面，这样才能使用同级选择器（即
-      <code>~</code>）。了解更多见 <a href="https://bootstrap-zh.cn/docs/5.3/forms/floating-labels/">Bootstrap 浮动标签</a>。
+      <code>&lt;input&gt;</code> 都必须具有非空的 <code>placeholder</code> 属性。<strong>另外请注意</strong>，<code>&lt;input&gt;</code> 必须放在前面。更多示例见
+      <a href="https://bootstrap-zh.cn/docs/5.3/forms/floating-labels/">Bootstrap 浮动标签</a>。
     </p>
     <div class="docs-example">
       <FloatLabel />
@@ -47,14 +47,14 @@
     <CodeWrapper :code="TextTipCode" />
 
     <h2 id="disabled-status">禁用状态<a class="anchor-link" href="#disabled-status" aria-label="禁用状态"></a></h2>
-    <p>在文本输入框上添加 <code>disabled</code> 布尔属性可使其显示为灰色、移除指针事件并阻止聚焦。</p>
+    <p>在输入框上添加 <code>disabled</code> 布尔属性可使其显示为灰色、移除指针事件并阻止聚焦。</p>
     <div class="docs-example">
       <DisabledStatus />
     </div>
     <CodeWrapper :code="DisabledStatusCode" />
 
     <h2 id="readonly-status">只读状态<a class="anchor-link" href="#readonly-status" aria-label="只读状态"></a></h2>
-    <p>在文本输入框上添加 <code>readonly</code> 布尔属性可阻止修改输入框的值。<code>readonly</code> 输入框仍然可以聚焦和选中，而 <code>disabled</code> 输入框则不能。</p>
+    <p>在输入框上添加 <code>readonly</code> 布尔属性可阻止修改输入框的值。<code>readonly</code> 输入框仍然可以聚焦和选中，而 <code>disabled</code> 输入框则不能。</p>
     <div class="docs-example">
       <ReadonlyStatus />
     </div>
@@ -71,7 +71,7 @@
     <CodeWrapper :code="ReadonlyTextCode" />
 
     <h2 id="group">组合型输入框<a class="anchor-link" href="#group" aria-label="组合型输入框"></a></h2>
-    <p>通过在文本输入框的任意一侧添加文本、按钮或按钮组，轻松扩展文本输入框。了解更多见 <a href="https://bootstrap-zh.cn/docs/5.3/forms/input-group/">Bootstrap 输入框组</a>。</p>
+    <p>通过在输入框的任意一侧添加文本、按钮或按钮组，轻松扩展输入框。更多示例见 <a href="https://bootstrap-zh.cn/docs/5.3/forms/input-group/">Bootstrap 输入框组</a>。</p>
     <h3 id="group-text">文本附加项<a class="anchor-link" href="#group-text" aria-label="文本附加项"></a></h3>
     <p>在输入框的任一侧放置一个文本。你也可以在输入框的两侧各放置一个。</p>
     <div class="docs-example">
@@ -155,8 +155,8 @@
 </template>
 
 <script setup>
-const title = '文本输入框'
-const description = '文本输入框'
+const title = '单行文本输入框';
+const description = '只能输入一行文本，通常用于收集短文本信息。';
 
 import BasicUsage from './basic-usage.vue';
 import WithLabel from './with-label.vue';

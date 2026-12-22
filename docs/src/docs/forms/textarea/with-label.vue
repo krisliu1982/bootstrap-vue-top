@@ -1,27 +1,27 @@
 <template>
   <div class="mb-3">
-    <label for="username" class="form-label">Username</label>
-    <input id="username" type="text" class="form-control" placeholder="form-label" v-model="username" />
+    <label for="message" class="form-label">Message</label>
+    <textarea id="message" class="form-control" placeholder="form-label" v-model="message"></textarea>
   </div>
 
   <div class="row mb-3">
-    <label for="colFormLabelSm" class="col-sm-2 col-form-label col-form-label-sm">Username</label>
+    <label for="colFormLabelSm" class="col-sm-2 col-form-label col-form-label-sm">Message</label>
     <div class="col-sm-10">
-      <input id="colFormLabelSm" type="text" class="form-control form-control-sm" placeholder="col-form-label-sm" v-model="username" />
+      <textarea id="colFormLabelSm" class="form-control form-control-sm" placeholder="col-form-label-sm" v-model="message"></textarea>
     </div>
   </div>
 
   <div class="row mb-3">
-    <label for="colFormLabel" class="col-sm-2 col-form-label">Username</label>
+    <label for="colFormLabel" class="col-sm-2 col-form-label">Message</label>
     <div class="col-sm-10">
-      <input id="colFormLabel" type="text" class="form-control" placeholder="col-form-label" v-model="username" />
+      <textarea id="colFormLabel" class="form-control" placeholder="col-form-label" v-model="message"></textarea>
     </div>
   </div>
 
   <div class="row mb-3">
-    <label for="colFormLabelLg" class="col-sm-2 col-form-label col-form-label-lg">Username</label>
+    <label for="colFormLabelLg" class="col-sm-2 col-form-label col-form-label-lg">Message</label>
     <div class="col-sm-10">
-      <input id="colFormLabelLg" type="text" class="form-control form-control-lg" placeholder="col-form-label-lg" v-model="username" />
+      <textarea id="colFormLabelLg" class="form-control form-control-lg" placeholder="col-form-label-lg" v-model="message"></textarea>
     </div>
   </div>
 </template>
@@ -29,5 +29,5 @@
 <script setup>
 import { ref } from 'vue';
 
-const username = ref('');
+const message = ref('');
 </script>

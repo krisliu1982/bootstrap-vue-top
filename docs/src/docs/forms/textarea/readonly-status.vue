@@ -1,5 +1,5 @@
 <template>
-  <input class="form-control" type="text" placeholder="Please input" readonly v-model="inputVal" />
+  <textarea class="form-control" placeholder="Please input" readonly v-model="inputVal" />
 </template>
 
 <script setup>

@@ -13,8 +13,8 @@ const docSidebar = [
     slug: 'forms',
     'zh-CN': '表单',
     pages: [
-      { title: 'TextInput', slug: 'text-input', 'zh-CN': '文本输入框' },
-      { title: 'Textarea', slug: 'textarea', 'zh-CN': '文本域' },
+      { title: 'TextInput', slug: 'text-input', 'zh-CN': '单行文本输入框' },
+      { title: 'Textarea', slug: 'textarea', 'zh-CN': '多行文本输入框' },
       { title: 'NumberInput', slug: 'number-input', 'zh-CN': '数字输入框' },
       { title: 'EmailInput', slug: 'email-input', 'zh-CN': '邮件输入框' },
       { title: 'PasswordInput', slug: 'password-input', 'zh-CN': '密码输入框' },
@@ -99,7 +99,7 @@ const flatDocPages = docSidebar.flatMap((group) => {
 export { flatDocPages };
 
 export default {
-  title:'BootstrapVueTop v1.2',
+  title: 'BootstrapVueTop v1.2',
   version: '1.2.9',
   docVersion: '1.2',
   bsVersion: '5.3.9',

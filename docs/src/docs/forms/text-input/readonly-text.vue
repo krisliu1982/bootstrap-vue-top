@@ -1,14 +1,14 @@
 <template>
   <div class="row mb-3">
-    <label for="staticEmail" class="col-sm-2 col-form-label">Email</label>
+    <label for="staticUsername" class="col-sm-2 col-form-label">Username</label>
     <div class="col-sm-10">
-      <input type="text" readonly class="form-control-plaintext" id="staticEmail" v-model="email" />
+      <input type="text" readonly class="form-control-plaintext" id="staticUsername" v-model="username" />
     </div>
   </div>
   <div class="row mb-3">
-    <label for="inputPassword" class="col-sm-2 col-form-label">Password</label>
+    <label for="inputAddress" class="col-sm-2 col-form-label">Address</label>
     <div class="col-sm-10">
-      <input type="password" class="form-control" id="inputPassword" v-model="password" />
+      <input type="text" class="form-control" id="inputAddress" v-model="address" />
     </div>
   </div>
 </template>
@@ -16,6 +16,6 @@
 <script setup>
 import { ref } from 'vue';
 
-const email = ref('email@example.com');
-const password = ref('');
+const username = ref('demo@example.com');
+const address = ref('');
 </script>
