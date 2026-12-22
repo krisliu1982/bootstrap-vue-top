@@ -99,6 +99,7 @@ const flatDocPages = docSidebar.flatMap((group) => {
 export { flatDocPages };
 
 export default {
+  title:'BootstrapVueTop v1.2',
   version: '1.2.9',
   docVersion: '1.2',
   bsVersion: '5.3.9',

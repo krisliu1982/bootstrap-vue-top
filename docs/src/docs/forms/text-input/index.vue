@@ -1,7 +1,7 @@
 <template>
   <article class="docs-content">
-    <h1>文本输入框</h1>
-    <p class="lead">只能输入一行文本，通常用于收集短文本信息。</p>
+    <h1>{{ title }}</h1>
+    <p class="lead">{{ description }}</p>
 
     <p class="fw-bold">文本输入框是基于 <a href="https://bootstrap-zh.cn/docs/5.3/forms/form-control">Bootstrap 表单控件</a> 做了一些 Vue 示例，其官方 API 可直接使用。</p>
 
@@ -27,7 +27,7 @@
     <div class="docs-example">
       <FloatLabel />
     </div>
-    <CodeWrapper :code="FloatLabel" />
+    <CodeWrapper :code="FloatLabelCode" />
 
     <h2 id="size">尺寸<a class="anchor-link" href="#size" aria-label="尺寸"></a></h2>
     <p>使用 <code>.form-control-lg</code> 和 <code>.form-control-sm</code> 等类设置高度。</p>
@@ -155,6 +155,9 @@
 </template>
 
 <script setup>
+const title = '文本输入框'
+const description = '文本输入框'
+
 import BasicUsage from './basic-usage.vue';
 import WithLabel from './with-label.vue';
 import FloatLabel from './float-label.vue';
@@ -194,7 +197,7 @@ import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 import data from '@/assets/data.js';
 useSeoMeta({
-  title: `输入框 - BootstrapVueTop v${data.docVersion}`,
-  description: '通过自定义样式、尺寸、聚焦状态等，升级 `&lt;input&gt;` 和 `&lt;textarea&gt;` 等文本表单控件。'
+  title: `${title} - ${data.title}`,
+  description: description
 });
 </script>
