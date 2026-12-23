@@ -53,7 +53,7 @@
 </template>
 
 <script setup>
-import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, ref, useId } from 'vue';
 
 const props = defineProps({
   items: {
@@ -269,26 +269,10 @@ function handleTransitionEnd(index, event) {
   }
 }
 
-watch(
-  () => [props.ride, props.interval, props.items.length, props.pause],
-  ([, , count], [, , previousCount]) => {
-    if (count !== previousCount) {
-      if (count === 0) {
-        activeIndex.value = 0;
-      } else if (activeIndex.value >= count) {
-        activeIndex.value = count - 1;
-      }
-      clearTransition();
-    }
-    scheduleCycle();
-  }
-);
-
 onMounted(scheduleCycle);
 
 onBeforeUnmount(() => {
   clearCycle();
-  if (transitionTimer !== null) clearTimeout(transitionTimer);
-  if (animationFrame !== null) cancelAnimationFrame(animationFrame);
+  clearTransition();
 });
 </script>
