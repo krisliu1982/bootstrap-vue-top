@@ -185,7 +185,7 @@ function finishTransition() {
   scheduleCycle();
 }
 
-function slideTo(index) {
+function slideTo(index, direction = index > activeIndex.value ? 'next' : 'prev') {
   const count = props.items.length;
   if (transition.value || count < 2 || index === activeIndex.value) return;
   if (index < 0 || index >= count) return;
@@ -193,7 +193,7 @@ function slideTo(index) {
   transition.value = {
     from: activeIndex.value,
     to: index,
-    direction: index > activeIndex.value ? 'next' : 'prev',
+    direction,
     started: false
   };
   clearCycle();
@@ -211,14 +211,14 @@ function next() {
   const count = props.items.length;
   if (count < 2 || transition.value) return;
   if (!props.wrap && activeIndex.value === count - 1) return;
-  slideTo((activeIndex.value + 1) % count);
+  slideTo((activeIndex.value + 1) % count, 'next');
 }
 
 function previous() {
   const count = props.items.length;
   if (count < 2 || transition.value) return;
   if (!props.wrap && activeIndex.value === 0) return;
-  slideTo((activeIndex.value - 1 + count) % count);
+  slideTo((activeIndex.value - 1 + count) % count, 'prev');
 }
 
 function handleKeydown(event) {
