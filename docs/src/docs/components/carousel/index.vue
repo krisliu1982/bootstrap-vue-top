@@ -2,7 +2,7 @@
   <article class="docs-content">
     <h1>轮播图</h1>
     <p class="lead">用于在元素（图像或文本幻灯片）之间循环切换的幻灯片组件，就像轮播图一样。</p>
-    <p class="lead">了解 Bootstrap Carousel JS 组件请阅读 <a href="https://bootstrap-zh.cn/docs/5.3/components/carousel">Bootstrap Carousel</a>。</p>
+    <p class="lead">组件使用 Bootstrap Carousel 样式，切换和自动播放由 Vue 实现，无需加载 Bootstrap JavaScript。</p>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
     <p>在组件中通过 <code>items</code> 属性设置轮播图数据。</p>
