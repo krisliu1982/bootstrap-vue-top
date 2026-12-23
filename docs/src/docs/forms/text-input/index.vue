@@ -8,7 +8,7 @@
     </p>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
-    <p>HTML 原生实现方式 <code>&lt;input type="text | number | date | time | email | tel | search"&gt;</code>。</p>
+    <p>HTML 原生实现方式 <code>&lt;input type="text | password | number | date | time | email | tel | search"&gt;</code>。</p>
     <div class="docs-example">
       <BasicUsage />
     </div>
@@ -136,6 +136,45 @@
     </div>
     <CodeWrapper :code="DatalistCode" />
 
+    <h2 id="password">密码输入<a class="anchor-link" href="#password" aria-label="密码输入"></a></h2>
+    <p>
+      <code>&lt;input type="password"&gt;</code>
+      用于输入密码等敏感信息。它提供视觉遮蔽（字符显示为圆点或星号），但<strong>不提供任何实质性的安全保护</strong>——值在 DOM 中仍是明文，传输安全依赖 HTTPS。
+    </p>
+    <p><code>autocomplete</code> 是密码字段最重要的属性，直接影响密码管理器的行为：</p>
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>场景</th>
+            <th>推荐值</th>
+            <th>描述</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>登录时的当前密码</td>
+            <td>current-password</td>
+            <td>用于填充已保存的密码。用错会导致密码管理器无法正确识别字段</td>
+          </tr>
+          <tr>
+            <td>注册时的新密码</td>
+            <td>new-password</td>
+            <td>会提示密码管理器生成强密码</td>
+          </tr>
+          <tr>
+            <td>一次性验证码</td>
+            <td>one-time-code</td>
+            <td>从而在移动端键盘或自动填充栏中建议收到的短信验证码，减少手动切换应用复制粘贴的麻烦。通常用于验证码框，也可以用密码框。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="docs-example">
+      <Password />
+    </div>
+    <CodeWrapper :code="PasswordCode" />
+
     <h2 id="number">数字输入<a class="anchor-link" href="#number" aria-label="数字输入"></a></h2>
     <p><strong>注意</strong>，始终在服务端校验输入是否有效。</p>
     <div class="docs-example">
@@ -208,6 +247,7 @@
       </li>
       <li><a href="#input-len-limit">输入长度限制</a></li>
       <li><a href="#datalist">数据列表 datalist</a></li>
+      <li><a href="#password">密码输入</a></li>
       <li><a href="#number">数字输入</a></li>
       <li><a href="#date">日期输入</a></li>
       <li><a href="#time">时间输入</a></li>
@@ -238,6 +278,7 @@ import GroupCheckRadio from './group-check-radio.vue';
 import GroupSize from './group-size.vue';
 import InputLenLimit from './input-len-limit.vue';
 import Datalist from './datalist.vue';
+import Password from './password.vue';
 import Number from './number.vue';
 import Date from './date.vue';
 import Time from './time.vue';
@@ -261,6 +302,7 @@ import GroupCheckRadioCode from './group-check-radio.vue?raw';
 import GroupSizeCode from './group-size.vue?raw';
 import InputLenLimitCode from './input-len-limit.vue?raw';
 import DatalistCode from './datalist.vue?raw';
+import PasswordCode from './password.vue?raw';
 import NumberCode from './number.vue?raw';
 import DateCode from './date.vue?raw';
 import TimeCode from './time.vue?raw';

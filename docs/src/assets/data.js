@@ -15,11 +15,6 @@ const docSidebar = [
     pages: [
       { title: 'TextInput', slug: 'text-input', 'zh-CN': '单行输入框' },
       { title: 'Textarea', slug: 'textarea', 'zh-CN': '多行输入框' },
-      { title: 'NumberInput', slug: 'number-input', 'zh-CN': '数字输入框' },
-      { title: 'EmailInput', slug: 'email-input', 'zh-CN': '邮件输入框' },
-      { title: 'PasswordInput', slug: 'password-input', 'zh-CN': '密码输入框' },
-      { title: 'DateSelect', slug: 'date-select', 'zh-CN': '日期选择框' },
-      { title: 'TimeSelect', slug: 'time-select', 'zh-CN': '时间选择框' },
       { title: 'ColorSelect', slug: 'color-select', 'zh-CN': '颜色选择框' },
       { title: 'Select', slug: 'select', 'zh-CN': '选择框' },
       { title: 'Checkbox', slug: 'checkbox', 'zh-CN': '复选框' },
