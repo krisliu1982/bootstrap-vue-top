@@ -15,6 +15,7 @@
       <template v-for="(item, index) in props.items" :key="index">
         <button
           type="button"
+          :data-bs-target="`#${id}`"
           :class="{ active: index === activeIndex }"
           :aria-current="index === activeIndex ? 'true' : undefined"
           :aria-label="item.title || `Slide ${index + 1}`"
