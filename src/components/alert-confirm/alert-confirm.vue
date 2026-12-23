@@ -7,14 +7,14 @@
       tabindex="-1"
       role="alertdialog"
       aria-modal="true"
-      :aria-label="props.message"
+      :aria-labelledby="messageId"
     >
       <div class="shadow rounded bg-body p-3 col-10 col-sm-9 col-md-6 col-lg-4 col-xl-3" style="margin-top: 25vh">
         <div class="d-flex justify-content-center align-items-center">
           <div class="me-2">
             <BiExclamationCircle class="text-warning fs-5" />
           </div>
-          <div class="fw-bolder fs-5">{{ props.message }}</div>
+          <div :id="messageId" class="fw-bolder fs-5">{{ props.message }}</div>
         </div>
         <hr />
         <div class="text-center">
@@ -27,9 +27,10 @@
 </template>
 
 <script setup>
-import { onMounted, onBeforeUnmount, ref, shallowRef, nextTick } from 'vue';
+import { onMounted, onBeforeUnmount, ref, nextTick, useId } from 'vue';
 import { createFocusTrap } from 'focus-trap';
 
+const emit = defineEmits(['destroy']);
 const props = defineProps({
   message: {
     type: String,
@@ -41,10 +42,11 @@ const props = defineProps({
   }
 });
 
-const elementRef = shallowRef(null);
-let focusTrapInstance = null;
-
+const elementRef = ref(null);
+const messageId = useId()
 const visible = ref(true);
+
+let focusTrapInstance = null;
 
 let savedOverflow = null;
 let savedPaddingRight = null;

@@ -2,7 +2,7 @@
   <Transition name="bv-fadeInDown" appear @after-leave="$emit('destroy')">
     <div v-show="visible" class="bv-alert-message" @mouseenter="clearTimer" @mouseleave="startTimer" role="status">
       <div class="d-flex align-items-center rounded px-3 py-2" :class="className">
-        <div class="me-2">
+        <div class="me-2" aria-hidden="true">
           <BiCheckCircle v-if="props.type === 'success'" />
           <BiXCircle v-else-if="props.type === 'danger'" />
           <BiExclamationCircle v-else-if="props.type === 'warning'" />
@@ -17,6 +17,7 @@
 <script setup>
 import { computed, onMounted, onBeforeUnmount, ref } from 'vue';
 
+const emit = defineEmits(['destroy']);
 const props = defineProps({
   type: {
     type: String,
@@ -31,7 +32,7 @@ const props = defineProps({
   },
   duration: {
     type: Number,
-    default: 3000
+    default: 5000
   }
 });
 
