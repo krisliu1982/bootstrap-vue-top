@@ -10,7 +10,7 @@
       </div>
     </div>
   </div>
-  <div>Value : {{ time }}</div>
+  <output>Value : {{ time }}</output>
 </template>
 
 <script setup>

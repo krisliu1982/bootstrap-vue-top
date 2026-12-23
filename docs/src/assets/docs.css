@@ -108,6 +108,7 @@
   text-decoration: none;
   border-left: 1px solid transparent;
   font-size: 0.875rem;
+  margin-bottom: 1px;
 }
 
 .docs-toc a:hover,
@@ -177,6 +178,25 @@ main [tabindex="0"] {
   padding:1rem;
 }
 
-.table th {
-  white-space: nowrap;
+.docs-callout {
+    --bs-link-color-rgb: var(--docs-callout-link);
+    --bs-code-color: var(--docs-callout-code-color);
+    padding: 1.25rem;
+    margin-top: 1.25rem;
+    margin-bottom: 1.25rem;
+    color: var(--docs-callout-color, inherit);
+    background-color: var(--docs-callout-bg, var(--bs-gray-100));
+    border-left: .25rem solid var(--docs-callout-border, var(--bs-gray-300));
+}
+
+.docs-callout-info {
+    --docs-callout-color: var(--bs-info-text-emphasis);
+    --docs-callout-bg: var(--bs-info-bg-subtle);
+    --docs-callout-border: var(--bs-info-border-subtle)
+}
+
+.docs-callout-warning {
+    --docs-callout-color: var(--bs-warning-text-emphasis);
+    --docs-callout-bg: var(--bs-warning-bg-subtle);
+    --docs-callout-border: var(--bs-warning-border-subtle);
 }

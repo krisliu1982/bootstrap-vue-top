@@ -3,9 +3,9 @@
     <h1>{{ title }}</h1>
     <p class="lead">{{ description }}</p>
 
-    <p class="fw-bold">
+    <div class="docs-callout docs-callout-info">
       单行输入框是基于 <a href="https://bootstrap-zh.cn/docs/5.3/forms/form-control">Bootstrap 表单控件</a> 做了一些 Vue 示例，其官方 API 可直接使用。
-    </p>
+    </div>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
     <p>HTML 原生实现方式 <code>&lt;input type="text | password | number | date | time | email | tel | search"&gt;</code>。</p>

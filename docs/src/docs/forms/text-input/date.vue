@@ -11,7 +11,7 @@
     </div>
   </div>
 
-  <div>Value : {{ date }}</div>
+  <output>Value : {{ date }}</output>
 </template>
 
 <script setup>
