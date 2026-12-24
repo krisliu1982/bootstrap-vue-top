@@ -1,6 +1,13 @@
 <template>
   <section class="mb-4">
-    <p class="fw-bold">————— 基本示例 —————</p>
+    <p class="fw-bold">————— Vue 组件 —————</p>
+    <BvPopover title="Popover title" content="Floating UI positions this Bootstrap-styled popover." placement="top">
+      <template #reference>Vue Popover</template>
+    </BvPopover>
+  </section>
+
+  <section class="mb-4">
+    <p class="fw-bold">————— Bootstrap 指令 —————</p>
     <button
       type="button"
       class="btn btn-primary"

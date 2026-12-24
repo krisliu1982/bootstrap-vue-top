@@ -1,10 +1,10 @@
 <template>
   <article class="docs-content">
     <h1>弹出框</h1>
-    <p class="lead">如何向站点中的任意元素添加 Bootstrap 弹出框（类似 iOS 中的弹出框）的文档和示例。</p>
+    <p class="lead">使用基于 Bootstrap 样式、由 Floating UI 定位的 Vue 弹出框组件，或使用 Bootstrap JS 指令。</p>
 
     <p class="lead">
-      我们仅为弹出框提供 <code>v-popover</code> 启用指令，其官方 API 可直接使用。以下是部分示例，了解更多请阅读
+      <code>BvPopover</code> 不依赖 Bootstrap JavaScript；<code>v-popover</code> 指令仍使用 Bootstrap JS。了解更多样式选项请阅读
       <a href="https://bootstrap-zh.cn/docs/5.3/components/popovers">Bootstrap Popovers</a>。
     </p>
     <div class="docs-example"><Example /></div>
@@ -23,6 +23,6 @@ import { useSeoMeta } from '@unhead/vue';
 import data from '@/assets/data.js';
 useSeoMeta({
   title: `弹出框 - BootstrapVueTop v${data.docVersion}`,
-  description: '如何向站点中的任意元素添加 Bootstrap 弹出框（类似 iOS 中的弹出框）的文档和示例。'
+  description: '使用基于 Bootstrap 样式、由 Floating UI 定位的 Vue 弹出框组件，或使用 Bootstrap JS 指令。'
 });
 </script>

@@ -16,6 +16,7 @@ import BvModal from './components/modal/modal.vue';
 import BvModal2 from './components/modal-2/modal-2.vue';
 import BvOffcanvas from './components/offcanvas/offcanvas.vue';
 import BvPagination from './components/pagination/pagination.vue';
+import BvPopover from './components/popover/popover.vue';
 import BvTable from './components/table/table.vue';
 import BvTableCol from './components/table/table-col.vue';
 import BvTabs from './components/tabs/tabs.vue';
@@ -50,6 +51,7 @@ export {
   BvModal2,
   BvOffcanvas,
   BvPagination,
+  BvPopover,
   BvTable,
   BvTableCol,
   BvTabs,
@@ -80,6 +82,7 @@ export default {
     app.component('BvModal2', BvModal2);
     app.component('BvOffcanvas', BvOffcanvas);
     app.component('BvPagination', BvPagination);
+    app.component('BvPopover', BvPopover);
     app.component('BvTable', BvTable).component('BvTableCol', BvTableCol);
     app.component('BvTabs', BvTabs).component('BvTabPane', BvTabPane);
     app.component('BvTree', BvTree);
