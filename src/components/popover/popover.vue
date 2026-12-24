@@ -111,7 +111,7 @@ const popoverId = `bv-popover-${useId()}`;
 const titleId = `${popoverId}-title`;
 const currentPlacement = ref(props.placement);
 const positionStyle = ref({
-  position: 'absolute',
+  position: 'fixed',
   left: '0px',
   top: '0px',
   visibility: 'hidden'
@@ -136,7 +136,7 @@ watch(
     }
 
     positionStyle.value = {
-      position: 'absolute',
+      position: 'fixed',
       left: '0px',
       top: '0px',
       visibility: 'hidden'
@@ -169,7 +169,6 @@ function toggle() {
 }
 
 function handleReferenceClick(event) {
-  if (floatingRef.value !== null && floatingRef.value.contains(event.target)) return;
   if (hasTrigger('click')) toggle();
 }
 
@@ -184,8 +183,7 @@ function handleMouseLeave() {
   clearHoverTimeout();
   hoverTimeout = setTimeout(() => {
     hoverTimeout = null;
-    const focusRemainsInside =
-      hasTrigger('focus') && rootRef.value !== null && rootRef.value.contains(document.activeElement);
+const focusRemainsInside = hasTrigger('focus') && isInsidePopover(document.activeElement);
     if (!focusRemainsInside) hide();
   }, 100);
 }
@@ -195,9 +193,7 @@ function handleFocusIn() {
 }
 
 function handleFocusOut(event) {
-  if (hasTrigger('focus') && !event.currentTarget.contains(event.relatedTarget)) {
-    hide();
-  }
+if (hasTrigger('focus') && !isInsidePopover(event.relatedTarget)) hide();
 }
 
 function addDocumentListeners() {
@@ -262,7 +258,7 @@ function updatePosition() {
   const request = ++positionRequest;
   computePosition(reference, floating, {
     placement: props.placement,
-    strategy: 'absolute',
+    strategy: 'fixed',
     middleware: [offset(props.offset), flip(), shift({ padding: 8 }), arrow({ element: arrowElement, padding: 8 })]
   })
     .then(({ x, y, strategy, placement, middlewareData }) => {
