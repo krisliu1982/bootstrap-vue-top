@@ -37,13 +37,6 @@
   </div>
 </template>
 
-<script>
-let bodyLockCount = 0;
-let savedBodyOverflow = '';
-let savedBodyPaddingRight = '';
-const activeInstances = [];
-</script>
-
 <script setup>
 import { computed, nextTick, onBeforeUnmount, ref, useId } from 'vue';
 import { createFocusTrap } from 'focus-trap';
@@ -74,43 +67,39 @@ const elementRef = ref(null);
 const backdropRef = ref(null);
 const phase = ref('closed');
 const backdropEnabled = computed(() => props.backdrop !== false);
-const instanceToken = {};
 
 let focusTrapInstance = null;
 let focusTrapActive = false;
 let transitionTimeout = null;
 let previousFocus = null;
 let bodyLocked = false;
+let savedBodyOverflow = '';
+let savedBodyPaddingRight = '';
 
 function lockBodyScroll() {
-  if (bodyLockCount === 0) {
-    savedBodyOverflow = document.body.style.overflow;
-    savedBodyPaddingRight = document.body.style.paddingRight;
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-    document.body.style.overflow = 'hidden';
-    if (scrollbarWidth > 0) {
-      const currentPadding = Number.parseFloat(window.getComputedStyle(document.body).paddingRight) || 0;
-      document.body.style.paddingRight = `${currentPadding + scrollbarWidth}px`;
-    }
-  }
+  if (bodyLocked) return;
 
-  bodyLockCount += 1;
+  savedBodyOverflow = document.body.style.overflow;
+  savedBodyPaddingRight = document.body.style.paddingRight;
+  const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+  document.body.style.overflow = 'hidden';
+  if (scrollbarWidth > 0) {
+    const currentPadding = Number.parseFloat(window.getComputedStyle(document.body).paddingRight) || 0;
+    document.body.style.paddingRight = `${currentPadding + scrollbarWidth}px`;
+  }
   bodyLocked = true;
 }
 
 function unlockBodyScroll() {
   if (!bodyLocked) return;
 
-  bodyLockCount = Math.max(0, bodyLockCount - 1);
   bodyLocked = false;
-  if (bodyLockCount === 0) {
-    document.body.style.overflow = savedBodyOverflow;
-    document.body.style.paddingRight = savedBodyPaddingRight;
-  }
+  document.body.style.overflow = savedBodyOverflow;
+  document.body.style.paddingRight = savedBodyPaddingRight;
 }
 
 function handleDocumentKeydown(event) {
-  if (event.key === 'Escape' && activeInstances[activeInstances.length - 1] === instanceToken) {
+  if (event.key === 'Escape') {
     event.preventDefault();
     hide();
   }
@@ -128,7 +117,6 @@ function show() {
   if (phase.value === 'closed') {
     previousFocus = document.activeElement;
     lockBodyScroll();
-    activeInstances.push(instanceToken);
     document.addEventListener('keydown', handleDocumentKeydown);
   }
 
@@ -217,10 +205,6 @@ function finishTransition() {
 
 function releaseActiveResources(restoreFocus) {
   document.removeEventListener('keydown', handleDocumentKeydown);
-  const activeIndex = activeInstances.indexOf(instanceToken);
-  if (activeIndex !== -1) {
-    activeInstances.splice(activeIndex, 1);
-  }
   unlockBodyScroll();
 
   if (focusTrapActive) {
