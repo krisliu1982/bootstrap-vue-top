@@ -50,15 +50,21 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', handleScroll);
+  if (animationFrameId !== null) {
+    cancelAnimationFrame(animationFrameId);
+    animationFrameId = null;
+  }
 });
 
 let ticking = false;
+let animationFrameId = null;
 function handleScroll() {
   if (ticking) return;
   ticking = true;
-  requestAnimationFrame(() => {
+  animationFrameId = requestAnimationFrame(() => {
     visible.value = document.documentElement.scrollTop >= 200;
     ticking = false;
+    animationFrameId = null;
   });
 }
 
