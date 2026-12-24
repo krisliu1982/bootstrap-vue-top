@@ -1,6 +1,15 @@
 <template>
   <Transition name="bv-fadeInDown" appear @after-leave="$emit('destroy')">
-    <div v-show="visible" class="bv-alert-message" @mouseenter="clearTimer" @mouseleave="startTimer" role="status">
+    <div
+      v-show="visible"
+      class="bv-alert-message"
+      role="status"
+      tabindex="0"
+      @mouseenter="handleMouseEnter"
+      @mouseleave="handleMouseLeave"
+      @focusin="handleFocusIn"
+      @focusout="handleFocusOut"
+    >
       <div class="d-flex align-items-center rounded px-3 py-2" :class="className">
         <div class="me-2" aria-hidden="true">
           <BiCheckCircle v-if="props.type === 'success'" />
@@ -15,7 +24,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, onBeforeUnmount, ref } from 'vue';
+import { computed, onMounted, onBeforeUnmount } from 'vue';
 
 const props = defineProps({
   type: {
@@ -42,11 +51,11 @@ const className = computed(() => {
 });
 
 onMounted(() => {
-  startTimer();
+  resumeTimer();
 });
 
 onBeforeUnmount(() => {
-  clearTimer();
+  pauseTimer();
 });
 
 function close() {
@@ -54,13 +63,53 @@ function close() {
 }
 
 let timer = null;
-function clearTimer() {
+let timerStartedAt = null;
+let remainingDuration = props.duration;
+let isHovered = false;
+let isFocused = false;
+
+function pauseTimer() {
+  if (timer === null) return;
+
   clearTimeout(timer);
+  remainingDuration = Math.max(0, remainingDuration - (Date.now() - timerStartedAt));
+  timer = null;
+  timerStartedAt = null;
 }
 
-function startTimer() {
-  timer = setTimeout(() => {
+function resumeTimer() {
+  if (timer !== null || isHovered || isFocused || !visible.value) return;
+  if (remainingDuration <= 0) {
     close();
-  }, props.duration);
+    return;
+  }
+
+  timerStartedAt = Date.now();
+  timer = setTimeout(() => {
+    timer = null;
+    timerStartedAt = null;
+    remainingDuration = 0;
+    close();
+  }, remainingDuration);
+}
+
+function handleMouseEnter() {
+  isHovered = true;
+  pauseTimer();
+}
+
+function handleMouseLeave() {
+  isHovered = false;
+  resumeTimer();
+}
+
+function handleFocusIn() {
+  isFocused = true;
+  pauseTimer();
+}
+
+function handleFocusOut(event) {
+  isFocused = event.currentTarget.contains(event.relatedTarget);
+  resumeTimer();
 }
 </script>
