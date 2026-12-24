@@ -1,41 +1,39 @@
 <template>
-  <Teleport to="body">
-    <Transition name="bv-offcanvas-backdrop">
-      <div
-        v-if="backdropEnabled && phase !== 'closed'"
-        class="offcanvas-backdrop fade show"
-        aria-hidden="true"
-        @click="handleBackdropClick"
-      ></div>
-    </Transition>
-
+  <Transition name="bv-offcanvas-backdrop">
     <div
-      ref="elementRef"
-      :class="[
-        props.offcanvasClass,
-        {
-          show: phase === 'open',
-          showing: phase === 'opening',
-          hiding: phase === 'closing'
-        }
-      ]"
-      :style="props.offcanvasStyle"
-      tabindex="-1"
-      :id="id"
-      role="dialog"
-      :aria-modal="phase !== 'closed' ? 'true' : undefined"
-      :aria-labelledby="`${id}Label`"
-      @transitionend="handleTransitionEnd"
-    >
-      <div class="offcanvas-header">
-        <h5 class="offcanvas-title" :id="`${id}Label`">{{ props.title }}</h5>
-        <button type="button" class="btn-close" aria-label="Close" @click="hide"></button>
-      </div>
-      <div class="offcanvas-body">
-        <slot></slot>
-      </div>
+      v-if="backdropEnabled && phase !== 'closed'"
+      class="offcanvas-backdrop fade show"
+      aria-hidden="true"
+      @click="handleBackdropClick"
+    ></div>
+  </Transition>
+
+  <div
+    ref="elementRef"
+    :class="[
+      props.offcanvasClass,
+      {
+        show: phase === 'open',
+        showing: phase === 'opening',
+        hiding: phase === 'closing'
+      }
+    ]"
+    :style="props.offcanvasStyle"
+    tabindex="-1"
+    :id="id"
+    role="dialog"
+    :aria-modal="phase !== 'closed' ? 'true' : undefined"
+    :aria-labelledby="`${id}Label`"
+    @transitionend="handleTransitionEnd"
+  >
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" :id="`${id}Label`">{{ props.title }}</h5>
+      <button type="button" class="btn-close" aria-label="Close" @click="hide"></button>
     </div>
-  </Teleport>
+    <div class="offcanvas-body">
+      <slot></slot>
+    </div>
+  </div>
 </template>
 
 <script>
@@ -117,7 +115,7 @@ function handleDocumentKeydown(event) {
 }
 
 function handleBackdropClick() {
-  if (props.backdrop !== false && props.backdrop !== 'static') {
+  if (props.backdrop !== 'static') {
     hide();
   }
 }
