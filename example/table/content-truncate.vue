@@ -4,9 +4,9 @@
     <bv-table-col header="Name" field="name" />
     <bv-table-col header="Address">
       <template #body="{ item }">
-        <div v-tooltip :data-bs-title="item.address" class="text-truncate" style="width: 8rem">
-          {{ item.address }}
-        </div>
+        <BvTooltip :content="item.address">
+          <span class="text-truncate d-inline-block" style="width: 8rem">{{ item.address }}</span>
+        </BvTooltip>
       </template>
     </bv-table-col>
   </bv-table>

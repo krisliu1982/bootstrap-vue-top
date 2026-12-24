@@ -3,7 +3,6 @@ import './styles/index.scss';
 // 指令
 import vPopover from './components/popover/popover.js';
 import vScrollspy from './components/scrollspy/scrollspy.js';
-import vTooltip from './components/tooltip/tooltip.js';
 
 // 组件
 import BvAccordion from './components/accordion/accordion.vue';
@@ -24,6 +23,7 @@ import BvTabPane from './components/tabs/tab-pane.vue';
 import BvTree from './components/tree/tree.vue';
 import BvTreetable from './components/treetable/treetable.vue';
 import BvTreetableCol from './components/treetable/treetable-col.vue';
+import BvTooltip from './components/tooltip/tooltip.vue';
 import BvImageOneUploader from './components/uploader/image-one-uploader.vue';
 import BvImageManyUploader from './components/uploader/image-many-uploader.vue';
 import BvFileUploader from './components/uploader/file-uploader.vue';
@@ -57,6 +57,7 @@ export {
   BvTabs,
   BvTabPane,
   BvTree,
+  BvTooltip,
   BvTreetable,
   BvTreetableCol,
   BvImageOneUploader,
@@ -65,13 +66,12 @@ export {
 };
 
 // —— 按需导出：指令 ——
-export { vPopover, vScrollspy, vTooltip };
+export { vPopover, vScrollspy };
 
 export default {
   install: (app, options) => {
     app.directive('popover', vPopover);
     app.directive('scrollspy', vScrollspy);
-    app.directive('tooltip', vTooltip);
 
     app.component('BvAccordion', BvAccordion).component('BvAccordionItem', BvAccordionItem);
     app.component('BvBacktop', BvBacktop);
@@ -86,6 +86,7 @@ export default {
     app.component('BvTable', BvTable).component('BvTableCol', BvTableCol);
     app.component('BvTabs', BvTabs).component('BvTabPane', BvTabPane);
     app.component('BvTree', BvTree);
+    app.component('BvTooltip', BvTooltip);
     app.component('BvTreetable', BvTreetable).component('BvTreetableCol', BvTreetableCol);
     app.component('BvImageOneUploader', BvImageOneUploader);
     app.component('BvImageManyUploader', BvImageManyUploader);

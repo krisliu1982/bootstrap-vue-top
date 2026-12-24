@@ -86,7 +86,7 @@
     <h2 id="content-truncate">内容截断<a class="anchor-link" href="#content-truncate" aria-label="内容截断"></a></h2>
     <p>
       添加 <a href="https://bootstrap-zh.cn/docs/5.3/helpers/text-truncation">.text-truncate</a> 样式类 。截断内容可以使用
-      <code>v-tooltip</code> 指令显示完整内容。
+      <code>BvTooltip</code> 组件显示完整内容。
     </p>
     <div class="docs-example"><ContentTruncate /></div>
     <CodeWrapper :code="ContentTruncateCode" />

@@ -1,3 +1,5 @@
 <template>
-  <button type="button" class="btn btn-primary" v-tooltip data-bs-toggle="tooltip" data-bs-title="tooltip content">tooltip button</button>
+  <BvTooltip content="Floating UI positions this Bootstrap-styled tooltip." placement="top">
+    <span class="btn btn-secondary">Vue Tooltip</span>
+  </BvTooltip>
 </template>

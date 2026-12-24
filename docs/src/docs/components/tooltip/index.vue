@@ -1,12 +1,9 @@
 <template>
   <article class="docs-content">
     <h1>文字提示</h1>
-    <p class="lead">如何使用 CSS 和 JavaScript 添加自定义 Bootstrap 文字提示的文档和示例，其中使用 CSS3 实现动画，并使用 data-bs-* 属性实现本地标题存储。</p>
-
-    <p class="lead">
-      我们仅提供 <code>v-tooltip</code> 启用指令，其官方 API 可直接使用。以下是部分示例，了解更多请阅读
-      <a href="https://bootstrap-zh.cn/docs/5.3/components/tooltips">Bootstrap Tooltips</a>。
-    </p>
+    <p class="lead">使用基于 Bootstrap 样式、由 Floating UI 定位的 Vue 文字提示组件，不依赖 Bootstrap JavaScript。</p>
+    <p>了解更多样式选项请阅读 <a href="https://bootstrap-zh.cn/docs/5.3/components/tooltips">Bootstrap Tooltips</a>。</p>
+    <p>组件不会生成触发按钮；外层触发区域可通过键盘聚焦，默认插槽用于触发内容，<code>#content</code> 插槽可自定义提示内容。</p>
     <div class="docs-example"><Example /></div>
     <CodeWrapper :code="ExampleCode" />
     <DocsPager />
@@ -23,6 +20,6 @@ import { useSeoMeta } from '@unhead/vue';
 import data from '@/assets/data.js';
 useSeoMeta({
   title: `文字提示 - BootstrapVueTop v${data.docVersion}`,
-  description: '如何使用 CSS 和 JavaScript 添加自定义 Bootstrap 文字提示的文档和示例，其中使用 CSS3 实现动画，并使用 data-bs-* 属性实现本地标题存储。'
+  description: '使用基于 Bootstrap 样式、由 Floating UI 定位的 Vue 文字提示组件，或使用 Bootstrap JS 指令。'
 });
 </script>
