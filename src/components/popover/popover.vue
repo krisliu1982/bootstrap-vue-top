@@ -2,7 +2,8 @@
   <div
     ref="rootRef"
     :id="referenceId"
-    :class="['d-inline-block position-relative', props.triggerClass, { disabled: props.disabled }]"
+    class="d-inline-block position-relative btn btn-secondary"
+    :class="{ disabled: props.disabled }"
     :role="hasTrigger('click') ? 'button' : undefined"
     :tabindex="props.disabled || (!hasTrigger('click') && !hasTrigger('focus')) ? -1 : 0"
     :aria-disabled="props.disabled ? 'true' : undefined"
@@ -58,10 +59,6 @@ const props = defineProps({
   ariaLabel: {
     type: String,
     default: 'Popover'
-  },
-  triggerClass: {
-    type: String,
-    default: 'btn btn-secondary'
   },
   trigger: {
     type: String,
