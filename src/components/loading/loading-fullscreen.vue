@@ -9,9 +9,9 @@
 </template>
 
 <script setup>
-import { ref, shallowRef } from 'vue';
+import { ref } from 'vue';
 
-const elementRef = shallowRef(null);
+const elementRef = ref(null);
 
 const visible = ref(false);
 

@@ -12,7 +12,7 @@
 </template>
 
 <script setup>
-import { shallowRef, watch, onBeforeUnmount } from 'vue';
+import { ref, watch, onBeforeUnmount } from 'vue';
 
 const props = defineProps({
   loading: {
@@ -21,7 +21,7 @@ const props = defineProps({
   }
 });
 
-const elementRef = shallowRef(null);
+const elementRef = ref(null);
 
 const tabHandler = (e) => {
   if (e.key === 'Tab' && elementRef.value) {
