@@ -1,4 +1,5 @@
 <template>
+  <Teleport to="body">
   <Transition name="bv-offcanvas-backdrop">
     <div
       v-if="backdropEnabled && phase !== 'closed'"
@@ -8,6 +9,7 @@
       @click="handleBackdropClick"
     ></div>
   </Transition>
+  </Teleport>
 
   <div
     ref="elementRef"

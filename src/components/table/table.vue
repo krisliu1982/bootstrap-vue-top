@@ -1,11 +1,11 @@
 <template>
+  <slot></slot>
   <table class="table" :class="props.tableClass">
     <caption v-if="caption">
       {{
         props.caption
       }}
     </caption>
-    <slot></slot>
     <colgroup>
       <template v-for="col in cols" :key="col.keyId">
         <col :style="{ width: col.width }" />
