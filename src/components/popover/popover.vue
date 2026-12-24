@@ -1,26 +1,23 @@
 <template>
   <div
     ref="rootRef"
-    class="d-inline-block position-relative"
+    :id="referenceId"
+    :class="['d-inline-block position-relative', props.triggerClass, { disabled: props.disabled }]"
+    :role="hasTrigger('click') ? 'button' : undefined"
+    :tabindex="props.disabled || (!hasTrigger('click') && !hasTrigger('focus')) ? -1 : 0"
+    :aria-disabled="props.disabled ? 'true' : undefined"
+    aria-haspopup="dialog"
+    :aria-expanded="isOpen"
+    :aria-controls="popoverId"
+    :aria-describedby="isOpen ? popoverId : undefined"
     @mouseenter="handleMouseEnter"
     @mouseleave="handleMouseLeave"
     @focusin="handleFocusIn"
     @focusout="handleFocusOut"
+    @click="handleReferenceClick"
+    @keydown="handleReferenceKeydown"
   >
-    <button
-      :id="referenceId"
-      ref="referenceRef"
-      type="button"
-      :class="props.triggerClass"
-      :disabled="props.disabled"
-      aria-haspopup="dialog"
-      :aria-expanded="isOpen"
-      :aria-controls="popoverId"
-      :aria-describedby="isOpen ? popoverId : undefined"
-      @click="handleReferenceClick"
-    >
-      <slot name="reference">Show popover</slot>
-    </button>
+    <slot name="reference">Show popover</slot>
 
     <div
       v-if="isOpen"
@@ -112,7 +109,6 @@ const props = defineProps({
 });
 
 const rootRef = ref(null);
-const referenceRef = ref(null);
 const floatingRef = ref(null);
 const arrowRef = ref(null);
 const referenceId = `bv-popover-reference-${useId()}`;
@@ -153,9 +149,9 @@ watch(
     addDocumentListeners();
     await nextTick();
 
-    if (!isOpen.value || referenceRef.value === null || floatingRef.value === null || arrowRef.value === null) return;
+    if (!isOpen.value || rootRef.value === null || floatingRef.value === null || arrowRef.value === null) return;
     stopAutoUpdate();
-    cleanupAutoUpdate = autoUpdate(referenceRef.value, floatingRef.value, updatePosition);
+    cleanupAutoUpdate = autoUpdate(rootRef.value, floatingRef.value, updatePosition);
   },
   { flush: 'post', immediate: true }
 );
@@ -177,8 +173,17 @@ function toggle() {
   isOpen.value = !isOpen.value;
 }
 
-function handleReferenceClick() {
+function handleReferenceClick(event) {
+  if (floatingRef.value !== null && floatingRef.value.contains(event.target)) return;
   if (hasTrigger('click')) toggle();
+}
+
+function handleReferenceKeydown(event) {
+  if (event.target !== rootRef.value || !hasTrigger('click') || event.repeat) return;
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    toggle();
+  }
 }
 
 function handleMouseEnter() {
@@ -237,7 +242,7 @@ function handleDocumentKeydown(event) {
     event.preventDefault();
     hide();
     suppressFocusOpen = true;
-    referenceRef.value.focus();
+    rootRef.value.focus();
     nextTick(() => {
       suppressFocusOpen = false;
     });
@@ -259,7 +264,7 @@ function stopAutoUpdate() {
 }
 
 function updatePosition() {
-  const reference = referenceRef.value;
+  const reference = rootRef.value;
   const floating = floatingRef.value;
   const arrowElement = arrowRef.value;
   if (reference === null || floating === null || arrowElement === null) return;

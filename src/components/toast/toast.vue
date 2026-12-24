@@ -1,13 +1,22 @@
 <template>
   <div class="toast-container position-fixed p-3" :class="containerClass">
-    <div ref="toastRef" class="toast" role="alert" aria-live="polite" aria-atomic="true">
+    <div
+      class="toast show"
+      role="alert"
+      aria-live="polite"
+      aria-atomic="true"
+      @mouseenter="handleMouseEnter"
+      @mouseleave="handleMouseLeave"
+      @focusin="handleFocusIn"
+      @focusout="handleFocusOut"
+    >
       <div class="toast-header">
         <BiCheckCircleFill v-if="props.type === 'success'" class="text-success fs-6" />
         <BiXCircleFill v-else-if="props.type === 'danger'" class="text-danger fs-6" />
-        <BiExclamationCircleFill v-else-if="type === 'warning'" class="text-warning fs-6" />
+        <BiExclamationCircleFill v-else-if="props.type === 'warning'" class="text-warning fs-6" />
         <BiInfoCircleFill v-else class="text-info fs-6" />
         <strong class="ms-2 me-auto">{{ props.title }}</strong>
-        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        <button type="button" class="btn-close" aria-label="Close" @click="emitDestroy"></button>
       </div>
       <div class="toast-body" v-html="props.message"></div>
     </div>
@@ -15,12 +24,10 @@
 </template>
 
 <script setup>
-import { shallowRef, onMounted, onBeforeUnmount, computed } from 'vue';
-import { Toast } from 'bootstrap';
+import { computed, onBeforeUnmount, onMounted } from 'vue';
 
 const emit = defineEmits(['destroy']);
 
-const toastRef = shallowRef(null);
 const props = defineProps({
   type: {
     type: String,
@@ -66,26 +73,66 @@ const containerClass = computed(() => {
   }
 });
 
-let toast = null;
-onMounted(() => {
-  if (toast === null) {
-    toast = new Toast(toastRef.value, {
-      autohide: props.duration === 0 ? false : true,
-      delay: props.duration
-    });
+let hideTimeout = null;
+let timerStartedAt = 0;
+let remainingDuration = props.duration;
+let isHovered = false;
+let hasFocus = false;
+let destroyEmitted = false;
 
-    toastRef.value.addEventListener('hidden.bs.toast', () => {
-      emit('destroy');
-    });
+function emitDestroy() {
+  if (destroyEmitted) return;
+  destroyEmitted = true;
+  emit('destroy');
+}
 
-    toast.show();
+function startTimer() {
+  if (props.duration === 0 || hideTimeout !== null || destroyEmitted) return;
+  timerStartedAt = Date.now();
+  hideTimeout = setTimeout(emitDestroy, Math.max(0, remainingDuration));
+}
+
+function pauseTimer() {
+  if (hideTimeout === null) return;
+  clearTimeout(hideTimeout);
+  hideTimeout = null;
+  remainingDuration = Math.max(0, remainingDuration - (Date.now() - timerStartedAt));
+}
+
+function resumeTimer() {
+  if (props.duration === 0 || isHovered || hasFocus) return;
+  if (remainingDuration === 0) {
+    emitDestroy();
+  } else {
+    startTimer();
   }
-});
+}
+
+function handleMouseEnter() {
+  isHovered = true;
+  pauseTimer();
+}
+
+function handleMouseLeave() {
+  isHovered = false;
+  resumeTimer();
+}
+
+function handleFocusIn() {
+  hasFocus = true;
+  pauseTimer();
+}
+
+function handleFocusOut(event) {
+  if (!event.currentTarget.contains(event.relatedTarget)) {
+    hasFocus = false;
+    resumeTimer();
+  }
+}
+
+onMounted(startTimer);
 
 onBeforeUnmount(() => {
-  if (toast !== null) {
-    toast.dispose();
-    toast = null;
-  }
+  if (hideTimeout !== null) clearTimeout(hideTimeout);
 });
 </script>
