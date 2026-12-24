@@ -2,7 +2,8 @@
   <Transition name="bv-offcanvas-backdrop">
     <div
       v-if="backdropEnabled && phase !== 'closed'"
-      class="offcanvas-backdrop fade show"
+      ref="backdropRef"
+      class="offcanvas-backdrop show"
       aria-hidden="true"
       @click="handleBackdropClick"
     ></div>
@@ -70,6 +71,7 @@ const props = defineProps({
 });
 
 const elementRef = ref(null);
+const backdropRef = ref(null);
 const phase = ref('closed');
 const backdropEnabled = computed(() => props.backdrop !== false);
 const instanceToken = {};
@@ -139,6 +141,7 @@ function show() {
       focusTrapInstance = createFocusTrap(elementRef.value, {
         initialFocus: elementRef.value,
         fallbackFocus: elementRef.value,
+        allowOutsideClick: (event) => backdropRef.value !== null && backdropRef.value.contains(event.target),
         escapeDeactivates: false,
         returnFocusOnDeactivate: false
       });
