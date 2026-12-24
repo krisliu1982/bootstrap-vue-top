@@ -2,7 +2,7 @@
   <div
     ref="rootRef"
     :id="referenceId"
-    class="d-inline-block position-relative btn btn-secondary"
+    class="d-inline-block position-relative"
     :class="{ disabled: props.disabled }"
     :role="hasTrigger('click') ? 'button' : undefined"
     :tabindex="props.disabled || (!hasTrigger('click') && !hasTrigger('focus')) ? -1 : 0"
