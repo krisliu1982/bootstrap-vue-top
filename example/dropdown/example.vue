@@ -1,10 +1,9 @@
 <template>
-  <div class="dropdown">
-    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Dropdown button</button>
-    <ul class="dropdown-menu">
-      <li><a class="dropdown-item" href="#">Action</a></li>
-      <li><a class="dropdown-item" href="#">Another action</a></li>
-      <li><a class="dropdown-item" href="#">Something else here</a></li>
-    </ul>
-  </div>
+  <BvDropdown placement="bottom-start">
+    <template #toggle>Dropdown button</template>
+    <a class="dropdown-item" href="#action" @click.prevent>Action</a>
+    <a class="dropdown-item" href="#another-action" @click.prevent>Another action</a>
+    <hr class="dropdown-divider" />
+    <button type="button" class="dropdown-item">Something else here</button>
+  </BvDropdown>
 </template>

@@ -1,9 +1,12 @@
 <template>
   <h1>Dropdown 下拉菜单</h1>
-  <p class="lead">使用 Bootstrap 下拉菜单插件切换上下文浮层，以显示链接列表等内容。</p>
+  <p class="lead">基于 Bootstrap 样式和 Floating UI 定位的 Vue 下拉菜单组件。</p>
 
   <h2>示例</h2>
-  <p>我们对下拉菜单没有提供扩展，其官方 API 可直接使用。了解更多请阅读 <a href="https://bs53.bootstrap-vue.top/components/alerts" target="_blank">Bootstrap Dropdowns</a>。</p>
+  <p>
+    组件支持浮层定位、键盘操作和点击外部关闭。了解更多请阅读
+    <a href="https://getbootstrap.com/docs/5.3/components/dropdowns/" target="_blank">Bootstrap Dropdowns</a>。
+  </p>
   <Example />
 </template>
 

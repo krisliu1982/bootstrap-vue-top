@@ -10,6 +10,7 @@ import BvAccordion from './components/accordion/accordion.vue';
 import BvAccordionItem from './components/accordion/accordion-item.vue';
 import BvBacktop from './components/backtop/backtop.vue';
 import BvCarousel from './components/carousel/carousel.vue';
+import BvDropdown from './components/dropdown/dropdown.vue';
 import BvLoading from './components/loading/loading.vue';
 import BvModal from './components/modal/modal.vue';
 import BvModal2 from './components/modal-2/modal-2.vue';
@@ -43,6 +44,7 @@ export {
   BvAccordionItem,
   BvBacktop,
   BvCarousel,
+  BvDropdown,
   BvLoading,
   BvModal,
   BvModal2,
@@ -72,6 +74,7 @@ export default {
     app.component('BvAccordion', BvAccordion).component('BvAccordionItem', BvAccordionItem);
     app.component('BvBacktop', BvBacktop);
     app.component('BvCarousel', BvCarousel);
+    app.component('BvDropdown', BvDropdown);
     app.component('BvLoading', BvLoading);
     app.component('BvModal', BvModal);
     app.component('BvModal2', BvModal2);
