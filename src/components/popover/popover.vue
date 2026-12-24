@@ -18,7 +18,7 @@
     <slot>Show popover</slot>
   </button>
   <Teleport to="body">
-      <div
+    <div
       v-if="isOpen"
       :id="popoverId"
       ref="floatingRef"
@@ -37,7 +37,7 @@
         <slot name="content">{{ props.content }}</slot>
       </div>
     </div>
-    </Teleport>
+  </Teleport>
 </template>
 
 <script setup>
@@ -96,10 +96,6 @@ const props = defineProps({
   maxWidth: {
     type: String,
     default: ''
-  },
-  autoClose: {
-    type: Boolean,
-    default: true
   },
   disabled: {
     type: Boolean,
@@ -177,7 +173,6 @@ function handleReferenceClick(event) {
   if (hasTrigger('click')) toggle();
 }
 
-
 function handleMouseEnter() {
   if (!hasTrigger('hover')) return;
   clearHoverTimeout();
@@ -218,15 +213,18 @@ function removeDocumentListeners() {
 }
 
 function handleDocumentPointerDown(event) {
-  if (props.autoClose && rootRef.value !== null && !rootRef.value.contains(event.target)) {
-    hide();
-  }
+  if (!isInsidePopover(event.target)) hide();
 }
 
 function handleDocumentFocusIn(event) {
-  if (props.autoClose && rootRef.value !== null && !rootRef.value.contains(event.target)) {
-    hide();
-  }
+  if (!isInsidePopover(event.target)) hide();
+}
+
+function isInsidePopover(target) {
+  return (
+    (rootRef.value !== null && rootRef.value.contains(target)) ||
+    (floatingRef.value !== null && floatingRef.value.contains(target))
+  );
 }
 
 function handleDocumentKeydown(event) {
