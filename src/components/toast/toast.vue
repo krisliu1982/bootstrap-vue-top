@@ -11,11 +11,11 @@
       @focusout="handleFocusOut"
     >
       <div class="toast-header">
-        <BiCheckCircleFill v-if="props.type === 'success'" class="text-success fs-5" />
-        <BiXCircleFill v-else-if="props.type === 'danger'" class="text-danger fs-5" />
-        <BiExclamationCircleFill v-else-if="props.type === 'warning'" class="text-warning fs-5" />
-        <BiInfoCircleFill v-else class="text-info fs-6" />
-        <strong class="ms-2 me-auto fs-5">{{ props.title }}</strong>
+        <BiCheckCircleFill v-if="props.type === 'success'" class="text-success" />
+        <BiXCircleFill v-else-if="props.type === 'danger'" class="text-danger" />
+        <BiExclamationCircleFill v-else-if="props.type === 'warning'" class="text-warning" />
+        <BiInfoCircleFill v-else class="text-info" />
+        <strong class="ms-2 me-auto">{{ props.title }}</strong>
         <button type="button" class="btn-close" aria-label="Close" @click="emitDestroy"></button>
       </div>
       <div class="toast-body" v-html="props.message"></div>
