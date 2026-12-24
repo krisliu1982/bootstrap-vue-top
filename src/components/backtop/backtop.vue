@@ -1,8 +1,8 @@
 <template>
   <Teleport to="body">
     <Transition name="bv-fadeIn">
-      <a v-if="visible" role="button" class="bv-backtop" @click="handleClick" aria-label="返回顶部">
-        <BiArrowUpCircleFill :class="backtopClass" />
+      <a v-if="visible" href="#" role="button" class="bv-backtop" @click.prevent="handleClick" aria-label="返回顶部">
+        <BiArrowUpCircleFill :class="backtopClass" aria-hidden="true"/>
       </a>
     </Transition>
   </Teleport>
@@ -45,11 +45,11 @@ const backtopClass = computed(() => {
 
 onMounted(() => {
   handleScroll();
-  document.addEventListener('scroll', handleScroll, { passive: true });
+  window.addEventListener('scroll', handleScroll, { passive: true });
 });
 
 onBeforeUnmount(() => {
-  document.removeEventListener('scroll', handleScroll);
+  window.removeEventListener('scroll', handleScroll);
 });
 
 let ticking = false;

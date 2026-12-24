@@ -29,7 +29,6 @@
 import { onMounted, onBeforeUnmount, ref, nextTick, useId } from 'vue';
 import { createFocusTrap } from 'focus-trap';
 
-const emit = defineEmits(['destroy']);
 const props = defineProps({
   message: {
     type: String,
@@ -40,7 +39,7 @@ const props = defineProps({
 
 const elementRef = ref(null);
 const confirmBtnRef = ref(null);
-const messageId = useId()
+const messageId = useId();
 const visible = ref(true);
 
 let focusTrapInstance = null;

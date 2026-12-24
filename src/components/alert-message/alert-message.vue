@@ -17,7 +17,6 @@
 <script setup>
 import { computed, onMounted, onBeforeUnmount, ref } from 'vue';
 
-const emit = defineEmits(['destroy']);
 const props = defineProps({
   type: {
     type: String,

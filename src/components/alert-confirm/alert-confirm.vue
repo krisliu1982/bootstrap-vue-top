@@ -30,7 +30,6 @@
 import { onMounted, onBeforeUnmount, ref, nextTick, useId } from 'vue';
 import { createFocusTrap } from 'focus-trap';
 
-const emit = defineEmits(['destroy']);
 const props = defineProps({
   message: {
     type: String,
