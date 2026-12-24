@@ -1,12 +1,10 @@
 <template>
-  <div
+  <button
     ref="rootRef"
     :id="referenceId"
-    class="d-inline-block position-relative"
-    :class="{ disabled: props.disabled }"
-    :role="hasTrigger('click') ? 'button' : undefined"
-    :tabindex="props.disabled || (!hasTrigger('click') && !hasTrigger('focus')) ? -1 : 0"
-    :aria-disabled="props.disabled ? 'true' : undefined"
+    :class="[props.triggerClass]"
+    type="button"
+    :disabled="props.disabled"
     aria-haspopup="dialog"
     :aria-expanded="isOpen"
     :aria-controls="popoverId"
@@ -16,17 +14,17 @@
     @focusin="handleFocusIn"
     @focusout="handleFocusOut"
     @click="handleReferenceClick"
-    @keydown="handleReferenceKeydown"
   >
-    <slot name="reference">Show popover</slot>
-
-    <div
+    <slot>Show popover</slot>
+  </button>
+  <Teleport to="body">
+      <div
       v-if="isOpen"
       :id="popoverId"
       ref="floatingRef"
       class="popover bs-popover-auto"
       :data-popper-placement="currentPlacement"
-      :style="[positionStyle, { width: 'max-content', maxWidth: props.maxWidth }]"
+      :style="[positionStyle, { maxWidth: props.maxWidth }]"
       role="dialog"
       :aria-labelledby="props.title || $slots.title ? titleId : undefined"
       :aria-label="props.title || $slots.title ? undefined : props.ariaLabel"
@@ -36,17 +34,17 @@
         <slot name="title">{{ props.title }}</slot>
       </h3>
       <div class="popover-body">
-        <slot>{{ props.content }}</slot>
+        <slot name="content">{{ props.content }}</slot>
       </div>
     </div>
-  </div>
+    </Teleport>
 </template>
 
 <script setup>
 import { arrow, autoUpdate, computePosition, flip, offset, shift } from '@floating-ui/dom';
 import { nextTick, onBeforeUnmount, ref, useId, watch } from 'vue';
 
-const isOpen = defineModel({ type: Boolean, default: false });
+const isOpen = ref(false);
 const props = defineProps({
   title: {
     type: String,
@@ -59,6 +57,10 @@ const props = defineProps({
   ariaLabel: {
     type: String,
     default: 'Popover'
+  },
+  triggerClass: {
+    type: String,
+    default: 'btn btn-secondary'
   },
   trigger: {
     type: String,
@@ -92,8 +94,8 @@ const props = defineProps({
     default: 8
   },
   maxWidth: {
-    type: [Number, String],
-    default: 'var(--bs-popover-max-width, 276px)'
+    type: String,
+    default: ''
   },
   autoClose: {
     type: Boolean,
@@ -175,13 +177,6 @@ function handleReferenceClick(event) {
   if (hasTrigger('click')) toggle();
 }
 
-function handleReferenceKeydown(event) {
-  if (event.target !== rootRef.value || !hasTrigger('click') || event.repeat) return;
-  if (event.key === 'Enter' || event.key === ' ') {
-    event.preventDefault();
-    toggle();
-  }
-}
 
 function handleMouseEnter() {
   if (!hasTrigger('hover')) return;
