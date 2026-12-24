@@ -1,7 +1,6 @@
 import './styles/index.scss';
 
 // 指令
-import vPopover from './components/popover/popover.js';
 import vScrollspy from './components/scrollspy/scrollspy.js';
 
 // 组件
@@ -66,11 +65,10 @@ export {
 };
 
 // —— 按需导出：指令 ——
-export { vPopover, vScrollspy };
+export { vScrollspy };
 
 export default {
   install: (app, options) => {
-    app.directive('popover', vPopover);
     app.directive('scrollspy', vScrollspy);
 
     app.component('BvAccordion', BvAccordion).component('BvAccordionItem', BvAccordionItem);

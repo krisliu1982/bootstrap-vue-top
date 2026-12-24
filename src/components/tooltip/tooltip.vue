@@ -22,7 +22,7 @@
       role="tooltip"
     >
       <div ref="arrowRef" class="tooltip-arrow" :style="arrowStyle"></div>
-      <div class="tooltip-inner" :style="{ maxWidth: props.maxWidth }">
+      <div class="tooltip-inner">
         <slot name="content">{{ props.content }}</slot>
       </div>
     </div>
@@ -181,13 +181,11 @@ function stopTooltip() {
 function addDocumentListeners() {
   document.addEventListener('pointerdown', handleDocumentPointerDown);
   document.addEventListener('focusin', handleDocumentFocusIn);
-  document.addEventListener('keydown', handleDocumentKeydown);
 }
 
 function removeDocumentListeners() {
   document.removeEventListener('pointerdown', handleDocumentPointerDown);
   document.removeEventListener('focusin', handleDocumentFocusIn);
-  document.removeEventListener('keydown', handleDocumentKeydown);
 }
 
 function handleDocumentPointerDown(event) {
@@ -202,12 +200,6 @@ function handleDocumentFocusIn(event) {
   }
 }
 
-function handleDocumentKeydown(event) {
-  if (event.key === 'Escape' && isOpen.value) {
-    event.preventDefault();
-    hide();
-  }
-}
 
 function clearHoverTimeout() {
   if (hoverTimeout !== null) {

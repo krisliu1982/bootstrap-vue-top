@@ -32,6 +32,7 @@ declare module 'vue' {
     BiExclamationTriangle: typeof import('~icons/bi/exclamation-triangle')['default']
     BiEye: typeof import('~icons/bi/eye')['default']
     BiHeartFill: typeof import('~icons/bi/heart-fill')['default']
+    BiInfo: typeof import('~icons/bi/info')['default']
     BiInfoCircle: typeof import('~icons/bi/info-circle')['default']
     BiInfoCircleFill: typeof import('~icons/bi/info-circle-fill')['default']
     BiList: typeof import('~icons/bi/list')['default']
