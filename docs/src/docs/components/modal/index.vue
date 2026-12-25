@@ -2,14 +2,21 @@
   <article class="docs-content">
     <h1>模态框</h1>
     <p class="lead">为你的站点添加对话框，用于灯箱、用户通知或完全自定义的内容。</p>
-    <p class="lead">了解 Bootstrap Modal JS 组件请阅读 <a href="https://bootstrap-zh.cn/docs/5.3/components/modal">Bootstrap Modal</a>。</p>
+    <p class="lead">此组件使用 Bootstrap Modal 样式，不依赖 Bootstrap Modal JS，并支持同时打开多个模态框。</p>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
-    <p>调用组件 <code>toggle</code> 方法来切换一个模态框。</p>
+    <p>调用组件的 <code>show</code>、<code>hide</code> 或 <code>toggle</code> 方法来控制模态框。</p>
     <div class="docs-example">
       <BasicUsage />
     </div>
     <CodeWrapper :code="BasicUsageCode" />
+
+    <h2 id="multiple">同时打开多个<a class="anchor-link" href="#multiple" aria-label="同时打开多个"></a></h2>
+    <p>可以在一个模态框中打开另一个模态框，关闭上层模态框后，下层模态框会继续保持打开。</p>
+    <div class="docs-example">
+      <Multiple />
+    </div>
+    <CodeWrapper :code="MultipleCode" />
 
     <h2 id="footer-slot">底部插槽<a class="anchor-link" href="#footer-slot" aria-label="底部插槽"></a></h2>
     <p>通过 <code>#footer</code> 插槽来扩展组件底部内容。</p>
@@ -157,6 +164,7 @@
   <nav v-scrollspy class="docs-toc" aria-label="本页目录">
     <ul>
       <li><a href="#basic-usage">基础用法</a></li>
+      <li><a href="#multiple">同时打开多个</a></li>
       <li><a href="#footer-slot">底部插槽</a></li>
       <li><a href="#static-background">静态背景</a></li>
       <li><a href="#long-content">大量内容</a></li>
@@ -176,6 +184,7 @@ import FooterSlot from './footer-slot.vue';
 import Fullscreen from './fullscreen.vue';
 import LongContentScrollable from './long-content-scrollable.vue';
 import LongContent from './long-content.vue';
+import Multiple from './multiple.vue';
 import OptionalSize from './optional-size.vue';
 import StaticBackground from './static-background.vue';
 
@@ -186,6 +195,7 @@ import FooterSlotCode from './footer-slot.vue?raw';
 import FullscreenCode from './fullscreen.vue?raw';
 import LongContentScrollableCode from './long-content-scrollable.vue?raw';
 import LongContentCode from './long-content.vue?raw';
+import MultipleCode from './multiple.vue?raw';
 import OptionalSizeCode from './optional-size.vue?raw';
 import StaticBackgroundCode from './static-background.vue?raw';
 
