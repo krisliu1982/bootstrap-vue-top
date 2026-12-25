@@ -11,7 +11,7 @@ export default defineConfig([
       'vue/multi-word-component-names': 'off',
       'no-unused-vars': 'off',
       'vue/require-v-for-key': 'off',
-      'vue/no-empty-component-block': 'off'
+      'vue/valid-template-root': 'off'
     }
   }
 ]);

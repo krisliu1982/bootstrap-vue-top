@@ -1,3 +1,4 @@
+<template></template>
 <script setup>
 import { inject, onBeforeUnmount, useId, useSlots } from 'vue';
 import { cols_injection_key } from './table-keys.js';
