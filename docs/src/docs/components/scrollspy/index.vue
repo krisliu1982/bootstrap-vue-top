@@ -2,7 +2,7 @@
   <article class="docs-content">
     <h1>滚动监听</h1>
     <p class="lead">根据滚动位置自动更新导航或列表组组件，以指示视口中当前处于活动状态的链接。</p>
-    <p class="lead">了解 Bootstrap Scrollspy JS 组件请阅读 <a href="https://bootstrap-zh.cn/docs/5.3/components/scrollspy">Bootstrap Scrollspy</a>。</p>
+    <p class="lead">此指令通过原生滚动事件实现，不依赖 Bootstrap ScrollSpy JS。</p>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
     <p>
