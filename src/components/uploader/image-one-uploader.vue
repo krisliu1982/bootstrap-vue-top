@@ -79,21 +79,21 @@ function handlePreview() {
 
 <style lang="css">
 .bv-image-uploader-one img:hover {
-    opacity: .75;
+  opacity: 0.75;
 }
 
 .bv-btn-image-uploader-one {
-    padding:0;
-    border-width: var(--bs-border-width);
-    border-color:var(--bs-border-color);
-    border-style: dashed;
-    border-radius: var(--bs-border-radius);
-    display: block;
-    border-style: dashed;
-    background: transparent;
+  padding: 0;
+  border-width: var(--bs-border-width);
+  border-color: var(--bs-border-color);
+  border-style: dashed;
+  border-radius: var(--bs-border-radius);
+  display: block;
+  border-style: dashed;
+  background: transparent;
 }
 
 .bv-btn-image-uploader-one:hover {
-    border-color:var(--bs-primary);
+  border-color: var(--bs-primary);
 }
 </style>

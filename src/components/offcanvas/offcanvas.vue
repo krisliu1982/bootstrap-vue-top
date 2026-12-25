@@ -1,14 +1,14 @@
 <template>
   <Teleport to="body">
-  <Transition name="bv-offcanvas-backdrop">
-    <div
-      v-if="backdropEnabled && phase !== 'closed'"
-      ref="backdropRef"
-      class="offcanvas-backdrop show"
-      aria-hidden="true"
-      @click="handleBackdropClick"
-    ></div>
-  </Transition>
+    <Transition name="bv-offcanvas-backdrop">
+      <div
+        v-if="backdropEnabled && phase !== 'closed'"
+        ref="backdropRef"
+        class="offcanvas-backdrop show"
+        aria-hidden="true"
+        @click="handleBackdropClick"
+      ></div>
+    </Transition>
   </Teleport>
 
   <div
@@ -174,10 +174,7 @@ function getTransitionDuration(element) {
   const styles = window.getComputedStyle(element);
   const durations = styles.transitionDuration.split(',').map(parseCssTime);
   const delays = styles.transitionDelay.split(',').map(parseCssTime);
-  return Math.max(
-    0,
-    ...durations.map((duration, index) => duration + delays[index % delays.length])
-  );
+  return Math.max(0, ...durations.map((duration, index) => duration + delays[index % delays.length]));
 }
 
 function parseCssTime(value) {

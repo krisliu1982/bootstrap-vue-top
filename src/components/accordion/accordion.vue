@@ -1,19 +1,25 @@
 <template>
   <div class="accordion" :class="props.accordionClass">
     <slot></slot>
-      <div v-for="(item, index) in items" :key="item.keyId" class="accordion-item">
-        <h2 class="accordion-header">
-          <button type="button" class="accordion-button" :class="{ 'collapsed': !isActive(index) }"
-            :aria-expanded="isActive(index)" :aria-controls="item.keyId" @click="toggle(index)">
-            {{ item.header }}
-          </button>
-        </h2>
-        <div :id="item.keyId" class="accordion-collapse collapse" :class="{ 'show': isActive(index) }">
-          <div class="accordion-body">
-            <component :is="item.body" />
-          </div>
+    <div v-for="(item, index) in items" :key="item.keyId" class="accordion-item">
+      <h2 class="accordion-header">
+        <button
+          type="button"
+          class="accordion-button"
+          :class="{ collapsed: !isActive(index) }"
+          :aria-expanded="isActive(index)"
+          :aria-controls="item.keyId"
+          @click="toggle(index)"
+        >
+          {{ item.header }}
+        </button>
+      </h2>
+      <div :id="item.keyId" class="accordion-collapse collapse" :class="{ show: isActive(index) }">
+        <div class="accordion-body">
+          <component :is="item.body" />
         </div>
       </div>
+    </div>
   </div>
 </template>
 

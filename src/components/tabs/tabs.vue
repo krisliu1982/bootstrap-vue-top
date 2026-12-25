@@ -6,7 +6,7 @@
         v-for="(pane, index) in panes"
         type="button"
         class="nav-link"
-        :class="{ 'active': index === activeIndex }"
+        :class="{ active: index === activeIndex }"
         :id="`${pane.keyId}-tab`"
         role="tab"
         :aria-controls="pane.keyId"
@@ -19,15 +19,16 @@
     </nav>
     <div class="tab-content">
       <template v-for="(pane, index) in panes">
-      <div v-show="index === activeIndex"
-        class="tab-pane active"
-        :id="pane.keyId"
-        role="tabpanel"
-        :aria-labelledby="`${pane.keyId}-tab`"
-        tabindex="0"
-      >
-        <component v-if="!pane.lazy" :is="pane.body" />
-      </div>
+        <div
+          v-show="index === activeIndex"
+          class="tab-pane active"
+          :id="pane.keyId"
+          role="tabpanel"
+          :aria-labelledby="`${pane.keyId}-tab`"
+          tabindex="0"
+        >
+          <component v-if="!pane.lazy" :is="pane.body" />
+        </div>
       </template>
     </div>
   </div>

@@ -109,12 +109,12 @@ function open() {
 }
 
 function close() {
-    if (!isOpen) return;
+  if (!isOpen) return;
   isOpen = false;
 
   modalStack.remove(instanceId);
 
-if (modalStack.size() === 0) {
+  if (modalStack.size() === 0) {
     document.body.style.overflow = savedOverflow;
     document.body.style.paddingRight = savedPaddingRight;
   }
@@ -274,7 +274,7 @@ onMounted(() => {
   } else if (props.backdrop === 'static') {
     elementRef.value.addEventListener('click', (event) => {
       if (event.target === elementRef.value) {
-          pulseContent()
+        pulseContent();
       }
     });
   }
@@ -321,6 +321,6 @@ onBeforeUnmount(() => {
   overflow-x: hidden;
   overflow-y: auto;
   outline: 0;
-  background-color: rgba(0, 0, 0, .5);
+  background-color: rgba(0, 0, 0, 0.5);
 }
 </style>

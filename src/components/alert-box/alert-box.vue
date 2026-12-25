@@ -36,7 +36,6 @@ const props = defineProps({
   }
 });
 
-
 const elementRef = ref(null);
 const confirmBtnRef = ref(null);
 const messageId = useId();
@@ -75,7 +74,7 @@ onBeforeUnmount(() => {
   //停止焦点陷阱
   if (focusTrapInstance !== null) {
     focusTrapInstance.deactivate();
-        focusTrapInstance = null;
+    focusTrapInstance = null;
   }
 });
 
@@ -91,8 +90,8 @@ function confirm() {
   top: 0;
   left: 0;
   width: 100vw;
-  height: 100%; 
+  height: 100%;
   overflow: hidden;
-  background-color: rgba(0, 0, 0, .5);
+  background-color: rgba(0, 0, 0, 0.5);
 }
 </style>

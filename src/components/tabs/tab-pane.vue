@@ -33,7 +33,6 @@ panes.push({
   body
 });
 
-
 onBeforeUnmount(() => {
   const index = panes.findIndex((item) => item.keyId === keyId);
   if (index !== -1) {

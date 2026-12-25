@@ -200,7 +200,6 @@ function handleDocumentFocusIn(event) {
   }
 }
 
-
 function clearHoverTimeout() {
   if (hoverTimeout !== null) {
     clearTimeout(hoverTimeout);

@@ -174,27 +174,27 @@ function handleEnd(event) {
 
 <style lang="css">
 .bv-image-uploader-many {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .bv-image-uploader-many img:hover {
-    opacity: .75;
+  opacity: 0.75;
 }
 
 .bv-btn-image-uploader-many {
-    padding:0;
-    border-width: var(--bs-border-width);
-    border-color:var(--bs-border-color);
-    border-style: dashed;
-    border-radius: var(--bs-border-radius);
-    display: block;
-    border-style: dashed;
-    background: transparent;
+  padding: 0;
+  border-width: var(--bs-border-width);
+  border-color: var(--bs-border-color);
+  border-style: dashed;
+  border-radius: var(--bs-border-radius);
+  display: block;
+  border-style: dashed;
+  background: transparent;
 }
 
 .bv-btn-image-uploader-many:hover {
-    border-color:var(--bs-primary);
+  border-color: var(--bs-primary);
 }
 </style>
