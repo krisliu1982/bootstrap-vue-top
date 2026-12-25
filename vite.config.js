@@ -30,15 +30,13 @@ export default defineConfig({
       name: 'BootstrapVueTop',
       fileName: (format) => format === 'umd' ? 'bootstrap-vue-top.umd.js' : 'bootstrap-vue-top.js',
       formats: ['es', 'umd'],
-
     },
     rolldownOptions: {
-      external: ['vue', 'bootstrap'],
+      external: ['vue'],
       output: {
         name: 'BootstrapVueTop',
         globals: {
-          vue: 'Vue',
-          bootstrap: 'bootstrap'
+          vue: 'Vue'
         },
         exports: 'named'
       }

@@ -1,10 +1,14 @@
 <template>
-  <h1>Modal 模态框</h1>
-  <p class="lead">使用 Vue 模态框组件为你的站点添加对话框，用于灯箱、用户通知或完全自定义的内容。</p>
+  <h1>Modal2 模态框</h1>
+  <p class="lead">支持打开多个模态框和拖动。适合桌面端复杂操作的需要。</p>
 
   <h2>基础用法</h2>
-  <p>调用组件 <code>toggle</code> 方法来切换一个模态框。</p>
+  <p>通过 <code>v-model</code> 属性来切换一个模态框。<code>true</code> 为打开，<code>false</code> 为关闭。</p>
   <BasicUsage />
+
+  <h2>打开多个</h2>
+  <p>打开多个模块框，屏蔽层会叠加。</p>
+  <OpenMany />
 
   <h2>底部插槽</h2>
   <p>通过 <code>#footer</code> 插槽来扩展组件底部内容。</p>
@@ -115,23 +119,25 @@
   </table>
   <Fullscreen />
 
-  <h2>动态内容</h2>
-  <p>
-    通过监听
-    <code>modal-shown</code>
-    事件来处理模态框显示后的相关操作，例如异步获取数据。
-  </p>
-  <DynamicContent />
+  <h2>关闭时销毁</h2>
+  <p>通过设置 <code>destory</code> 属性为 <code>true</code> 来实现。</p>
+  <CloseDestroy />
+
+  <h2>可拖拽</h2>
+  <p>通过设置 <code>draggable</code> 属性为 <code>true</code> 来实现，需按住头部进行拖动。如果 <code>:destory="true"</code>， 切换时位置会重置。</p>
+  <Draggable />
 </template>
 
 <script setup>
 import AlignCenter from './align-center.vue';
 import BasicUsage from './basic-usage.vue';
-import DynamicContent from './dynamic-content.vue';
+import CloseDestroy from './close-destroy.vue';
+import Draggable from './draggable.vue';
 import FooterSlot from './footer-slot.vue';
 import Fullscreen from './fullscreen.vue';
 import LongContentScrollable from './long-content-scrollable.vue';
 import LongContent from './long-content.vue';
+import OpenMany from './open-many.vue';
 import OptionalSize from './optional-size.vue';
 import StaticBackground from './static-background.vue';
 </script>

@@ -27,7 +27,6 @@ import Dropdown from './dropdown/index.vue';
 import ImagePreview from './image-preview/index.vue';
 import Loading from './loading/index.vue';
 import Modal from './modal/index.vue';
-import Modal2 from './modal2/index.vue';
 import Offcanvas from './offcanvas/index.vue';
 import Pagination from './pagination/index.vue';
 import Popover from './popover/index.vue';
@@ -84,10 +83,6 @@ const tabs = [
   {
     name: 'Modal',
     component: Modal
-  },
-  {
-    name: 'Modal2',
-    component: Modal2
   },
   {
     name: 'Offcanvas',
