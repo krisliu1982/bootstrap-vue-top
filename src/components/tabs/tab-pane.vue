@@ -1,8 +1,7 @@
 <template></template>
 <script setup>
-import { inject, onMounted, onBeforeUnmount, useId, useSlots, nextTick } from 'vue';
+import { inject, onBeforeUnmount, useId, useSlots } from 'vue';
 import { panes_injection_key } from './tabs-keys.js';
-import { Tab } from 'bootstrap';
 
 const props = defineProps({
   label: {
@@ -34,19 +33,8 @@ panes.push({
   body
 });
 
-onMounted(async () => {
-  await nextTick();
-  const el = document.getElementById(`${keyId}-tab`);
-  if (el) new Tab(el);
-});
 
 onBeforeUnmount(() => {
-  const el = document.getElementById(`${keyId}-tab`);
-  if (el) {
-    const instance = Tab.getInstance(el);
-    if (instance) instance.dispose();
-  }
-
   const index = panes.findIndex((item) => item.keyId === keyId);
   if (index !== -1) {
     panes.splice(index, 1);
