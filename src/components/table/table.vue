@@ -72,7 +72,7 @@
                 @click="_handleToggleExpandTr(get(item, col.field))"
               >
                 <BiChevronRight
-                  class="expand-icon"
+                  class="bv-expand-icon"
                   :class="{ 'rotate-90': expandKeys.includes(get(item, col.field)) }"
                 />
               </button>
@@ -277,12 +277,12 @@ defineExpose({
 });
 </script>
 
-<style lang="css" scoped>
-.expand-icon {
+<style lang="css">
+.bv-expand-icon {
   transition: transform 0.3s ease;
 }
 
-.expand-icon.rotate-90 {
+.bv-expand-icon.rotate-90 {
   transform: rotate(90deg);
 }
 </style>
