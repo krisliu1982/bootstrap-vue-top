@@ -11,7 +11,6 @@ import BvCarousel from './components/carousel/carousel.vue';
 import BvDropdown from './components/dropdown/dropdown.vue';
 import BvLoading from './components/loading/loading.vue';
 import BvModal from './components/modal/modal.vue';
-import BvModal2 from './components/modal-2/modal-2.vue';
 import BvOffcanvas from './components/offcanvas/offcanvas.vue';
 import BvPagination from './components/pagination/pagination.vue';
 import BvPopover from './components/popover/popover.vue';
@@ -47,7 +46,6 @@ export {
   BvDropdown,
   BvLoading,
   BvModal,
-  BvModal2,
   BvOffcanvas,
   BvPagination,
   BvPopover,
@@ -77,7 +75,6 @@ export default {
     app.component('BvDropdown', BvDropdown);
     app.component('BvLoading', BvLoading);
     app.component('BvModal', BvModal);
-    app.component('BvModal2', BvModal2);
     app.component('BvOffcanvas', BvOffcanvas);
     app.component('BvPagination', BvPagination);
     app.component('BvPopover', BvPopover);

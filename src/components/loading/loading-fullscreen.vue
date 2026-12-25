@@ -55,3 +55,16 @@ defineExpose({
   hide
 });
 </script>
+
+<style lang="css">
+.bv-loading-fullscreen {
+  z-index: 1120;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100%; 
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+</style>

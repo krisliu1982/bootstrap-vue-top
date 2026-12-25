@@ -64,3 +64,16 @@ function startTimer() {
   }, props.duration);
 }
 </script>
+
+<style lang="css">
+.bv-alert-message {
+  z-index: 1130;
+  position: fixed;
+  width: fit-content;
+  max-width: 75%;
+  top: 1rem;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+}
+</style>

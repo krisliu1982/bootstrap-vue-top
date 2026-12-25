@@ -83,3 +83,16 @@ function confirm() {
   visible.value = false;
 }
 </script>
+
+<style lang="css">
+.bv-alert-box {
+  z-index: 1130;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100%; 
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, .5);
+}
+</style>

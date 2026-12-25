@@ -72,3 +72,12 @@ function handleClick() {
   document.documentElement.scrollTo({ top: 0 });
 }
 </script>
+
+<style lang="css">
+.bv-backtop {
+  z-index: 1100;
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+}
+</style>

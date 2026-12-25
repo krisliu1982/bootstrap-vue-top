@@ -1,6 +1,6 @@
 <template>
-  <button type="button" class="btn btn-primary" @click="modalLongRef.toggle()">Launch demo modal</button>
-  <bv-modal ref="modalLongRef" title="滚动显示大量内容">
+  <button type="button" class="btn btn-primary" @click="isOpenModalLong = true">Launch demo modal</button>
+  <bv-modal v-model="isOpenModalLong" title="滚动显示大量内容">
     <p>Woo-hoo, you’re reading this text in a modal!</p>
     <p>Woo-hoo, you’re reading this text in a modal!</p>
     <p>Woo-hoo, you’re reading this text in a modal!</p>
@@ -37,5 +37,5 @@
 <script setup>
 import { ref } from 'vue';
 
-const modalLongRef = ref(null);
+const isOpenModalLong = ref(false);
 </script>

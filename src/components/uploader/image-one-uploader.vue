@@ -25,7 +25,7 @@
       v-else
       type="button"
       :disabled="props.disabled"
-      class="bv-btn-image-uploader"
+      class="bv-btn-image-uploader-one"
       :style="{ width: props.width, height: props.height }"
       @click="openImageDialog"
     >
@@ -76,3 +76,24 @@ function handlePreview() {
   emit('file-preview');
 }
 </script>
+
+<style lang="css">
+.bv-image-uploader-one img:hover {
+    opacity: .75;
+}
+
+.bv-btn-image-uploader-one {
+    padding:0;
+    border-width: var(--bs-border-width);
+    border-color:var(--bs-border-color);
+    border-style: dashed;
+    border-radius: var(--bs-border-radius);
+    display: block;
+    border-style: dashed;
+    background: transparent;
+}
+
+.bv-btn-image-uploader-one:hover {
+    border-color:var(--bs-primary);
+}
+</style>

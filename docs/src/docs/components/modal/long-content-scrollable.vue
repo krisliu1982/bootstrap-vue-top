@@ -1,6 +1,12 @@
 <template>
-  <button type="button" class="btn btn-primary" @click="modalScrollableRef.toggle()">Launch demo modal</button>
-  <bv-modal ref="modalScrollableRef" title="滚动显示大量内容" dialog-class="modal-dialog-scrollable">
+  <button type="button" class="btn btn-primary" @click="isOpenModalScrollable = true">Launch demo modal</button>
+  <bv-modal v-model="isOpenModalScrollable" title="滚动显示大量内容" dialog-class="modal-dialog-scrollable">
+    <p>Woo-hoo, you’re reading this text in a modal!</p>
+    <p>Woo-hoo, you’re reading this text in a modal!</p>
+    <p>Woo-hoo, you’re reading this text in a modal!</p>
+    <p>Woo-hoo, you’re reading this text in a modal!</p>
+    <p>Woo-hoo, you’re reading this text in a modal!</p>
+    <p>Woo-hoo, you’re reading this text in a modal!</p>
     <p>Woo-hoo, you’re reading this text in a modal!</p>
     <p>Woo-hoo, you’re reading this text in a modal!</p>
     <p>Woo-hoo, you’re reading this text in a modal!</p>
@@ -37,5 +43,5 @@
 <script setup>
 import { ref } from 'vue';
 
-const modalScrollableRef = ref(null);
+const isOpenModalScrollable = ref(false);
 </script>

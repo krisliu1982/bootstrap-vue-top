@@ -1,8 +1,8 @@
 // 自定义变量
-$zindex-backtop: 1100;
-$zindex-image-preview: 1110;
-$zindex-loading-fullscreen: 1120;
-$zindex-alert: 1130;
+//$zindex-backtop: 1100;
+//$zindex-image-preview: 1110;
+//$zindex-loading-fullscreen: 1120;
+//$zindex-alert: 1130;
 
 .bv-bi {
   width: 1em;
@@ -12,13 +12,6 @@ $zindex-alert: 1130;
   vertical-align: -0.125em;
   fill: currentColor;
 }
-
-@import 'alert.scss';
-@import 'backtop.scss';
-@import 'image-preview.scss';
-@import 'loading.scss';
-@import 'modal-2.scss';
-@import 'uploader.scss';
 
 .bv-fadeIn-enter-active,
 .bv-fadeIn-leave-active {

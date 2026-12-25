@@ -64,7 +64,7 @@ onMounted(() => {
     //焦点陷阱
     if (elementRef.value !== null) {
       focusTrapInstance = createFocusTrap(elementRef.value, {
-        initialFocus: false,
+        initialFocus: elementRef.value,
         fallbackFocus: elementRef.value
       });
       focusTrapInstance.activate();
@@ -95,3 +95,16 @@ function cancel() {
   visible.value = false;
 }
 </script>
+
+<style lang="css">
+.bv-alert-confirm {
+  z-index: 1130;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100%; 
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, .5);
+}
+</style>

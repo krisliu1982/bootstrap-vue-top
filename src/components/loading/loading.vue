@@ -46,3 +46,9 @@ onBeforeUnmount(() => {
   document.removeEventListener('keydown', tabHandler);
 });
 </script>
+
+<style lang="css">
+.bv-loading-area {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+</style>

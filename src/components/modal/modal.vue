@@ -1,55 +1,35 @@
 <template>
   <Teleport to="body">
-    <div
-      v-if="props.backdrop !== false && phase !== 'closed'"
-      ref="backdropEl"
-      class="modal-backdrop fade"
-      :class="{ show: phase === 'open' }"
-      :style="{ zIndex: backdropZIndex }"
-      aria-hidden="true"
-      @click="handleBackdropClick"
-    ></div>
-    <div
-      v-if="phase !== 'closed'"
-      :id="id"
-      ref="modalEl"
-      class="modal fade"
-      :class="{ show: phase === 'open' }"
-      :style="{ display: 'block', zIndex: modalZIndex }"
-      tabindex="-1"
-      role="dialog"
-      aria-modal="true"
-      :aria-labelledby="`${id}-label`"
-      @click.self="handleBackdropClick"
-    >
-      <div ref="dialogEl" class="modal-dialog" :class="props.dialogClass" @transitionend="handleTransitionEnd">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h2 class="modal-title fs-5" :id="`${id}-label`">{{ props.title }}</h2>
-            <button type="button" class="btn-close" aria-label="Close" @click="hide"></button>
-          </div>
-          <div class="modal-body">
-            <slot></slot>
-          </div>
-          <div v-if="$slots.footer" class="modal-footer">
-            <slot name="footer"></slot>
+    <Transition name="bv-fadeIn">
+      <div v-show="visible" ref="elementRef" class="bv-modal" tabindex="-1" role="dialog" aria-modal="true">
+        <div class="modal-dialog" :class="props.dialogClass">
+          <div v-if="rendered" ref="contentRef" class="modal-content">
+            <div ref="headerRef" class="modal-header" :style="{ cursor: props.draggable ? 'move' : 'auto' }">
+              <h2 class="modal-title fs-5">{{ props.title }}</h2>
+              <button type="button" class="btn-close" @click="visible = false" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <slot></slot>
+            </div>
+            <div v-if="$slots.footer" class="modal-footer">
+              <slot name="footer"></slot>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </Transition>
   </Teleport>
 </template>
 
 <script setup>
+import { ref, watch, nextTick, onBeforeUnmount, onMounted, useId } from 'vue';
 import { createFocusTrap } from 'focus-trap';
-import { nextTick, onBeforeUnmount, ref, useId } from 'vue';
-import { getTopModal, isTopModal, registerModal, unregisterModal } from './modal-stack.js';
+import modalStack from './modal-stack.js';
 
-const emit = defineEmits(['modal-shown']);
 const props = defineProps({
   title: {
     type: String,
-    default: 'Modal'
+    default: 'Modal2'
   },
   backdrop: {
     type: [String, Boolean],
@@ -58,187 +38,289 @@ const props = defineProps({
   dialogClass: {
     type: String,
     default: null
+  },
+  destroy: {
+    type: Boolean,
+    default: false
+  },
+  draggable: {
+    type: Boolean,
+    default: false
   }
 });
 
-const id = useId();
-const phase = ref('closed');
-const modalEl = ref(null);
-const dialogEl = ref(null);
-const backdropEl = ref(null);
-const modalZIndex = ref(1055);
-const backdropZIndex = ref(1050);
+const instanceId = useId();
+let isOpen = false;
 
-let previousFocus = null;
-let transitionTimeout = null;
-let animationFrame = null;
-let focusTrap = null;
-let focusTrapActive = false;
-let registered = false;
-let shownEmitted = false;
+const elementRef = ref(null);
+const contentRef = ref(null);
+const headerRef = ref(null);
 
-const modalInstance = {
-  hide,
-  getElement: () => modalEl.value,
-  modalZIndex,
-  backdropZIndex
-};
+const visible = defineModel({ type: Boolean, required: true });
+const rendered = ref(false);
+let focusTrapInstance = null;
 
-function activateFocusTrap() {
-  if (!modalEl.value) return;
+let savedOverflow = null;
+let savedPaddingRight = null;
 
-  if (!focusTrap) {
-    focusTrap = createFocusTrap(modalEl.value, {
-      initialFocus: () => modalEl.value,
-      fallbackFocus: () => modalEl.value,
-      allowOutsideClick: (event) => Boolean(backdropEl.value && backdropEl.value.contains(event.target)),
-      escapeDeactivates: false,
-      returnFocusOnDeactivate: false
-    });
-  }
-  if (!focusTrapActive) {
-    focusTrap.activate();
-    focusTrapActive = true;
-  }
-}
+watch(visible, (val) => {
+  val ? open() : close();
+});
 
-function deactivateFocusTrap() {
-  if (focusTrap && focusTrapActive) focusTrap.deactivate();
-  focusTrap = null;
-  focusTrapActive = false;
-}
+function open() {
+  if (isOpen) return;
+  isOpen = true;
 
-function releaseActiveResources(restoreFocus) {
-  const wasTopModal = registered && unregisterModal(modalInstance);
-  registered = false;
-  deactivateFocusTrap();
+  const wasEmpty = modalStack.size() === 0;
+  modalStack.push(instanceId);
 
-  const focusTarget = previousFocus;
-  previousFocus = null;
-  if (!restoreFocus || !wasTopModal) return;
-
-  const topModal = getTopModal();
-  const topModalEl = topModal && topModal.getElement();
-  const target = topModalEl
-    ? focusTarget && topModalEl.contains(focusTarget)
-      ? focusTarget
-      : topModalEl
-    : focusTarget;
-  if (target && target.isConnected && typeof target.focus === 'function') target.focus();
-}
-
-function parseCssTime(value) {
-  const time = Number.parseFloat(value) || 0;
-  return value.trim().endsWith('ms') ? time : time * 1000;
-}
-
-function getTransitionDuration(element) {
-  const styles = window.getComputedStyle(element);
-  const durations = styles.transitionDuration.split(',').map(parseCssTime);
-  const delays = styles.transitionDelay.split(',').map(parseCssTime);
-  return Math.max(0, ...durations.map((duration, index) => duration + delays[index % delays.length]));
-}
-
-function scheduleTransitionFallback() {
-  if (transitionTimeout !== null) {
-    clearTimeout(transitionTimeout);
-    transitionTimeout = null;
-  }
-
-  nextTick(() => {
-    if (!dialogEl.value || (phase.value !== 'open' && phase.value !== 'closing')) return;
-    const duration = getTransitionDuration(dialogEl.value);
-    transitionTimeout = setTimeout(finishTransition, duration > 0 ? duration + 50 : 0);
-  });
-}
-
-function finishTransition() {
-  if (transitionTimeout !== null) {
-    clearTimeout(transitionTimeout);
-    transitionTimeout = null;
-  }
-
-  if (phase.value === 'open') {
-    if (!shownEmitted) {
-      shownEmitted = true;
-      emit('modal-shown');
+  if (wasEmpty) {
+    savedOverflow = document.body.style.overflow;
+    savedPaddingRight = document.body.style.paddingRight;
+    if (document.body.scrollHeight > window.innerHeight) {
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      document.body.style.overflow = 'hidden';
+      if (scrollbarWidth > 0) {
+        document.body.style.paddingRight = `${scrollbarWidth}px`;
+      }
     }
-  } else if (phase.value === 'closing') {
-    phase.value = 'closed';
-    releaseActiveResources(true);
-  }
-}
-
-function handleTransitionEnd(event) {
-  if (event.target === dialogEl.value && event.propertyName === 'transform') finishTransition();
-}
-
-function show() {
-  if (phase.value === 'open' || phase.value === 'opening') return;
-  if (transitionTimeout !== null) {
-    clearTimeout(transitionTimeout);
-    transitionTimeout = null;
   }
 
-  if (phase.value === 'closed') {
-    previousFocus = document.activeElement;
-    registerModal(modalInstance);
-    registered = true;
-  }
-  shownEmitted = false;
-  phase.value = 'opening';
+  rendered.value = true;
 
   nextTick(() => {
-    if (phase.value !== 'opening') return;
-    animationFrame = requestAnimationFrame(() => {
-      animationFrame = null;
-      if (phase.value !== 'opening') return;
-
-      phase.value = 'open';
-      nextTick(() => {
-        if (phase.value !== 'open') return;
-        activateFocusTrap();
-        scheduleTransitionFallback();
+    //焦点陷阱
+    if (focusTrapInstance === null) {
+      focusTrapInstance = createFocusTrap(elementRef.value, {
+        initialFocus: elementRef.value,
+        fallbackFocus: elementRef.value
       });
-    });
+    }
+    focusTrapInstance.activate();
+
+    //开启拖动
+    if (props.draggable) {
+      onDraggable();
+    }
   });
+
+  //添加监听keydown
+  document.addEventListener('keydown', handleKeyDown);
 }
 
-function hide() {
-  if (phase.value === 'closed' || phase.value === 'closing') return;
-  if (animationFrame !== null) {
-    cancelAnimationFrame(animationFrame);
-    animationFrame = null;
+function close() {
+    if (!isOpen) return;
+  isOpen = false;
+
+  modalStack.remove(instanceId);
+
+if (modalStack.size() === 0) {
+    document.body.style.overflow = savedOverflow;
+    document.body.style.paddingRight = savedPaddingRight;
   }
 
-  if (phase.value === 'opening') {
-    phase.value = 'closed';
-    releaseActiveResources(true);
-    return;
+  if (props.destroy) {
+    rendered.value = false;
   }
 
-  phase.value = 'closing';
-  scheduleTransitionFallback();
+  //停止焦点陷阱
+  if (focusTrapInstance !== null) {
+    focusTrapInstance.deactivate();
+  }
+
+  //关闭拖动
+  if (props.draggable) {
+    offDraggable();
+  }
+
+  //移除监听keydown
+  document.removeEventListener('keydown', handleKeyDown);
+  document.removeEventListener('mousemove', handleMousemove);
+  document.removeEventListener('mouseup', handleMouseup);
+  if (rafId !== null) {
+    cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+  if (removeWillChangeTimeout !== null) {
+    clearTimeout(removeWillChangeTimeout);
+    removeWillChangeTimeout = null;
+  }
 }
 
-function toggle() {
-  if (phase.value === 'closed' || phase.value === 'closing') {
-    show();
+function handleKeyDown(event) {
+  if (event.key === 'Escape' && modalStack.isTop(instanceId)) {
+    visible.value = false;
+  }
+}
+
+//拖动
+let currentX = 0;
+let currentY = 0;
+let initialX = 0;
+let initialY = 0;
+let xOffset = 0;
+let yOffset = 0;
+let rafId = null;
+let removeWillChangeTimeout = null;
+const onDraggable = () => {
+  headerRef.value.addEventListener('mousedown', handleMousedown);
+  window.addEventListener('resize', resetPosition);
+};
+const offDraggable = () => {
+  if (props.destroy) {
+    resetPosition();
   } else {
-    hide();
+    if (headerRef.value) {
+      headerRef.value.removeEventListener('mousedown', handleMousedown);
+    }
+  }
+  window.removeEventListener('resize', resetPosition);
+};
+function handleMousedown(e) {
+  e.preventDefault();
+
+  if (removeWillChangeTimeout !== null) {
+    clearTimeout(removeWillChangeTimeout);
+    removeWillChangeTimeout = null;
+  }
+
+  contentRef.value.style.willChange = 'transform';
+
+  initialX = e.clientX - xOffset;
+  initialY = e.clientY - yOffset;
+
+  document.addEventListener('mousemove', handleMousemove);
+  document.addEventListener('mouseup', handleMouseup);
+}
+function handleMousemove(e) {
+  e.preventDefault();
+
+  currentX = e.clientX - initialX;
+  currentY = e.clientY - initialY;
+  xOffset = currentX;
+  yOffset = currentY;
+
+  if (rafId === null) {
+    rafId = requestAnimationFrame(updatePosition);
+  }
+}
+function handleMouseup() {
+  // 延迟移除 will-change
+  removeWillChangeTimeout = setTimeout(() => {
+    if (contentRef.value) {
+      contentRef.value.style.willChange = 'auto';
+    }
+  }, 300);
+
+  if (rafId !== null) {
+    cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+
+  document.removeEventListener('mousemove', handleMousemove);
+  document.removeEventListener('mouseup', handleMouseup);
+}
+function updatePosition() {
+  if (contentRef.value) {
+    contentRef.value.style.transform = `translate(${currentX}px, ${currentY}px)`;
+  }
+  rafId = null;
+}
+function resetPosition() {
+  xOffset = 0;
+  yOffset = 0;
+  if (contentRef.value) {
+    contentRef.value.style.transform = 'none';
   }
 }
 
-function handleBackdropClick() {
-  if (isTopModal(modalInstance) && props.backdrop !== false && props.backdrop !== 'static') hide();
+let pulseAnim = null;
+
+function pulseContent() {
+  const el = contentRef.value;
+  if (!el) return;
+
+  // 尊重系统"减少动态效果"设置
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // 保留元素原有阴影，避免动画结束跳变
+  const baseShadow =
+    getComputedStyle(el).boxShadow && getComputedStyle(el).boxShadow !== 'none'
+      ? getComputedStyle(el).boxShadow
+      : '0 .5rem 1rem rgba(0, 0, 0, .15)';
+
+  pulseAnim?.cancel();
+  pulseAnim = el.animate(
+    [
+      { boxShadow: `${baseShadow}, 0 0 0 0 rgba(13, 110, 253, 0.7)` },
+      { boxShadow: `${baseShadow}, 0 0 0 6px rgba(13, 110, 253, 0.45)` },
+      { boxShadow: `${baseShadow}, 0 0 0 12px rgba(13, 110, 253, 0)` }
+    ],
+    { duration: 450, easing: 'ease-out' }
+  );
 }
+
+onMounted(() => {
+  if (visible.value) {
+    open();
+  }
+
+  if (props.backdrop === true) {
+    elementRef.value.addEventListener('click', function (event) {
+      if (event.target === elementRef.value) {
+        visible.value = false;
+      }
+    });
+  } else if (props.backdrop === 'static') {
+    elementRef.value.addEventListener('click', (event) => {
+      if (event.target === elementRef.value) {
+          pulseContent()
+      }
+    });
+  }
+});
 
 onBeforeUnmount(() => {
-  if (transitionTimeout !== null) clearTimeout(transitionTimeout);
-  if (animationFrame !== null) cancelAnimationFrame(animationFrame);
-  if (registered) releaseActiveResources(false);
-  else deactivateFocusTrap();
-});
+  close();
 
-defineExpose({ show, hide, toggle });
+  //移除监听
+  window.removeEventListener('resize', resetPosition);
+});
 </script>
+
+<style lang="css">
+.bv-modal {
+  --bs-modal-zindex: 1055;
+  --bs-modal-width: 500px;
+  --bs-modal-padding: 1rem;
+  --bs-modal-margin: 1.75rem;
+  --bs-modal-color: var(--bs-body-color);
+  --bs-modal-bg: var(--bs-body-bg);
+  --bs-modal-border-color: var(--bs-border-color-translucent);
+  --bs-modal-border-width: var(--bs-border-width);
+  --bs-modal-border-radius: var(--bs-border-radius-lg);
+  --bs-modal-box-shadow: var(--bs-box-shadow);
+  --bs-modal-inner-border-radius: calc(var(--bs-border-radius-lg) - (var(--bs-border-width)));
+  --bs-modal-header-padding-x: 1rem;
+  --bs-modal-header-padding-y: 1rem;
+  --bs-modal-header-padding: 1rem 1rem;
+  --bs-modal-header-border-color: var(--bs-border-color);
+  --bs-modal-header-border-width: var(--bs-border-width);
+  --bs-modal-title-line-height: 1.5;
+  --bs-modal-footer-gap: 0.5rem;
+  --bs-modal-footer-bg: transparent;
+  --bs-modal-footer-border-color: var(--bs-border-color);
+  --bs-modal-footer-border-width: var(--bs-border-width);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--bs-modal-zindex);
+  display: block;
+  width: 100vw;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  outline: 0;
+  background-color: rgba(0, 0, 0, .5);
+}
+</style>

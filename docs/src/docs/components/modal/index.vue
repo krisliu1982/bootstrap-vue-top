@@ -1,22 +1,21 @@
 <template>
   <article class="docs-content">
-    <h1>模态框</h1>
-    <p class="lead">为你的站点添加对话框，用于灯箱、用户通知或完全自定义的内容。</p>
-    <p class="lead">此组件使用 Bootstrap Modal 样式，不依赖 Bootstrap Modal JS，并支持同时打开多个模态框。</p>
+    <h1>模态框2</h1>
+    <p class="lead">支持打开多个模态框和拖动。适合桌面端复杂操作的需要。</p>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
-    <p>调用组件的 <code>show</code>、<code>hide</code> 或 <code>toggle</code> 方法来控制模态框。</p>
+    <p>通过 <code>v-model</code> 属性来切换一个模态框。<code>true</code> 为打开，<code>false</code> 为关闭。</p>
     <div class="docs-example">
       <BasicUsage />
     </div>
     <CodeWrapper :code="BasicUsageCode" />
 
-    <h2 id="multiple">同时打开多个<a class="anchor-link" href="#multiple" aria-label="同时打开多个"></a></h2>
-    <p>可以在一个模态框中打开另一个模态框，关闭上层模态框后，下层模态框会继续保持打开。</p>
+    <h2 id="open-many">打开多个<a class="anchor-link" href="#open-many" aria-label="打开多个"></a></h2>
+    <p>打开多个模块框，屏蔽层会叠加。</p>
     <div class="docs-example">
-      <Multiple />
+      <OpenMany />
     </div>
-    <CodeWrapper :code="MultipleCode" />
+    <CodeWrapper :code="OpenManyCode" />
 
     <h2 id="footer-slot">底部插槽<a class="anchor-link" href="#footer-slot" aria-label="底部插槽"></a></h2>
     <p>通过 <code>#footer</code> 插槽来扩展组件底部内容。</p>
@@ -148,30 +147,39 @@
     </div>
     <CodeWrapper :code="FullscreenCode" />
 
-    <h2 id="dynamic-content">动态内容<a class="anchor-link" href="#dynamic-content" aria-label="动态内容"></a></h2>
+    <h2 id="close-destroy">关闭时销毁<a class="anchor-link" href="#close-destroy" aria-label="关闭时销毁"></a></h2>
+    <p>通过设置 <code>destroy</code> 属性为 <code>true</code> 来实现。</p>
+    <div class="docs-example">
+      <CloseDestroy />
+    </div>
+    <CodeWrapper :code="CloseDestroyCode" />
+
+    <h2 id="draggable">可拖拽<a class="anchor-link" href="#draggable" aria-label="可拖拽"></a></h2>
     <p>
-      通过监听
-      <code>modal-shown</code>
-      事件来处理模态框显示后的相关操作，例如异步获取数据。
+      通过设置 <code>draggable</code> 属性为 <code>true</code> 来实现，需按住头部进行拖动。如果 <code>:destroy="true"</code>，切换时位置会重置。<span
+        class="text-bg-warning"
+        >触摸设备上不支持拖动。</span
+      >
     </p>
     <div class="docs-example">
-      <DynamicContent />
+      <Draggable />
     </div>
-    <CodeWrapper :code="DynamicContentCode" />
+    <CodeWrapper :code="DraggableCode" />
     <DocsPager />
   </article>
 
   <nav v-scrollspy class="docs-toc" aria-label="本页目录">
     <ul>
       <li><a href="#basic-usage">基础用法</a></li>
-      <li><a href="#multiple">同时打开多个</a></li>
+      <li><a href="#open-many">打开多个</a></li>
       <li><a href="#footer-slot">底部插槽</a></li>
       <li><a href="#static-background">静态背景</a></li>
       <li><a href="#long-content">大量内容</a></li>
       <li><a href="#align-center">垂直居中</a></li>
       <li><a href="#optional-size">可选尺寸</a></li>
       <li><a href="#fullscreen">全屏模态框</a></li>
-      <li><a href="#dynamic-content">动态内容</a></li>
+      <li><a href="#close-destroy">关闭时销毁</a></li>
+      <li><a href="#draggable">可拖拽</a></li>
     </ul>
   </nav>
 </template>
@@ -179,23 +187,25 @@
 <script setup>
 import AlignCenter from './align-center.vue';
 import BasicUsage from './basic-usage.vue';
-import DynamicContent from './dynamic-content.vue';
+import CloseDestroy from './close-destroy.vue';
+import Draggable from './draggable.vue';
 import FooterSlot from './footer-slot.vue';
 import Fullscreen from './fullscreen.vue';
 import LongContentScrollable from './long-content-scrollable.vue';
 import LongContent from './long-content.vue';
-import Multiple from './multiple.vue';
+import OpenMany from './open-many.vue';
 import OptionalSize from './optional-size.vue';
 import StaticBackground from './static-background.vue';
 
 import AlignCenterCode from './align-center.vue?raw';
 import BasicUsageCode from './basic-usage.vue?raw';
-import DynamicContentCode from './dynamic-content.vue?raw';
+import CloseDestroyCode from './close-destroy.vue?raw';
+import DraggableCode from './draggable.vue?raw';
 import FooterSlotCode from './footer-slot.vue?raw';
 import FullscreenCode from './fullscreen.vue?raw';
 import LongContentScrollableCode from './long-content-scrollable.vue?raw';
 import LongContentCode from './long-content.vue?raw';
-import MultipleCode from './multiple.vue?raw';
+import OpenManyCode from './open-many.vue?raw';
 import OptionalSizeCode from './optional-size.vue?raw';
 import StaticBackgroundCode from './static-background.vue?raw';
 
@@ -204,7 +214,7 @@ import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 import data from '@/assets/data.js';
 useSeoMeta({
-  title: `模态框 - BootstrapVueTop v${data.docVersion}`,
-  description: '为你的站点添加对话框，用于灯箱、用户通知或完全自定义的内容。'
+  title: `模态框2 - BootstrapVueTop v${data.docVersion}`,
+  description: '支持打开多个模态框和拖动。适合桌面端复杂操作的需要。'
 });
 </script>

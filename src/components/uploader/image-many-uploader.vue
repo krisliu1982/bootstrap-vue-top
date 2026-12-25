@@ -51,7 +51,7 @@
     <button
       type="button"
       :disabled="props.disabled"
-      class="bv-btn-image-uploader"
+      class="bv-btn-image-uploader-many"
       :style="{ width: props.width, height: props.height }"
       @click="openImageDialog"
     >
@@ -171,3 +171,30 @@ function handleEnd(event) {
   elem.parentNode.parentNode.setAttribute('draggable', false);
 }
 </script>
+
+<style lang="css">
+.bv-image-uploader-many {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.bv-image-uploader-many img:hover {
+    opacity: .75;
+}
+
+.bv-btn-image-uploader-many {
+    padding:0;
+    border-width: var(--bs-border-width);
+    border-color:var(--bs-border-color);
+    border-style: dashed;
+    border-radius: var(--bs-border-radius);
+    display: block;
+    border-style: dashed;
+    background: transparent;
+}
+
+.bv-btn-image-uploader-many:hover {
+    border-color:var(--bs-primary);
+}
+</style>
