@@ -1,19 +1,19 @@
 <template>
-  <slot></slot>
   <table class="table" :class="props.tableClass">
+    <slot></slot>
     <caption v-if="caption">
       {{
         props.caption
       }}
     </caption>
     <colgroup>
-      <template v-for="col in cols" :key="col.keyId">
+      <template v-for="col in cols">
         <col :style="{ width: col.width }" />
       </template>
     </colgroup>
     <thead :class="props.theadClass">
       <tr>
-        <template v-for="col in cols" :key="col.keyId">
+        <template v-for="col in cols">
           <th scope="col">
             <template v-if="col.type === null">
               <template v-if="col.sortable === null">{{ col.header }}</template>
@@ -106,7 +106,7 @@ const emit = defineEmits(['sort-change', 'expand-change']);
 const props = defineProps({
   data: {
     type: Array,
-    default: []
+    default: ()=>[]
   },
   tableClass: {
     type: String,
@@ -201,13 +201,13 @@ watch(checkboxSelectedKeys, (val) => {
 
 //tbody->tr:class调整
 function _tbodyTrClass(_item) {
-  if (checkboxField !== null) {
+  if (checkboxField.value !== null) {
     if (checkboxSelectedKeys.value.includes(get(_item, checkboxField.value))) {
       return 'table-active';
     }
   }
 
-  if (radioField !== null) {
+  if (radioField.value !== null) {
     if (radioSelectedKey.value === get(_item, radioField.value)) {
       return 'table-active';
     }

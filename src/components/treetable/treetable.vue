@@ -7,13 +7,13 @@
     </caption>
     <slot></slot>
     <colgroup>
-      <template v-for="col in cols" :key="col.keyId">
+      <template v-for="col in cols">
         <col :style="{ width: col.width }" />
       </template>
     </colgroup>
     <thead :class="props.theadClass">
       <tr>
-        <template v-for="col in cols" :key="col.keyId">
+        <template v-for="col in cols">
           <th scope="col">{{ col.header }}</th>
         </template>
       </tr>

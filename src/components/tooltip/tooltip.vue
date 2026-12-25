@@ -11,7 +11,6 @@
     @focusout="handleFocusOut"
   >
     <slot>Show tooltip</slot>
-
     <div
       v-if="isOpen"
       :id="tooltipId"
@@ -30,10 +29,9 @@
 </template>
 
 <script setup>
-import { arrow, autoUpdate, computePosition, flip, offset, shift } from '@floating-ui/dom';
+import { arrow, autoUpdate, computePosition, flip, offset as offsetMiddleware, shift } from '@floating-ui/dom';
 import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
 
-const isOpen = defineModel({ type: Boolean, default: false });
 const props = defineProps({
   content: {
     type: String,
@@ -75,6 +73,8 @@ const props = defineProps({
     default: 'var(--bs-tooltip-max-width, 200px)'
   }
 });
+
+const isOpen = ref(false);
 
 const rootRef = ref(null);
 const floatingRef = ref(null);
@@ -224,7 +224,7 @@ function updatePosition() {
   computePosition(reference, floating, {
     placement: props.placement,
     strategy: 'absolute',
-    middleware: [offset(props.offset), flip(), shift({ padding: 8 }), arrow({ element: arrowElement, padding: 8 })]
+    middleware: [offsetMiddleware(props.offset), flip(), shift({ padding: 8 }), arrow({ element: arrowElement, padding: 8 })]
   })
     .then(({ x, y, strategy, placement, middlewareData }) => {
       if (request !== positionRequest || !isOpen.value || floating !== floatingRef.value) return;

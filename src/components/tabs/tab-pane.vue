@@ -1,4 +1,3 @@
-<template></template>
 <script setup>
 import { inject, onBeforeUnmount, useId, useSlots } from 'vue';
 import { panes_injection_key } from './tabs-keys.js';

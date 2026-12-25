@@ -37,7 +37,7 @@
 </template>
 
 <script setup>
-import { shallowRef } from 'vue';
+import { ref } from 'vue';
 const emit = defineEmits(['file-change', 'file-remove', 'file-preview']);
 
 const props = defineProps({
@@ -59,7 +59,7 @@ const props = defineProps({
   }
 });
 
-const fileRef = shallowRef(null);
+const fileRef = ref(null);
 function openImageDialog() {
   fileRef.value.click();
 }

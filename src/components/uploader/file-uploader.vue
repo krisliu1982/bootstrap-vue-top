@@ -30,7 +30,7 @@ const emit = defineEmits(['file-change', 'file-remove', 'file-preview']);
 const props = defineProps({
   fileList: {
     type: Array,
-    default: []
+    default: ()=>[]
   },
   multiple: {
     type: Boolean,

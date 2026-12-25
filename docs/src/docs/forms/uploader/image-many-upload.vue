@@ -2,7 +2,7 @@
   <bv-image-many-uploader
     width="160px"
     height="160px"
-    :img-urls="imageUrls"
+    v-model:img-urls="imageUrls"
     sortable
     @file-change="handleImageManyChange"
     @file-remove="handleImageManyRemove"

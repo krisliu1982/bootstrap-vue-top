@@ -32,7 +32,7 @@
 </template>
 
 <script setup>
-import { autoUpdate, computePosition, flip, offset, shift } from '@floating-ui/dom';
+import { autoUpdate, computePosition, flip, offset as offsetMiddleware, shift } from '@floating-ui/dom';
 import { nextTick, onBeforeUnmount, ref, useId, watch } from 'vue';
 
 const isOpen = defineModel({ type: Boolean, default: false });
@@ -256,7 +256,7 @@ function updatePosition() {
   computePosition(reference, floating, {
     placement: props.placement,
     strategy: 'absolute',
-    middleware: [offset(props.offset), flip(), shift({ padding: 8 })]
+    middleware: [offsetMiddleware(props.offset), flip(), shift({ padding: 8 })]
   })
     .then(({ x, y, strategy }) => {
       if (request !== positionRequest || !isOpen.value || floating !== floatingRef.value) return;

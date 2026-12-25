@@ -1,7 +1,7 @@
 <template>
   <div class="bv-image-uploader-many">
     <div
-      v-for="(imgUrl, index) in props.imgUrls"
+      v-for="(imgUrl, index) in imgUrls"
       class="position-relative"
       :style="{ width: props.width, height: props.height }"
       :key="imgUrl"
@@ -71,15 +71,15 @@
 </template>
 
 <script setup>
-import { shallowRef } from 'vue';
+import { ref } from 'vue';
 
 const emit = defineEmits(['file-change', 'file-remove', 'file-preview']);
 
-const props = defineProps({
-  imgUrls: {
+const imgUrls = defineModel('imgUrls', {
     type: Array,
-    default: []
-  },
+    default: ()=>[]
+  })
+const props = defineProps({
   width: {
     type: String,
     default: '160px'
@@ -98,7 +98,7 @@ const props = defineProps({
   }
 });
 
-const fileRef = shallowRef(null);
+const fileRef = ref(null);
 function openImageDialog() {
   fileRef.value.click();
 }
@@ -124,7 +124,7 @@ function dragstart(imgUrl, event) {
   let elem = event.currentTarget.querySelector('img');
   elem.classList.add('border-primary');
 
-  event.dataTransfer.effectAllowd = 'move';
+  event.dataTransfer.effectAllowed = 'move';
 }
 function dragenter(imgUrl, event) {
   //监听dragId排序拖动的放置
@@ -136,11 +136,11 @@ function dragenter(imgUrl, event) {
   if (!sourceId || !targetId) return;
   if (sourceId === targetId) return;
 
-  var sourceIdIndex = props.imgUrls.findIndex((imgUrl) => imgUrl === sourceId);
-  var targetIdIndex = props.imgUrls.findIndex((imgUrl) => imgUrl === targetId);
-  var sourceItem = props.imgUrls[sourceIdIndex];
-  props.imgUrls.splice(sourceIdIndex, 1);
-  props.imgUrls.splice(targetIdIndex, 0, sourceItem);
+  var sourceIdIndex = imgUrls.value.findIndex((imgUrl) => imgUrl === sourceId);
+  var targetIdIndex = imgUrls.value.findIndex((imgUrl) => imgUrl === targetId);
+  var sourceItem = imgUrls.value[sourceIdIndex];
+  imgUrls.value.splice(sourceIdIndex, 1);
+  imgUrls.value.splice(targetIdIndex, 0, sourceItem);
 }
 function dragend(event) {
   //监听dragId排序拖动的结束

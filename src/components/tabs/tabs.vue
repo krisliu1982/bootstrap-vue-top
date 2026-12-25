@@ -1,9 +1,9 @@
 <template>
-  <slot></slot>
   <div>
+    <slot></slot>
     <nav class="nav" :class="props.tabsClass" :style="props.tabsStyle" role="tablist">
       <button
-        v-for="(pane, index) in panes"
+        v-for="(pane, index) in panes" :key="pane.keyId"
         type="button"
         class="nav-link"
         :class="{ active: index === activeIndex }"
@@ -18,7 +18,7 @@
       </button>
     </nav>
     <div class="tab-content">
-      <template v-for="(pane, index) in panes">
+      <template v-for="(pane, index) in panes" :key="pane.keyId">
         <div
           v-show="index === activeIndex"
           class="tab-pane active"

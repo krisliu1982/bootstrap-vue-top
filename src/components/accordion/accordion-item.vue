@@ -1,4 +1,3 @@
-<template></template>
 <script setup>
 import { inject, onBeforeUnmount, useId, useSlots } from 'vue';
 import { items_injection_key } from './accordion-keys.js';

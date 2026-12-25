@@ -28,7 +28,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "prepublishOnly": "npm run build",
-    "format": "prettier --write \"src/**/*.{js,vue,ts,json}\""
+    "format": "prettier --write \"src/**/*.{js,vue,ts,json}\"",
+    "lint": "eslint --ext .js,.vue src"
   },
   "peerDependencies": {
     "bootstrap": "~5.3.9",
@@ -40,10 +41,14 @@
     "focus-trap": "^8.2.6"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@iconify-json/bi": "^1.2.7",
     "@vitejs/plugin-vue": "^6.1.2",
     "autoprefixer": "^10.7.1",
     "bootstrap": "~5.3.9",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.14.0",
+    "globals": "^17.15.1",
     "prettier": "^3.10.3",
     "sass": "~1.78.0",
     "unplugin-icons": "^22.5.0",
