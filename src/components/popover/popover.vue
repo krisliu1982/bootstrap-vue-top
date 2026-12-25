@@ -44,7 +44,6 @@
 import { arrow, autoUpdate, computePosition, flip, offset as offsetMiddleware, shift } from '@floating-ui/dom';
 import { nextTick, onBeforeUnmount, ref, useId, watch } from 'vue';
 
-const isOpen = ref(false);
 const props = defineProps({
   title: {
     type: String,
@@ -103,6 +102,8 @@ const props = defineProps({
   }
 });
 
+const isOpen = ref(false);
+
 const rootRef = ref(null);
 const floatingRef = ref(null);
 const arrowRef = ref(null);
@@ -148,7 +149,7 @@ watch(
     stopAutoUpdate();
     cleanupAutoUpdate = autoUpdate(rootRef.value, floatingRef.value, updatePosition);
   },
-  { flush: 'post', immediate: true }
+  { flush: 'post' }
 );
 
 function hasTrigger(trigger) {

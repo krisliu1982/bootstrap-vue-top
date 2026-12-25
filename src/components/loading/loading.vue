@@ -12,13 +12,10 @@
 </template>
 
 <script setup>
-import { ref, watch, onBeforeUnmount } from 'vue';
+import { ref, watch, onMounted, onBeforeUnmount } from 'vue';
 
 const props = defineProps({
-  loading: {
-    type: Boolean,
-    default: false
-  }
+  loading: { type: Boolean, default: false }
 });
 
 const elementRef = ref(null);
@@ -30,6 +27,12 @@ const tabHandler = (e) => {
   }
 };
 
+onMounted(() => {
+  if (props.loading) {
+    document.addEventListener('keydown', tabHandler);
+  }
+});
+
 watch(
   () => props.loading,
   (newVal) => {
@@ -38,8 +41,7 @@ watch(
     } else {
       document.removeEventListener('keydown', tabHandler);
     }
-  },
-  { immediate: true }
+  }
 );
 
 onBeforeUnmount(() => {

@@ -78,7 +78,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import data from '@/assets/data.js';
 
 function getFontSize() {
@@ -89,7 +89,7 @@ function getFontSize() {
 
   return storedFontSize;
 }
-const fontSize = ref(null);
+const fontSize = ref('md');
 function handleFontSizeChange(_fontSize) {
   fontSize.value = _fontSize;
   if (_fontSize === 'sm') {
@@ -112,7 +112,7 @@ function getTheme() {
 
   return storedTheme;
 }
-const theme = ref(null);
+const theme = ref('light');
 
 function handleThemeChange(_theme) {
   theme.value = _theme;
@@ -122,6 +122,8 @@ function handleThemeChange(_theme) {
   localStorage.setItem('theme', _theme);
 }
 
-handleFontSizeChange(getFontSize());
-handleThemeChange(getTheme());
+onMounted(() => {
+  handleFontSizeChange(getFontSize());
+  handleThemeChange(getTheme());
+});
 </script>
