@@ -1,7 +1,11 @@
 <template>
   <article class="docs-content">
-    <h1>上传器</h1>
-    <p class="lead">上传文件。</p>
+    <h1>{{ title }}</h1>
+    <p class="lead">{{ description }}</p>
+
+    <div class="docs-callout docs-callout-info">
+      上传器是基于 Bootstrap 样式封装成 Vue 组件。其官方 <a href="https://bootstrap-zh.cn/docs/5.3/forms/form-control/#%E6%96%87%E4%BB%B6%E8%BE%93%E5%85%A5%E6%A1%86">Bootstrap 文件输入框</a> 可用于手动上传功能。
+    </div>
 
     <h2 id="image-one-upload">单图片上传<a class="anchor-link" href="#image-one-upload" aria-label="单图片上传"></a></h2>
     <p>
@@ -39,6 +43,9 @@
 </template>
 
 <script setup>
+const title = '上传器';
+const description = '用户通过它从设备中选择一个或多个文件，供表单提交或 JavaScript 处理。';
+
 import FileUpolad from './file-upolad.vue';
 import ImageManyUpload from './image-many-upload.vue';
 import ImageOneUpload from './image-one-upload.vue';
@@ -52,7 +59,7 @@ import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 import data from '@/assets/data.js';
 useSeoMeta({
-  title: `上传器 - BootstrapVueTop v${data.docVersion}`,
-  description: '上传文件。'
+  title: `${title} - ${data.title}`,
+  description: description
 });
 </script>
