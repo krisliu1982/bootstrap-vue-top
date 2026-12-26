@@ -27,6 +27,7 @@ declare module 'vue' {
     BiCheckSquareFill: typeof import('~icons/bi/check-square-fill')['default']
     BiChevronLeft: typeof import('~icons/bi/chevron-left')['default']
     BiChevronRight: typeof import('~icons/bi/chevron-right')['default']
+    BiCircle: typeof import('~icons/bi/circle')['default']
     BiCopy: typeof import('~icons/bi/copy')['default']
     BiExclamationCircle: typeof import('~icons/bi/exclamation-circle')['default']
     BiExclamationCircleFill: typeof import('~icons/bi/exclamation-circle-fill')['default']

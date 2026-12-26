@@ -72,7 +72,6 @@ export const createApp = ViteSSG(
   }
 );
 
-
 function remToPx(remValue) {
   const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
   return remValue * rootFontSize;

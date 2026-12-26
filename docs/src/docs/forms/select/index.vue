@@ -1,9 +1,9 @@
 <template>
   <article class="docs-content">
-        <h1>{{ title }}</h1>
+    <h1>{{ title }}</h1>
     <p class="lead">{{ description }}</p>
 
-        <div class="docs-callout docs-callout-info">
+    <div class="docs-callout docs-callout-info">
       选择框是基于 <a href="https://bootstrap-zh.cn/docs/5.3/forms/select/">Bootstrap 选择框</a> 做了一些 Vue 示例，其官方 API 可直接使用。
     </div>
 
@@ -31,7 +31,7 @@
     <DocsPager />
   </article>
 
-   <nav v-scrollspy class="docs-toc" aria-label="本页目录">
+  <nav v-scrollspy class="docs-toc" aria-label="本页目录">
     <ul>
       <li><a href="#basic-usage">基础用法</a></li>
       <li><a href="#size">尺寸</a></li>
