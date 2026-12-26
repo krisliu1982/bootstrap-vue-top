@@ -14,7 +14,6 @@
   "dependencies": {
     "bootstrap": "~5.3.9",
     "es-toolkit": "^1.54.0",
-    "nprogress": "^0.2.0",
     "shiki": "^4.8.2",
     "vue": "~3.5.47",
     "yup": "^1.7.1"

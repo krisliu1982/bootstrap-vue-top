@@ -1,6 +1,6 @@
 <template>
-  <label for="message" class="form-label">Message</label>
-  <textarea type="message" id="message" class="form-control" placeholder="Please input" aria-describedby="messageHelpBlock" v-model="message"></textarea>
+  <label for="helpTextarea" class="form-label">Message</label>
+  <textarea type="message" id="helpTextarea" class="form-control" placeholder="Please input" aria-describedby="messageHelpBlock" v-model="message"></textarea>
   <div id="messageHelpBlock" class="form-text">帮助文本提示</div>
 </template>
 

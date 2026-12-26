@@ -111,7 +111,7 @@
 
 <script setup>
 const title = '多行输入框';
-const description = '用于多行文本输入。';
+const description = '浏览器原生提供的多行输入框，用于大量文本输入。';
 
 import BasicUsage from './basic-usage.vue';
 import WithLabel from './with-label.vue';

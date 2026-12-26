@@ -1,30 +1,27 @@
 <template>
   <article class="docs-content">
-    <h1>复选框</h1>
-    <p class="lead">使用 Bootstrap 完全重写的复选框组件，创建跨浏览器、跨设备且外观一致的复选框。</p>
-    <p class="lead">
-      我们对复选框没有提供扩展，其官方 API 可直接使用。以下是部分示例，了解更多请阅读
-      <a href="https://bootstrap-zh.cn/docs/5.3/forms/checks-radios">Bootstrap Checks & Radios</a>。
-    </p>
-
-    <div class="docs-example">
-      <Example />
+    <h1>{{ title }}</h1>
+    <p class="lead">{{ description }}</p>
+    <div class="docs-callout docs-callout-info">
+      复选框是基于 <a href="https://bootstrap-zh.cn/docs/5.3/forms/checks-radios/">Bootstrap 复选框与单选框</a> 做了一些 Vue 示例，其官方 API
+      可直接使用。
     </div>
-    <CodeWrapper :code="ExampleCode" />
+
     <DocsPager />
   </article>
 </template>
 
 <script setup>
-import Example from './example.vue';
-import ExampleCode from './example.vue?raw';
+const title = '复选框';
+const description = '浏览器原生复选框，用于让用户在一组独立选项中勾选零个或多个，也可以单独用于布尔开关（同意条款、记住登录等）。';
 
-import CodeWrapper from '@/components/CodeWrapper.vue';
+
+
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 import data from '@/assets/data.js';
 useSeoMeta({
-  title: `复选框 - BootstrapVueTop v${data.docVersion}`,
-  description: '使用 Bootstrap 完全重写的复选框组件，创建跨浏览器、跨设备且外观一致的复选框。'
+  title: `${title} - ${data.title}`,
+  description: description
 });
 </script>

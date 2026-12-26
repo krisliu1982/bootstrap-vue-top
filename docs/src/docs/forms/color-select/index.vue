@@ -1,7 +1,7 @@
 <template>
   <article class="docs-content">
-    <h1>颜色选择器</h1>
-    <p class="lead">用于颜色选择。</p>
+    <h1>{{ title }}</h1>
+    <p class="lead">{{ description }}</p>
 
     <div class="docs-callout docs-callout-info">
       颜色选择器是基于 <a href="https://bootstrap-zh.cn/docs/5.3/forms/form-control">Bootstrap 表单控件</a> 做了一些 Vue 示例，其官方 API 可直接使用。
@@ -42,7 +42,7 @@
 
 <script setup>
 const title = '颜色选择器';
-const description = '用于颜色选择。';
+const description = '浏览器原生提供的颜色选择器控件，不需要任何第三方库就能让用户选颜色。';
 
 import BasicUsage from './basic-usage.vue';
 import Size from './size.vue';

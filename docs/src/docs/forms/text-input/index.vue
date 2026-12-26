@@ -260,7 +260,7 @@
 
 <script setup>
 const title = '单行输入框';
-const description = '只能输入一行文本，通常用于收集短文本信息。';
+const description = '浏览器原生提供的单行输入框，只能输入一行文本，通常用于收集短文本信息。';
 
 import BasicUsage from './basic-usage.vue';
 import WithLabel from './with-label.vue';

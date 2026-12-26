@@ -1,8 +1,4 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import NProgress from 'nprogress';
-import 'nprogress/nprogress.css';
-
-NProgress.configure({ showSpinner: false });
 
 import { flatDocPages } from '@/assets/data.js';
 
@@ -66,17 +62,7 @@ const router = createRouter({
   linkExactActiveClass: ''
 });
 
-router.beforeEach((to, from) => {
-  if (to.hash) return;
-  NProgress.start();
-});
-
-router.afterEach((to, from) => {
-  NProgress.done();
-});
-
 router.onError((error) => {
-  NProgress.done();
   console.error('路由导航错误:', error);
 });
 
