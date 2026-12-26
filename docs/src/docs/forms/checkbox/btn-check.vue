@@ -8,6 +8,9 @@
 
     <input type="checkbox" class="btn-check" id="btn-check-3" value="3" v-model="val" />
     <label class="btn btn-outline-primary" for="btn-check-3">Check button 3</label>
+  
+    <input type="checkbox" class="btn-check" id="btn-check-4" value="4" disabled v-model="val" />
+    <label class="btn btn-outline-primary" for="btn-check-4">Disabled checkbox</label>
   </div>
 </template>
 

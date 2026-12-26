@@ -36,7 +36,7 @@
     <CodeWrapper :code="InlineCode" />
 
     <h2 id="reverse">反向排列<a class="anchor-link" href="#reverse" aria-label="反向排列"></a></h2>
-    <p>添加 <code>.form-check-reverse</code> 可将标签和复选框的位置反转。</p>
+    <p>添加 <code>.form-check-reverse</code> 可将标签和复选框的位置反转。禁用状态同样支持反向排列。</p>
     <div class="docs-example">
       <Reverse />
     </div>
