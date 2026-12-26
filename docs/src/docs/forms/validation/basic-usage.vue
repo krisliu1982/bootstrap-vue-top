@@ -1,8 +1,8 @@
 <template>
-  <form novalidate @submit.prevent="submitForm">
+  <form class="col-md-6" novalidate @submit.prevent="submitForm">
     <div class="row mb-3">
-      <label for="id-mobile" class="col-sm-3 col-form-label">Mobile <strong class="text-danger">*</strong></label>
-      <div class="col-sm-9">
+      <label for="id-mobile" class="col-md-3 col-form-label">手机号 <strong class="text-danger">*</strong></label>
+      <div class="col-md-9">
         <input
           type="tel"
           class="form-control"
@@ -17,8 +17,8 @@
       </div>
     </div>
     <div class="row mb-3">
-      <label for="id-verification" class="col-sm-3 col-form-label">Verification code <strong class="text-danger">*</strong></label>
-      <div class="col-sm-9">
+      <label for="id-verification" class="col-md-3 col-form-label">验证码 <strong class="text-danger">*</strong></label>
+      <div class="col-md-9">
         <div class="input-group has-validation">
           <input
             type="text"
@@ -28,7 +28,7 @@
             v-model="data.verification"
             @change="validateField('verification')"
           />
-          <button class="btn btn-outline-primary" type="button" @click="validateField('mobile')">Send Verification code</button>
+          <button class="btn btn-outline-primary" type="button" @click="validateField('mobile')">发送验证码</button>
           <div class="invalid-feedback">
             {{ errors.verification }}
           </div>
@@ -36,8 +36,8 @@
       </div>
     </div>
     <div class="row mb-3">
-      <div class="col-sm-9 offset-sm-3">
-        <button type="submit" class="btn btn-primary">Login</button>
+      <div class="col-md-9 offset-md-3">
+        <button type="submit" class="btn btn-primary">登录</button>
       </div>
     </div>
   </form>
