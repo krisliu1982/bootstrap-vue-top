@@ -3,10 +3,6 @@
     <h1>{{ title }}</h1>
     <p class="lead">{{ description }}</p>
 
-    <div class="docs-callout docs-callout-info">
-      上传器是基于 Bootstrap 样式封装成 Vue 组件。其官方 <a href="https://bootstrap-zh.cn/docs/5.3/forms/form-control/#%E6%96%87%E4%BB%B6%E8%BE%93%E5%85%A5%E6%A1%86">Bootstrap 文件输入框</a> 可用于手动上传功能。
-    </div>
-
     <h2 id="image-one-upload">单图片上传<a class="anchor-link" href="#image-one-upload" aria-label="单图片上传"></a></h2>
     <p>
       使用 <code>BvImageOneUploader</code> 处理头像、封面等单图场景。上传区域为空时通过 <code>img-url</code> 设置图片地址，显示图片后点击图片触发
@@ -52,7 +48,7 @@
         <thead>
           <tr>
             <th scope="col">组件</th>
-            <th scope="col">数据绑定 / 属性</th>
+            <th scope="col">属性</th>
             <th scope="col">说明</th>
           </tr>
         </thead>

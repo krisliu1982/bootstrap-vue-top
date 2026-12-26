@@ -1,5 +1,5 @@
 <template>
-  <bv-image-one-uploader
+  <BvImageOneUploader
     width="160px"
     height="160px"
     :img-url="imageUrl"
@@ -10,7 +10,7 @@
     <template #tip>
       <div class="form-text">请上传小于 2MB 的 jpg/jpeg 文件。</div>
     </template>
-  </bv-image-one-uploader>
+  </BvImageOneUploader>
 </template>
 
 <script setup>
