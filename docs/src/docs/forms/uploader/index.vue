@@ -30,6 +30,11 @@
     </p>
     <div class="docs-example"><FileUpolad /></div>
     <CodeWrapper :code="FileUpoladCode" />
+
+    <h2 id="manual-upolad">手动上传<a class="anchor-link" href="#manual-upolad" aria-label="手动上传"></a></h2>
+    <div class="docs-example"><ManualUpload /></div>
+    <CodeWrapper :code="ManualUploadCode" />
+
     <DocsPager />
   </article>
 
@@ -38,6 +43,7 @@
       <li><a href="#image-one-upload">单图片上传</a></li>
       <li><a href="#image-many-upload">多图片上传</a></li>
       <li><a href="#file-upolad">文件上传</a></li>
+      <li><a href="#manual-upolad">手动上传</a></li>
     </ul>
   </nav>
 </template>
@@ -46,13 +52,15 @@
 const title = '上传器';
 const description = '用户通过它从设备中选择一个或多个文件，供表单提交或 JavaScript 处理。';
 
-import FileUpolad from './file-upolad.vue';
 import ImageManyUpload from './image-many-upload.vue';
 import ImageOneUpload from './image-one-upload.vue';
+import FileUpolad from './file-upolad.vue';
+import ManualUpload from './manual-upload.vue';
 
-import FileUpoladCode from './file-upolad.vue?raw';
 import ImageManyUploadCode from './image-many-upload.vue?raw';
 import ImageOneUploadCode from './image-one-upload.vue?raw';
+import FileUpoladCode from './file-upolad.vue?raw';
+import ManualUploadCode from './manual-upload.vue?raw';
 
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
