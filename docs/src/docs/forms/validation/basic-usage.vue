@@ -1,5 +1,5 @@
 <template>
-  <form class="col-md-6" novalidate @submit.prevent="submitForm">
+  <form class="col-md-6" @submit.prevent="submitForm">
     <div class="row mb-3">
       <label for="id-mobile" class="col-md-3 col-form-label">手机号 <strong class="text-danger">*</strong></label>
       <div class="col-md-9">

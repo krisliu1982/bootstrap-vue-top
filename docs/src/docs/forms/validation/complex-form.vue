@@ -1,5 +1,5 @@
 <template>
-  <form novalidate @submit.prevent="submitForm">
+  <form @submit.prevent="submitForm">
     <div class="row mb-3">
       <label for="validate-email" class="col-md-2 col-form-label"> Email <strong class="text-danger">*</strong> </label>
       <div class="col-md-10">
@@ -38,7 +38,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr v-for="(item, index) in data.details" :key="item.id">
+            <tr v-for="(item, index) in data.details" :key="item.keyId">
               <td>{{ index + 1 }}</td>
               <td>
                 <input
@@ -158,16 +158,16 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, useId } from 'vue';
 import { z } from 'zod';
 
 const dataCreate = () => ({
   email: '',
   password: '',
   details: [
-    { id: crypto.randomUUID(), name: '', number: null, remark: '' },
-    { id: crypto.randomUUID(), name: '', number: null, remark: '' },
-    { id: crypto.randomUUID(), name: '', number: null, remark: '' }
+    { keyId: useId(), name: '', number: null, remark: '' },
+    { keyId: useId(), name: '', number: null, remark: '' },
+    { keyId: useId(), name: '', number: null, remark: '' }
   ],
   select: '',
   radio: '',

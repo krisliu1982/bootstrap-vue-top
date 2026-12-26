@@ -11,9 +11,9 @@
     <p>基础示例与复杂表单示例均使用 <code>zod</code>。请先安装它：</p>
     <CodeWrapper code="npm i zod" lang="shell" />
 
-    <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
+    <h2 id="basic-usage">基础示例<a class="anchor-link" href="#basic-usage" aria-label="基础示例"></a></h2>
     <p>
-      在 <code>&lt;form&gt;</code> 上设置 <code>novalidate</code>，关闭浏览器自带提示。使用 <code>.is-invalid</code>
+      使用 <code>.is-invalid</code>
       样式类指示无效表单字段，使用 <code>.invalid-feedback</code> 样式类显示错误信息。<strong>注意</strong>：<code>.invalid-feedback</code>
       元素应紧跟具有 <code>.is-invalid</code> 类的元素，以便正确显示。
     </p>
@@ -30,6 +30,23 @@
       <li>明细表至少一行，且每行的姓名（去除首尾空白后）不能为空，数字范围为 1–10；备注可选。上表本身可通过 <code>.is-invalid</code> 显示数组级错误。</li>
       <li>用户须上传至少一个文件并同意条款。上传组件将选中的文件交给原生文件输入事件处理函数，示例在 <code>file-list</code> 中添加文件记录，删除文件后会重新校验。</li>
     </ul>
+    <div class="docs-callout docs-callout-info">
+      <strong class="d-block mb-1">明细行为什么使用稳定的 <code>keyId</code>？</strong>
+      <p class="mb-0">
+        示例中的 <code>:key="item.keyId"</code> 用于让 Vue 识别“同一个明细项”。<code>index</code> 是位置，不是标识：增删、插入、移动或重新排序后，原数据项的位置会改变。如果把
+        <code>index</code> 用作 <code>key</code>，Vue 会按位置复用 DOM 节点，可能让节点和组件状态对应到另一条数据，造成输入内容、焦点、内部状态和错误反馈错位。当前示例没有排序、删除或插入行，所以通常不会直接看到这个问题；一旦扩展这些操作，稳定的
+        key 就很重要。
+      </p>
+      <p class="mt-2 mb-0">
+        这里在创建明细时用 <code>useId()</code> 为每行生成 <code>keyId</code>，而不是使用可编辑的姓名、数字等业务字段。可编辑内容变化后不能作为身份依据，位置索引也会随操作改变。即使只用
+        <code>v-model</code> 和 DOM 输入框而不使用子组件，复用节点也会影响错误状态与用户的输入体验。
+      </p>
+      <p class="mt-2 mb-0">
+        <code>useId()</code> 生成的是组件实例内稳定的 Vue 键，不是数据库主键或网络请求 ID，不必保存到后端。重置表单时会重新创建明细并分配新键；若保留已有记录（例如来自服务端的明细），应使用该记录本身稳定唯一的 ID。这里的
+        <code>key</code> 只给 <code>v-for</code> 做 diff 标识，不需要加入 Zod 校验结构，也不应提交给服务端。
+      </p>
+    </div>
+    <p class="small text-body-secondary">明细的 <code>errors</code> 仍然按 <code>details.0.name</code> 这样的索引路径绑定；它用于定位当前数据中的字段，和 <code>keyId</code> 的用途不同。</p>
     <p>
       示例调用 <code>schema.safeParse()</code> 收集错误：提交时显示整个表单的全部错误，字段变更时只更新对应字段或明细路径。明细字段通过路径数组（如
       <code>['details', index, 'name']</code>）定位，错误按 <code>details.0.name</code> 这样的路径保存，并分别绑定到对应行的输入框。单选框组、复选框组和上传区域等使用容器上的
@@ -45,7 +62,7 @@
 
   <nav v-scrollspy class="docs-toc" aria-label="本页目录">
     <ul>
-      <li><a href="#basic-usage">基础用法</a></li>
+      <li><a href="#basic-usage">基础示例</a></li>
       <li><a href="#complex-form">复杂表单</a></li>
     </ul>
   </nav>
