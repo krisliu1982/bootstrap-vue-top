@@ -16,5 +16,5 @@
 <script setup>
 import { ref } from 'vue';
 
-const val = ref('2');
+const val = ref('');
 </script>
