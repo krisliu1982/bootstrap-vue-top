@@ -8,7 +8,7 @@
     </div>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
-    <p>HTML 原生实现方式 <code>&lt;input type="color"&gt;</code>，添加 <code>.form-control-color</code>。颜色值省略或无效时默认为 <code>#000000</code>。</p>
+    <p>使用原生实现方式 <code>&lt;input type="color"&gt;</code>，添加 <code>.form-control-color</code>。颜色值省略或无效时默认为 <code>#000000</code>。</p>
     <div class="docs-example">
       <BasicUsage />
     </div>

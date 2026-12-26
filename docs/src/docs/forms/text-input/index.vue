@@ -8,7 +8,7 @@
     </div>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
-    <p>HTML 原生实现方式 <code>&lt;input type="text | password | number | date | time | email | tel | search"&gt;</code>。</p>
+    <p>使用原生实现方式 <code>&lt;input type="text | password | number | date | time | email | tel | search"&gt;</code>。</p>
     <div class="docs-example">
       <BasicUsage />
     </div>

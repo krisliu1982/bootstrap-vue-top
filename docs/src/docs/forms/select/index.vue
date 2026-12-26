@@ -8,7 +8,7 @@
     </div>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
-    <p>HTML 原生实现方式 <code>&lt;select&gt;</code>，添加 <code>.form-select</code> 即可触发自定义样式。</p>
+    <p>使用原生实现方式 <code>&lt;select&gt;</code>，添加 <code>.form-select</code> 即可触发自定义样式。</p>
     <div class="docs-example">
       <BasicUsage />
     </div>
@@ -42,7 +42,7 @@
 
 <script setup>
 const title = '选择框';
-const description = '浏览器原生下拉选择控件，用来让用户从一组预定义选项中选一个或多个值。';
+const description = '浏览器原生下拉选择框，用来让用户从一组预定义选项中选一个或多个值。';
 
 import BasicUsage from './basic-usage.vue';
 import Size from './size.vue';
