@@ -1,18 +1,18 @@
 <template>
   <form novalidate @submit.prevent="submitForm">
     <div class="mb-3">
-      <label for="id-email" class="col-form-label"> Email <strong class="text-danger">*</strong> </label>
-      <input type="email" class="form-control" id="id-email" v-model="data.email" :class="{ 'is-invalid': errors.email }" @change="validateField('email')" />
+      <label for="validate-email" class="col-form-label"> Email <strong class="text-danger">*</strong> </label>
+      <input type="email" class="form-control" id="validate-email" v-model="data.email" :class="{ 'is-invalid': errors.email }" @change="validateField('email')" />
       <div class="invalid-feedback">
         {{ errors.email }}
       </div>
     </div>
     <div class="mb-3">
-      <label for="id-password" class="col-form-label"> Password <strong class="text-danger">*</strong> </label>
+      <label for="validate-password" class="col-form-label"> Password <strong class="text-danger">*</strong> </label>
       <input
         type="password"
         class="form-control"
-        id="id-password"
+        id="validate-password"
         v-model="data.password"
         :class="{ 'is-invalid': errors.password }"
         @change="validateField('password')"
@@ -52,7 +52,7 @@
                 <input
                   type="number"
                   class="form-control"
-                  v-model.number="item.number"
+                  v-model="item.number"
                   :class="{
                     'is-invalid': errors[`details.${index}.number`]
                   }"
@@ -72,8 +72,8 @@
       <div class="invalid-feedback">{{ errors.details }}</div>
     </div>
     <div class="mb-3">
-      <label for="id-select" class="col-form-label"> Select <strong class="text-danger">*</strong> </label>
-      <select class="form-select" id="id-select" v-model="data.select" :class="{ 'is-invalid': errors.select }" @change="validateField('select')">
+      <label for="validate-select" class="col-form-label"> Select <strong class="text-danger">*</strong> </label>
+      <select class="form-select" id="validate-select" v-model="data.select" :class="{ 'is-invalid': errors.select }" @change="validateField('select')">
         <option value="">请选择</option>
         <option value="One">One</option>
         <option value="Two">Two</option>
@@ -85,12 +85,12 @@
       <label class="col-form-label"> Radios <strong class="text-danger">*</strong> </label>
       <div :class="{ 'is-invalid': errors.radio }">
         <div class="form-check">
-          <input class="form-check-input" type="radio" id="id-radio-1" value="option1" v-model="data.radio" @change="validateField('radio')" />
-          <label class="form-check-label" for="id-radio-1"> First radio </label>
+          <input class="form-check-input" type="radio" id="validate-radio-1" value="option1" v-model="data.radio" @change="validateField('radio')" />
+          <label class="form-check-label" for="validate-radio-1"> First radio </label>
         </div>
         <div class="form-check">
-          <input class="form-check-input" type="radio" id="id-radio-2" value="option2" v-model="data.radio" @change="validateField('radio')" />
-          <label class="form-check-label" for="id-radio-2"> Second radio </label>
+          <input class="form-check-input" type="radio" id="validate-radio-2" value="option2" v-model="data.radio" @change="validateField('radio')" />
+          <label class="form-check-label" for="validate-radio-2"> Second radio </label>
         </div>
       </div>
       <div class="invalid-feedback">{{ errors.radio }}</div>
@@ -99,12 +99,12 @@
       <label class="col-form-label"> Checkboxs <strong class="text-danger">*</strong> </label>
       <div :class="{ 'is-invalid': errors.checkboxs }">
         <div class="form-check">
-          <input class="form-check-input" type="checkbox" id="id-checkbox-1" value="option1" v-model="data.checkboxs" @change="validateField('checkboxs')" />
-          <label class="form-check-label" for="id-checkbox-1"> First checkbox </label>
+          <input class="form-check-input" type="checkbox" id="validate-checkbox-1" value="option1" v-model="data.checkboxs" @change="validateField('checkboxs')" />
+          <label class="form-check-label" for="validate-checkbox-1"> First checkbox </label>
         </div>
         <div class="form-check">
-          <input class="form-check-input" type="checkbox" id="id-checkbox-2" value="option2" v-model="data.checkboxs" @change="validateField('checkboxs')" />
-          <label class="form-check-label" for="id-checkbox-2"> Second checkbox </label>
+          <input class="form-check-input" type="checkbox" id="validate-checkbox-2" value="option2" v-model="data.checkboxs" @change="validateField('checkboxs')" />
+          <label class="form-check-label" for="validate-checkbox-2"> Second checkbox </label>
         </div>
       </div>
       <div class="invalid-feedback">
