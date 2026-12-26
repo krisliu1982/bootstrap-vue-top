@@ -1,7 +1,7 @@
 <template>
   <div class="btn-group" role="group" aria-label="Checkbox toggle buttons">
-    <input type="checkbox" class="btn-check" id="btn-check" value="1" v-model="val" />
-    <label class="btn btn-outline-primary" for="btn-check">Check button 1</label>
+    <input type="checkbox" class="btn-check" id="btn-check-1" value="1" v-model="val" />
+    <label class="btn btn-outline-primary" for="btn-check-1">Check button 1</label>
 
     <input type="checkbox" class="btn-check" id="btn-check-2" value="2" v-model="val" />
     <label class="btn btn-outline-primary" for="btn-check-2">Check button 2</label>
