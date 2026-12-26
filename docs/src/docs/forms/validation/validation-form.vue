@@ -34,32 +34,32 @@
             </tr>
           </thead>
           <tbody>
-            <tr v-for="(item, index) in data.details">
+            <tr v-for="(item, index) in data.details" :key="item.id">
               <td>{{ index + 1 }}</td>
               <td>
                 <input
                   type="text"
                   class="form-control"
                   v-model="item.name"
-                  :class="{ 'is-invalid': errors[`details[${index}].name`] }"
-                  @change="validateField(`details[${index}].name`)"
+                  :class="{ 'is-invalid': errors[`details.${index}.name`] }"
+                  @change="validateField(['details', index, 'name'])"
                 />
                 <div class="invalid-feedback">
-                  {{ errors[`details[${index}].name`] }}
+                  {{ errors[`details.${index}.name`] }}
                 </div>
               </td>
               <td>
                 <input
                   type="number"
                   class="form-control"
-                  v-model="item.number"
+                  v-model.number="item.number"
                   :class="{
-                    'is-invalid': errors[`details[${index}].number`]
+                    'is-invalid': errors[`details.${index}.number`]
                   }"
-                  @change="validateField(`details[${index}].number`)"
+                  @change="validateField(['details', index, 'number'])"
                 />
                 <div class="invalid-feedback">
-                  {{ errors[`details[${index}].number`] }}
+                  {{ errors[`details.${index}.number`] }}
                 </div>
               </td>
               <td>
@@ -74,7 +74,7 @@
     <div class="mb-3">
       <label for="id-select" class="col-form-label"> Select <strong class="text-danger">*</strong> </label>
       <select class="form-select" id="id-select" v-model="data.select" :class="{ 'is-invalid': errors.select }" @change="validateField('select')">
-        <option value="">--</option>
+        <option value="">请选择</option>
         <option value="One">One</option>
         <option value="Two">Two</option>
         <option value="Three">Three</option>
@@ -136,7 +136,7 @@
         {{ errors.checkbox }}
       </div>
     </div>
-    <div class="rmb-3">
+    <div class="mb-3">
       <div class="hstack gap-3 flex-wrap">
         <button type="submit" class="btn btn-primary">Create</button>
         <button type="button" class="btn btn-secondary" @click="resetForm">Reset</button>
@@ -147,81 +147,76 @@
 
 <script setup>
 import { ref } from 'vue';
-import * as yup from 'yup';
-import { get } from 'es-toolkit/compat';
+import { z } from 'zod';
 
-const dataCreate = () => {
-  return {
-    email: '',
-    password: '',
-    details: [
-      {
-        name: '',
-        number: null,
-        remark: ''
-      },
-      {
-        name: '',
-        number: null,
-        remark: ''
-      }
-    ],
-    select: '',
-    radio: '',
-    checkboxs: [],
-    checkbox: false,
-    files: []
-  };
-};
+const dataCreate = () => ({
+  email: '',
+  password: '',
+  details: [
+    { id: crypto.randomUUID(), name: '', number: null, remark: '' },
+    { id: crypto.randomUUID(), name: '', number: null, remark: '' }
+  ],
+  select: '',
+  radio: '',
+  checkboxs: [],
+  checkbox: false,
+  files: []
+});
 
 const data = ref(dataCreate());
 const errors = ref({});
 
-const detailSchema = yup.object({
-  name: yup.string().required('Name必填'),
-  number: yup.number().required('Number必填').min(1, 'Number最小为1').max(10, 'Number最大为10')
+const detailSchema = z.object({
+  name: z.string().trim().min(1, 'Name必填'),
+  number: z.number({ error: 'Number必填' }).min(1, 'Number最小为1').max(10, 'Number最大为10'),
+  remark: z.string()
 });
 
-const schema = yup.object({
-  email: yup.string().required('Email必填').email('Email格式不正确'),
-  password: yup.string().required('Password必填'),
-  details: yup.array().of(detailSchema).min(1, 'Details至少需要一个'),
-  select: yup.string().required('Select必选'),
-  radio: yup.string().required('Radio必选'),
-  checkboxs: yup.array().min(1, 'Checkboxs必选'),
-  checkbox: yup.boolean().oneOf([true], 'Checkbox必选'),
-  files: yup.array().min(1, '文件必选')
+const schema = z.object({
+  email: z.email('Email格式不正确'),
+  password: z.string().min(1, 'Password必填'),
+  details: z.array(detailSchema).min(1, 'Details至少需要一个'),
+  select: z.string().min(1, 'Select必选'),
+  radio: z.string().min(1, 'Radio必选'),
+  checkboxs: z.array(z.string()).min(1, 'Checkboxs必选'),
+  checkbox: z.literal(true, 'Checkbox必选'),
+  files: z.array(z.object({ url: z.string(), name: z.string(), size: z.number() })).min(1, '文件必选')
 });
 
-function submitForm() {
-  schema
-    .validate(data.value, { abortEarly: false }) //abortEarly: false 所有字段、所有规则都会被执行。
-    .then(() => {
-      // 验证通过，清除错误
-      errors.value = {};
-    })
-    .catch((err) => {
-      const validationErrors = {};
-      err.inner.forEach((error) => {
-        if (!validationErrors[error.path]) {
-          validationErrors[error.path] = error.message;
-        }
-      });
-      errors.value = validationErrors;
-    });
+function validate(data, schema, path = []) {
+  const result = schema.safeParse(data);
+  const validationErrors = {};
+  if (!result.success) {
+    const prefix = path.map(String);
+    for (const issue of result.error.issues) {
+      const issuePath = issue.path.map(String);
+      if (!prefix.every((segment, index) => issuePath[index] === segment)) continue;
+      const field = issuePath.join('.');
+      if (field && !validationErrors[field]) {
+        validationErrors[field] = issue.message;
+      }
+    }
+  }
+  return validationErrors;
 }
 
 function validateField(fieldName) {
-  const fieldSchema = yup.reach(schema, fieldName);
-  fieldSchema
-    .validate(get(data.value, fieldName), { abortEarly: true })
-    .then(() => {
-      // 验证通过，清除错误
-      errors.value[fieldName] = '';
-    })
-    .catch((err) => {
-      errors.value[fieldName] = err.message;
-    });
+  const path = Array.isArray(fieldName) ? fieldName : [fieldName];
+  const nextErrors = validate(data.value, schema, path);
+  const key = path.join('.');
+
+  for (const errorPath of Object.keys(errors.value)) {
+    if (errorPath === key || errorPath.startsWith(`${key}.`)) {
+      errors.value[errorPath] = '';
+    }
+  }
+  for (const [errorPath, message] of Object.entries(nextErrors)) {
+    errors.value[errorPath] = message;
+  }
+}
+
+function submitForm() {
+  errors.value = validate(data.value, schema);
 }
 
 function resetForm() {
@@ -231,14 +226,14 @@ function resetForm() {
 
 function handleFileChange(fileEl) {
   const file = fileEl.files[0];
-  console.log(file.size, file.name, file.type);
-  //这里处理验证，上传等逻辑
+  if (!file) return;
+
   data.value.files.push({
     url: 'http://xxx.com/xxx', //文件地址
     name: file.name,
     size: file.size
   });
-  fileEl.value = ''; //可选
+  fileEl.value = '';
   validateField('files');
 }
 

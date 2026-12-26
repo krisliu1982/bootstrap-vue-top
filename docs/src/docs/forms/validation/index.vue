@@ -9,17 +9,18 @@
     </p>
 
     <p>
-      尽管 Bootstrap 提供浏览器原生的校验方式。但对于更为灵活的校验场景很难满足其要求，我们这里给出一种参考方案处理更为灵活的场景。可以使用
+      Bootstrap 原生校验适合简单的输入检查。对于更灵活的规则，可以使用
       <a href="https://github.com/jquense/yup" target="_blank" rel="noopener noreferrer">yup</a> 或
-      <a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">zod</a> 校验工具来处理复杂校验的场景。
+      <a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod</a> 校验工具。
     </p>
-    <p>这里我们选用 <code>yup</code> 校验工具和 <code>es-toolkit</code> 工具库来演示表单验证。先需安装它们。</p>
-    <CodeWrapper code="npm i yup es-toolkit" lang="shell" />
+    <p>下面的完整表单示例使用 <code>zod</code> 定义校验规则，在字段变更时校验单个字段，并在提交时显示所有错误。先需安装它。</p>
+    <CodeWrapper code="npm i zod" lang="shell" />
 
     <h2 id="validation-form">表单校验<a class="anchor-link" aria-label="Link to this section: 表单校验" href="#validation-form"> </a></h2>
     <p>
-      使用 <code>.is-invalid</code> 样式类指示无效表单字段，使用 <code>.invalid-feedback</code> 样式类用于错误信息反馈。<strong>注意</strong>:
-      <code>.invalid-feedback</code> 元素在 <code>.is-invalid</code> 元素下方。
+      使用 <code>schema.safeParse()</code> 校验数据，并从 <code>error.issues</code> 中记录字段路径和错误消息。使用 <code>.is-invalid</code>
+      样式类指示无效表单字段，使用 <code>.invalid-feedback</code> 样式类显示错误信息。<strong>注意</strong>：<code>.invalid-feedback</code>
+      元素应紧跟具有 <code>.is-invalid</code> 类的元素，以便正确显示。数字输入框通过 <code>v-model.number</code> 绑定为数字，避免被当作字符串校验。
     </p>
     <div class="docs-example">
       <ValidationForm />
