@@ -1,6 +1,6 @@
 <template>
   <div class="input-group mb-3">
-    <BvDropdown toggle-class="btn btn-outline-secondary dropdown-toggle">
+    <BvDropdown toggle-class="btn btn-outline-secondary dropdown-toggle rounded-end-0">
       <template #toggle>Dropdown</template>
       <button type="button" class="dropdown-item">Action</button>
       <button type="button" class="dropdown-item">Another action</button>
@@ -25,7 +25,7 @@
 
   <div class="input-group mb-3">
     <button type="button" class="btn btn-outline-secondary">Action</button>
-    <BvDropdown toggle-class="btn btn-outline-secondary dropdown-toggle dropdown-toggle-split">
+    <BvDropdown toggle-class="btn btn-outline-secondary dropdown-toggle dropdown-toggle-split rounded-end-0">
       <template #toggle>
         <span class="visually-hidden">Toggle Dropdown</span>
       </template>

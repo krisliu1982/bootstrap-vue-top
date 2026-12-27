@@ -13,19 +13,21 @@
     <slot name="toggle">Dropdown</slot>
   </button>
 
-  <div
-    v-show="isOpen"
-    :id="menuId"
-    ref="floatingRef"
-    class="dropdown-menu show"
-    :class="props.menuClass"
-    :style="positionStyle"
-    :aria-labelledby="toggleId"
-    @click="handleMenuClick"
-    @keydown="handleMenuKeydown"
-  >
-    <slot></slot>
-  </div>
+  <Teleport to="body">
+    <div
+      v-show="isOpen"
+      :id="menuId"
+      ref="floatingRef"
+      class="dropdown-menu show"
+      :class="props.menuClass"
+      :style="positionStyle"
+      :aria-labelledby="toggleId"
+      @click="handleMenuClick"
+      @keydown="handleMenuKeydown"
+    >
+      <slot></slot>
+    </div>
+  </Teleport>
 </template>
 
 <script setup>
@@ -125,7 +127,7 @@ function deactivate() {
 
 function createPositionStyle() {
   return {
-    position: 'absolute',
+    position: 'fixed',
     left: '0px',
     top: '0px',
     visibility: 'hidden'
@@ -265,7 +267,7 @@ function updatePosition() {
   const request = ++positionRequest;
   computePosition(reference, floating, {
     placement: props.placement,
-    strategy: 'absolute',
+    strategy: 'fixed',
     middleware: [offsetMiddleware(props.offset), flip(), shift({ padding: 8 })]
   })
     .then(async ({ x, y, strategy }) => {
