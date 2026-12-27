@@ -8,7 +8,7 @@
       <a href="https://zod.dev/" target="_blank" rel="noopener noreferrer">Zod</a> 定义规则，再通过 Vue 控制错误样式和反馈内容。
     </div>
 
-    <p>基础示例与复杂表单示例均使用 <code>zod</code>。请先安装它：</p>
+    <p>以下示例均使用 <code>zod</code>。请先安装它：</p>
     <CodeWrapper code="npm i zod" lang="shell" />
 
     <h2 id="basic-usage">基础示例<a class="anchor-link" href="#basic-usage" aria-label="基础示例"></a></h2>
@@ -23,8 +23,21 @@
     </div>
     <CodeWrapper :code="BasicUsageCode" />
 
+    <h2 id="cross-field">跨字段验证<a class="anchor-link" href="#cross-field" aria-label="跨字段验证"></a></h2>
+    <p>
+      有些规则需要结合多个字段才能判断，例如两次输入的密码必须一致。使用 Zod 的
+      <code>.refine()</code> 在对象级别添加跨字段规则，并通过 <code>path</code> 把错误关联到“确认密码”字段，错误信息就会显示在该输入框下方。
+    </p>
+    <p class="small text-body-secondary">
+      “确认密码”的校验依赖“密码”的值，因此修改密码后会联动重新校验已填写或已显示错误的“确认密码”：两次输入不一致时提示错误，改为一致后错误自动清除。
+    </p>
+    <div class="docs-example">
+      <CrossField />
+    </div>
+    <CodeWrapper :code="CrossFieldCode" />
+
     <h2 id="complex-form">复杂表单<a class="anchor-link" href="#complex-form" aria-label="复杂表单"></a></h2>
-    <p>复杂表单将字段级校验扩展到更多类型的控件，既保留字段级反馈，也展示数组和跨字段规则：</p>
+    <p>复杂表单将字段级校验扩展到更多类型的控件，既保留字段级反馈，也展示数组规则：</p>
     <ul class="ps-3">
       <li>邮箱、密码和下拉选择框必填，邮箱还须符合格式；单选框组须选择一项，复选框组至少选择一项。</li>
       <li>明细表至少一行，且每行的姓名（去除首尾空白后）不能为空，数字范围为 1–10；备注可选。上表本身可通过 <code>.is-invalid</code> 显示数组级错误。</li>
@@ -63,6 +76,7 @@
   <nav v-scrollspy class="docs-toc" aria-label="本页目录">
     <ul>
       <li><a href="#basic-usage">基础示例</a></li>
+      <li><a href="#cross-field">跨字段验证</a></li>
       <li><a href="#complex-form">复杂表单</a></li>
     </ul>
   </nav>
@@ -70,12 +84,14 @@
 
 <script setup>
 const title = '表单验证';
-const description = '使用 Bootstrap 校验样式与 Zod 规则，为登录表单和复杂表单提供逐字段校验、错误反馈和提交验证。';
+const description = '使用 Bootstrap 校验样式与 Zod 规则，为登录表单、跨字段验证和复杂表单提供逐字段校验、错误反馈和提交验证。';
 
 import BasicUsage from './basic-usage.vue';
+import CrossField from './cross-field.vue';
 import ComplexForm from './complex-form.vue';
 
 import BasicUsageCode from './basic-usage.vue?raw';
+import CrossFieldCode from './cross-field.vue?raw';
 import ComplexFormCode from './complex-form.vue?raw';
 
 import CodeWrapper from '@/components/CodeWrapper.vue';
