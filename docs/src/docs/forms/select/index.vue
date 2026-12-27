@@ -44,7 +44,7 @@
     <p>
       使用 <code>.form-select-lg</code> 和 <code>.form-select-sm</code> 调整选择框的高度、内边距和字号，以匹配同样尺寸的
       <code>.form-control-lg</code> 与 <code>.form-control-sm</code>；不添加尺寸类时为默认大小。示例展示了大、小两种尺寸，两个选择框共用同一个
-      <code>v-model</code> 绑定值，选择任意一个选项时另一个会同步更新。
+      <code>v-model</code> 绑定值。
     </p>
     <div class="docs-example">
       <Size />
