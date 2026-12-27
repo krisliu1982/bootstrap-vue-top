@@ -126,8 +126,9 @@
     <CodeWrapper :code="GroupManyCode" />
     <h3 id="group-dropdown">下拉菜单附加项<a class="anchor-link" href="#group-dropdown" aria-label="下拉菜单附加项"></a></h3>
     <p>
-      使用带 <code>.dropdown-toggle</code> 的按钮和 <code>data-bs-toggle="dropdown"</code>，可以在输入框左侧或右侧添加 Bootstrap
-      下拉菜单；也可以将普通按钮与下拉切换按钮组合成分段式按钮，放在输入框的任一侧。
+      使用 <code>BvDropdown</code> 组件可以在输入框左侧或右侧添加下拉菜单，并通过 <code>toggle-class</code> 保留按钮样式；右侧按钮通过
+      <code>placement="bottom-end"</code> 让菜单右对齐。也可以将普通按钮与添加了 <code>.dropdown-toggle-split</code>
+      样式的 <code>BvDropdown</code> 组合成分段式按钮，放在输入框的任一侧。
     </p>
     <div class="docs-example">
       <GroupDropdown />

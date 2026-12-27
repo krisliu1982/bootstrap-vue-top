@@ -5,7 +5,6 @@
     type="button"
     :class="props.toggleClass"
     :disabled="props.disabled"
-    aria-haspopup="true"
     :aria-expanded="isOpen"
     :aria-controls="isOpen ? menuId : undefined"
     @click="toggle"
@@ -14,21 +13,19 @@
     <slot name="toggle">Dropdown</slot>
   </button>
 
-  <Teleport to="body">
-    <div
-      v-if="isOpen"
-      :id="menuId"
-      ref="floatingRef"
-      class="dropdown-menu show"
-      :class="props.menuClass"
-      :style="positionStyle"
-      :aria-labelledby="toggleId"
-      @click="handleMenuClick"
-      @keydown="handleMenuKeydown"
-    >
-      <slot></slot>
-    </div>
-  </Teleport>
+  <div
+    v-show="isOpen"
+    :id="menuId"
+    ref="floatingRef"
+    class="dropdown-menu show"
+    :class="props.menuClass"
+    :style="positionStyle"
+    :aria-labelledby="toggleId"
+    @click="handleMenuClick"
+    @keydown="handleMenuKeydown"
+  >
+    <slot></slot>
+  </div>
 </template>
 
 <script setup>
@@ -123,13 +120,12 @@ function deactivate() {
   positionRequest += 1;
   removeDocumentListeners();
   stopAutoUpdate();
-  positionStyle.value = { ...positionStyle.value, visibility: 'hidden' };
   pendingFocus = null;
 }
 
 function createPositionStyle() {
   return {
-    position: 'fixed',
+    position: 'absolute',
     left: '0px',
     top: '0px',
     visibility: 'hidden'
@@ -269,7 +265,7 @@ function updatePosition() {
   const request = ++positionRequest;
   computePosition(reference, floating, {
     placement: props.placement,
-    strategy: 'fixed',
+    strategy: 'absolute',
     middleware: [offsetMiddleware(props.offset), flip(), shift({ padding: 8 })]
   })
     .then(async ({ x, y, strategy }) => {
