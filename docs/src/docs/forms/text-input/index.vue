@@ -128,8 +128,21 @@
     <p>
       使用 <code>BvDropdown</code> 组件可以在输入框左侧或右侧添加下拉菜单，并通过 <code>toggle-class</code> 保留按钮样式；右侧按钮通过
       <code>placement="bottom-end"</code> 让菜单右对齐。也可以将普通按钮与添加了 <code>.dropdown-toggle-split</code>
-      样式的 <code>BvDropdown</code> 组合成分段式按钮，放在输入框的任一侧。
+      样式的 <code>BvDropdown</code> 组合成分段式按钮，放在输入框的任一侧。位于输入框左侧的按钮需要添加
+      <code>.rounded-end-0</code>，原因如下。
     </p>
+    <div class="docs-callout docs-callout-warning">
+      <strong class="d-block mb-1">为什么左侧下拉按钮要添加 <code>.rounded-end-0</code>？</strong>
+      <p class="mb-0">
+        Bootstrap 的 <code>.input-group</code> 依赖子元素的位置选择器（如 <code>:first-child</code>、<code>:last-child</code>、<code>:nth-last-child(n+3)</code>）自动分配各控件的左右圆角，并对
+        <code>.dropdown-toggle</code>、<code>.dropdown-menu</code> 设置了单独的匹配条件；当输入框组带有 <code>.has-validation</code>
+        时，所需的兄弟节点数量还会增加。由于 <code>BvDropdown</code> 不使用 <code>.dropdown</code> 包裹层，组件结构（例如菜单是否作为兄弟节点渲染）以及校验反馈元素都会影响兄弟节点的数量与位置，这些位置选择器可能无法命中，导致按钮右侧仍保留圆角，与后面的输入框拼接时出现圆角缝隙或边框重叠。
+      </p>
+      <p class="mt-2 mb-0">
+        在左侧下拉按钮（包括分段按钮中的下拉切换按钮）的 <code>toggle-class</code> 中显式添加 Bootstrap 工具类
+        <code>.rounded-end-0</code>，即可强制移除按钮右侧圆角，使其与右侧输入框无缝衔接。右侧按钮本身就位于输入框组末尾，应保留右侧圆角，因此不需要添加该工具类。
+      </p>
+    </div>
     <div class="docs-example">
       <GroupDropdown />
     </div>
