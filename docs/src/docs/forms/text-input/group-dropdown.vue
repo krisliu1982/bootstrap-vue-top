@@ -2,11 +2,11 @@
   <div class="input-group mb-3">
     <BvDropdown toggle-class="btn btn-outline-secondary dropdown-toggle">
       <template #toggle>Dropdown</template>
-      <a class="dropdown-item" href="#" @click.prevent>Action</a>
-      <a class="dropdown-item" href="#" @click.prevent>Another action</a>
-      <a class="dropdown-item" href="#" @click.prevent>Something else here</a>
+      <button type="button" class="dropdown-item">Action</button>
+      <button type="button" class="dropdown-item">Another action</button>
+      <button type="button" class="dropdown-item">Something else here</button>
       <hr class="dropdown-divider" />
-      <a class="dropdown-item" href="#" @click.prevent>Separated link</a>
+      <button type="button" class="dropdown-item">Separated link</button>
     </BvDropdown>
     <input type="text" class="form-control" aria-label="Text input with dropdown button" v-model="inputVal" />
   </div>
@@ -15,11 +15,11 @@
     <input type="text" class="form-control" aria-label="Text input with dropdown button" v-model="inputVal" />
     <BvDropdown toggle-class="btn btn-outline-secondary dropdown-toggle" placement="bottom-end">
       <template #toggle>Dropdown</template>
-      <a class="dropdown-item" href="#" @click.prevent>Action</a>
-      <a class="dropdown-item" href="#" @click.prevent>Another action</a>
-      <a class="dropdown-item" href="#" @click.prevent>Something else here</a>
+      <button type="button" class="dropdown-item">Action</button>
+      <button type="button" class="dropdown-item">Another action</button>
+      <button type="button" class="dropdown-item">Something else here</button>
       <hr class="dropdown-divider" />
-      <a class="dropdown-item" href="#" @click.prevent>Separated link</a>
+      <button type="button" class="dropdown-item">Separated link</button>
     </BvDropdown>
   </div>
 
@@ -29,11 +29,11 @@
       <template #toggle>
         <span class="visually-hidden">Toggle Dropdown</span>
       </template>
-      <a class="dropdown-item" href="#" @click.prevent>Action</a>
-      <a class="dropdown-item" href="#" @click.prevent>Another action</a>
-      <a class="dropdown-item" href="#" @click.prevent>Something else here</a>
+      <button type="button" class="dropdown-item">Action</button>
+      <button type="button" class="dropdown-item">Another action</button>
+      <button type="button" class="dropdown-item">Something else here</button>
       <hr class="dropdown-divider" />
-      <a class="dropdown-item" href="#" @click.prevent>Separated link</a>
+      <button type="button" class="dropdown-item">Separated link</button>
     </BvDropdown>
     <input type="text" class="form-control" aria-label="Text input with segmented dropdown button" v-model="inputVal" />
   </div>
@@ -45,11 +45,11 @@
       <template #toggle>
         <span class="visually-hidden">Toggle Dropdown</span>
       </template>
-      <a class="dropdown-item" href="#" @click.prevent>Action</a>
-      <a class="dropdown-item" href="#" @click.prevent>Another action</a>
-      <a class="dropdown-item" href="#" @click.prevent>Something else here</a>
+      <button type="button" class="dropdown-item">Action</button>
+      <button type="button" class="dropdown-item">Another action</button>
+      <button type="button" class="dropdown-item">Something else here</button>
       <hr class="dropdown-divider" />
-      <a class="dropdown-item" href="#" @click.prevent>Separated link</a>
+      <button type="button" class="dropdown-item">Separated link</button>
     </BvDropdown>
   </div>
 </template>
