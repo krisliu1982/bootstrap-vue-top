@@ -28,9 +28,6 @@
       有些规则需要结合多个字段才能判断，例如两次输入的密码必须一致。使用 Zod 的
       <code>.refine()</code> 在对象级别添加跨字段规则，并通过 <code>path</code> 把错误关联到“确认密码”字段，错误信息就会显示在该输入框下方。
     </p>
-    <p class="small text-body-secondary">
-      “确认密码”的校验依赖“密码”的值，因此修改密码后会联动重新校验已填写或已显示错误的“确认密码”：两次输入不一致时提示错误，改为一致后错误自动清除。
-    </p>
     <div class="docs-example">
       <CrossField />
     </div>
