@@ -253,7 +253,7 @@
       <code>&lt;input type="date"&gt;</code> 提供浏览器原生的日期选择器，绑定值的格式为
       <code>YYYY-MM-DD</code>。示例通过 <code>min</code> 和 <code>max</code>
       限制可选日期范围，并展示两种布局：独立日期输入框，以及右侧带有清除按钮的输入框组——点击按钮会将绑定值置空。下方
-      <code>&lt;output&gt;</code> 实时显示当前值；两个输入框共用同一个绑定值，改动任意一个都会同步更新。
+      <code>&lt;output&gt;</code> 实时显示当前值；两个输入框共用同一个绑定值。
     </p>
     <p class="small text-body-secondary">
       <strong>注意：</strong>原生日期控件的界面和交互因浏览器与操作系统而异，<code>min</code> / <code>max</code>
