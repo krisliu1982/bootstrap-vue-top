@@ -15,7 +15,6 @@
       >，例如 <code>v-collapse="'collapseExample'"</code>。 目标面板需要设置相同的 <code>id</code> 和 <code>.collapse</code> 类。可在触发器上添加
       <code>aria-controls</code> 指向该 ID，并使用 <code>href="#"</code> 与 <code>role="button"</code> 的链接，或原生 <code>type="button"</code>。
     </p>
-    <p>点击示例中的按钮或链接都会切换面板，动画期间忽略重复点击。</p>
     <div class="docs-example"><BasicUsage /></div>
     <CodeWrapper :code="BasicUsageCode" />
 

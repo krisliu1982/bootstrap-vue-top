@@ -1,6 +1,6 @@
 <template>
   <div class="d-flex flex-wrap gap-2">
-    <div v-for="item in icons" :key="item.name" class="bv-icon-tile border rounded text-center p-3" style="width: 7.25rem">
+    <div v-for="item in icons" :key="item.name" class="border rounded text-center p-3" style="width: 7.25rem">
       <component :is="item.icon" class="fs-2 d-block mx-auto mb-2" aria-hidden="true" />
       <span class="small font-monospace text-body-secondary">{{ item.name }}</span>
     </div>
