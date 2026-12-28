@@ -41,6 +41,7 @@ const docSidebar = [
       { title: 'Button', slug: 'button', 'zh-CN': '按钮' },
       { title: 'ButtonGroup', slug: 'button-group', 'zh-CN': '按钮组' },
       { title: 'Card', slug: 'card', 'zh-CN': '卡片' },
+      { title: 'Collapse', slug: 'collapse', 'zh-CN': '折叠指令' },
       { title: 'Carousel', slug: 'carousel', 'zh-CN': '轮播图' },
       { title: 'CloseButton', slug: 'close-button', 'zh-CN': '关闭按钮' },
       { title: 'Dropdown', slug: 'dropdown', 'zh-CN': '下拉菜单' },

@@ -1,6 +1,7 @@
 import './styles/index.scss';
 
 // 指令
+import vCollapse from './components/collapse/collapse.js';
 import vScrollspy from './components/scrollspy/scrollspy.js';
 
 // 组件
@@ -63,10 +64,11 @@ export {
 };
 
 // —— 按需导出：指令 ——
-export { vScrollspy };
+export { vCollapse, vScrollspy };
 
 export default {
   install: (app, options) => {
+    app.directive('collapse', vCollapse);
     app.directive('scrollspy', vScrollspy);
 
     app.component('BvAccordion', BvAccordion).component('BvAccordionItem', BvAccordionItem);
