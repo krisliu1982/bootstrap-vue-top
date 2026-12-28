@@ -1,0 +1,3 @@
+<template>
+  <button type="button" class="btn">Base class</button>
+</template>
