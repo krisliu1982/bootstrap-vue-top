@@ -9,13 +9,10 @@
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
     <p>
-      用必填的布尔值 <code>v-model</code> 绑定开关，将正文放入默认插槽；
-      单独的 <code>title</code> 属性显示在页眉中。组件渲染后传送到 <code>&lt;body&gt;</code>，避免受父级
-      <code>overflow</code> 或层叠上下文限制。
+      用必填的布尔值 <code>v-model</code> 绑定开关，将正文放入默认插槽； 单独的 <code>title</code> 属性显示在页眉中。组件渲染后传送到
+      <code>&lt;body&gt;</code>，避免受父级 <code>overflow</code> 或层叠上下文限制。
     </p>
-    <p>
-      点击关闭按钮、点击背景或按 <code>Esc</code> 会关闭模态框。打开期间将焦点限制在对话框中。
-    </p>
+    <p>点击关闭按钮、点击背景或按 <code>Esc</code> 会关闭模态框。打开期间将焦点限制在对话框中。</p>
     <div class="docs-example"><BasicUsage /></div>
     <CodeWrapper :code="BasicUsageCode" />
 

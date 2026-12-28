@@ -12,7 +12,7 @@
     <p>在当前页面继续向下滚动，查看固定于右下角的按钮，或点击下方按钮开始体验。</p>
     <p><button type="button" class="btn btn-outline-primary mt-3" @click="scrollToDemo">滚动到示例区域</button></p>
     <CodeWrapper :code="BasicUsageCode" />
-    
+
     <h2 id="options">颜色与尺寸<a class="anchor-link" href="#options" aria-label="颜色与尺寸"></a></h2>
     <p>
       通过 <code>color</code> 设置图标颜色，支持 <code>primary | secondary | success | danger | warning | info | light | dark</code>，默认值为
@@ -46,7 +46,7 @@
         </tbody>
       </table>
     </div>
-        <div class="docs-example"><ColorSize /></div>
+    <div class="docs-example"><ColorSize /></div>
     <CodeWrapper :code="ColorSizeCode" />
     <p>可在上方的示例中切换颜色和尺寸，查看按钮图标的变化。</p>
 
@@ -77,9 +77,7 @@
         </tbody>
       </table>
     </div>
-    <p>
-      <code>BvBacktop</code> 使用固定定位，组件没有提供插槽或自定义事件。
-    </p>
+    <p><code>BvBacktop</code> 使用固定定位，组件没有提供插槽或自定义事件。</p>
     <DocsPager />
   </article>
 

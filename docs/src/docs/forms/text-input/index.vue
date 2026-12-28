@@ -20,7 +20,8 @@
 
     <h2 id="with-label">普通标签<a class="anchor-link" href="#with-label" aria-label="普通标签"></a></h2>
     <p>
-      使用 <code>&lt;label&gt;</code> 的 <code>for</code> 属性关联输入框的 <code>id</code>，既能提升可访问性，也能在点击标签时聚焦输入框。示例包含基础标签、水平排列的表单标签（<code>.col-form-label</code>），以及配合
+      使用 <code>&lt;label&gt;</code> 的 <code>for</code> 属性关联输入框的
+      <code>id</code>，既能提升可访问性，也能在点击标签时聚焦输入框。示例包含基础标签、水平排列的表单标签（<code>.col-form-label</code>），以及配合
       <code>.form-control-sm</code>、<code>.form-control-lg</code> 和 <code>.col-form-label-sm</code>、<code>.col-form-label-lg</code>
       使用的小、大尺寸组合。
     </p>
@@ -31,8 +32,8 @@
 
     <h2 id="float-label">浮动标签<a class="anchor-link" href="#float-label" aria-label="浮动标签"></a></h2>
     <p>
-      将 <code>&lt;input&gt;</code> 和 <code>&lt;label&gt;</code> 放在 <code>.form-floating</code>
-      容器中即可启用浮动标签。输入框必须具有非空的 <code>placeholder</code> 属性，<strong>并且必须放在 <code>&lt;label&gt;</code> 前面</strong>。更多示例见
+      将 <code>&lt;input&gt;</code> 和 <code>&lt;label&gt;</code> 放在 <code>.form-floating</code> 容器中即可启用浮动标签。输入框必须具有非空的
+      <code>placeholder</code> 属性，<strong>并且必须放在 <code>&lt;label&gt;</code> 前面</strong>。更多示例见
       <a href="https://bootstrap-zh.cn/docs/5.3/forms/floating-labels/">Bootstrap 浮动标签</a>。
     </p>
     <div class="docs-example">
@@ -73,8 +74,8 @@
 
     <h2 id="readonly-status">只读状态<a class="anchor-link" href="#readonly-status" aria-label="只读状态"></a></h2>
     <p>
-      在输入框上添加 <code>readonly</code> 布尔属性可阻止用户修改输入框的值，但值仍会随表单提交。<code>readonly</code>
-      输入框仍然可以聚焦和选中，而 <code>disabled</code> 输入框则不能。
+      在输入框上添加 <code>readonly</code> 布尔属性可阻止用户修改输入框的值，但值仍会随表单提交。<code>readonly</code> 输入框仍然可以聚焦和选中，而
+      <code>disabled</code> 输入框则不能。
     </p>
     <div class="docs-example">
       <ReadonlyStatus />
@@ -84,7 +85,8 @@
     <h2 id="readonly-text">只读纯文本<a class="anchor-link" href="#readonly-text" aria-label="只读纯文本"></a></h2>
     <p>
       如果你希望表单中的 <code>&lt;input readonly&gt;</code> 元素以纯文本样式显示，请将 <code>.form-control</code> 替换为
-      <code>.form-control-plaintext</code>，以移除默认的表单字段样式并保留正确的 <code>margin</code> 和 <code>padding</code>。示例上方是只读纯文本用户名，下方是普通可编辑的地址输入框，便于对比两者的布局与样式。
+      <code>.form-control-plaintext</code>，以移除默认的表单字段样式并保留正确的 <code>margin</code> 和
+      <code>padding</code>。示例上方是只读纯文本用户名，下方是普通可编辑的地址输入框，便于对比两者的布局与样式。
     </p>
     <div class="docs-example">
       <ReadonlyText />
@@ -94,14 +96,12 @@
     <h2 id="group">组合型输入框<a class="anchor-link" href="#group" aria-label="组合型输入框"></a></h2>
     <p>
       通过在输入框的左侧或右侧添加文本、按钮或按钮组来扩展输入框，多个附加项和输入框需放在同一个
-      <code>.input-group</code> 中。更多示例见
-      <a href="https://bootstrap-zh.cn/docs/5.3/forms/input-group/">Bootstrap 输入框组</a>。
+      <code>.input-group</code> 中。更多示例见 <a href="https://bootstrap-zh.cn/docs/5.3/forms/input-group/">Bootstrap 输入框组</a>。
     </p>
     <h3 id="group-text">文本附加项<a class="anchor-link" href="#group-text" aria-label="文本附加项"></a></h3>
     <p>
       将文本放入 <code>.input-group-text</code> 即可作为附加项，可以只放在输入框左侧或右侧，也可以同时在两侧放置。示例还展示了在输入框组外使用
-      <code>.form-text</code> 显示帮助文本，以及将附加项与
-      <code>.form-floating</code> 浮动标签组合使用。
+      <code>.form-text</code> 显示帮助文本，以及将附加项与 <code>.form-floating</code> 浮动标签组合使用。
     </p>
     <div class="docs-example">
       <GroupText />
@@ -117,8 +117,8 @@
     <CodeWrapper :code="GroupButtonCode" />
     <h3 id="group-many">多个输入框<a class="anchor-link" href="#group-many" aria-label="多个输入框"></a></h3>
     <p>
-      在同一个 <code>.input-group</code> 中放入多个 <code>.form-control</code>，即可将多个输入框组合在一起。示例以一个文本附加项配合“名”和“姓”两个输入框，每个输入框都通过
-      <code>aria-label</code> 说明用途。
+      在同一个 <code>.input-group</code> 中放入多个
+      <code>.form-control</code>，即可将多个输入框组合在一起。示例以一个文本附加项配合“名”和“姓”两个输入框，每个输入框都通过 <code>aria-label</code> 说明用途。
     </p>
     <div class="docs-example">
       <GroupMany />
@@ -127,20 +127,23 @@
     <h3 id="group-dropdown">下拉菜单附加项<a class="anchor-link" href="#group-dropdown" aria-label="下拉菜单附加项"></a></h3>
     <p>
       使用 <code>BvDropdown</code> 组件可以在输入框左侧或右侧添加下拉菜单，并通过 <code>toggle-class</code> 保留按钮样式；右侧按钮通过
-      <code>placement="bottom-end"</code> 让菜单右对齐。也可以将普通按钮与添加了 <code>.dropdown-toggle-split</code>
-      样式的 <code>BvDropdown</code> 组合成分段式按钮，放在输入框的任一侧。位于输入框左侧的按钮需要添加
-      <code>.rounded-end-0</code>，原因如下。
+      <code>placement="bottom-end"</code> 让菜单右对齐。也可以将普通按钮与添加了 <code>.dropdown-toggle-split</code> 样式的
+      <code>BvDropdown</code> 组合成分段式按钮，放在输入框的任一侧。位于输入框左侧的按钮需要添加 <code>.rounded-end-0</code>，原因如下。
     </p>
     <div class="docs-callout docs-callout-warning">
       <strong class="d-block mb-1">为什么左侧下拉按钮要添加 <code>.rounded-end-0</code>？</strong>
       <p class="mb-0">
-        Bootstrap 的 <code>.input-group</code> 依赖子元素的位置选择器（如 <code>:first-child</code>、<code>:last-child</code>、<code>:nth-last-child(n+3)</code>）自动分配各控件的左右圆角，并对
-        <code>.dropdown-toggle</code>、<code>.dropdown-menu</code> 设置了单独的匹配条件；当输入框组带有 <code>.has-validation</code>
-        时，所需的兄弟节点数量还会增加。由于 <code>BvDropdown</code> 不使用 <code>.dropdown</code> 包裹层，组件结构（例如菜单是否作为兄弟节点渲染）以及校验反馈元素都会影响兄弟节点的数量与位置，这些位置选择器可能无法命中，导致按钮右侧仍保留圆角，与后面的输入框拼接时出现圆角缝隙或边框重叠。
+        Bootstrap 的 <code>.input-group</code> 依赖子元素的位置选择器（如
+        <code>:first-child</code>、<code>:last-child</code>、<code>:nth-last-child(n+3)</code>）自动分配各控件的左右圆角，并对
+        <code>.dropdown-toggle</code>、<code>.dropdown-menu</code> 设置了单独的匹配条件；当输入框组带有
+        <code>.has-validation</code> 时，所需的兄弟节点数量还会增加。由于 <code>BvDropdown</code> 不使用
+        <code>.dropdown</code>
+        包裹层，组件结构（例如菜单是否作为兄弟节点渲染）以及校验反馈元素都会影响兄弟节点的数量与位置，这些位置选择器可能无法命中，导致按钮右侧仍保留圆角，与后面的输入框拼接时出现圆角缝隙或边框重叠。
       </p>
       <p class="mt-2 mb-0">
         在左侧下拉按钮（包括分段按钮中的下拉切换按钮）的 <code>toggle-class</code> 中显式添加 Bootstrap 工具类
-        <code>.rounded-end-0</code>，即可强制移除按钮右侧圆角，使其与右侧输入框无缝衔接。右侧按钮本身就位于输入框组末尾，应保留右侧圆角，因此不需要添加该工具类。
+        <code>.rounded-end-0</code
+        >，即可强制移除按钮右侧圆角，使其与右侧输入框无缝衔接。右侧按钮本身就位于输入框组末尾，应保留右侧圆角，因此不需要添加该工具类。
       </p>
     </div>
     <div class="docs-example">
@@ -149,8 +152,8 @@
     <CodeWrapper :code="GroupDropdownCode" />
     <h3 id="group-check-radio">复选框和单选框<a class="anchor-link" href="#group-check-radio" aria-label="复选框和单选框"></a></h3>
     <p>
-      在 <code>.input-group-text</code> 中放置复选框或单选框，即可将其作为输入框组的附加项。当附加项中没有可见文本时，建议为
-      <code>.form-check-input</code> 添加 <code>.mt-0</code>，以避免垂直对齐偏移。
+      在 <code>.input-group-text</code> 中放置复选框或单选框，即可将其作为输入框组的附加项。当附加项中没有可见文本时，建议为 <code>.form-check-input</code> 添加
+      <code>.mt-0</code>，以避免垂直对齐偏移。
     </p>
     <div class="docs-example">
       <GroupCheckRadio />
@@ -158,7 +161,8 @@
     <CodeWrapper :code="GroupCheckRadioCode" />
     <h3 id="group-size">组合型尺寸<a class="anchor-link" href="#group-size" aria-label="组合型尺寸"></a></h3>
     <p>
-      将 <code>.input-group-sm</code> 或 <code>.input-group-lg</code> 添加到 <code>.input-group</code> 本身，组内的输入框和附加项会自动调整尺寸，无需在每个元素上重复设置尺寸类；不添加时为默认尺寸。
+      将 <code>.input-group-sm</code> 或 <code>.input-group-lg</code> 添加到
+      <code>.input-group</code> 本身，组内的输入框和附加项会自动调整尺寸，无需在每个元素上重复设置尺寸类；不添加时为默认尺寸。
     </p>
     <p><strong>不支持仅对输入框组中的单个元素设置尺寸。</strong></p>
     <div class="docs-example">
@@ -173,7 +177,8 @@
       右对齐显示计数两种样式。两个输入框共用同一个绑定值，因此内容和计数会保持同步。
     </p>
     <p class="small text-body-secondary">
-      <code>maxlength</code> 由浏览器限制用户的输入长度，但仍应在服务端校验最终提交的数据；另外 <code>length</code> 按 UTF-16 码元计数，部分字符（如 emoji）会占用两个长度。
+      <code>maxlength</code> 由浏览器限制用户的输入长度，但仍应在服务端校验最终提交的数据；另外 <code>length</code> 按 UTF-16 码元计数，部分字符（如
+      emoji）会占用两个长度。
     </p>
     <div class="docs-example">
       <InputLenLimit />
@@ -220,7 +225,9 @@
           <tr>
             <td>一次性验证码</td>
             <td><code>one-time-code</code></td>
-            <td>用于一次性验证码（如短信验证码），移动端可在键盘或自动填充栏中直接建议收到的验证码，减少手动切换应用复制粘贴的麻烦。通常用于验证码输入框，也可以用于密码框。</td>
+            <td>
+              用于一次性验证码（如短信验证码），移动端可在键盘或自动填充栏中直接建议收到的验证码，减少手动切换应用复制粘贴的麻烦。通常用于验证码输入框，也可以用于密码框。
+            </td>
           </tr>
         </tbody>
       </table>
@@ -250,8 +257,7 @@
 
     <h2 id="date">日期输入<a class="anchor-link" href="#date" aria-label="日期输入"></a></h2>
     <p>
-      <code>&lt;input type="date"&gt;</code> 提供浏览器原生的日期选择器，绑定值的格式为
-      <code>YYYY-MM-DD</code>。示例通过 <code>min</code> 和 <code>max</code>
+      <code>&lt;input type="date"&gt;</code> 提供浏览器原生的日期选择器，绑定值的格式为 <code>YYYY-MM-DD</code>。示例通过 <code>min</code> 和 <code>max</code>
       限制可选日期范围，并展示两种布局：独立日期输入框，以及右侧带有清除按钮的输入框组——点击按钮会将绑定值置空。下方
       <code>&lt;output&gt;</code> 实时显示当前值；两个输入框共用同一个绑定值。
     </p>
@@ -281,8 +287,8 @@
 
     <h2 id="email">邮件输入<a class="anchor-link" href="#email" aria-label="邮件输入"></a></h2>
     <p>
-      <code>&lt;input type="email"&gt;</code> 用于输入电子邮箱地址。在移动设备上，它通常会唤起带有 <code>@</code>
-      键优化的键盘，便于快速输入。示例使用 <code>.form-control</code> 与 <code>v-model</code> 绑定邮箱值。
+      <code>&lt;input type="email"&gt;</code> 用于输入电子邮箱地址。在移动设备上，它通常会唤起带有 <code>@</code> 键优化的键盘，便于快速输入。示例使用
+      <code>.form-control</code> 与 <code>v-model</code> 绑定邮箱值。
     </p>
     <p class="small text-body-secondary">
       <strong>注意：</strong>浏览器的原生校验只会检查邮箱格式是否基本符合要求，不会验证地址是否真实存在，始终应在服务端校验。
@@ -295,9 +301,8 @@
     <h2 id="tel">电话输入<a class="anchor-link" href="#tel" aria-label="电话输入"></a></h2>
     <p>
       <code>&lt;input type="tel"&gt;</code>
-      用于输入电话号码。它的主要价值在于移动端唤起便于输入号码的键盘，以及配合 <code>autocomplete</code>
-      实现自动填充；但浏览器不会像处理 <code>email</code> 那样校验其格式，因为各国电话号码格式差异很大。示例使用 <code>.form-control</code> 与
-      <code>v-model</code> 绑定号码。
+      用于输入电话号码。它的主要价值在于移动端唤起便于输入号码的键盘，以及配合 <code>autocomplete</code> 实现自动填充；但浏览器不会像处理
+      <code>email</code> 那样校验其格式，因为各国电话号码格式差异很大。示例使用 <code>.form-control</code> 与 <code>v-model</code> 绑定号码。
     </p>
     <p class="small text-body-secondary">
       <strong>注意：</strong>始终应在服务端校验电话号码是否有效，如有需要可结合 <code>pattern</code> 属性做简单的客户端格式限制。
@@ -312,8 +317,8 @@
       <code>&lt;input type="search"&gt;</code>
       用于输入搜索关键词。示例展示两种提交方式：第一种直接监听输入框的 <code>Enter</code> 键（<code>@keydown.enter</code>），第二种将输入框与提交按钮放入
       <code>&lt;form&gt;</code>，通过表单的 <code>submit</code> 事件处理。两个输入框都设置了
-      <code>enterkeyhint="search"</code>，提示移动端键盘将回车键显示为“搜索”，并使用 <code>v-model.trim</code>
-      自动去除首尾空白；<code>handleSearch</code> 会在关键词非空时调用 <code>alertMessage</code> 弹出提示，用于演示搜索动作。
+      <code>enterkeyhint="search"</code>，提示移动端键盘将回车键显示为“搜索”，并使用 <code>v-model.trim</code> 自动去除首尾空白；<code>handleSearch</code>
+      会在关键词非空时调用 <code>alertMessage</code> 弹出提示，用于演示搜索动作。
     </p>
     <p>与 <code>type="text"</code> 相比，主要差异有两点：</p>
     <ul class="ps-3">

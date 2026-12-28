@@ -20,9 +20,7 @@
     <CodeWrapper :code="BasicUsageCode" />
 
     <h2 id="multiple-triggers">多触发器<a class="anchor-link" href="#multiple-triggers" aria-label="多触发器"></a></h2>
-    <p>
-      <code>v-collapse</code> 不支持在一个触发器中绑定多个目标，但多个触发器可以传入<strong>同一个目标 ID</strong>。
-    </p>
+    <p><code>v-collapse</code> 不支持在一个触发器中绑定多个目标，但多个触发器可以传入<strong>同一个目标 ID</strong>。</p>
     <div class="docs-example"><MultipleTriggers /></div>
     <CodeWrapper :code="MultipleTriggersCode" />
 

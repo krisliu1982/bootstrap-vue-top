@@ -23,25 +23,30 @@
     <h2 id="file-upload">文件上传<a class="anchor-link" href="#file-upload" aria-label="文件上传"></a></h2>
     <p>
       使用 <code>BvFileUploader</code>，通过 <code>file-list</code> 传入文件对象数组，每项包含 <code>name</code> 和 <code>size</code>（字节）。默认单选，添加
-      <code>multiple</code> 可多选；组件会显示文件名、格式化大小、预览按钮和移除按钮。通过 <code>#trigger</code>
-      插槽提供单个根元素的触发内容，点击后打开文件选择器；<code>#tip</code> 插槽用于显示提示文字。<code>file-change</code> 事件参数是
+      <code>multiple</code> 可多选；组件会显示文件名、格式化大小、预览按钮和移除按钮。通过
+      <code>#trigger</code> 插槽提供单个根元素的触发内容，点击后打开文件选择器；<code>#tip</code> 插槽用于显示提示文字。<code>file-change</code> 事件参数是
       <code>input</code> 元素，而非文件数组；组件不会自动更新 <code>file-list</code>，需在事件处理函数中维护列表。
     </p>
     <div class="docs-example"><FileUpload /></div>
     <CodeWrapper :code="FileUploadCode" />
 
     <h2 id="manual-upload">手动上传<a class="anchor-link" href="#manual-upload" aria-label="手动上传"></a></h2>
-    <p>使用 <a href="https://bootstrap-zh.cn/docs/5.3/forms/input-group/">Bootstrap 输入框组</a> 组合文件输入框与上传按钮，让用户确认文件后再提交。可参考以下示例处理提交逻辑。</p>
+    <p>
+      使用
+      <a href="https://bootstrap-zh.cn/docs/5.3/forms/input-group/">Bootstrap 输入框组</a>
+      组合文件输入框与上传按钮，让用户确认文件后再提交。可参考以下示例处理提交逻辑。
+    </p>
     <div class="docs-example"><ManualUpload /></div>
     <CodeWrapper :code="ManualUploadCode" />
 
     <h2 id="api">组件 API<a class="anchor-link" href="#api" aria-label="组件 API"></a></h2>
     <p>
-      单图片上传和多图片上传组件还支持 <code>width</code>（默认 <code>160px</code>）、<code>height</code>（默认 <code>160px</code>）和 <code>disabled</code>（默认
-      <code>false</code>），分别设置图片区域尺寸和禁用上传、删除、排序及预览操作。
+      单图片上传和多图片上传组件还支持 <code>width</code>（默认 <code>160px</code>）、<code>height</code>（默认 <code>160px</code>）和
+      <code>disabled</code>（默认 <code>false</code>），分别设置图片区域尺寸和禁用上传、删除、排序及预览操作。
     </p>
     <p>
-      三个上传器均提供 <code>#tip</code> 提示插槽，以及 <code>file-change</code>、<code>file-remove</code> 和 <code>file-preview</code> 事件。组件不会自动上传文件，也不会自动释放本地预览地址。
+      三个上传器均提供 <code>#tip</code> 提示插槽，以及 <code>file-change</code>、<code>file-remove</code> 和
+      <code>file-preview</code> 事件。组件不会自动上传文件，也不会自动释放本地预览地址。
     </p>
     <div class="table-responsive">
       <table class="table align-middle">
@@ -111,7 +116,8 @@
       </table>
     </div>
     <div class="docs-callout docs-callout-warning">
-      <strong>使用提示：</strong>图片上传器不会展示图片加载错误；多图片上传器使用图片地址作为列表键，请为每张图使用唯一且稳定的地址，并考虑在移除或替换图片时释放通过
+      <strong>使用提示：</strong
+      >图片上传器不会展示图片加载错误；多图片上传器使用图片地址作为列表键，请为每张图使用唯一且稳定的地址，并考虑在移除或替换图片时释放通过
       <code>URL.createObjectURL()</code> 创建的临时地址。<code>BvFileUploader</code> 仅支持通过 <code>#trigger</code> 插槽自定义触发内容；默认插槽和
       <code>disabled</code> 属性不会被处理，触发按钮的禁用状态需自行控制。
     </div>

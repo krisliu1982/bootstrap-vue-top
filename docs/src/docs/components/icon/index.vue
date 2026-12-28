@@ -53,9 +53,7 @@
         <p><strong>在模板中使用</strong></p>
         <div class="docs-example"><Usage /></div>
         <CodeWrapper :code="UsageCode" />
-        <p>
-          以上是部分示例图标，更多图标请查阅 <a href="https://icons.getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap Icons</a>。
-        </p>
+        <p>以上是部分示例图标，更多图标请查阅 <a href="https://icons.getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap Icons</a>。</p>
       </li>
     </ol>
 

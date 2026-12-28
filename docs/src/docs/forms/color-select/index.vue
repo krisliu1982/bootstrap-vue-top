@@ -5,15 +5,15 @@
 
     <div class="docs-callout docs-callout-info">
       颜色选择器基于 <a href="https://bootstrap-zh.cn/docs/5.3/forms/form-control">Bootstrap 表单控件</a>。以下示例使用原生
-      <code>&lt;input type="color"&gt;</code> 元素，配合 Bootstrap 的 <code>.form-control</code>、<code>.form-control-color</code>
-      样式类与 Vue 的 <code>v-model</code> 实现，原生属性与 Bootstrap 类名均可直接使用。
+      <code>&lt;input type="color"&gt;</code> 元素，配合 Bootstrap 的 <code>.form-control</code>、<code>.form-control-color</code> 样式类与 Vue 的
+      <code>v-model</code> 实现，原生属性与 Bootstrap 类名均可直接使用。
     </div>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
     <p>
-      使用原生 <code>&lt;input type="color"&gt;</code> 元素并添加 <code>.form-control</code> 和 <code>.form-control-color</code>
-      样式类，即可创建原生颜色选择器。示例通过 <code>&lt;label&gt;</code> 的 <code>for</code> 属性关联输入框的 <code>id</code>，使用
-      <code>v-model</code> 绑定颜色值，并在下方 <code>&lt;output&gt;</code> 中实时显示当前值；<code>title</code> 属性用于提供悬停提示。
+      使用原生 <code>&lt;input type="color"&gt;</code> 元素并添加 <code>.form-control</code> 和
+      <code>.form-control-color</code> 样式类，即可创建原生颜色选择器。示例通过 <code>&lt;label&gt;</code> 的 <code>for</code> 属性关联输入框的
+      <code>id</code>，使用 <code>v-model</code> 绑定颜色值，并在下方 <code>&lt;output&gt;</code> 中实时显示当前值；<code>title</code> 属性用于提供悬停提示。
     </p>
     <p class="small text-body-secondary">
       <code>&lt;input type="color"&gt;</code> 的值为 <code>#rrggbb</code> 格式的十六进制颜色字符串，不支持透明度；省略值或设置无效值时会回退为
