@@ -73,7 +73,7 @@
 </template>
 
 <script setup>
-import { onMounted, onBeforeUnmount, ref, shallowRef, nextTick, computed } from 'vue';
+import { onMounted, onBeforeUnmount, ref, nextTick, computed } from 'vue';
 import { createFocusTrap } from 'focus-trap';
 
 const props = defineProps({
@@ -90,7 +90,7 @@ const props = defineProps({
   }
 });
 
-const elementRef = shallowRef(null);
+const elementRef = ref(null);
 let focusTrapInstance = null;
 
 const visible = ref(true);
@@ -125,7 +125,7 @@ onMounted(() => {
     //焦点陷阱
     if (elementRef.value !== null) {
       focusTrapInstance = createFocusTrap(elementRef.value, {
-        initialFocus: false,
+        initialFocus: elementRef.value,
         fallbackFocus: elementRef.value,
         escapeDeactivates: false
       });
@@ -159,39 +159,36 @@ function handleKeyDown(event) {
 }
 
 function pre() {
-  if (index.value < props.data.length && index.value > 0) {
-    index.value--;
-  } else if (index.value === 0) {
-    index.value = props.data.length - 1;
-  }
-
+  index.value = (index.value - 1 + props.data.length) % props.data.length;
   goto(index.value);
 }
-
 function next() {
-  if (index.value < props.data.length - 1) {
-    index.value++;
-  } else if (index.value === props.data.length - 1) {
-    index.value = 0;
-  }
-
+  index.value = (index.value + 1) % props.data.length;
   goto(index.value);
 }
+
+let loadingIndex = null;
 
 function goto(_index) {
   reset();
-
+loadingIndex = _index;
   isLoading.value = !cache.has(_index);
 }
 
 const handleLoad = () => {
   isLoading.value = false;
-  cache.set(index.value, props.data[index.value]);
+  if (loadingIndex !== null) {
+    cache.set(loadingIndex, props.data[loadingIndex]);
+    loadingIndex = null;
+  }
 };
 
 const handleError = () => {
   isLoading.value = false;
-  errorIndex.value = index.value;
+  if (loadingIndex !== null) {
+    errorIndex.value = loadingIndex;
+    loadingIndex = null;
+  }
 };
 
 // 图片状态
