@@ -1,5 +1,5 @@
 <template>
-  <bv-carousel :items="slides"></bv-carousel>
+  <BvCarousel :items="slides"></BvCarousel>
 </template>
 
 <script setup>

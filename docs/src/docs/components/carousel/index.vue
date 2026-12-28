@@ -1,34 +1,136 @@
 <template>
   <article class="docs-content">
-    <h1>轮播图</h1>
-    <p class="lead">用于在元素（图像或文本幻灯片）之间循环切换的幻灯片组件，就像轮播图一样。</p>
-    <p class="lead">组件使用 Bootstrap Carousel 样式，切换和自动播放由 Vue 实现，无需加载 Bootstrap JavaScript。</p>
+    <h1>{{ title }}</h1>
+    <p class="lead">{{ description }}</p>
+    <div class="docs-callout docs-callout-info">
+      <code>BvCarousel</code> 使用 <a href="https://bootstrap-zh.cn/docs/5.3/components/carousel/">Bootstrap Carousel</a> 样式，由 Vue
+      管理切换与自动播放，无需加载 Bootstrap JavaScript。组件没有对外事件或插槽，示例源码中的 <code>slides</code> 为演示数据。
+    </div>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
-    <p>在组件中通过 <code>items</code> 属性设置轮播图数据。</p>
+    <p>
+      通过必填的 <code>items</code> 传入幻灯片数组，每张图使用 <code>image</code> 指定图片地址。可选 <code>title</code> 同时用于图片的
+      <code>alt</code> 和下方标题，<code>description</code> 用于说明文字。示例从左到右依次为标题和描述均有、仅描述、仅标题，未提供的文字渲染为空。
+    </p>
+    <p>
+      轮播从第一张开始，默认显示左右切换按钮和指示器。单击指示器可直接选择，切换时会短暂锁定，避免重复触发；至少需要两项才会切换。 容器可通过键盘聚焦，默认支持
+      <code>ArrowLeft</code>、<code>ArrowRight</code> 切换。默认允许循环，可通过 <code>wrap</code>、<code>keyboard</code>、 <code>control</code> 或
+      <code>indicator</code> 调整这些行为。
+    </p>
     <div class="docs-example"><BasicUsage /></div>
     <CodeWrapper :code="BasicUsageCode" />
 
     <h2 id="fade-in-out">淡入淡出<a class="anchor-link" href="#fade-in-out" aria-label="淡入淡出"></a></h2>
-    <p>添加 <code>.carousel-fade</code> 样式类到 <code>carousel-class</code> 属性上。</p>
+    <p>
+      将 <code>carousel-class</code> 设为 <code>carousel-fade</code>（通常写作 <code>.carousel-fade</code>），即可用透明度过渡替换默认的滑动效果。
+      这里设置的是类名，不是添加样式的 <code>class</code> 属性。
+    </p>
     <div class="docs-example"><FadeInOut /></div>
     <CodeWrapper :code="FadeInOutCode" />
 
     <h2 id="auto-play">自动播放<a class="anchor-link" href="#auto-play" aria-label="自动播放"></a></h2>
     <p>
-      设置 <code>ride</code> 属性为 <code>carousel</code>，使轮播图在页面加载时自动播放。通过
-      <code>interval</code> 属性来控制自动播放延时时间。默认鼠标悬停在轮播图上时，自动播放的轮播图会自动暂停。如果设置 <code>pause</code> 属性为
-      <code>false</code>，则鼠标悬停在轮播图上不会暂停它。在支持
-      <a href="https://www.w3.org/TR/page-visibility/">页面可见性API</a>
-      的浏览器中，当网页对用户不可见时（例如浏览器标签页处于非活动状态，或浏览器窗口被最小化），轮播图将停止循环播放。
+      设置 <code>ride="carousel"</code> 开启自动播放，<code>interval</code> 控制自动切换间隔，默认 <code>5000</code> 毫秒；示例使用
+      <code>3000</code> 毫秒。若设为小于或等于
+      <code>0</code>，或幻灯片少于两项，则不会自动切换。组件挂载后开始计时，鼠标离开、切换完成后重新计时，手切幻灯片和自动切换共用计时。
+    </p>
+    <p>
+      <code>pause</code> 默认为 <code>'hover'</code>，鼠标进入时暂停，离开后重新计时；示例设为 <code>false</code>，悬停不暂停。
+      该属性不会在键盘聚焦时暂停，也不表示永久暂停。浏览器标签页不可见时，计时期满后不会切换；重新可见后需等待下一轮计时。
     </p>
     <div class="docs-example"><AutoPlay /></div>
     <CodeWrapper :code="AutoPlayCode" />
 
     <h2 id="touch-stop">禁用触摸滑动<a class="anchor-link" href="#touch-stop" aria-label="禁用触摸滑动"></a></h2>
-    <p>轮播图支持在触摸屏设备上左右滑动以切换幻灯片。可通过将 <code>touch</code> 属性设置为 <code>false</code> 来禁用此功能。</p>
+    <p>
+      默认开启触摸滑动，在轮播区域左右滑动且水平位移至少
+      <code>40</code> 像素即可切换，触摸取消会忽略本次手势。轮播容器依赖触屏浏览器产生触摸事件，不能单独用鼠标拖动验证。 将 <code>touch</code> 设为
+      <code>false</code> 可禁用触摸切换，方向键、切换按钮和指示器的行为由各自的属性控制。本例仍保留可见按钮，但触摸滑动不会生效。
+    </p>
     <div class="docs-example"><TouchStop /></div>
     <CodeWrapper :code="TouchStopCode" />
+
+    <h2 id="api">API<a class="anchor-link" href="#api" aria-label="API"></a></h2>
+    <h3 id="props">BvCarousel 属性<a class="anchor-link" href="#props" aria-label="BvCarousel 属性"></a></h3>
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>items</code></td>
+            <td><code>Array</code></td>
+            <td>必填</td>
+            <td>幻灯片数据。每项包含 <code>image: String</code>、可选的 <code>title: String</code> 和 <code>description: String</code>。</td>
+          </tr>
+          <tr>
+            <td><code>carousel-class</code></td>
+            <td><code>String</code></td>
+            <td><code>null</code></td>
+            <td>添加到根节点的类名，例如 <code>carousel-fade</code>。</td>
+          </tr>
+          <tr>
+            <td><code>interval</code></td>
+            <td><code>Number</code></td>
+            <td><code>5000</code></td>
+            <td>自动切换的间隔（毫秒）。小于或等于 <code>0</code> 时不自动切换。</td>
+          </tr>
+          <tr>
+            <td><code>ride</code></td>
+            <td><code>String | Boolean</code></td>
+            <td><code>false</code></td>
+            <td>仅设为 <code>'carousel'</code> 时启用自动播放，其他值不开启。</td>
+          </tr>
+          <tr>
+            <td><code>pause</code></td>
+            <td><code>String | Boolean</code></td>
+            <td><code>'hover'</code></td>
+            <td>设为 <code>'hover'</code> 时，鼠标进入暂停自动播放，离开后重新计时。</td>
+          </tr>
+          <tr>
+            <td><code>wrap</code></td>
+            <td><code>Boolean</code></td>
+            <td><code>true</code></td>
+            <td>是否允许从末张切换到首张，或从首张切换回末张。</td>
+          </tr>
+          <tr>
+            <td><code>keyboard</code></td>
+            <td><code>Boolean</code></td>
+            <td><code>true</code></td>
+            <td>聚焦轮播时是否允许使用左右方向键切换。</td>
+          </tr>
+          <tr>
+            <td><code>touch</code></td>
+            <td><code>Boolean</code></td>
+            <td><code>true</code></td>
+            <td>是否允许使用触摸手势左右切换。</td>
+          </tr>
+          <tr>
+            <td><code>control</code></td>
+            <td><code>Boolean</code></td>
+            <td><code>true</code></td>
+            <td>是否显示上一张和下一张按钮。</td>
+          </tr>
+          <tr>
+            <td><code>indicator</code></td>
+            <td><code>Boolean</code></td>
+            <td><code>true</code></td>
+            <td>是否显示指示器，默认每个 <code>items</code> 项对应一个按钮。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 id="slots-events">插槽与事件<a class="anchor-link" href="#slots-events" aria-label="插槽与事件"></a></h3>
+    <p>
+      <code>BvCarousel</code> 不提供插槽或对外事件，标题和说明只能通过 <code>items</code> 配置；图片不可用时会显示替代文本。 如需自定义内容，请使用
+      <a href="https://bootstrap-zh.cn/docs/5.3/components/carousel/">Bootstrap Carousel 官方文档</a>中的原生标记并自行处理交互。
+    </p>
     <DocsPager />
   </article>
 
@@ -38,6 +140,13 @@
       <li><a href="#fade-in-out">淡入淡出</a></li>
       <li><a href="#auto-play">自动播放</a></li>
       <li><a href="#touch-stop">禁用触摸滑动</a></li>
+      <li>
+        <a href="#api">API</a>
+        <ul>
+          <li><a href="#props">BvCarousel 属性</a></li>
+          <li><a href="#slots-events">插槽与事件</a></li>
+        </ul>
+      </li>
     </ul>
   </nav>
 </template>
@@ -57,8 +166,12 @@ import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 import data from '@/assets/data.js';
+
+const title = '轮播图';
+const description = '在图片与说明文字之间循环切换，支持手动手势切换、自动播放和淡入淡出效果。';
+
 useSeoMeta({
-  title: `轮播图 - BootstrapVueTop v${data.docVersion}`,
-  description: '用于在元素（图像或文本幻灯片）之间循环切换的幻灯片组件，就像轮播图一样。'
+  title: `${title} - ${data.title}`,
+  description
 });
 </script>

@@ -1,5 +1,5 @@
 <template>
-  <bv-carousel :items="slides" ride="carousel" :interval="3000" :pause="false"> </bv-carousel>
+  <BvCarousel :items="slides" ride="carousel" :interval="3000" :pause="false"> </BvCarousel>
 </template>
 
 <script setup>
