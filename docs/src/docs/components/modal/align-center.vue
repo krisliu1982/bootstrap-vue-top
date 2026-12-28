@@ -1,13 +1,13 @@
 <template>
   <button type="button" class="btn btn-primary" @click="isOpenModalCenter = true">Launch demo modal</button>
-  <bv-modal v-model="isOpenModalCenter" title="垂直居中" dialog-class="modal-dialog-centered">
+  <BvModal v-model="isOpenModalCenter" title="垂直居中" dialog-class="modal-dialog-centered">
     <p>Woo-hoo, you’re reading this text in a modal!</p>
     <p>Woo-hoo, you’re reading this text in a modal!</p>
     <p>Woo-hoo, you’re reading this text in a modal!</p>
     <p>Woo-hoo, you’re reading this text in a modal!</p>
     <p>Woo-hoo, you’re reading this text in a modal!</p>
     <p>Woo-hoo, you’re reading this text in a modal!</p>
-  </bv-modal>
+  </BvModal>
 </template>
 
 <script setup>

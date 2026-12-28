@@ -1,13 +1,13 @@
 <template>
   <button type="button" class="btn btn-primary" @click="isOpenModalDestory = true">Launch demo modal</button>
-  <bv-modal v-model="isOpenModalDestory" :destroy="true" title="关闭时销毁">
+  <BvModal v-model="isOpenModalDestory" :destroy="true" title="关闭时销毁">
     <p>Woo-hoo, you’re reading this text in a modal!</p>
     <p>Woo-hoo, you’re reading this text in a modal!</p>
     <p>Woo-hoo, you’re reading this text in a modal!</p>
     <p>Woo-hoo, you’re reading this text in a modal!</p>
     <p>Woo-hoo, you’re reading this text in a modal!</p>
     <p>Woo-hoo, you’re reading this text in a modal!</p>
-  </bv-modal>
+  </BvModal>
 </template>
 
 <script setup>

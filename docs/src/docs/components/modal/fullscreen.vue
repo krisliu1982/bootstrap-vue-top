@@ -7,12 +7,12 @@
     <button type="button" class="btn btn-primary" @click="isOpenModalFullscreenXl = true">Full screen below xl</button>
     <button type="button" class="btn btn-primary" @click="isOpenModalFullscreenXxl = true">Full screen below xxl</button>
   </div>
-  <bv-modal v-model="isOpenModalFullscreen" title="Full screen modal" dialog-class="modal-fullscreen">...</bv-modal>
-  <bv-modal v-model="isOpenModalFullscreenSm" title="Full screen below sm" dialog-class="modal-fullscreen-sm-down">...</bv-modal>
-  <bv-modal v-model="isOpenModalFullscreenMd" title="Full screen below md" dialog-class="modal-fullscreen-md-down">...</bv-modal>
-  <bv-modal v-model="isOpenModalFullscreenLg" title="Full screen below lg" dialog-class="modal-fullscreen-lg-down">...</bv-modal>
-  <bv-modal v-model="isOpenModalFullscreenXl" title="Full screen below xl" dialog-class="modal-fullscreen-xl-down">...</bv-modal>
-  <bv-modal v-model="isOpenModalFullscreenXxl" title="Full screen below xxl" dialog-class="modal-fullscreen-xxl-down">...</bv-modal>
+  <BvModal v-model="isOpenModalFullscreen" title="Full screen modal" dialog-class="modal-fullscreen">...</BvModal>
+  <BvModal v-model="isOpenModalFullscreenSm" title="Full screen below sm" dialog-class="modal-fullscreen-sm-down">...</BvModal>
+  <BvModal v-model="isOpenModalFullscreenMd" title="Full screen below md" dialog-class="modal-fullscreen-md-down">...</BvModal>
+  <BvModal v-model="isOpenModalFullscreenLg" title="Full screen below lg" dialog-class="modal-fullscreen-lg-down">...</BvModal>
+  <BvModal v-model="isOpenModalFullscreenXl" title="Full screen below xl" dialog-class="modal-fullscreen-xl-down">...</BvModal>
+  <BvModal v-model="isOpenModalFullscreenXxl" title="Full screen below xxl" dialog-class="modal-fullscreen-xxl-down">...</BvModal>
 </template>
 
 <script setup>
