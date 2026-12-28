@@ -1,30 +1,12 @@
 <template>
-  <button
-    :id="toggleId"
-    ref="referenceRef"
-    type="button"
-    :class="props.toggleClass"
-    :disabled="props.disabled"
-    :aria-expanded="isOpen"
-    :aria-controls="isOpen ? menuId : undefined"
-    @click="toggle"
-    @keydown="handleToggleKeydown"
-  >
+  <button :id="toggleId" ref="referenceRef" type="button" :class="props.toggleClass" :disabled="props.disabled"
+    :aria-expanded="isOpen" :aria-controls="menuId" @click="toggle" @keydown="handleToggleKeydown">
     <slot name="toggle">Dropdown</slot>
   </button>
 
   <Teleport to="body">
-    <div
-      v-show="isOpen"
-      :id="menuId"
-      ref="floatingRef"
-      class="dropdown-menu show"
-      :class="props.menuClass"
-      :style="positionStyle"
-      :aria-labelledby="toggleId"
-      @click="handleMenuClick"
-      @keydown="handleMenuKeydown"
-    >
+    <div v-show="isOpen" :id="menuId" ref="floatingRef" class="dropdown-menu show" :class="props.menuClass"
+      :style="positionStyle" :aria-labelledby="toggleId" @click="handleMenuClick" @keydown="handleMenuKeydown">
       <slot></slot>
     </div>
   </Teleport>
@@ -34,7 +16,7 @@
 import { autoUpdate, computePosition, flip, offset as offsetMiddleware, shift } from '@floating-ui/dom';
 import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
 
-const isOpen = defineModel({ type: Boolean, default: false });
+const isOpen = ref(false);
 const props = defineProps({
   toggleClass: {
     type: String,
@@ -301,5 +283,5 @@ onBeforeUnmount(() => {
   positionRequest += 1;
 });
 
-defineExpose({ show, hide, toggle });
+defineExpose();
 </script>
