@@ -1,0 +1,3 @@
+<template>
+  <button type="button" class="btn-close" disabled aria-label="Close"></button>
+</template>
