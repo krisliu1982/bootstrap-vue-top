@@ -33,7 +33,7 @@
     </p>
 
     <h2 id="behavior">关闭与交互说明<a class="anchor-link" href="#behavior" aria-label="关闭与交互说明"></a></h2>
-    <ul class="ps-3">
+    <ul>
       <li>点击右上角关闭按钮或按 <code>Esc</code> 关闭预览。关闭过程中有内置的淡出过渡，动画结束后才移除预览层。</li>
       <li>
         预览层使用 <code>role="dialog"</code>、<code>aria-modal="true"</code> 和焦点陷阱，初始焦点位于预览层，<code>Tab</code>

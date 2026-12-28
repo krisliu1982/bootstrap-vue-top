@@ -167,7 +167,7 @@
     <CodeWrapper :code="DraggableCode" />
 
     <h2 id="behavior">交互说明<a class="anchor-link" href="#behavior" aria-label="交互说明"></a></h2>
-    <ul class="ps-3">
+    <ul>
       <li>允许通过背景、关闭按钮和 <code>Esc</code> 关闭；<code>backdrop="static"</code> 仅影响背景点击。组件不提供公开的打开结果、关闭原因或操作按钮事件。</li>
       <li>打开时在空闲状态下会限制 Tab 焦点在对话框中；启用其他焦点陷阱或嵌套模态框时需检查交互。内置淡入淡出不控制浏览器“减少动态效果”的偏好。</li>
       <li>拖动只支持鼠标，不处理键盘移动；未开放自定义页眉。</li>

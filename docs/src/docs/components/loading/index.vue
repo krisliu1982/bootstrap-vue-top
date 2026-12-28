@@ -46,7 +46,7 @@
     <CodeWrapper :code="CustomAreaCode" />
 
     <h2 id="behavior">行为与使用提示<a class="anchor-link" href="#behavior" aria-label="行为与使用提示"></a></h2>
-    <ul class="ps-3">
+    <ul>
       <li>
         全屏遮罩固定在视口上，层级为 <code>1120</code>；区域加载遮罩位于当前容器内，层级为 <code>1</code>。两者均为半透明白色背景，不会自动禁用遮罩下的点击；
         全屏遮罩可遮住视觉内容，但不能代替对业务按钮禁用或事件拦截。

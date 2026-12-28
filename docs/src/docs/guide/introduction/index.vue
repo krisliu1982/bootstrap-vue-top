@@ -4,7 +4,7 @@
     <p class="fs-4 fw-light">BootstrapVueTop 是一个针对 Bootstrap 的 Vue 扩展。</p>
 
     <h2 id="features">主要特点<a class="anchor-link" href="#features" aria-label="主要特点"></a></h2>
-    <ul class="ps-3">
+    <ul>
       <li>
         <p>
           <strong>只扩展、不改变</strong>：对 Bootstrap 做 Vue 扩展，不改动 Bootstrap 本身。你既能继续用 Bootstrap
