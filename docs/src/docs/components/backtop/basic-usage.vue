@@ -1,5 +1,5 @@
 <template>
-  <bv-backtop :color="color" :size="size" />
+  <BvBacktop :color="color" :size="size" />
 
   <div>
     <h5>颜色设置</h5>
