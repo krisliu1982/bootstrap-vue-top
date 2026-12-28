@@ -3,7 +3,7 @@
     <h1>{{ title }}</h1>
     <p class="lead">{{ description }}</p>
     <div class="docs-callout docs-callout-info">
-      折叠面板使用 <a href="https://bootstrap-zh.cn/docs/5.3/components/accordion">Bootstrap Accordion</a> 样式，展开与收起动画由组件实现，无需引入 Bootstrap 的
+      折叠面板使用 <a href="https://bootstrap-zh.cn/docs/5.3/components/accordion/">Bootstrap Accordion</a> 样式，展开与收起动画由组件实现，无需引入 Bootstrap 的
       JavaScript 插件。
     </div>
 

@@ -3,7 +3,7 @@
     <h1>{{ title }}</h1>
     <p class="lead">{{ description }}</p>
     <div class="docs-callout docs-callout-info">
-      警示框使用 <a href="https://bootstrap-zh.cn/docs/5.3/components/alerts">Bootstrap Alert</a> 样式，本组件库未对其提供额外的 Vue 封装。
+      警示框使用 <a href="https://bootstrap-zh.cn/docs/5.3/components/alerts/">Bootstrap Alert</a> 样式，本组件库未对其提供额外的 Vue 封装。
     </div>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
@@ -90,7 +90,7 @@
     </div>
     <p>
       更多用法和配置请查阅
-      <a href="https://bootstrap-zh.cn/docs/5.3/components/alerts">Bootstrap Alert 官方文档</a>。
+      <a href="https://bootstrap-zh.cn/docs/5.3/components/alerts/">Bootstrap Alert 官方文档</a>。
     </p>
     <DocsPager />
   </article>
