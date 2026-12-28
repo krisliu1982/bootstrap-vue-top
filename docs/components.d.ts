@@ -20,6 +20,7 @@ declare module 'vue' {
     BiArrowRight: typeof import('~icons/bi/arrow-right')['default']
     BiArrowsMove: typeof import('~icons/bi/arrows-move')['default']
     BiArrowUpCircleFill: typeof import('~icons/bi/arrow-up-circle-fill')['default']
+    BiBootstrapFill: typeof import('~icons/bi/bootstrap-fill')['default']
     BiCaretRight: typeof import('~icons/bi/caret-right')['default']
     BiCheckCircle: typeof import('~icons/bi/check-circle')['default']
     BiCheckCircleFill: typeof import('~icons/bi/check-circle-fill')['default']
