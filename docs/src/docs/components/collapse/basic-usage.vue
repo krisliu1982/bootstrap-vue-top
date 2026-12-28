@@ -1,34 +1,9 @@
 <template>
-  <nav v-scrollspy="'container-scroll'" class="navbar bg-body-secondary px-3 mb-3">
-    <a class="navbar-brand" href="#">Brand</a>
-    <ul class="nav nav-pills">
-      <li class="nav-item">
-        <a class="nav-link" href="#scrollspyHeading1">First</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="#scrollspyHeading2">Second</a>
-      </li>
-      <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Dropdown</a>
-        <ul class="dropdown-menu">
-          <li><a class="dropdown-item" href="#scrollspyHeading3">Third</a></li>
-          <li><a class="dropdown-item" href="#scrollspyHeading4">Fourth</a></li>
-          <li><hr class="dropdown-divider" /></li>
-          <li><a class="dropdown-item" href="#scrollspyHeading5">Fifth</a></li>
-        </ul>
-      </li>
-    </ul>
-  </nav>
-  <div id="container-scroll" class="overflow-y-auto bg-body-secondary p-3 rounded-2" style="height: 200px" tabindex="0">
-    <h4 id="scrollspyHeading1">First heading</h4>
-    <p class="display-1">First Content</p>
-    <h4 id="scrollspyHeading2">Second heading</h4>
-    <p class="display-1">Second Content</p>
-    <h4 id="scrollspyHeading3">Third heading</h4>
-    <p class="display-1">Third Content</p>
-    <h4 id="scrollspyHeading4">Fourth heading</h4>
-    <p class="display-1">Fourth Content</p>
-    <h4 id="scrollspyHeading5">Fifth heading</h4>
-    <p class="display-1">Fifth Content</p>
+  <p>
+  <a v-collapse="'collapseExample'" class="btn btn-primary" href="#" role="button" aria-expanded="false" aria-controls="collapseExample"> 使用链接 </a>
+  </p>
+<div class="collapse" id="collapseExample">
+    <div class="card card-body">使用链接： collapse 组件的一些占位内容。此面板默认隐藏，当用户激活相关触发器时显示。</div>
   </div>
+
 </template>
