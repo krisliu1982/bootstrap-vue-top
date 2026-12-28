@@ -1,11 +1,11 @@
 <template>
-  <bv-loading :loading="loading">
+  <BvLoading :loading="loading">
     <bv-table :data="tableData" table-class="table-bordered border-info">
       <bv-table-col header="Code" field="code" />
       <bv-table-col header="Name" field="name" />
       <bv-table-col header="Address" field="address" />
     </bv-table>
-  </bv-loading>
+  </BvLoading>
 
   <div class="hstack gap-3 flex-wrap">
     <button type="button" class="btn btn-outline-primary" @click="loading = true">Show Loading</button>
