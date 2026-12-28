@@ -1,13 +1,16 @@
 <template>
   <BvAccordion :default-active-index="[0]">
     <BvAccordionItem header="Accordion Item #1">
-      <div class="display-1">Accordion Item #1</div>
+      <strong>This is the first item’s accordion body.</strong> It is shown by default, until the collapse plugin adds the appropriate classes that we use to
+      style each element.
     </BvAccordionItem>
     <BvAccordionItem header="Accordion Item #2">
-      <div class="display-1">Accordion Item #2</div>
+      <strong>This is the second item’s accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to
+      style each element.
     </BvAccordionItem>
     <BvAccordionItem header="Accordion Item #3">
-      <div class="display-1">Accordion Item #3</div>
+      <strong>This is the third item’s accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to
+      style each element.
     </BvAccordionItem>
   </BvAccordion>
 </template>
