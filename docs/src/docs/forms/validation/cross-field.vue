@@ -1,12 +1,12 @@
 <template>
   <form class="col-md-6" @submit.prevent="submitForm">
     <div class="row mb-3">
-      <label for="id-password" class="col-md-3 col-form-label">密码 <strong class="text-danger">*</strong></label>
+      <label for="validate-password" class="col-md-3 col-form-label">密码 <strong class="text-danger">*</strong></label>
       <div class="col-md-9">
         <input
           type="password"
           class="form-control"
-          id="id-password"
+          id="validate-password"
           v-model="data.password"
           :class="{ 'is-invalid': errors.password }"
           @change="handlePasswordChange"
@@ -17,12 +17,12 @@
       </div>
     </div>
     <div class="row mb-3">
-      <label for="id-confirm-password" class="col-md-3 col-form-label">确认密码 <strong class="text-danger">*</strong></label>
+      <label for="validate-confirm-password" class="col-md-3 col-form-label">确认密码 <strong class="text-danger">*</strong></label>
       <div class="col-md-9">
         <input
           type="password"
           class="form-control"
-          id="id-confirm-password"
+          id="validate-confirm-password"
           v-model="data.confirmPassword"
           :class="{ 'is-invalid': errors.confirmPassword }"
           @change="validateField('confirmPassword')"

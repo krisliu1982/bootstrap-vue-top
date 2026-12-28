@@ -1,12 +1,12 @@
 <template>
   <form class="col-md-6" @submit.prevent="submitForm">
     <div class="row mb-3">
-      <label for="id-mobile" class="col-md-3 col-form-label">手机号 <strong class="text-danger">*</strong></label>
+      <label for="validate-mobile" class="col-md-3 col-form-label">手机号 <strong class="text-danger">*</strong></label>
       <div class="col-md-9">
         <input
           type="tel"
           class="form-control"
-          id="id-mobile"
+          id="validate-mobile"
           v-model="data.mobile"
           :class="{ 'is-invalid': errors.mobile }"
           @change="validateField('mobile')"
@@ -17,14 +17,14 @@
       </div>
     </div>
     <div class="row mb-3">
-      <label for="id-verification" class="col-md-3 col-form-label">验证码 <strong class="text-danger">*</strong></label>
+      <label for="validate-verification" class="col-md-3 col-form-label">验证码 <strong class="text-danger">*</strong></label>
       <div class="col-md-9">
         <div class="input-group has-validation">
           <input
             type="text"
             class="form-control"
             :class="{ 'is-invalid': errors.verification }"
-            id="id-verification"
+            id="validate-verification"
             v-model="data.verification"
             @change="validateField('verification')"
           />
