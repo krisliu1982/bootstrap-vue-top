@@ -1,6 +1,6 @@
 <template>
   <Teleport to="body">
-    <Transition name="bv-offcanvas-backdrop">
+    <Transition name="bv-fadeIn">
       <div
         v-if="backdropEnabled && phase !== 'closed'"
         ref="backdropRef"
@@ -228,22 +228,3 @@ onBeforeUnmount(() => {
 
 defineExpose({ show, hide, toggle });
 </script>
-
-<style scoped>
-.bv-offcanvas-backdrop-enter-active,
-.bv-offcanvas-backdrop-leave-active {
-  transition: opacity 0.15s linear;
-}
-
-.bv-offcanvas-backdrop-enter-from,
-.bv-offcanvas-backdrop-leave-to {
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bv-offcanvas-backdrop-enter-active,
-  .bv-offcanvas-backdrop-leave-active {
-    transition: none;
-  }
-}
-</style>
