@@ -6,7 +6,7 @@
       <code>v-collapse</code> 是控制内容高度动画的 Vue 指令，通过按钮或链接点击切换目标面板。它使用 Bootstrap 的 <code>.collapse</code>、<code
         >.collapsing</code
       >
-      和 <code>.show</code> 样式，不依赖 Bootstrap JavaScript，也不需要设置 <code>data-bs-toggle</code>。
+      和 <code>.show</code> 样式，不依赖 Bootstrap JavaScript。
     </div>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>

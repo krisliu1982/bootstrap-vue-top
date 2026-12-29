@@ -4,7 +4,7 @@
     <p class="lead">{{ description }}</p>
     <div class="docs-callout docs-callout-info">
       列表组使用 <a href="https://bootstrap-zh.cn/docs/5.3/components/list-group/">Bootstrap List group</a> 样式，本组件库未对其提供额外的 Vue 封装。 示例使用带
-      Bootstrap 类名的 HTML，可直接放入 Vue 模板；列表项的行为由所用元素及自行绑定的交互决定。
+      Bootstrap 类名的 HTML，可直接放入 Vue 模板。
     </div>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>

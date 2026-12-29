@@ -4,7 +4,7 @@
     <p class="lead">{{ description }}</p>
     <div class="docs-callout docs-callout-info">
       徽章使用 <a href="https://bootstrap-zh.cn/docs/5.3/components/badge/">Bootstrap Badge</a> 样式，本组件库未对其提供额外的 Vue 封装。 示例为带有 Bootstrap
-      样式的 HTML；在 Vue 单文件组件中把标记放入 <code>&lt;template&gt;</code> 并使用这些类名即可。
+      样式的 HTML。
     </div>
 
     <h2 id="headings">标题中的徽章<a class="anchor-link" href="#headings" aria-label="标题中的徽章"></a></h2>

@@ -5,7 +5,7 @@
     <div class="docs-callout docs-callout-info">
       <code>BvDropdown</code> 使用 <a href="https://bootstrap-zh.cn/docs/5.3/components/dropdowns/">Bootstrap Dropdown</a> 样式，并通过 Floating UI
       定位菜单，无需 Bootstrap JavaScript。 以下展示组件的常用用法；菜单使用 <code>.dropdown-item</code>、<code>.dropdown-divider</code> 等 Bootstrap
-      类名，不需要 <code>.dropdown</code> 包裹层或 <code>data-bs-toggle</code>。
+      类名。
     </div>
 
     <h2 id="basic-usage">基本用法<a class="anchor-link" href="#basic-usage" aria-label="基本用法"></a></h2>

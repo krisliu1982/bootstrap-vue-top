@@ -6,7 +6,7 @@
       当前库没有封装导航栏组件，可以直接使用 <a href="https://bootstrap-zh.cn/docs/5.3/components/navbar/">Bootstrap Navbar</a> 的样式类。本页示例均使用 Vue
       模板；响应式折叠菜单使用 <code>v-collapse</code>，下拉菜单使用 <code>BvDropdown</code>，不需要引入 Bootstrap JavaScript。
     </div>
-    <p>下例的布局与 Bootstrap 官网的基础导航栏对应。窄屏时菜单折叠到菜单按钮中， <code>.navbar-expand-lg</code> 从 <code>992px</code> 起横向展开。</p>
+    <p>下例的布局与 Bootstrap 官网的基础导航栏对应。窄屏时菜单折叠到菜单按钮中，<code>.navbar-expand-lg</code> 从 <code>992px</code> 起横向展开。</p>
 
     <h2 id="basic-usage">基础导航栏<a class="anchor-link" href="#basic-usage" aria-label="基础导航栏"></a></h2>
     <p>
@@ -16,11 +16,6 @@
     </p>
     <div class="docs-example"><BasicUsage /></div>
     <CodeWrapper :code="BasicUsageCode" />
-    <p>
-      <code>BvDropdown</code> 只接管下拉菜单，导航链接仍由
-      <code>.nav-link</code> 提供样式。示例通过自定义触发按钮类名得到导航菜单项的外观，搜索表单仅做演示，提交
-      <code>@submit.prevent</code> 会阻止页面刷新。旧版导航栏的 <code>data-bs-toggle="dropdown"</code> 链接不能在未加载 Bootstrap JavaScript 时打开菜单。
-    </p>
 
     <h2 id="brand">品牌<a class="anchor-link" href="#brand" aria-label="品牌"></a></h2>
     <p>
@@ -87,12 +82,7 @@
     <h2 id="offcanvas">抽屉导航<a class="anchor-link" href="#offcanvas" aria-label="抽屉导航"></a></h2>
     <p>
       使用 <code>BvOffcanvas</code> 创建右侧导航抽屉，将 <code>offcanvas-class</code> 设置为 <code>offcanvas offcanvas-end</code>，标题通过
-      <code>title</code> 传入，导航内容放在默认插槽中。点击导航栏的菜单按钮，通过组件实例的 <code>toggle()</code> 方法切换抽屉；无需
-      <code>data-bs-toggle</code> 或 Bootstrap JavaScript。
-    </p>
-    <p>
-      抽屉打开后会锁定页面滚动并捕获焦点，可使用关闭按钮、背景遮罩或 <code>Esc</code> 关闭。示例监听
-      <code>offcanvas-shown</code> 事件，在打开动画结束后将焦点返回导航按钮。
+      <code>title</code> 传入，导航内容放在默认插槽中。点击导航栏的菜单按钮，通过组件实例的 <code>toggle()</code> 方法切换抽屉；抽屉打开后会锁定页面滚动并捕获焦点，可使用关闭按钮、背景遮罩或 <code>Esc</code> 关闭。
     </p>
     <div class="docs-example"><Offcanvas /></div>
     <CodeWrapper :code="OffcanvasCode" />

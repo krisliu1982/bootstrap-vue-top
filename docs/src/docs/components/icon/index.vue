@@ -4,7 +4,7 @@
     <p class="lead">{{ description }}</p>
     <div class="docs-callout docs-callout-info">
       图标使用 <a href="https://icons.getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap Icons</a> 的 SVG，本组件库未提供额外的 Vue
-      图标组件。 示例通过 <code>unplugin-icons</code> 将图标按需编译为 Vue 组件，不依赖 Bootstrap JavaScript。
+      图标组件。 示例通过 <code>unplugin-icons</code> 将图标按需编译为 Vue 组件。
     </div>
 
     <h2 id="usage">如何使用<a class="anchor-link" href="#usage" aria-label="如何使用"></a></h2>
