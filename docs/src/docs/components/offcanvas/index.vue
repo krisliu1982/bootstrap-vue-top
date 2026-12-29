@@ -1,11 +1,10 @@
 <template>
   <article class="docs-content">
-    <h1>抽屉</h1>
-    <p class="lead">在项目中构建用于导航、购物车等的隐藏抽屉。</p>
-    <p class="lead">
-      本组件复用 Bootstrap Offcanvas 样式，由 Vue 管理交互，无需加载 Bootstrap JS。了解相关样式请阅读
-      <a href="https://bootstrap-zh.cn/docs/5.3/components/offcanvas">Bootstrap Offcanvas</a>。
-    </p>
+    <h1>{{ title }}</h1>
+    <p class="lead">{{ description }}</p>
+        <div class="docs-callout docs-callout-info">
+      <code>BvOffcanvas</code> 是以 Vue 实现的抽屉组件，可使用 <a href="https://bootstrap-zh.cn/docs/5.3/components/offcanvas">Bootstrap 抽屉</a>样式设置位置和尺寸。无需加载 Bootstrap JavaScript。
+    </div>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
     <p>调用组件 <code>toggle</code> 方法来打开一个抽屉。</p>
@@ -73,8 +72,12 @@ import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
 import { useSeoMeta } from '@unhead/vue';
 import data from '@/assets/data.js';
+
+const title = '抽屉';
+const description = '在项目中构建用于导航、购物车等的隐藏抽屉。';
+
 useSeoMeta({
-  title: `抽屉 - BootstrapVueTop v${data.docVersion}`,
-  description: '在项目中构建用于导航、购物车等的隐藏抽屉。'
+  title: `${title} - ${data.title}`,
+  description
 });
 </script>
