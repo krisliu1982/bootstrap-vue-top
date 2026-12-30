@@ -41,64 +41,35 @@ export default {
 
     const isDocumentContainer = container === document.body || container === document.documentElement;
     const targets = [...new Set(links.map(({ target }) => target))];
-    let observer;
 
-    const updateActiveLink = () => {
-      const scrollTop = isDocumentContainer
-        ? window.scrollY || document.documentElement.scrollTop
-        : container.scrollTop;
-      const viewportHeight = isDocumentContainer ? document.documentElement.clientHeight : container.clientHeight;
-      const scrollHeight = isDocumentContainer
-        ? Math.max(document.documentElement.scrollHeight, document.body.scrollHeight)
-        : container.scrollHeight;
-      const containerTop = isDocumentContainer ? 0 : container.getBoundingClientRect().top + container.clientTop;
-      const visibleTargets = targets
-        .filter((target) => target.getClientRects().length && getComputedStyle(target).visibility !== 'hidden')
-        .map((target) => ({
-          target,
-          top: target.getBoundingClientRect().top - containerTop + scrollTop
-        }))
-        .sort((first, second) => first.top - second.top);
-
+    const setActive = (target) => {
       links.forEach(({ link }) => link.classList.remove('active'));
-      if (!visibleTargets.length) return;
+      if (!target) return;
+      links
+        .filter(({ target: t }) => t === target)
+        .forEach(({ link }) => link.classList.add('active'));
+    };
 
-      let activeTarget = null;
-      if (scrollTop + viewportHeight >= scrollHeight - 1) {
-        activeTarget = visibleTargets[visibleTargets.length - 1];
-      } else {
-        visibleTargets.forEach((target) => {
-          if (target.top <= scrollTop + 10) activeTarget = target;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        // 本次回调里进入视口的元素，取最后一个相交的（唯一高亮）
+        let active = null;
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) active = entry.target;
         });
-        if (!activeTarget && scrollTop <= 10) activeTarget = visibleTargets[0];
-      }
-
-      if (activeTarget) {
-        links
-          .filter(({ target }) => target === activeTarget.target)
-          .forEach(({ link }) => link.classList.add('active'));
-      }
-    };
-
-    const createObserver = () => {
-      observer?.disconnect();
-      const rootHeight = isDocumentContainer ? document.documentElement.clientHeight : container.clientHeight;
-      const lineOffset = Math.min(10, Math.max(0, rootHeight - 1));
-      const bottomMargin = Math.max(0, rootHeight - lineOffset - 1);
-      observer = new IntersectionObserver(updateActiveLink, {
+        if (active) setActive(active);
+      },
+      {
         root: isDocumentContainer ? null : container,
-        rootMargin: `-${lineOffset}px 0px -${bottomMargin}px 0px`
-      });
-      targets.forEach((target) => observer.observe(target));
-      updateActiveLink();
-    };
+        rootMargin: '-50px 0px -50px',
+        threshold: 0
+      }
+    );
 
-    createObserver();
-    window.addEventListener('resize', createObserver);
+    targets.forEach((target) => observer.observe(target));
 
     cleanups.set(el, () => {
       observer.disconnect();
-      window.removeEventListener('resize', createObserver);
     });
   },
   beforeUnmount(el) {

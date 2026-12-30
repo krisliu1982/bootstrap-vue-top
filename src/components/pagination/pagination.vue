@@ -1,7 +1,7 @@
 <template>
-  <nav class="d-flex align-items-center gap-3" :class="navClass">
+  <nav class="d-flex align-items-center gap-3 flex-wrap" :class="navClass" aria-label="Search results pages">
     <div v-if="props.mode === 'full'" class="col-auto" :class="totalClass">共 {{ props.total }} 条</div>
-    <ul v-if="pages > 1" class="pagination mb-0" :class="paginationClass">
+    <ul v-if="pages > 1" class="pagination row-gap-3 flex-wrap mb-0" :class="paginationClass">
       <li class="page-item" :class="{ disabled: props.currentPage === 1 }">
         <span v-if="props.currentPage === 1" class="page-link">
           <BiChevronLeft />

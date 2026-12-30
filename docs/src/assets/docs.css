@@ -75,7 +75,7 @@
   margin-top: 2rem
 }
 
-.docs-content ul {
+.docs-content>ul {
   padding-left: 1rem;
 }
 
