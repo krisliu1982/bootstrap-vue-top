@@ -30,7 +30,7 @@
     <CodeWrapper :code="OptionalSizeCode" />
 
     <h2 id="optional-pager-count">可选页码数<a class="anchor-link" href="#optional-pager-count" aria-label="可选页码数"></a></h2>
-    <p>通过 <code>pager-count</code> 属性设置页码数，取值范围为 <code>5-21</code>，必须是奇数，默认是 <code>7</code>。</p>
+    <p>通过 <code>pager-count</code> 属性设置页码数，取值范围为 <code>5-21</code>，必须是奇数，默认是 <code>5</code>。</p>
     <div class="docs-example overflow-x-auto"><OptionalPagerCount /></div>
     <CodeWrapper :code="OptionalPagerCountCode" />
     <DocsPager />
