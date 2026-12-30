@@ -214,6 +214,7 @@ function handleDocumentPointerDown(event) {
 }
 
 function handleDocumentFocusIn(event) {
+  if (!hasTrigger('focus')) return;      // ← 新增：仅 focus 触发模式下才因 focus 变化关闭
   if (!isInsidePopover(event.target)) hide();
 }
 
