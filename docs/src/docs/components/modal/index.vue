@@ -3,8 +3,7 @@
     <h1>{{ title }}</h1>
     <p class="lead">{{ description }}</p>
     <div class="docs-callout docs-callout-info">
-      <code>BvModal</code> 是以 Vue 实现的对话框组件，可使用 Bootstrap 模态框样式和尺寸工具类叠加多个对话框、自定义页脚及拖动标题栏。 它通过
-      <code>v-model</code> 控制开关并自动管理焦点与背景滚动，无需加载 Bootstrap JavaScript。
+       <code>BvModal</code> 使用 <a href="https://bootstrap-zh.cn/docs/5.3/components/dropdowns/">Bootstrap 模态框</a> 样式，并通过 Floating UI 定位菜单，无需 Bootstrap JavaScript。
     </div>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>

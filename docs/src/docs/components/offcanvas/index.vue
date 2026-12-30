@@ -3,7 +3,7 @@
     <h1>{{ title }}</h1>
     <p class="lead">{{ description }}</p>
     <div class="docs-callout docs-callout-info">
-      <code>BvOffcanvas</code> 是以 Vue 实现的抽屉组件，可使用 <a href="https://bootstrap-zh.cn/docs/5.3/components/offcanvas/">Bootstrap 抽屉</a> 样式设置位置和尺寸。无需加载 Bootstrap JavaScript。
+      <code>BvOffcanvas</code> 使用 <a href="https://bootstrap-zh.cn/docs/5.3/components/offcanvas/">Bootstrap 抽屉</a> 样式，无需加载 Bootstrap JavaScript。
     </div>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
@@ -38,6 +38,22 @@
     </div>
     <CodeWrapper :code="PlacementSizeCode" />
 
+        <h2 id="responsive">响应式<a class="anchor-link" href="#responsive" aria-label="响应式"></a></h2>
+<p>响应式抽屉类会在指定断点及以下隐藏视口外的内容。在该断点以上，其中的内容将照常显示。例如，<code>.offcanvas-lg</code> 在 <code>lg</code> 断点以下将内容隐藏在抽屉中，而在 <code>lg</code> 断点以上则显示内容。每个断点都有对应的响应式抽屉类。</p>
+<ul>
+<li><code>.offcanvas</code></li>
+<li><code>.offcanvas-sm</code></li>
+<li><code>.offcanvas-md</code></li>
+<li><code>.offcanvas-lg</code></li>
+<li><code>.offcanvas-xl</code></li>
+<li><code>.offcanvas-xxl</code></li>
+</ul>
+<p>要制作响应式抽屉，请将 <code>.offcanvas</code> 基础类替换为响应式变体。</p>
+    <div class="docs-example">
+      <Responsive />
+    </div>
+    <CodeWrapper :code="ResponsiveCode" />
+
     <h2 id="event-listener">事件监听<a class="anchor-link" href="#event-listener" aria-label="事件监听"></a></h2>
     <p>
       监听 <code>offcanvas-shown</code> 事件，在抽屉完成打开动画后执行相关操作，例如异步获取数据。当前组件仅声明了这一个事件，不提供 <code>offcanvas-show</code>、<code>offcanvas-hide</code> 或 <code>offcanvas-hidden</code>。
@@ -50,15 +66,11 @@
     <h2 id="behavior">交互与无障碍<a class="anchor-link" href="#behavior" aria-label="交互与无障碍"></a></h2>
     <p>
       抽屉打开时会保存触发焦点、锁定页面滚动并激活焦点陷阱（<code>focus-trap</code>），按 <code>Esc</code>
-      可关闭。关闭动画结束后释放滚动锁和焦点陷阱，并将焦点返回打开前的元素。背景遮罩通过 <code>Teleport</code> 挂载到 <code>body</code>，使用
-      Bootstrap 的 <code>.offcanvas-backdrop.show</code> 样式。
-    </p>
-    <p>
-      组件设置了 <code>role="dialog"</code> 和 <code>aria-modal</code>，标题通过 <code>aria-labelledby</code> 与抽屉关联。若抽屉内容需要自定义页眉、页脚或关闭按钮行为，当前版本暂不支持相应插槽，建议使用默认插槽内容配合标题属性。
+      可关闭。组件设置了 <code>role="dialog"</code> 和 <code>aria-modal</code>，标题通过 <code>aria-labelledby</code> 与抽屉关联。若抽屉内容需要自定义页眉、页脚或关闭按钮行为，当前版本暂不支持相应插槽，建议使用默认插槽内容配合标题属性。
     </p>
 
     <h2 id="api">API<a class="anchor-link" href="#api" aria-label="API"></a></h2>
-    <h3 id="props">BvOffcanvas 属性<a class="anchor-link" href="#props" aria-label="BvOffcanvas 属性"></a></h3>
+    <h3 id="props">属性<a class="anchor-link" href="#props" aria-label="BvOffcanvas 属性"></a></h3>
     <div class="table-responsive">
       <table class="table">
         <thead>
@@ -98,7 +110,7 @@
       </table>
     </div>
 
-    <h3 id="events">BvOffcanvas 事件<a class="anchor-link" href="#events" aria-label="BvOffcanvas 事件"></a></h3>
+    <h3 id="events">事件<a class="anchor-link" href="#events" aria-label="BvOffcanvas 事件"></a></h3>
     <div class="table-responsive">
       <table class="table">
         <thead>
@@ -134,10 +146,7 @@
       </table>
     </div>
 
-        <h3 id="methods">实例方法<a class="anchor-link" href="#methods" aria-label="实例方法"></a></h3>
-    <p>
-      通过组件 <code>ref</code> 调用以下方法。组件不提供 <code>v-model</code> 或 <code>open</code> 属性，开关状态由组件内部管理。
-    </p>
+    <h3 id="methods">实例方法<a class="anchor-link" href="#methods" aria-label="实例方法"></a></h3>
     <div class="table-responsive">
       <table class="table">
         <thead>
@@ -176,13 +185,14 @@
       <li><a href="#basic-usage">基础用法</a></li>
       <li><a href="#static-background">静态背景</a></li>
       <li><a href="#placement-size">位置和大小</a></li>
+      <li><a href="#responsive">响应式</a></li>
       <li><a href="#event-listener">事件监听</a></li>
       <li><a href="#behavior">交互与无障碍</a></li>
       <li>
         <a href="#api">API</a>
         <ul>
-          <li><a href="#props">BvOffcanvas 属性</a></li>
-          <li><a href="#events">BvOffcanvas 事件</a></li>
+          <li><a href="#props">属性</a></li>
+          <li><a href="#events">事件</a></li>
           <li><a href="#slots">插槽</a></li>
           <li><a href="#methods">实例方法</a></li>
         </ul>
@@ -196,11 +206,13 @@ import BasicUsage from './basic-usage.vue';
 import EventListener from './event-listener.vue';
 import PlacementSize from './placement-size.vue';
 import StaticBackground from './static-background.vue';
+import Responsive from './responsive.vue';
 
 import BasicUsageCode from './basic-usage.vue?raw';
 import EventListenerCode from './event-listener.vue?raw';
 import PlacementSizeCode from './placement-size.vue?raw';
 import StaticBackgroundCode from './static-background.vue?raw';
+import ResponsiveCode from './responsive.vue?raw';
 
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
