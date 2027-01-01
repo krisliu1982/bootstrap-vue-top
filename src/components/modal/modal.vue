@@ -243,21 +243,15 @@ function pulseContent() {
   // 尊重系统"减少动态效果"设置
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  // 保留元素原有阴影，避免动画结束跳变
-  const baseShadow =
-    getComputedStyle(el).boxShadow && getComputedStyle(el).boxShadow !== 'none'
-      ? getComputedStyle(el).boxShadow
-      : '0 .5rem 1rem rgba(0, 0, 0, .15)';
-
-  pulseAnim?.cancel();
-  pulseAnim = el.animate(
-    [
-      { boxShadow: `${baseShadow}, 0 0 0 0 rgba(13, 110, 253, 0.7)` },
-      { boxShadow: `${baseShadow}, 0 0 0 6px rgba(13, 110, 253, 0.45)` },
-      { boxShadow: `${baseShadow}, 0 0 0 12px rgba(13, 110, 253, 0)` }
-    ],
-    { duration: 450, easing: 'ease-out' }
-  );
+pulseAnim?.cancel();
+pulseAnim = el.animate(
+  [
+    { transform: 'scale(1)' },
+    { transform: 'scale(1.01)' },
+    { transform: 'scale(1)' }
+  ],
+  { duration: 450, easing: 'ease-out' }
+);
 }
 
 onMounted(() => {
@@ -272,11 +266,13 @@ onMounted(() => {
       }
     });
   } else if (props.backdrop === 'static') {
+    if (!props.draggable) {
     elementRef.value.addEventListener('click', (event) => {
       if (event.target === elementRef.value) {
         pulseContent();
       }
     });
+      }
   }
 });
 
