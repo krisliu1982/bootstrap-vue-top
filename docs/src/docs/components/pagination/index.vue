@@ -33,6 +33,11 @@
     <div class="docs-example"><OptionalPagerCount /></div>
     <CodeWrapper :code="OptionalPagerCountCode" />
 
+    <h2 id="style">样式说明<a class="anchor-link" href="#style" aria-label="样式说明"></a></h2>
+    <p>
+      分页组件使用 <a href="https://bootstrap-zh.cn/docs/5.3/components/pagination/">Bootstrap 分页</a> 样式。全量模式的附属控件使用 <a href="https://bootstrap-zh.cn/docs/5.3/forms/select/">Bootstrap 下拉选择框</a> 和 <a href="https://bootstrap-zh.cn/docs/5.3/forms/input-group/">Bootstrap 输入框组</a> 样式。
+    </p>
+
     <h2 id="api">API<a class="anchor-link" href="#api" aria-label="分页 API"></a></h2>
     <h3 id="props">属性<a class="anchor-link" href="#props" aria-label="分页属性"></a></h3>
     <div class="table-responsive">
@@ -127,6 +132,7 @@
       <li><a href="#alignment">横向对齐</a></li>
       <li><a href="#optional-size">可选尺寸</a></li>
       <li><a href="#optional-pager-count">可选页码数</a></li>
+      <li><a href="#style">样式说明</a></li>
       <li>
         <a href="#api">API</a>
         <ul>
