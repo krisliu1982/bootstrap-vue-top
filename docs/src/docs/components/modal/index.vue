@@ -3,7 +3,8 @@
     <h1>{{ title }}</h1>
     <p class="lead">{{ description }}</p>
     <div class="docs-callout docs-callout-info">
-       <code>BvModal</code> 使用 <a href="https://bootstrap-zh.cn/docs/5.3/components/dropdowns/">Bootstrap 模态框</a> 样式，并通过 Floating UI 定位菜单，无需 Bootstrap JavaScript。
+      <code>BvModal</code> 使用 <a href="https://bootstrap-zh.cn/docs/5.3/components/dropdowns/">Bootstrap 模态框</a> 样式，并通过 Floating UI 定位菜单，无需
+      Bootstrap JavaScript。
     </div>
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>

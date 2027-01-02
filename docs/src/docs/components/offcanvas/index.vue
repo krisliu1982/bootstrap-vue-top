@@ -30,25 +30,28 @@
     <p>
       通过 <code>offcanvas-class</code> 设置抽屉的位置样式类，可使用
       <code>.offcanvas-start | .offcanvas-end | .offcanvas-top | .offcanvas-bottom</code>。默认值为
-      <code>offcanvas offcanvas-start</code>；传入自定义值时会替换默认类，请保留 <code>offcanvas</code> 基础类。通过
-      <code>offcanvas-style</code> 设置 CSS 变量来调整宽度或高度，该属性接收 CSS 字符串。
+      <code>offcanvas offcanvas-start</code>；传入自定义值时会替换默认类，请保留 <code>offcanvas</code> 基础类。通过 <code>offcanvas-style</code> 设置 CSS
+      变量来调整宽度或高度，该属性接收 CSS 字符串。
     </p>
     <div class="docs-example">
       <PlacementSize />
     </div>
     <CodeWrapper :code="PlacementSizeCode" />
 
-        <h2 id="responsive">响应式<a class="anchor-link" href="#responsive" aria-label="响应式"></a></h2>
-<p>响应式抽屉类会在指定断点及以下隐藏视口外的内容。在该断点以上，其中的内容将照常显示。例如，<code>.offcanvas-lg</code> 在 <code>lg</code> 断点以下将内容隐藏在抽屉中，而在 <code>lg</code> 断点以上则显示内容。每个断点都有对应的响应式抽屉类。</p>
-<ul>
-<li><code>.offcanvas</code></li>
-<li><code>.offcanvas-sm</code></li>
-<li><code>.offcanvas-md</code></li>
-<li><code>.offcanvas-lg</code></li>
-<li><code>.offcanvas-xl</code></li>
-<li><code>.offcanvas-xxl</code></li>
-</ul>
-<p>要制作响应式抽屉，请将 <code>.offcanvas</code> 基础类替换为响应式变体。</p>
+    <h2 id="responsive">响应式<a class="anchor-link" href="#responsive" aria-label="响应式"></a></h2>
+    <p>
+      响应式抽屉类会在指定断点及以下隐藏视口外的内容。在该断点以上，其中的内容将照常显示。例如，<code>.offcanvas-lg</code> 在
+      <code>lg</code> 断点以下将内容隐藏在抽屉中，而在 <code>lg</code> 断点以上则显示内容。每个断点都有对应的响应式抽屉类。
+    </p>
+    <ul>
+      <li><code>.offcanvas</code></li>
+      <li><code>.offcanvas-sm</code></li>
+      <li><code>.offcanvas-md</code></li>
+      <li><code>.offcanvas-lg</code></li>
+      <li><code>.offcanvas-xl</code></li>
+      <li><code>.offcanvas-xxl</code></li>
+    </ul>
+    <p>要制作响应式抽屉，请将 <code>.offcanvas</code> 基础类替换为响应式变体。</p>
     <div class="docs-example">
       <Responsive />
     </div>
@@ -56,7 +59,8 @@
 
     <h2 id="event-listener">事件监听<a class="anchor-link" href="#event-listener" aria-label="事件监听"></a></h2>
     <p>
-      监听 <code>offcanvas-shown</code> 事件，在抽屉完成打开动画后执行相关操作，例如异步获取数据。当前组件仅声明了这一个事件，不提供 <code>offcanvas-show</code>、<code>offcanvas-hide</code> 或 <code>offcanvas-hidden</code>。
+      监听 <code>offcanvas-shown</code> 事件，在抽屉完成打开动画后执行相关操作，例如异步获取数据。当前组件仅声明了这一个事件，不提供
+      <code>offcanvas-show</code>、<code>offcanvas-hide</code> 或 <code>offcanvas-hidden</code>。
     </p>
     <div class="docs-example">
       <EventListener />
@@ -65,8 +69,9 @@
 
     <h2 id="behavior">交互与无障碍<a class="anchor-link" href="#behavior" aria-label="交互与无障碍"></a></h2>
     <p>
-      抽屉打开时会保存触发焦点、锁定页面滚动并激活焦点陷阱（<code>focus-trap</code>），按 <code>Esc</code>
-      可关闭。组件设置了 <code>role="dialog"</code> 和 <code>aria-modal</code>，标题通过 <code>aria-labelledby</code> 与抽屉关联。若抽屉内容需要自定义页眉、页脚或关闭按钮行为，当前版本暂不支持相应插槽，建议使用默认插槽内容配合标题属性。
+      抽屉打开时会保存触发焦点、锁定页面滚动并激活焦点陷阱（<code>focus-trap</code>），按 <code>Esc</code> 可关闭。组件设置了 <code>role="dialog"</code> 和
+      <code>aria-modal</code>，标题通过
+      <code>aria-labelledby</code> 与抽屉关联。若抽屉内容需要自定义页眉、页脚或关闭按钮行为，当前版本暂不支持相应插槽，建议使用默认插槽内容配合标题属性。
     </p>
 
     <h2 id="api">API<a class="anchor-link" href="#api" aria-label="API"></a></h2>

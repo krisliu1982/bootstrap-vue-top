@@ -6,7 +6,7 @@
       加载效果提供全屏和区域两种方式：<code>LoadingFullscreen</code> 通过函数控制全屏遮罩，<strong>内置引用计数，可安全应对并发加载</strong>；<code
         >BvLoading</code
       >
-      则在指定容器内按 <code>loading</code> 属性显示遮罩。 
+      则在指定容器内按 <code>loading</code> 属性显示遮罩。
     </div>
 
     <h2 id="fullscreen-load">全屏加载<a class="anchor-link" href="#fullscreen-load" aria-label="全屏加载"></a></h2>

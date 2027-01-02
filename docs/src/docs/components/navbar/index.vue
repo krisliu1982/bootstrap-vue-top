@@ -82,7 +82,8 @@
     <h2 id="offcanvas">抽屉导航<a class="anchor-link" href="#offcanvas" aria-label="抽屉导航"></a></h2>
     <p>
       使用 <code>BvOffcanvas</code> 创建右侧导航抽屉，将 <code>offcanvas-class</code> 设置为 <code>offcanvas offcanvas-end</code>，标题通过
-      <code>title</code> 传入，导航内容放在默认插槽中。点击导航栏的菜单按钮，通过组件实例的 <code>toggle()</code> 方法切换抽屉；抽屉打开后会锁定页面滚动并捕获焦点，可使用关闭按钮、背景遮罩或 <code>Esc</code> 关闭。
+      <code>title</code> 传入，导航内容放在默认插槽中。点击导航栏的菜单按钮，通过组件实例的
+      <code>toggle()</code> 方法切换抽屉；抽屉打开后会锁定页面滚动并捕获焦点，可使用关闭按钮、背景遮罩或 <code>Esc</code> 关闭。
     </p>
     <div class="docs-example"><Offcanvas /></div>
     <CodeWrapper :code="OffcanvasCode" />
