@@ -1,23 +1,23 @@
 <template>
   <BvTable :data="tableExpandData" @expand-change="handleExpand">
-    <BvTable-col type="expand" field="code">
+    <BvTableCol type="expand" field="code">
       <template #body="{ item }">
         <div v-if="item.details">
           <BvTable :data="item.details" :caption="`${item.name} details:`" table-class="caption-top table-bordered table-hover border-info">
-            <BvTable-col header="#" type="index" />
-            <BvTable-col header="Name" field="name" />
-            <BvTable-col header="State" field="state" />
-            <BvTable-col header="City" field="city" />
+            <BvTableCol header="#" type="index" />
+            <BvTableCol header="Name" field="name" />
+            <BvTableCol header="State" field="state" />
+            <BvTableCol header="City" field="city" />
           </BvTable>
         </div>
         <div v-else class="spinner-border" role="status">
           <span class="visually-hidden">Loading...</span>
         </div>
       </template>
-    </BvTable-col>
-    <BvTable-col header="Code" field="code" />
-    <BvTable-col header="Name" field="name" />
-    <BvTable-col header="Address" field="address" />
+    </BvTableCol>
+    <BvTableCol header="Code" field="code" />
+    <BvTableCol header="Name" field="name" />
+    <BvTableCol header="Address" field="address" />
   </BvTable>
 </template>
 

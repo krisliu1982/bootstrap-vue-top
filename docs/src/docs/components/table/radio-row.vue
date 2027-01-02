@@ -1,9 +1,9 @@
 <template>
   <BvTable ref="tableRadioRef" :data="tableData" table-class="table-hover">
-    <BvTable-col type="radio" field="code" />
-    <BvTable-col header="Code" field="code" />
-    <BvTable-col header="Name" field="name" />
-    <BvTable-col header="Address" field="address" />
+    <BvTableCol type="radio" field="code" />
+    <BvTableCol header="Code" field="code" />
+    <BvTableCol header="Name" field="name" />
+    <BvTableCol header="Address" field="address" />
   </BvTable>
 
   <div class="hstack gap-3 flex-wrap">

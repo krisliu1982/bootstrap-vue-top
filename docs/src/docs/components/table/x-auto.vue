@@ -1,9 +1,9 @@
 <template>
   <div class="table-responsive">
     <BvTable :data="tableData" style="min-width: 2000px">
-      <BvTable-col header="Code" field="code" />
-      <BvTable-col header="Name" field="name" />
-      <BvTable-col header="Address" field="address" />
+      <BvTableCol header="Code" field="code" />
+      <BvTableCol header="Name" field="name" />
+      <BvTableCol header="Address" field="address" />
     </BvTable>
   </div>
 </template>

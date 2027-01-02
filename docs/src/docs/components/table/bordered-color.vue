@@ -1,8 +1,8 @@
 <template>
   <BvTable :data="tableData" table-class="table-bordered border-primary">
-    <BvTable-col header="Code" field="code" />
-    <BvTable-col header="Name" field="name" />
-    <BvTable-col header="Address" field="address" />
+    <BvTableCol header="Code" field="code" />
+    <BvTableCol header="Name" field="name" />
+    <BvTableCol header="Address" field="address" />
   </BvTable>
 </template>
 

@@ -1,14 +1,14 @@
 <template>
   <BvTable :data="tableData" caption="List of users">
-    <BvTable-col header="Code" field="code" />
-    <BvTable-col header="Name" field="name" />
-    <BvTable-col header="Address" field="address" />
+    <BvTableCol header="Code" field="code" />
+    <BvTableCol header="Name" field="name" />
+    <BvTableCol header="Address" field="address" />
   </BvTable>
 
   <BvTable :data="tableData" caption="List of users" table-class="caption-top">
-    <BvTable-col header="Code" field="code" />
-    <BvTable-col header="Name" field="name" />
-    <BvTable-col header="Address" field="address" />
+    <BvTableCol header="Code" field="code" />
+    <BvTableCol header="Name" field="name" />
+    <BvTableCol header="Address" field="address" />
   </BvTable>
 </template>
 

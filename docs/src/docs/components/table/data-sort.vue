@@ -1,9 +1,9 @@
 <template>
   <bv-loading :loading="loading">
     <BvTable :data="tableData" @sort-change="handleSortChange">
-      <BvTable-col header="Code" field="code" sortable="local" />
-      <BvTable-col header="Name" field="name" sortable="remote" />
-      <BvTable-col header="Address" field="address" />
+      <BvTableCol header="Code" field="code" sortable="local" />
+      <BvTableCol header="Name" field="name" sortable="remote" />
+      <BvTableCol header="Address" field="address" />
     </BvTable>
   </bv-loading>
 </template>
