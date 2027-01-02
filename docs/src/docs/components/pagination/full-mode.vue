@@ -1,5 +1,5 @@
 <template>
-  <bv-pagination
+  <BvPagination
     mode="full"
     :total="ptotal"
     :current-page="pcurrent"

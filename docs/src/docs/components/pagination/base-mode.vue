@@ -1,5 +1,5 @@
 <template>
-  <bv-pagination mode="base" :total="ptotal" :current-page="pcurrent" :page-size="psize" @current-change="(_page) => (pcurrent = _page)" />
+  <BvPagination mode="base" :total="ptotal" :current-page="pcurrent" :page-size="psize" @current-change="(_page) => (pcurrent = _page)" />
 </template>
 
 <script setup>

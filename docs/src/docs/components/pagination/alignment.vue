@@ -1,9 +1,9 @@
 <template>
-  <bv-pagination mode="base" position="center" :total="ptotal" :current-page="pcurrent" :page-size="psize" @current-change="(_page) => (pcurrent = _page)" />
+  <BvPagination mode="base" position="center" :total="ptotal" :current-page="pcurrent" :page-size="psize" @current-change="(_page) => (pcurrent = _page)" />
 
   <br />
 
-  <bv-pagination mode="base" position="end" :total="ptotal" :current-page="pcurrent" :page-size="psize" @current-change="(_page) => (pcurrent = _page)" />
+  <BvPagination mode="base" position="end" :total="ptotal" :current-page="pcurrent" :page-size="psize" @current-change="(_page) => (pcurrent = _page)" />
 </template>
 
 <script setup>

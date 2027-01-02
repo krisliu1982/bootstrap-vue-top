@@ -1,5 +1,5 @@
 <template>
-  <bv-pagination
+  <BvPagination
     mode="base"
     :pager-count="9"
     size="sm"
