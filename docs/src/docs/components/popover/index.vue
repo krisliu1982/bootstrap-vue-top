@@ -19,6 +19,8 @@
       <code>#title</code> 插槽可替代 <code>title</code> 属性设置标题，<code>#content</code> 插槽可替代 <code>content</code> 属性放置自定义内容。
       未提供插槽时，组件使用对应属性作为内容；标题为空时不渲染标题栏。
     </p>
+    <div class="docs-example"><ContentExample /></div>
+    <CodeWrapper :code="ContentExampleCode" />
 
     <h2 id="trigger">触发方式<a class="anchor-link" href="#trigger" aria-label="触发方式"></a></h2>
     <p>
@@ -27,12 +29,16 @@
       <code>hover</code> 模式在指针离开触发按钮后约 <code>100ms</code> 关闭；浮层本身不会因指针悬停而保持打开。
       <code>disabled</code> 为 <code>true</code> 时禁用触发按钮并阻止打开。
     </p>
+    <div class="docs-example"><TriggerExample /></div>
+    <CodeWrapper :code="TriggerExampleCode" />
 
     <h2 id="placement">位置与尺寸<a class="anchor-link" href="#placement" aria-label="位置与尺寸"></a></h2>
     <p>
       <code>placement</code> 可指定弹出框相对触发器的位置和对齐方式。Floating UI 会在空间不足时自动翻转位置，并在视口边缘调整位置；
       因此最终位置可能与请求的位置不同。<code>offset</code> 设置弹出框与触发器的间距，<code>max-width</code> 设置弹出框最大宽度。
     </p>
+    <div class="docs-example"><PlacementExample /></div>
+    <CodeWrapper :code="PlacementExampleCode" />
     <ul>
       <li><code>top</code>、<code>top-start</code>、<code>top-end</code></li>
       <li><code>right</code>、<code>right-start</code>、<code>right-end</code></li>
@@ -204,7 +210,14 @@
 
 <script setup>
 import BasicUsage from './basic-usage.vue';
+import ContentExample from './content.vue';
+import PlacementExample from './placement.vue';
+import TriggerExample from './trigger.vue';
+
 import BasicUsageCode from './basic-usage.vue?raw';
+import ContentExampleCode from './content.vue?raw';
+import PlacementExampleCode from './placement.vue?raw';
+import TriggerExampleCode from './trigger.vue?raw';
 
 import CodeWrapper from '@/components/CodeWrapper.vue';
 import DocsPager from '@/components/DocsPager.vue';
