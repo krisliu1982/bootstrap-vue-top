@@ -1,6 +1,4 @@
 <template>
-  <section class="mb-4">
-    <p class="fw-bold">————— 基本示例 —————</p>
     <div class="d-flex justify-content-around">
       <div class="card" style="width: 15rem">
         <img src="https://picsum.photos/id/112/400/300" class="card-img-top" alt="picsum image" />
@@ -29,5 +27,4 @@
         </div>
       </div>
     </div>
-  </section>
 </template>
