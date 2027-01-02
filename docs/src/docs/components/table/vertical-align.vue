@@ -1,9 +1,9 @@
 <template>
-  <bv-table :data="tableData" table-class="align-middle">
-    <bv-table-col header="Code" field="code" />
-    <bv-table-col header="Name" field="name" />
-    <bv-table-col header="Address" field="address" width="200px" />
-  </bv-table>
+  <BvTable :data="tableData" table-class="align-middle">
+    <BvTable-col header="Code" field="code" />
+    <BvTable-col header="Name" field="name" />
+    <BvTable-col header="Address" field="address" width="200px" />
+  </BvTable>
 </template>
 
 <script setup>

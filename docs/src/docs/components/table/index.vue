@@ -6,7 +6,7 @@
 
     <h2 id="basic-usage">基础用法<a class="anchor-link" href="#basic-usage" aria-label="基础用法"></a></h2>
     <p>
-      在 <code>bv-table</code>组件中，通过 <code>data</code> 属性设置表格数据。在 <code>bv-table-col</code> 组件中，通过
+      在 <code>BvTable</code>组件中，通过 <code>data</code> 属性设置表格数据。在 <code>BvTable-col</code> 组件中，通过
       <code>field</code> 属性设置对应对象中的字段名即可填入数据，通过 <code>header</code> 属性定义表格的列名，通过 <code>width</code> 属性定义列宽。
     </p>
     <p>在列中可以通过模板自定义的显示内容，通过 <code>slotProps</code> 可以获得行数据（<code>item</code>）和行序号（<code>index</code>）。</p>

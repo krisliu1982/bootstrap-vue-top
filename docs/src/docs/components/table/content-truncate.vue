@@ -1,15 +1,15 @@
 <template>
-  <bv-table :data="tableData">
-    <bv-table-col header="Code" field="code" />
-    <bv-table-col header="Name" field="name" />
-    <bv-table-col header="Address">
+  <BvTable :data="tableData">
+    <BvTable-col header="Code" field="code" />
+    <BvTable-col header="Name" field="name" />
+    <BvTable-col header="Address">
       <template #body="{ item }">
         <BvTooltip :content="item.address">
           <span class="text-truncate d-inline-block" style="width: 8rem">{{ item.address }}</span>
         </BvTooltip>
       </template>
-    </bv-table-col>
-  </bv-table>
+    </BvTable-col>
+  </BvTable>
 </template>
 
 <script setup>

@@ -1,15 +1,15 @@
 <template>
-  <bv-table :data="tableData" caption="List of users">
-    <bv-table-col header="Code" field="code" />
-    <bv-table-col header="Name" field="name" />
-    <bv-table-col header="Address" field="address" />
-  </bv-table>
+  <BvTable :data="tableData" caption="List of users">
+    <BvTable-col header="Code" field="code" />
+    <BvTable-col header="Name" field="name" />
+    <BvTable-col header="Address" field="address" />
+  </BvTable>
 
-  <bv-table :data="tableData" caption="List of users" table-class="caption-top">
-    <bv-table-col header="Code" field="code" />
-    <bv-table-col header="Name" field="name" />
-    <bv-table-col header="Address" field="address" />
-  </bv-table>
+  <BvTable :data="tableData" caption="List of users" table-class="caption-top">
+    <BvTable-col header="Code" field="code" />
+    <BvTable-col header="Name" field="name" />
+    <BvTable-col header="Address" field="address" />
+  </BvTable>
 </template>
 
 <script setup>

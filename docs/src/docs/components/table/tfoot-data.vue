@@ -1,9 +1,9 @@
 <template>
-  <bv-table :data="tableData" :tfoot-data="['-', '-', 239]" tfoot-class="table-info">
-    <bv-table-col header="Code" field="code" />
-    <bv-table-col header="Name" field="name" />
-    <bv-table-col header="Address" field="address" />
-  </bv-table>
+  <BvTable :data="tableData" :tfoot-data="['-', '-', 239]" tfoot-class="table-info">
+    <BvTable-col header="Code" field="code" />
+    <BvTable-col header="Name" field="name" />
+    <BvTable-col header="Address" field="address" />
+  </BvTable>
 </template>
 
 <script setup>

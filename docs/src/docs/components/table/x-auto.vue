@@ -1,10 +1,10 @@
 <template>
   <div class="table-responsive">
-    <bv-table :data="tableData" style="min-width: 2000px">
-      <bv-table-col header="Code" field="code" />
-      <bv-table-col header="Name" field="name" />
-      <bv-table-col header="Address" field="address" />
-    </bv-table>
+    <BvTable :data="tableData" style="min-width: 2000px">
+      <BvTable-col header="Code" field="code" />
+      <BvTable-col header="Name" field="name" />
+      <BvTable-col header="Address" field="address" />
+    </BvTable>
   </div>
 </template>
 

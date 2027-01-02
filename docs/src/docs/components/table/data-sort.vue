@@ -1,10 +1,10 @@
 <template>
   <bv-loading :loading="loading">
-    <bv-table :data="tableData" @sort-change="handleSortChange">
-      <bv-table-col header="Code" field="code" sortable="local" />
-      <bv-table-col header="Name" field="name" sortable="remote" />
-      <bv-table-col header="Address" field="address" />
-    </bv-table>
+    <BvTable :data="tableData" @sort-change="handleSortChange">
+      <BvTable-col header="Code" field="code" sortable="local" />
+      <BvTable-col header="Name" field="name" sortable="remote" />
+      <BvTable-col header="Address" field="address" />
+    </BvTable>
   </bv-loading>
 </template>
 

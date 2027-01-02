@@ -1,10 +1,10 @@
 <template>
-  <bv-table ref="tableRadioRef" :data="tableData" table-class="table-hover">
-    <bv-table-col type="radio" field="code" />
-    <bv-table-col header="Code" field="code" />
-    <bv-table-col header="Name" field="name" />
-    <bv-table-col header="Address" field="address" />
-  </bv-table>
+  <BvTable ref="tableRadioRef" :data="tableData" table-class="table-hover">
+    <BvTable-col type="radio" field="code" />
+    <BvTable-col header="Code" field="code" />
+    <BvTable-col header="Name" field="name" />
+    <BvTable-col header="Address" field="address" />
+  </BvTable>
 
   <div class="hstack gap-3 flex-wrap">
     <button type="button" class="btn btn-outline-primary" @click="handleGetRadio">getRadioSelectedKey</button>
